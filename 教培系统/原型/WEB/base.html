@@ -544,13 +544,6 @@ function vSecurityPolicy(){
   return `
   <div class="alert"><span>🛡️</span><span>本模块严格对标 <b>GB/T 22239-2019《网络安全等级保护基本要求》第三级</b>（身份鉴别、口令复杂度、登录失败处理、会话超时与双因素认证），修改保存后将<b>实时生效于登录页与个人账户安全中心</b>。</span></div>
 
-  <div class="stat-cards">
-    <div class="stat"><div class="n">≥ ${p.minLen} 位</div><div class="l">密码最小长度（含 ${charTypes} 类字符）</div></div>
-    <div class="stat"><div class="n o">${p.maxFailCount} 次 / ${p.lockMinutes} 分</div><div class="l">连续失败锁定阈值</div></div>
-    <div class="stat"><div class="n">${p.sessionTimeout} 分钟</div><div class="l">空闲会话自动超时</div></div>
-    <div class="stat"><div class="n ${p.otpEnabled?'g':'r'}">${p.otpEnabled?'已启用':'已关闭'}</div><div class="l">OTP 6位动态校验（${p.otpEnabled?scopeText:'仅密码登录'}）</div></div>
-  </div>
-
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;">
     <div class="card"><div class="card-body">
       <div class="sec-title">🔐 密码规则限制（等保三级基线）</div>
