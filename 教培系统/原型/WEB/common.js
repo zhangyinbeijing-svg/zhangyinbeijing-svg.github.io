@@ -66,8 +66,7 @@
       children: [
         { id: 'tea-list', name: '师资信息', url: 'teacher-lib.html?page=tea-list', pg: '4.6-P01' },
         { id: 'tea-tag', name: '分级分类标签', url: 'teacher-lib.html?page=tea-tag', pg: '4.6-P03' },
-        { id: 'tea-archive', name: '授课质量档案', url: 'teacher-lib.html?page=tea-archive', pg: '4.6-P02' },
-        { id: 'tea-report', name: '综合评价报告', url: 'teacher-lib.html?page=tea-report', pg: '4.6-P05' }
+        { id: 'tea-portrait', name: '教师画像', url: 'teacher-lib.html?page=tea-portrait', pg: '4.6-P02' }
       ]
     },
     {

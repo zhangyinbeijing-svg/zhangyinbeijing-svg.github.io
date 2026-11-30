@@ -214,6 +214,47 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
 .highlight-new-teacher{animation:hl-pulse 2.8s ease-out}
 @keyframes hl-pulse{0%{box-shadow:0 0 0 4px #2563EB;border-color:#2563EB;transform:scale(1.01)}30%{box-shadow:0 0 0 4px rgba(37,99,235,0.4)}100%{box-shadow:none;transform:scale(1)}}
 
+
+/* ============ 教师画像模块 (4.6-P02 重构) ============ */
+.tp-field-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding:10px 14px;background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow);align-items:center}
+.tp-ftab{padding:6px 14px;border-radius:999px;font-size:13px;cursor:pointer;border:1px solid var(--line);background:#f8fafc;color:var(--text-2);display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+.tp-ftab:hover{border-color:var(--primary-2);color:var(--primary)}
+.tp-ftab.active{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:700}
+.tp-ftab .cnt{font-size:11px;padding:1px 6px;border-radius:999px;background:rgba(0,0,0,.07)}
+.tp-ftab.active .cnt{background:rgba(255,255,255,.22);color:#fff}
+
+.tp-podium{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.tp-pod-card{background:#fff;border-radius:10px;padding:16px 18px;border:1px solid var(--line);box-shadow:var(--shadow);position:relative;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.tp-pod-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(15,23,42,.12)}
+.tp-pod-1{border-top:4px solid #f59e0b;background:linear-gradient(180deg,#fffbeb 0%,#ffffff 45%)}
+.tp-pod-2{border-top:4px solid #94a3b8;background:linear-gradient(180deg,#f8fafc 0%,#ffffff 45%)}
+.tp-pod-3{border-top:4px solid #d97706;background:linear-gradient(180deg,#fff7ed 0%,#ffffff 45%)}
+.tp-medal{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px}
+.tp-medal-1{background:#fef3c7;color:#b45309}
+.tp-medal-2{background:#e2e8f0;color:#334155}
+.tp-medal-3{background:#ffedd5;color:#9a3412}
+.tp-score-big{font-family:Consolas,monospace;font-size:28px;font-weight:800;color:var(--primary);line-height:1}
+
+.tp-help{position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd;font-size:12px;font-weight:800;cursor:help}
+.tp-help-pop{display:none;position:absolute;top:26px;right:0;width:440px;max-width:85vw;background:#fff;border:1px solid #bfdbfe;border-radius:8px;padding:12px 14px;box-shadow:0 12px 30px rgba(15,23,42,.18);font-size:12px;color:#1e293b;line-height:1.65;z-index:80;text-align:left;font-weight:400}
+.tp-help:hover .tp-help-pop,.tp-help:focus .tp-help-pop{display:block}
+
+/* 画像详情页 */
+.tp-hero{background:linear-gradient(135deg,#1F4E79 0%,#0f2942 100%);color:#fff;border-radius:12px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(15,41,66,.22)}
+.tp-hero-ava{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;flex:none}
+.tp-rank-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(251,191,36,.2);border:1px solid rgba(251,191,36,.55);color:#fde68a;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700}
+.tp-kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.tp-kpi{background:#fff;border-radius:8px;padding:14px 12px;box-shadow:var(--shadow);border:1px solid #eef2f6}
+.tp-kpi .k-lbl{font-size:12px;color:var(--text-3);margin-bottom:6px}
+.tp-kpi .k-val{font-size:22px;font-weight:800;font-family:Consolas,monospace;color:var(--primary);line-height:1.15}
+.tp-kpi .k-sub{font-size:11.5px;color:var(--text-2);margin-top:5px}
+
+.tp-cloud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 4px}
+.tp-cloud-tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 12px;font-weight:600;border:1px solid transparent}
+.tp-subtabs{display:flex;gap:8px;border-bottom:2px solid var(--line);margin-bottom:14px}
+.tp-subtab{padding:8px 16px;font-size:13.5px;cursor:pointer;color:var(--text-2);border-bottom:2px solid transparent;margin-bottom:-2px;font-weight:600}
+.tp-subtab.active{color:var(--primary);border-bottom-color:var(--primary)}
+@media (max-width:1180px){.tp-kpi-grid{grid-template-columns:repeat(3,1fr)}.tp-podium{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -617,15 +658,24 @@ let INVITES=[
  {no:'YQ-2026-028',t:'赵国强',course:'地区安全形势',cls:'外事骨干班（第3期）',date:'2026-05-18',hours:4,status:'已婉拒',fee:'研究员：1000元/课时'},
  {no:'YQ-2026-025',t:'刘晓芸',course:'外交礼仪与礼宾实务',cls:'驻外干部轮训班',date:'2026-11-05',hours:4,status:'已确认',fee:'其他：600元/课时'}];
 
-let viewMode='card',curView='tea-list',archT='T01',repT='T01';
-const VIEW_NAME={'tea-list':'师资信息','tea-tag':'分级分类标签','tea-archive':'授课质量档案','tea-invite':'授课邀请函','tea-report':'综合评价报告'};
-const VIEW_OPS={'tea-list':['+ 新增师资','批量导入','导出'],'tea-tag':['+ 新增评价标签'],'tea-archive':['导出档案'],'tea-invite':['+ 新建邀请函'],'tea-report':['生成报告','导出 PDF']};
+let viewMode='card',curView='tea-list',archT='T01',repT='T01',portraitId=null,portraitField='全部',portraitSubTab='quality';
+const PORTRAIT_FILTER={kw:'',src:'',level:'',period:'all',sortBy:'s_total'};
+const VIEW_NAME={'tea-list':'师资信息','tea-tag':'分级分类标签','tea-portrait':'教师画像','tea-archive':'教师画像','tea-invite':'授课邀请函','tea-report':'教师画像'};
+const VIEW_OPS={'tea-list':['+ 新增师资','批量导入','导出'],'tea-tag':['+ 新增评价标签'],'tea-portrait':['导出名师榜单'],'tea-invite':['+ 新建邀请函']};
 
 function showView(id){
+  if(id==='tea-archive'||id==='tea-report')id='tea-portrait';
   curView=id;
-  $('crumb').textContent='首页 / 师资库 / '+VIEW_NAME[id];
-  $('pageTitle').textContent=VIEW_NAME[id];
-  $('pageOps').innerHTML=(VIEW_OPS[id]||[]).map((o,i)=>`<button class="btn ${i===0?'btn-primary':'btn-ghost'}" onclick="opClick('${o}')">${o}</button>`).join('');
+  if(id==='tea-portrait'&&portraitId){
+    const t=findT(portraitId);
+    $('crumb').textContent='首页 / 师资库 / 教师画像 / '+(t?t.name:'详情');
+    $('pageTitle').textContent='教师画像 · '+(t?t.name:'详情');
+    $('pageOps').innerHTML=`<button class="btn btn-ghost" onclick="backToPortraitList()">← 返回领域名师榜</button><button class="btn btn-primary" onclick="repT='${portraitId}';openReportPreviewModal()">📄 导出综合评价报告 PDF</button>`;
+  }else{
+    $('crumb').textContent='首页 / 师资库 / '+(VIEW_NAME[id]||'师资信息');
+    $('pageTitle').textContent=VIEW_NAME[id]||'师资信息';
+    $('pageOps').innerHTML=(VIEW_OPS[id]||[]).map((o,i)=>`<button class="btn ${i===0?'btn-primary':'btn-ghost'}" onclick="opClick('${o}')">${o}</button>`).join('');
+  }
   render();
 }
 function opClick(o){
@@ -642,9 +692,9 @@ function render(){
   const b=$('viewBody');
   if(curView==='tea-list')b.innerHTML=vList();
   else if(curView==='tea-tag')b.innerHTML=vTag();
-  else if(curView==='tea-archive')b.innerHTML=vArchive();
+  else if(curView==='tea-portrait')b.innerHTML=portraitId?vPortraitDetail(portraitId):vPortraitList();
   else if(curView==='tea-invite')b.innerHTML=vInvite();
-  else b.innerHTML=vReport();
+  else b.innerHTML=vPortraitList();
 }
 function setView(v){viewMode=v;$('vsCard').className='btn '+(v==='card'?'btn-primary':'btn-ghost');$('vsTable').className='btn '+(v==='table'?'btn-primary':'btn-ghost');render()}
 function scoreCls(v){return v>=90?'score-high':(v<85?'score-low':'')}
@@ -694,7 +744,7 @@ function vList(){
       </div>
       <div class="t-score"><span style="flex:1">学员评教<b class="${scoreCls(t.stu)}">${t.stu}</b></span><span style="flex:1">督导评分<b class="${scoreCls(t.sup)}">${t.sup}</b></span><span style="flex:1">历史课程<b>${(t.courses||[]).length}</b></span></div>
       <div class="t-ops"><button class="btn-text" onclick="event.stopPropagation();openTeacher('${t.id}')">详情</button>
-       <button class="btn-text" onclick="event.stopPropagation();archT='${t.id}';showView('tea-archive');setNavActive(document.querySelector('.nav-child[data-id=tea-archive]'))">质量档案</button>
+       <button class="btn-text" onclick="event.stopPropagation();openPortraitDetail('${t.id}')">教师画像</button>
        <button class="btn-text" onclick="event.stopPropagation();openInvModal('${t.id}')">发邀请函</button>
        <button class="btn-text" style="margin-left:auto" onclick="event.stopPropagation();openTModal('${t.id}')">编辑</button></div>
      </div>`).join('')||'<div class="card" style="grid-column:1/-1"><div class="card-body" style="text-align:center;color:var(--text-3);padding:40px">无匹配师资，请调整筛选条件</div></div>'}</div>`;
@@ -705,7 +755,7 @@ function vList(){
       <td>${t.field}</td><td><span class="tag ${LVL_CLS[t.level]}">${t.level}</span></td>
       <td><span style="display:flex;gap:4px;flex-wrap:wrap">${(t.catTags||[]).map(x=>`<span class="tag ${x.includes('部委')?'tag-blue':x.includes('系统')?'tag-purple':'tag-green'}">${x}</span>`).join('')}</span></td>
       <td><span class="${scoreCls(t.stu)}">${t.stu}</span></td><td><span class="${scoreCls(t.sup)}">${t.sup}</span></td><td>${t.hours}</td>
-      <td><button class="btn-text" onclick="openTeacher('${t.id}')">详情</button><button class="btn-text" onclick="archT='${t.id}';showView('tea-archive');setNavActive(document.querySelector('.nav-child[data-id=tea-archive]'))">档案</button><button class="btn-text" onclick="openTModal('${t.id}')">编辑</button></td></tr>`).join('')||'<tr><td colspan="11" style="text-align:center;color:var(--text-3);padding:32px">无匹配师资</td></tr>'}
+      <td><button class="btn-text" onclick="openTeacher('${t.id}')">详情</button><button class="btn-text" onclick="openPortraitDetail('${t.id}')">画像</button><button class="btn-text" onclick="openTModal('${t.id}')">编辑</button></td></tr>`).join('')||'<tr><td colspan="11" style="text-align:center;color:var(--text-3);padding:32px">无匹配师资</td></tr>'}
      </tbody></table></div></div>`;
   }
   return stats+filters+body;
@@ -751,8 +801,7 @@ function openTeacher(id){
    <div style="font-size:12px;color:var(--text-3);line-height:2">2026-09-20 张三 更新授课记录<br>2026-08-30 系统 学员评教数据自动归集<br>2026-03-12 李四 新增师资入库</div>`;
   $('dwFoot').innerHTML=`
    <button class="btn btn-ghost" onclick="closeDrawer();openTModal('${t.id}')">编辑师资档案</button>
-   <button class="btn btn-ghost" onclick="closeDrawer();archT='${t.id}';showView('tea-archive');setNavActive(document.querySelector('.nav-child[data-id=tea-archive]'))">授课质量档案</button>
-   <button class="btn btn-ghost" onclick="closeDrawer();repT='${t.id}';showView('tea-report');setNavActive(document.querySelector('.nav-child[data-id=tea-report]'))">综合评价报告</button>
+   <button class="btn btn-ghost" style="border-color:#93c5fd;color:#1d4ed8;background:#eff6ff;" onclick="closeDrawer();openPortraitDetail('${t.id}')">📊 查看 360° 教师画像</button>
    <button class="btn btn-primary" onclick="closeDrawer();openInvModal('${t.id}')">发授课邀请函</button>`;
   $('drawerMask').classList.remove('hidden');$('drawer').classList.remove('hidden');
 }
@@ -1370,9 +1419,473 @@ function renderModalReportDoc(t){
   `;
 }
 
+/* ========================================================
+ * 教师画像模块：领域名师排名算法 + 列表页 + 360°画像详情页 (4.6-P02 重构)
+ * 权重：教学质量 55% + 授课工作量 25% + 稳定性与履约 10% + 教研荣誉贡献 10%
+ * ======================================================== */
+const TP_EXTRA_META = {
+  T01:{sessions:18,fulfill:1.00,nat:2,prov:1,inst:2,deltaRank:0,students:820,trend:[{p:'2024下',h:58,stu:93.2,sup:94.5},{p:'2025上',h:72,stu:94.0,sup:95.0},{p:'2025下',h:76,stu:94.6,sup:96.0},{p:'2026上',h:80,stu:95.2,sup:96.5}],quotes:['王教授理论功底极其深厚，将外交思想与最新国际案例结合得丝丝入扣。','讲课站位高、逻辑严密，是本次党校班收获最大的一门主课！']},
+  T02:{sessions:12,fulfill:0.96,nat:0,prov:1,inst:1,deltaRank:1,students:540,trend:[{p:'2024下',h:42,stu:89.5,sup:90.5},{p:'2025上',h:50,stu:90.8,sup:91.5},{p:'2025下',h:52,stu:91.2,sup:92.0},{p:'2026上',h:54,stu:92.1,sup:92.5}],quotes:['宏观经济框架非常清晰，数据翔实，对涉外经贸分析很有启发。','课程信息量大，建议适当延长互动答疑时间。']},
+  T03:{sessions:10,fulfill:0.95,nat:0,prov:2,inst:1,deltaRank:1,students:460,trend:[{p:'2024下',h:32,stu:94.2,sup:95.5},{p:'2025上',h:38,stu:95.1,sup:96.5},{p:'2025下',h:42,stu:95.6,sup:97.0},{p:'2026上',h:44,stu:96.2,sup:97.2}],quotes:['张参赞一线实战案例极具震撼力，谈判拆解直击痛点！','课堂气氛非常活跃，真正做到了学以致用。']},
+  T04:{sessions:11,fulfill:1.00,nat:0,prov:0,inst:2,deltaRank:0,students:495,trend:[{p:'2024下',h:36,stu:90.8,sup:91.5},{p:'2025上',h:44,stu:91.6,sup:92.5},{p:'2025下',h:46,stu:92.2,sup:93.0},{p:'2026上',h:46,stu:92.6,sup:93.5}],quotes:['党性教育讲得走心入脑，情景代入感很强，毫无说教感。']},
+  T05:{sessions:6,fulfill:0.80,nat:1,prov:1,inst:0,deltaRank:-1,students:270,trend:[{p:'2024下',h:24,stu:89.4,sup:90.0},{p:'2025上',h:24,stu:88.8,sup:89.5},{p:'2025下',h:24,stu:88.2,sup:89.0},{p:'2026上',h:24,stu:87.8,sup:88.0}],quotes:['国际安全视角独特，建议更新部分近两年地区热点案例。']},
+  T06:{sessions:8,fulfill:1.00,nat:0,prov:0,inst:1,deltaRank:2,students:360,trend:[{p:'2024下',h:24,stu:90.5,sup:89.5},{p:'2025上',h:30,stu:91.8,sup:90.5},{p:'2025下',h:32,stu:92.5,sup:91.0},{p:'2026上',h:34,stu:93.1,sup:91.8}],quotes:['礼宾实训演练设计非常实用，课件精美，驻外实操指导性强。']},
+  T07:{sessions:4,fulfill:0.90,nat:1,prov:1,inst:0,deltaRank:0,students:180,trend:[{p:'2025上',h:16,stu:89.8,sup:91.0},{p:'2025下',h:24,stu:90.2,sup:91.8},{p:'2026上',h:24,stu:90.5,sup:92.0}],quotes:['战略格局宏大，学术权威性强，深受司处级学员欢迎。']},
+  T08:{sessions:3,fulfill:1.00,nat:0,prov:0,inst:1,deltaRank:0,students:135,trend:[{p:'2025上',h:10,stu:84.2,sup:84.0},{p:'2025下',h:12,stu:85.1,sup:84.5},{p:'2026上',h:14,stu:86.3,sup:85.5}],quotes:['专业知识扎实、课件精良，建议适当放慢语速并增加课堂互动。']},
+  T09:{sessions:5,fulfill:0.92,nat:0,prov:1,inst:0,deltaRank:1,students:225,trend:[{p:'2025上',h:22,stu:90.1,sup:89.0},{p:'2025下',h:26,stu:91.0,sup:89.5},{p:'2026上',h:30,stu:91.7,sup:90.5}],quotes:['领事保护一线案例鲜活生动，处置流程拆解非常清晰。']},
+  T10:{sessions:2,fulfill:0.88,nat:0,prov:2,inst:0,deltaRank:0,students:90,trend:[{p:'2025下',h:18,stu:89.2,sup:87.5},{p:'2026上',h:24,stu:89.8,sup:88.5}],quotes:['数字经济与全球治理视角前沿，内容信息量大。']}
+};
+
+function computeTeacherPortraits(period='all'){
+  const wQ=0.55,wW=0.25,wR=0.10,wC=0.10,mPrior=3;
+  const pFactor=period==='1y'?0.45:(period==='3y'?0.85:1.0);
+  const enriched=TEACHERS.map(t=>{
+    const ex=TP_EXTRA_META[t.id]||{sessions:Math.max(1,(t.courses||[]).length*2),fulfill:0.95,nat:0,prov:0,inst:1,deltaRank:0,students:(t.courses||[]).length*45,trend:[{p:'2026上',h:t.hours||16,stu:t.stu||88,sup:t.sup||88}],quotes:['课程内容扎实，符合干部培训教学要求。']};
+    const visits=VISITS.filter(v=>v.t===t.id);
+    const supAvg=visits.length?visits.reduce((a,v)=>a+v.score,0)/visits.length:t.sup;
+    const qBar=0.65*t.stu+0.35*supAvg;
+    const effHours=Math.max(4,Math.round(t.hours*pFactor));
+    const effSessions=Math.max(1,Math.round(ex.sessions*pFactor));
+    return {...t,ex,visits,supAvg:+supAvg.toFixed(1),qBar,effHours,effSessions};
+  });
+
+  const byField={};
+  enriched.forEach(x=>{(byField[x.field]=byField[x.field]||[]).push(x)});
+  const fieldStats={};
+  Object.keys(byField).forEach(fd=>{
+    const arr=byField[fd];
+    const mu_d=arr.reduce((a,x)=>a+x.qBar,0)/arr.length;
+    const h_ref=Math.max(Math.max(...arr.map(x=>x.effHours)),Math.round(180*pFactor));
+    const avgDims=[
+      arr.reduce((a,x)=>a+Math.min(99,x.stu+1.8),0)/arr.length,
+      arr.reduce((a,x)=>a+x.stu,0)/arr.length,
+      arr.reduce((a,x)=>a+Math.max(75,x.stu-1.5),0)/arr.length,
+      arr.reduce((a,x)=>a+Math.min(99,x.stu+0.8),0)/arr.length,
+      arr.reduce((a,x)=>a+x.supAvg,0)/arr.length,
+      82
+    ];
+    fieldStats[fd]={mu_d,h_ref,avgDims,count:arr.length};
+  });
+
+  const scored=enriched.map(x=>{
+    const st=fieldStats[x.field];
+    const q_adj=(x.effSessions*x.qBar+mPrior*st.mu_d)/(x.effSessions+mPrior);
+    const w_norm=Math.min(100,100*Math.log(1+x.effHours*1.05)/Math.log(1+st.h_ref*1.05));
+    const scores=(x.courses||[]).map(c=>c[2]).filter(v=>typeof v==='number');
+    let sigma=1.2;
+    if(scores.length>1){
+      const avg=scores.reduce((a,b)=>a+b,0)/scores.length;
+      sigma=Math.sqrt(scores.reduce((a,b)=>a+(b-avg)**2,0)/scores.length);
+    }
+    const r_stab=0.6*(100*x.ex.fulfill)+0.4*Math.max(0,100-5*sigma);
+    const c_bonus=Math.min(100,60+15*x.ex.nat+10*x.ex.prov+5*x.ex.inst);
+    const s_total=wQ*q_adj+wW*w_norm+wR*r_stab+wC*c_bonus;
+    const excRate=scores.length?Math.round(scores.filter(v=>v>=90).length/scores.length*100):0;
+    const dims=[
+      +Math.min(99,x.stu+1.8).toFixed(1),
+      +x.stu.toFixed(1),
+      +Math.max(75,x.stu-1.5).toFixed(1),
+      +Math.min(99,x.stu+0.8).toFixed(1),
+      +x.supAvg.toFixed(1),
+      +w_norm.toFixed(1)
+    ];
+    return {...x,q_adj:+q_adj.toFixed(2),w_norm:+w_norm.toFixed(2),r_stab:+r_stab.toFixed(2),c_bonus:+c_bonus.toFixed(0),s_total:+s_total.toFixed(2),excRate,dims,fieldAvgDims:st.avgDims};
+  });
+
+  scored.sort((a,b)=>b.s_total-a.s_total||b.q_adj-a.q_adj||b.effHours-a.effHours);
+  scored.forEach((x,i)=>{x.overallRank=i+1;x.overallTotal=scored.length});
+
+  const fGroups={};
+  scored.forEach(x=>{(fGroups[x.field]=fGroups[x.field]||[]).push(x)});
+  Object.values(fGroups).forEach(arr=>{
+    arr.sort((a,b)=>b.s_total-a.s_total||b.q_adj-a.q_adj||b.effHours-a.effHours);
+    arr.forEach((x,i)=>{
+      x.fieldRank=i+1;
+      x.fieldTotal=arr.length;
+      x.beatPct=arr.length>1?Math.round((arr.length-x.fieldRank)/arr.length*100):100;
+    });
+  });
+  return {scored,fieldStats};
+}
+
+function openPortraitDetail(tid){
+  portraitId=tid;
+  portraitSubTab='quality';
+  showView('tea-portrait');
+  setNavActive(document.querySelector('.nav-child[data-id="tea-portrait"]'));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function backToPortraitList(){
+  portraitId=null;
+  showView('tea-portrait');
+}
+
+function vPortraitList(){
+  const {scored,fieldStats}=computeTeacherPortraits(PORTRAIT_FILTER.period);
+  const allFields=['全部',...Object.keys(fieldStats)];
+  const {kw,src,level,period,sortBy}=PORTRAIT_FILTER;
+  let list=scored.filter(t=>{
+    if(portraitField!=='全部'&&t.field!==portraitField)return false;
+    if(kw&&!(t.name.includes(kw)||t.unit.includes(kw)||t.dir.includes(kw)||(t.courseList||[]).some(c=>c.includes(kw))||(t.tags||[]).some(g=>g.includes(kw))))return false;
+    if(src&&t.src!==src)return false;
+    if(level&&t.level!==level)return false;
+    return true;
+  });
+  list.sort((a,b)=>b[sortBy]-a[sortBy]||b.s_total-a.s_total);
+
+  const podiumList=list.slice(0,3);
+  const rankNum=t=>portraitField==='全部'?t.overallRank:t.fieldRank;
+  const opt=(cur,val,lbl)=>`<option value="${val}" ${cur===val?'selected':''}>${lbl}</option>`;
+
+  return `
+  <div class="card" style="margin-bottom:14px"><div class="card-body" style="padding:12px 16px">
+    <div class="filter-bar" style="margin-bottom:0">
+      <input class="input" id="tpKw" style="width:230px" placeholder="搜索教师姓名 / 单位 / 课程 / 标签…" value="${kw}" oninput="PORTRAIT_FILTER.kw=this.value.trim();render()">
+      <select class="sel" style="width:128px" onchange="PORTRAIT_FILTER.src=this.value;render()">
+        <option value="">全部来源</option>
+        ${['院内教师','部委专家','外聘专家','兄弟干院'].map(s=>opt(src,s,s)).join('')}
+      </select>
+      <select class="sel" style="width:130px" onchange="PORTRAIT_FILTER.level=this.value;render()">
+        <option value="">全部等级</option>
+        ${LEVELS.map(l=>opt(level,l,l)).join('')}
+      </select>
+      <select class="sel" style="width:122px" onchange="PORTRAIT_FILTER.period=this.value;render()">
+        ${opt(period,'all','全部周期')}${opt(period,'3y','近 3 年')}${opt(period,'1y','近 1 年')}
+      </select>
+      <select class="sel" style="width:136px" onchange="PORTRAIT_FILTER.sortBy=this.value;render()">
+        ${opt(sortBy,'s_total','按综合画像排序')}${opt(sortBy,'q_adj','按教学质量排序')}${opt(sortBy,'w_norm','按工作量排序')}${opt(sortBy,'stu','按学员评教排序')}
+      </select>
+      <button class="btn btn-ghost" onclick="PORTRAIT_FILTER.kw='';PORTRAIT_FILTER.src='';PORTRAIT_FILTER.level='';PORTRAIT_FILTER.period='all';PORTRAIT_FILTER.sortBy='s_total';portraitField='全部';render()">重置</button>
+      <div style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-3)">
+        <span>排名算法</span>
+        <span class="tp-help" tabindex="0">?<div class="tp-help-pop">
+          <div style="font-weight:700;color:var(--primary);margin-bottom:6px">📐 领域名师综合排名算法公式（V1.0）</div>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:6px 8px;border-radius:6px;font-family:Consolas,monospace;margin-bottom:6px;color:#0f172a">
+            S = 0.55×Q_adj + 0.25×W_norm + 0.10×R_stab + 0.10×C_bonus
+          </div>
+          <div>• <b>Q_adj (55%)</b>：学员评教(65%)+督导(35%) 经时间衰减与<b>贝叶斯平滑(m=3)</b>防小样本虚高；</div>
+          <div>• <b>W_norm (25%)</b>：有效折算课时按同领域<b>对数饱和归一化</b>；</div>
+          <div>• <b>R_stab (10%)</b>：邀约履约率(60%) + 评教方差稳定性(40%)；</div>
+          <div>• <b>C_bonus (10%)</b>：国家级/省部级/院级精品课与教学获奖贡献。</div>
+        </div></span>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 教学领域切换 Tab -->
+  <div class="tp-field-tabs">
+    <span style="font-size:12.5px;font-weight:700;color:var(--text-2);margin-right:4px">📚 切换教学领域：</span>
+    ${allFields.map(fd=>{
+      const cnt=fd==='全部'?scored.length:(fieldStats[fd]?fieldStats[fd].count:0);
+      return `<div class="tp-ftab ${portraitField===fd?'active':''}" onclick="portraitField='${fd}';render()">${fd==='全部'?'🏆 全院总榜':fd}<span class="cnt">${cnt}</span></div>`;
+    }).join('')}
+  </div>
+
+  <!-- TOP 3 领域名师领奖台 -->
+  ${podiumList.length?`<div class="tp-podium">
+    ${podiumList.map((t,idx)=>{
+      const med=['🥇 第 1 名','🥈 第 2 名','🥉 第 3 名'][idx];
+      return `<div class="tp-pod-card tp-pod-${idx+1}" onclick="openPortraitDetail('${t.id}')">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <span class="tp-medal tp-medal-${idx+1}">${med} · ${portraitField==='全部'?t.field:portraitField}</span>
+          <span class="tag ${LVL_CLS[t.level]}">${t.level}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <div class="t-ava" style="width:48px;height:48px;font-size:18px">${t.name[0]}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:16px;font-weight:700;color:var(--text)">${t.name} <span style="font-size:12px;font-weight:400;color:var(--text-3)">${t.pos}</span></div>
+            <div style="font-size:12px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.unit} · ${t.src}</div>
+          </div>
+          <div style="text-align:right">
+            <div class="tp-score-big">${t.s_total.toFixed(1)}</div>
+            <div style="font-size:11px;color:var(--text-3);margin-top:2px">画像指数</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;font-size:12px">
+          <div><div style="display:flex;justify-content:space-between;color:var(--text-2)"><span>教学质量</span><b>${t.q_adj.toFixed(1)}</b></div><div class="bar" style="margin-top:4px"><i class="g" style="width:${t.q_adj}%"></i></div></div>
+          <div><div style="display:flex;justify-content:space-between;color:var(--text-2)"><span>授课工作量</span><b>${t.effHours}h</b></div><div class="bar" style="margin-top:4px"><i style="width:${t.w_norm}%"></i></div></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:8px;border-top:1px dashed var(--line)">
+          <div style="display:flex;gap:4px;flex-wrap:wrap">${(t.tags||[]).slice(0,2).map(g=>`<span class="tag tag-orange" style="font-size:11px;padding:1px 7px">${g}</span>`).join('')}</div>
+          <span style="font-size:12px;color:var(--primary-2);font-weight:700;white-space:nowrap">360° 画像 →</span>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`:''}
+
+  <!-- 完整领域名师排名榜单 -->
+  <div class="card"><div class="card-body">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div class="sec-title" style="margin:0">📊 ${portraitField==='全部'?'全院师资综合画像排行榜':portraitField+'领域 · 名师排行榜'}（共 ${list.length} 人）</div>
+      <span style="font-size:12px;color:var(--text-3)">点击教师姓名或「画像详情」查看 360° 工作量、教学水平与历史表现分析</span>
+    </div>
+    <div class="table-wrap"><table class="data-table" style="min-width:1040px">
+      <thead><tr>
+        <th style="width:82px">领域排名</th>
+        <th style="width:220px">教师信息</th>
+        <th style="width:145px">画像综合指数</th>
+        <th style="width:155px">工作质量 (55%)</th>
+        <th style="width:135px">授课工作量 (25%)</th>
+        <th style="width:110px">履约 / 荣誉</th>
+        <th>核心评价标签</th>
+        <th style="width:145px">操作</th>
+      </tr></thead>
+      <tbody>
+        ${list.map(t=>{
+          const rk=rankNum(t);
+          const rkHtml=rk===1?'<span class="tp-medal tp-medal-1">🥇 #01</span>':rk===2?'<span class="tp-medal tp-medal-2">🥈 #02</span>':rk===3?'<span class="tp-medal tp-medal-3">🥉 #03</span>':`<b style="color:var(--text-2);font-family:Consolas,monospace">#${String(rk).padStart(2,'0')}</b>`;
+          const dlt=t.ex.deltaRank>0?`<span style="color:#16a34a;font-size:11px;margin-left:3px">↑${t.ex.deltaRank}</span>`:(t.ex.deltaRank<0?`<span style="color:#dc2626;font-size:11px;margin-left:3px">↓${Math.abs(t.ex.deltaRank)}</span>`:`<span style="color:#94a3b8;font-size:11px;margin-left:3px">—</span>`);
+          return `<tr>
+            <td style="white-space:nowrap">${rkHtml}${dlt}</td>
+            <td>
+              <div class="c-name" onclick="openPortraitDetail('${t.id}')">${t.name} <span class="tag ${LVL_CLS[t.level]}" style="font-size:11px;padding:1px 7px;margin-left:4px">${t.level}</span></div>
+              <div style="font-size:11.5px;color:var(--text-3);margin-top:2px">${t.unit} · ${t.field}</div>
+            </td>
+            <td title="质量:${t.q_adj}×55% + 工作量:${t.w_norm}×25% + 稳定:${t.r_stab}×10% + 荣誉:${t.c_bonus}×10%">
+              <div style="display:flex;align-items:center;gap:8px">
+                <b style="font-family:Consolas,monospace;font-size:15px;color:var(--primary)">${t.s_total.toFixed(2)}</b>
+                <div class="bar" style="flex:1;min-width:56px"><i class="${t.s_total>=90?'g':t.s_total>=85?'':'o'}" style="width:${t.s_total}%"></i></div>
+              </div>
+            </td>
+            <td>
+              <b class="${scoreCls(t.q_adj)}">${t.q_adj.toFixed(1)}</b>
+              <div style="font-size:11px;color:var(--text-3)">评教 ${t.stu} / 督导 ${t.supAvg}</div>
+            </td>
+            <td>
+              <b>${t.w_norm.toFixed(1)}</b>
+              <div style="font-size:11px;color:var(--text-3)">${t.effHours} 课时 · ${t.effSessions} 场</div>
+            </td>
+            <td>
+              <div style="font-size:12px">履约 <b>${Math.round(t.ex.fulfill*100)}%</b></div>
+              <div style="font-size:11px;color:var(--text-3)">荣誉分 ${t.c_bonus}</div>
+            </td>
+            <td><div style="display:flex;gap:4px;flex-wrap:wrap">${(t.tags||[]).slice(0,2).map(g=>`<span class="tag tag-orange" style="font-size:11px">${g}</span>`).join('')}</div></td>
+            <td style="white-space:nowrap">
+              <button class="btn-text" style="font-weight:700" onclick="openPortraitDetail('${t.id}')">画像详情</button>
+              <button class="btn-text" onclick="repT='${t.id}';openReportPreviewModal()">评价报告</button>
+            </td>
+          </tr>`;
+        }).join('')||'<tr><td colspan="8" style="text-align:center;color:var(--text-3);padding:36px">未找到匹配教师，请调整检索或领域条件</td></tr>'}
+      </tbody>
+    </table></div>
+  </div></div>`;
+}
+
+function buildRadarSvg(dims, avgDims){
+  const labels=['政治与态度','内容深度','方法互动','课堂实效','督导评价','工作量贡献'];
+  const cx=165,cy=138,R=94,N=6;
+  const pt=(val,idx,scale=1)=>{
+    const ang=-Math.PI/2+idx*(2*Math.PI/N);
+    const r=(Math.max(0,Math.min(100,val))/100)*R*scale;
+    return [cx+r*Math.cos(ang),cy+r*Math.sin(ang)];
+  };
+  let grid='';
+  [0.25,0.5,0.75,1].forEach(s=>{
+    const pts=Array.from({length:N},(_,i)=>pt(100,i,s).map(v=>v.toFixed(1)).join(',')).join(' ');
+    grid+=`<polygon points="${pts}" fill="none" stroke="#e2e8f0" stroke-width="1"/>`;
+  });
+  let axes='',lbls='';
+  for(let i=0;i<N;i++){
+    const [x,y]=pt(100,i,1);
+    axes+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1"/>`;
+    const [lx,ly]=pt(100,i,1.22);
+    lbls+=`<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" font-size="11.5" fill="#475569" font-weight="600">${labels[i]} (${dims[i]})</text>`;
+  }
+  const avgPts=avgDims.map((v,i)=>pt(v,i).map(n=>n.toFixed(1)).join(',')).join(' ');
+  const myPts=dims.map((v,i)=>pt(v,i).map(n=>n.toFixed(1)).join(',')).join(' ');
+  const dots=dims.map((v,i)=>{const [x,y]=pt(v,i);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.8" fill="#1F4E79" stroke="#fff" stroke-width="1.5"/>`}).join('');
+  return `<svg viewBox="0 0 330 276" style="width:100%;max-width:340px;display:block;margin:0 auto">
+    ${grid}${axes}
+    <polygon points="${avgPts}" fill="rgba(148,163,184,0.14)" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <polygon points="${myPts}" fill="rgba(31,78,121,0.22)" stroke="#1F4E79" stroke-width="2.2"/>
+    ${dots}${lbls}
+  </svg>`;
+}
+
+function buildTrendSvg(trend){
+  const W=520,H=195,padL=38,padR=38,padT=20,padB=28;
+  const iw=W-padL-padR,ih=H-padT-padB;
+  const maxH=Math.max(60,...trend.map(x=>x.h))*1.15;
+  const minS=78,maxS=100;
+  const n=trend.length||1;
+  const step=iw/n;
+  let bars='',stuPts=[],supPts=[],xLbls='';
+  trend.forEach((d,i)=>{
+    const cx=padL+step*(i+0.5);
+    const bh=(d.h/maxH)*ih;
+    const by=padT+ih-bh;
+    bars+=`<rect x="${(cx-15).toFixed(1)}" y="${by.toFixed(1)}" width="30" height="${bh.toFixed(1)}" rx="4" fill="rgba(46,117,182,0.22)" stroke="#2E75B6" stroke-width="1"/>`;
+    bars+=`<text x="${cx.toFixed(1)}" y="${(by-4).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#2E75B6" font-weight="600">${d.h}h</text>`;
+    const sy=padT+ih-((Math.max(minS,Math.min(maxS,d.stu))-minS)/(maxS-minS))*ih;
+    const py=padT+ih-((Math.max(minS,Math.min(maxS,d.sup))-minS)/(maxS-minS))*ih;
+    stuPts.push([cx,sy,d.stu]);
+    supPts.push([cx,py,d.sup]);
+    xLbls+=`<text x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#64748b">${d.p}</text>`;
+  });
+  const poly=pts=>pts.map(p=>`${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">
+    <line x1="${padL}" y1="${padT+ih}" x2="${W-padR}" y2="${padT+ih}" stroke="#cbd5e1"/>
+    <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+ih}" stroke="#e2e8f0"/>
+    ${bars}
+    <polyline points="${poly(supPts)}" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3"/>
+    <polyline points="${poly(stuPts)}" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    ${stuPts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#10b981" stroke="#fff" stroke-width="1.5"/><text x="${p[0].toFixed(1)}" y="${(p[1]-8).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#047857" font-weight="700">${p[2]}</text>`).join('')}
+    ${xLbls}
+  </svg>`;
+}
+
+function vPortraitDetail(tid){
+  const {scored}=computeTeacherPortraits(PORTRAIT_FILTER.period);
+  const t=scored.find(x=>x.id===tid)||scored[0];
+  const visits=t.visits||[];
+  const trend=t.ex.trend||[];
+  const trendRising=trend.length>=2&&trend[trend.length-1].stu>=trend[0].stu;
+  const warnFlag=t.stu<88;
+  const cloudTags=[...(t.tags||[]).map((g,i)=>({t:g,w:15-i*1.2,neg:g.includes('偏快')||g.includes('不足')})),{t:t.field,w:13,neg:false},{t:t.level.split('·')[1]||'骨干',w:12.5,neg:false}];
+
+  const advice=t.s_total>=92
+    ? `【名师示范级】综合画像指数达 ${t.s_total.toFixed(2)} 分，位列「${t.field}」领域第 ${t.fieldRank} 名。教学水平与授课负荷双优，建议纳入院级核心名师库，优先安排党校班、全院合班大课及精品课示范观摩。`
+    : t.s_total>=86
+    ? `【骨干中坚级】综合画像指数 ${t.s_total.toFixed(2)} 分，教学表现稳健、履约良好。建议持续承担重点班次主干专题，结合教研课题与案例库建设冲刺一级名师梯队。`
+    : `【成长帮扶级】当前综合画像指数 ${t.s_total.toFixed(2)} 分，受课时基数与课堂节奏影响仍有提升空间。建议教务处安排同领域一级名师结对磨课与集体备课，下一周期重点跟进督导听课反馈。`;
+
+  return `
+  <!-- 1. 身份与领域排名名片卡 -->
+  <div class="tp-hero">
+    <div style="display:flex;align-items:center;gap:16px;flex:1;min-width:260px">
+      <div class="tp-hero-ava">${t.name[0]}</div>
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span style="font-size:21px;font-weight:800">${t.name}</span>
+          <span class="tag" style="background:rgba(255,255,255,.2);color:#fff;font-weight:700">${t.level}</span>
+          <span class="tp-rank-badge">🏆 ${t.field}领域 第 ${t.fieldRank} 名 · ${t.fieldRank===1?'领跑全领域':'领先 '+t.beatPct+'% 同领域教师'}</span>
+        </div>
+        <div style="font-size:12.5px;opacity:.88;margin-top:6px">${t.unit} · ${t.pos} ｜ ${t.src} ｜ ${t.party||'中共党员'} · ${t.edu||'博士研究生'}</div>
+        <div style="font-size:12px;opacity:.78;margin-top:4px">主攻方向：${t.dir} ｜ 课酬基准：${t.fee||'正高级：1500元/课时'}</div>
+      </div>
+    </div>
+    <div style="text-align:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 22px;min-width:140px">
+      <div style="font-size:32px;font-weight:800;font-family:Consolas,monospace;color:#6ee7b7;line-height:1">${t.s_total.toFixed(2)}</div>
+      <div style="font-size:11.5px;opacity:.9;margin-top:4px">360° 画像综合指数</div>
+      <div style="font-size:11px;opacity:.75;margin-top:2px">全院总榜 #${t.overallRank} / ${t.overallTotal}</div>
+    </div>
+  </div>
+
+  <!-- 2. 核心 KPI 综合呈现区（6宫格） -->
+  <div class="tp-kpi-grid">
+    <div class="tp-kpi"><div class="k-lbl">画像综合指数</div><div class="k-val">${t.s_total.toFixed(1)}</div><div class="k-sub" style="color:#16a34a">较上期 ${t.ex.deltaRank>=0?'+1.4':'-0.6'} 分</div></div>
+    <div class="tp-kpi"><div class="k-lbl">授课工作量</div><div class="k-val">${t.effHours} <span style="font-size:13px;font-weight:400">课时</span></div><div class="k-sub">${t.effSessions} 场次 · 覆盖 ${t.ex.students} 人次</div></div>
+    <div class="tp-kpi"><div class="k-lbl">教学质量均分</div><div class="k-val ${scoreCls(t.q_adj)}">${t.q_adj.toFixed(1)}</div><div class="k-sub">评教 ${t.stu} · 督导 ${t.supAvg}</div></div>
+    <div class="tp-kpi"><div class="k-lbl">课程优秀率</div><div class="k-val" style="color:#047857">${t.excRate}%</div><div class="k-sub">≥90 分场次占比</div></div>
+    <div class="tp-kpi"><div class="k-lbl">邀约履约率</div><div class="k-val">${Math.round(t.ex.fulfill*100)}%</div><div class="k-sub">稳定性得分 ${t.r_stab.toFixed(1)}</div></div>
+    <div class="tp-kpi"><div class="k-lbl">教学质量预警</div><div class="k-val" style="font-size:16px;padding-top:4px;color:${warnFlag?'#dc2626':'#16a34a'}">${warnFlag?'⚠ 需关注':'● 正常'}</div><div class="k-sub">${warnFlag?'存在 <88 分波动场次':'无异常低分偏离'}</div></div>
+  </div>
+
+  <!-- 3. 能力双层雷达图 + 特征标签云 -->
+  <div class="grid-2" style="margin-bottom:16px">
+    <div class="card"><div class="card-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <div class="sec-title" style="margin:0">🕸 六维教学能力雷达图（对标同领域均值）</div>
+        <span style="font-size:11.5px;color:var(--text-3)"><span style="color:#1F4E79;font-weight:700">■ 本人</span>　<span style="color:#94a3b8">┄ 领域均值</span></span>
+      </div>
+      ${buildRadarSvg(t.dims,t.fieldAvgDims)}
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <div class="sec-title" style="margin-top:0">🏷 学员评价高频特征词云</div>
+      <div class="tp-cloud">
+        ${cloudTags.map((x,i)=>`<span class="tp-cloud-tag" style="font-size:${x.w}px;background:${x.neg?'#fef2f2':(i%3===0?'#eff6ff':i%3===1?'#ecfdf5':'#fffbeb')};color:${x.neg?'#dc2626':(i%3===0?'#1d4ed8':i%3===1?'#047857':'#b45309')};border-color:${x.neg?'#fecaca':(i%3===0?'#bfdbfe':i%3===1?'#a7f3d0':'#fde68a')}">${x.neg?'⚠ ':'✦ '}${x.t}</span>`).join('')}
+      </div>
+      <div class="sec-title" style="margin-top:14px">💬 代表性学员主观评语采录</div>
+      ${(t.ex.quotes||[]).map(q=>`<div style="background:#f8fafc;border-left:3px solid var(--primary-2);padding:8px 12px;border-radius:4px;font-size:12.5px;color:var(--text-2);margin-bottom:8px;line-height:1.6">“${q}”</div>`).join('')}
+      <div class="sec-title" style="margin-top:14px">🏅 教研成果与荣誉贡献（${t.c_bonus} 分）</div>
+      <div style="font-size:12.5px;color:var(--text-2);line-height:1.7">${t.ach||'暂无登记成果'}</div>
+    </div></div>
+  </div>
+
+  <!-- 4. 历史表现双轴趋势分析 -->
+  <div class="card" style="margin-bottom:16px"><div class="card-body">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+      <div class="sec-title" style="margin:0">📈 历史表现趋势分析（授课工作量 × 教学水平演变）</div>
+      <div style="display:flex;gap:12px;align-items:center;font-size:12px;color:var(--text-2)">
+        <span><i style="display:inline-block;width:10px;height:10px;background:rgba(46,117,182,.35);border:1px solid #2E75B6;margin-right:4px"></i>授课课时</span>
+        <span><i style="display:inline-block;width:10px;height:3px;background:#10b981;vertical-align:middle;margin-right:4px"></i>学员评教</span>
+        <span><i style="display:inline-block;width:10px;height:2px;border-top:2px dashed #f59e0b;vertical-align:middle;margin-right:4px"></i>督导评分</span>
+        <span class="tag ${trendRising?'tag-green':'tag-orange'}">${trendRising?'↗ 稳步攀升':'→ 需关注波动'}</span>
+      </div>
+    </div>
+    ${buildTrendSvg(trend)}
+  </div></div>
+
+  <!-- 5. 工作量与工作质量双维评估明细记录 -->
+  <div class="card" style="margin-bottom:16px"><div class="card-body">
+    <div class="tp-subtabs">
+      <div class="tp-subtab ${portraitSubTab==='quality'?'active':''}" onclick="portraitSubTab='quality';render()">📋 工作质量（教学水平）评估记录</div>
+      <div class="tp-subtab ${portraitSubTab==='workload'?'active':''}" onclick="portraitSubTab='workload';render()">⏱ 工作量与课程贡献记录</div>
+    </div>
+    ${portraitSubTab==='quality'?`
+      <div class="grid-2">
+        <div>
+          <div class="sec-title" style="margin-top:0">📚 历次课程评教明细（含纸质评教汇总）</div>
+          <table class="data-table"><thead><tr><th>课程名称</th><th>培训班次</th><th>学员评教</th><th>督导等级</th></tr></thead><tbody>
+          ${(t.courses||[]).map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td><span class="${scoreCls(c[2])}">${c[2]}</span></td><td><span class="tag ${c[3]==='优秀'?'tag-green':c[3]==='良好'?'tag-blue':'tag-orange'}">${c[3]}</span></td></tr>`).join('')||'<tr><td colspan="4" style="color:var(--text-3);text-align:center">暂无评教记录</td></tr>'}
+          </tbody></table>
+        </div>
+        <div>
+          <div class="sec-title" style="margin-top:0">📝 教务督导巡课记录 <button class="btn btn-ghost" style="margin-left:auto;height:26px;font-size:12px" onclick="openVisitModal('${t.id}')">＋ 录入巡课</button></div>
+          ${visits.map(v=>`<div style="border-left:4px solid ${v.score>=93?'var(--success)':v.score>=88?'var(--primary-2)':'var(--warning)'};background:#fafbfc;border-radius:var(--r);padding:10px 12px;margin-bottom:10px;font-size:12px">
+            <div style="display:flex;justify-content:space-between"><b>${v.date} · ${v.course}</b><span class="${scoreCls(v.score)}" style="font-size:13.5px">${v.score} 分</span></div>
+            <div style="color:var(--text-3);margin-top:4px">${v.by} · ${v.cls}<br>${v.note}</div>
+          </div>`).join('')||'<p class="mini-note">暂无巡课记录，可点击右上角「＋ 录入巡课」补充。</p>'}
+        </div>
+      </div>
+    `:`
+      <div class="grid-2">
+        <div>
+          <div class="sec-title" style="margin-top:0">📊 各班次类型授课工作量分布</div>
+          ${[['党校班（系数 1.2）',Math.round(t.effHours*0.42)],['政能班（系数 1.1）',Math.round(t.effHours*0.30)],['专题研讨班（系数 1.0）',Math.round(t.effHours*0.18)],['驻外干部轮训班（系数 1.1）',Math.max(0,t.effHours-Math.round(t.effHours*0.90))]].map(([lbl,h])=>`
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:12.5px">
+              <span style="width:165px;color:var(--text-2)">${lbl}</span>
+              <div class="bar" style="flex:1"><i style="width:${t.effHours?Math.round(h/t.effHours*100):0}%"></i></div>
+              <span style="width:54px;text-align:right;font-weight:700">${h} 课时</span>
+            </div>
+          `).join('')}
+        </div>
+        <div>
+          <div class="sec-title" style="margin-top:0">📖 主讲课程与教案沉淀清单</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${(t.courseList||[]).map(c=>`<span class="tag tag-blue" style="font-size:12.5px;padding:4px 10px">📖 ${c}</span>`).join('')}</div>
+          <div style="font-size:12.5px;color:var(--text-2);line-height:1.8;background:#f8fafc;padding:10px 12px;border-radius:6px">
+            • 累计有效授课：<b>${t.effHours} 课时 / ${t.effSessions} 场次</b><br>
+            • 覆盖参训干部：<b>${t.ex.students} 人次</b><br>
+            • 同领域工作量归一化得分：<b>${t.w_norm.toFixed(1)} 分</b>（对数饱和防刷分）
+          </div>
+        </div>
+      </div>
+    `}
+  </div></div>
+
+  <!-- 6. 智能综合研判与任用建议 -->
+  <div class="card"><div class="card-body" style="background:linear-gradient(90deg,#f0fdf4,#eff6ff);border:1px solid #bbf7d0;border-radius:8px">
+    <div class="sec-title" style="margin-top:0;color:#065f46">🧭 系统智能综合研判与任用建议</div>
+    <p style="font-size:13px;color:#1e293b;line-height:1.75;margin:0">${advice}</p>
+  </div></div>`;
+}
+
+function openVisitModal(tid){
+  const t=findT(tid);if(!t)return;
+  const note=prompt(`为【${t.name}】录入教务督导巡课评语（将实时计入教师画像）：`,'课堂政治把握准确，案例鲜活，学员反响热烈');
+  if(!note)return;
+  const scRaw=prompt('请输入督导巡课评分（0-100）：','95');
+  const sc=Math.max(60,Math.min(100,parseFloat(scRaw)||95));
+  VISITS.unshift({date:new Date().toISOString().slice(0,10),t:tid,course:(t.courseList&&t.courseList[0])||'专题课程',cls:'2026秋季主体班',by:'教务处督导巡课',score:sc,note:note.trim()});
+  render();
+  toast(`✅ 已录入【${t.name}】督导巡课记录（${sc} 分），教师画像与领域排名已实时更新`);
+}
+
 /* ============ 初始化 ============ */
 const q=new URLSearchParams(location.search).get('page');
-const init=q&&VIEW_NAME[q]?q:'tea-list';
+let init=q&&VIEW_NAME[q]?q:'tea-list';
+if(init==='tea-archive'||init==='tea-report')init='tea-portrait';
 showView(init);
 setNavActive(document.querySelector('.nav-child[data-id="'+init+'"]'));
 </script>
