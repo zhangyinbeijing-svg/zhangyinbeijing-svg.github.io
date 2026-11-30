@@ -73,7 +73,8 @@
     {
       id: 'student', icon: '✪', name: '学员库',
       children: [
-        { id: 'stu-list', name: '学员信息', url: 'student-lib.html?page=stu-list', pg: '4.7-P01' }
+        { id: 'stu-list', name: '学员信息', url: 'student-lib.html?page=stu-list', pg: '4.7-P01' },
+        { id: 'stu-protocol', name: '礼宾顺序', url: 'student-lib.html?page=stu-protocol', pg: '4.7-P02' }
       ]
     },
     {

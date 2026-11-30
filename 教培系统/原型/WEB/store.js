@@ -864,13 +864,79 @@
       return apv;
     }
 
-    // ====== 外交与外事干部礼宾顺序算法 (Protocol Sorting Algorithm) ======
-    // 规则：按政治职务与职级权重 (rankWeight) 从高到低降序；同职级按部门重要度与姓名拼音排序
-    getStudentsSortedByProtocol() {
-      return [...this.data.students].sort((a, b) => {
-        if (b.rankWeight !== a.rankWeight) return b.rankWeight - a.rankWeight;
-        return a.name.localeCompare(b.name, 'zh-Hans-CN');
+    // ====== 外交与外事干部礼宾顺序配置与双维度排序算法 (Protocol Sorting Algorithm) ======
+    // 规则：采用「职级」与「部门」双维度定义礼宾顺序；职级优先级严格大于部门；职级相同时，部门礼宾顺序高的排前
+    _defaultProtocolConfig() {
+      return {
+        ranks: [
+          { id: 'R01', name: '正司级', note: '司局级正职 / 大使级' },
+          { id: 'R02', name: '副司级', note: '司局级副职 / 公使级' },
+          { id: 'R03', name: '正处级', note: '处级正职 / 参赞级' },
+          { id: 'R04', name: '副处级', note: '处级副职 / 一等秘书' },
+          { id: 'R05', name: '一级主任科员', note: '主任科员 / 二等秘书' },
+          { id: 'R06', name: '二级主任科员', note: '副主任科员 / 三等秘书' },
+          { id: 'R07', name: '其他', note: '随员及其他参训人员' }
+        ],
+        depts: [
+          { id: 'D01', name: '办公厅', type: '部机关', note: '部机关综合统筹部门' },
+          { id: 'D02', name: '***政策规划司', type: '部机关', note: '部机关核心业务司' },
+          { id: 'D03', name: '***欧洲司', type: '部机关', note: '部机关地区业务司' },
+          { id: 'D04', name: '***领事司', type: '部机关', note: '部机关领事业务司' },
+          { id: 'D05', name: '***机关党委', type: '部属单位', note: '机关党建部门' },
+          { id: 'D06', name: '中国驻某国大使馆', type: '驻外使领馆', note: '驻外大使馆' },
+          { id: 'D07', name: '中国驻某总领馆', type: '驻外使领馆', note: '驻外总领事馆' },
+          { id: 'D08', name: '***服务中心', type: '部属单位', note: '部属保障单位' },
+          { id: 'D09', name: '某省外事办公室', type: '地方外办', note: '省级外事部门' },
+          { id: 'D10', name: '某央企国际合作部', type: '央企外事', note: '央企外事部门' },
+          { id: 'D11', name: '某国际组织职员', type: '国际组织', note: '国外/国际组织人员' }
+        ]
+      };
+    }
+
+    getProtocolConfig() {
+      if (!this.data.protocolConfig || !Array.isArray(this.data.protocolConfig.ranks) || !Array.isArray(this.data.protocolConfig.depts)) {
+        this.data.protocolConfig = this._defaultProtocolConfig();
+        this.save();
+      }
+      return this.data.protocolConfig;
+    }
+
+    saveProtocolConfig(cfg) {
+      this.data.protocolConfig = {
+        ranks: (cfg.ranks || []).map(x => Object.assign({}, x)),
+        depts: (cfg.depts || []).map(x => Object.assign({}, x))
+      };
+      this.save();
+      return this.data.protocolConfig;
+    }
+
+    resetProtocolConfig() {
+      this.data.protocolConfig = this._defaultProtocolConfig();
+      this.save();
+      return this.data.protocolConfig;
+    }
+
+    sortByProtocol(list) {
+      const cfg = this.getProtocolConfig();
+      const rankIdx = name => {
+        const i = cfg.ranks.findIndex(r => r.name === name);
+        return i === -1 ? 9999 : i;
+      };
+      const deptIdx = name => {
+        const i = cfg.depts.findIndex(d => d.name === name);
+        return i === -1 ? 9999 : i;
+      };
+      return [...(list || [])].sort((a, b) => {
+        const ra = rankIdx(a.rank), rb = rankIdx(b.rank);
+        if (ra !== rb) return ra - rb;
+        const da = deptIdx(a.dept), db = deptIdx(b.dept);
+        if (da !== db) return da - db;
+        return String(a.name || '').localeCompare(String(b.name || ''), 'zh-Hans-CN');
       });
+    }
+
+    getStudentsSortedByProtocol() {
+      return this.sortByProtocol(this.data.students);
     }
 
     // 座位排布算法：职级从高到低，位置“从前到后、从中间到两侧”

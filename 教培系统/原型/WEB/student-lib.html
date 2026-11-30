@@ -202,6 +202,19 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
   <div class="modal-foot"><button class="btn btn-ghost js-close">取消</button><button class="btn btn-primary" onclick="sSave()">保存</button></div>
 </div></div>
 
+<!-- 礼宾维度（职级/部门）新增与编辑弹窗 -->
+<div class="mask hidden" id="protoModal"><div class="modal" style="width:460px">
+  <div class="modal-head"><span id="protoModalTitle">新增职级</span><span class="btn-text js-close" onclick="$('protoModal').classList.add('hidden')">✕</span></div>
+  <div class="modal-body">
+    <div class="f-row"><label><span class="req">*</span><span id="protoNameLbl">职级名称</span></label><input class="input" id="pmName" placeholder="请输入名称"></div>
+    <div class="f-row hidden" id="pmTypeRow"><label>单位类别</label>
+      <select class="sel" id="pmType"><option>部机关</option><option>部属单位</option><option>驻外使领馆</option><option>地方外办</option><option>央企外事</option><option>国际组织</option><option>其他</option></select>
+    </div>
+    <div class="f-row" style="margin-bottom:0"><label>礼宾说明</label><input class="input" id="pmNote" placeholder="选填，如：司局级正职 / 部机关核心司"></div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-ghost" onclick="$('protoModal').classList.add('hidden')">取消</button><button class="btn btn-primary" onclick="saveProtoItem()">确定保存</button></div>
+</div></div>
+
 <script>
 function $(id){return document.getElementById(id)}
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
@@ -303,8 +316,8 @@ let STUDENTS=[
 let curView='stu-list',viewMode='card',qSel=null,qYear='全部',archS='S01';
 const FILTER={kw:'',type:'',dept:'',rank:'',trainCount:''};
 const QF={name:'',idc:'',dept:'',year:''};
-const VIEW_NAME={'stu-list':'学员信息','stu-archive':'参训档案'};
-const VIEW_OPS={'stu-list':['＋ 新增学员','批量导入','导出名册'],'stu-archive':['学时学分登记','导出档案']};
+const VIEW_NAME={'stu-list':'学员信息','stu-protocol':'礼宾顺序','stu-archive':'参训档案'};
+const VIEW_OPS={'stu-list':['＋ 新增学员','批量导入','导出名册'],'stu-protocol':['💾 保存礼宾顺序','恢复默认顺序'],'stu-archive':['学时学分登记','导出档案']};
 const DEPTS=[...new Set(STUDENTS.map(s=>s.dept))];
 const RANKS=['正司级','副司级','正处级','副处级','一级主任科员','二级主任科员','其他'];
 
@@ -316,7 +329,9 @@ function showView(id){
   render();
 }
 function opClick(o){
-  if(o==='+ 新增学员'){openSModal();return}
+  if(o==='+ 新增学员'||o==='＋ 新增学员'){openSModal();return}
+  if(o==='💾 保存礼宾顺序'){saveProtocolAll();return}
+  if(o==='恢复默认顺序'){resetProtocolAll();return}
   if(o==='批量导入'){toast('模板下载 → 上传 → 校验预览（职级/部门变化自动覆盖更新提示）→ 入库（原型占位）');return}
   if(o==='学时学分登记'){toast('学时学分登记：按班次自动核算+人工补登（原型占位）');return}
   if(o.indexOf('导出')>=0){toast('已创建导出任务，可在「教务组织-数据导出与集成」查看');return}
@@ -325,6 +340,7 @@ function opClick(o){
 function render(){
   const b=$('viewBody');
   if(curView==='stu-list')b.innerHTML=vList();
+  else if(curView==='stu-protocol')b.innerHTML=vProtocol();
   else b.innerHTML=vArchive();
 }
 function setView(v){viewMode=v;render()}
@@ -491,11 +507,219 @@ function vArchive(){
   </div>`;
 }
 
+/* ============ 4.7-P02 礼宾顺序配置（职级 > 部门 双维度） ============ */
+let protoEditType='rank', protoEditIdx=-1;
+
+function getProtoCfg(){
+  return window.TREA_STORE ? window.TREA_STORE.getProtocolConfig() : {ranks:[],depts:[]};
+}
+
+function vProtocol(){
+  const cfg = getProtoCfg();
+  const sorted = window.TREA_STORE ? window.TREA_STORE.sortByProtocol(STUDENTS) : STUDENTS;
+  const rIdx = name => { const i = cfg.ranks.findIndex(r=>r.name===name); return i===-1 ? null : i+1; };
+  const dIdx = name => { const i = cfg.depts.findIndex(d=>d.name===name); return i===-1 ? null : i+1; };
+
+  // 统计各职级下是否有同职级多学员，用于在预览表标注「同职级按部门排序」
+  const rankCounts = {};
+  sorted.forEach(s => { rankCounts[s.rank] = (rankCounts[s.rank]||0) + 1; });
+
+  return `
+  <div class="alert">
+    <span>🏛️</span>
+    <span><b>双维度礼宾排序规则：</b>采用「<b>职级</b>」与「<b>部门</b>」两级权重定义礼宾顺序，<b>职级优先级严格高于部门</b>；当学员职级相同时，按<b>部门礼宾顺序</b>高者优先（顺位数字越小，礼宾级别越高）。配置保存后自动应用于排座算法与桌签打印。</span>
+  </div>
+
+  <div class="grid-2">
+    <!-- 第一维度：职级礼宾顺序 -->
+    <div class="card"><div class="card-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <div class="sec-title" style="margin:0;">🥇 第一优先级 · 职级礼宾顺序</div>
+          <div style="font-size:12px;color:var(--text-3);margin-top:2px;">顺位 #1 为最高礼宾职级，职级不同时直接按此顺序排定</div>
+        </div>
+        <button class="btn btn-primary" style="height:28px;padding:0 12px;font-size:12.5px;" onclick="openProtoModal('rank', -1)">＋ 新增职级</button>
+      </div>
+      <table class="data-table">
+        <thead><tr><th style="width:62px">顺位</th><th>职级名称</th><th>说明</th><th style="width:118px">调整顺序</th><th style="width:88px">操作</th></tr></thead>
+        <tbody>
+          ${cfg.ranks.map((r, i) => `
+            <tr>
+              <td><span class="tag ${i<2?'tag-red':(i<4?'tag-orange':'tag-blue')}">第 ${i+1} 位</span></td>
+              <td><b>${r.name}</b></td>
+              <td style="font-size:12px;color:var(--text-3);">${r.note || '—'}</td>
+              <td style="white-space:nowrap;">
+                <button class="btn-text" title="上移" ${i===0?'disabled style="opacity:.35;cursor:not-allowed"':''} onclick="moveProto('rank',${i},-1)">↑上移</button>
+                <button class="btn-text" title="下移" ${i===cfg.ranks.length-1?'disabled style="opacity:.35;cursor:not-allowed"':''} onclick="moveProto('rank',${i},1)">↓下移</button>
+              </td>
+              <td style="white-space:nowrap;">
+                <button class="btn-text" onclick="openProtoModal('rank',${i})">编辑</button>
+                <button class="btn-text danger" onclick="delProto('rank',${i})">删除</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div></div>
+
+    <!-- 第二维度：部门礼宾顺序 -->
+    <div class="card"><div class="card-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <div class="sec-title" style="margin:0;">🥈 第二优先级 · 部门礼宾顺序（同职级时生效）</div>
+          <div style="font-size:12px;color:var(--text-3);margin-top:2px;">当多名学员职级相同时，按所属部门在此表中的顺位排定高低</div>
+        </div>
+        <button class="btn btn-primary" style="height:28px;padding:0 12px;font-size:12.5px;" onclick="openProtoModal('dept', -1)">＋ 新增部门</button>
+      </div>
+      <table class="data-table">
+        <thead><tr><th style="width:62px">顺位</th><th>部门名称</th><th style="width:84px">类别</th><th style="width:118px">调整顺序</th><th style="width:88px">操作</th></tr></thead>
+        <tbody>
+          ${cfg.depts.map((d, i) => `
+            <tr>
+              <td><span class="tag ${i<4?'tag-blue':'tag-gray'}">第 ${i+1} 位</span></td>
+              <td><b>${d.name}</b></td>
+              <td><span class="tag tag-cyan">${d.type || '其他'}</span></td>
+              <td style="white-space:nowrap;">
+                <button class="btn-text" title="上移" ${i===0?'disabled style="opacity:.35;cursor:not-allowed"':''} onclick="moveProto('dept',${i},-1)">↑上移</button>
+                <button class="btn-text" title="下移" ${i===cfg.depts.length-1?'disabled style="opacity:.35;cursor:not-allowed"':''} onclick="moveProto('dept',${i},1)">↓下移</button>
+              </td>
+              <td style="white-space:nowrap;">
+                <button class="btn-text" onclick="openProtoModal('dept',${i})">编辑</button>
+                <button class="btn-text danger" onclick="delProto('dept',${i})">删除</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div></div>
+  </div>
+
+  <!-- 底部实时排序预览 -->
+  <div class="card" style="margin-top:16px;"><div class="card-body">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <div class="sec-title" style="margin:0;">🎯 实时礼宾排序预览（基于当前学员库 ${sorted.length} 名学员即时验算）</div>
+      <span style="font-size:12px;color:var(--text-3);">调整上方任意职级或部门顺位，下方学员礼宾序号实时重排</span>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:92px">最终礼宾序</th>
+          <th style="width:100px">学员姓名</th>
+          <th style="width:165px">第一维度：职级（顺位）</th>
+          <th style="width:215px">第二维度：部门（顺位）</th>
+          <th>排序判定说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${sorted.map((s, idx) => {
+          const ri = rIdx(s.rank);
+          const di = dIdx(s.dept);
+          const sameRank = (rankCounts[s.rank] || 0) > 1;
+          return `
+            <tr style="${sameRank ? 'background:#fafcff;' : ''}">
+              <td><b style="color:var(--primary);font-family:Consolas,monospace;font-size:14px;">#${String(idx+1).padStart(2,'0')}</b></td>
+              <td><b>${s.name}</b></td>
+              <td><span class="tag tag-orange">${s.rank}</span> <span style="font-size:12px;color:var(--text-3);">${ri ? '职级第 ' + ri + ' 位' : '未配置(末位)'}</span></td>
+              <td><b>${s.dept}</b> <span style="font-size:12px;color:var(--text-3);">${di ? '（部门第 ' + di + ' 位）' : '（未配置）'}</span></td>
+              <td style="font-size:12px;color:var(--text-2);">
+                ${sameRank
+                  ? `<span class="tag tag-purple" style="margin-right:4px;">同职级比部门</span>共 ${rankCounts[s.rank]} 名「${s.rank}」，按部门第 ${di || '末'} 位排定`
+                  : `按第一维度「${s.rank}（第 ${ri || '末'} 位）」直接排定`}
+              </td>
+            </tr>
+          `;
+        }).join('')}
+      </tbody>
+    </table>
+  </div></div>`;
+}
+
+function moveProto(type, idx, delta){
+  const cfg = getProtoCfg();
+  const arr = type === 'rank' ? cfg.ranks : cfg.depts;
+  const target = idx + delta;
+  if(target < 0 || target >= arr.length) return;
+  const tmp = arr[idx];
+  arr[idx] = arr[target];
+  arr[target] = tmp;
+  window.TREA_STORE.saveProtocolConfig(cfg);
+  render();
+  toast(`已调整${type==='rank'?'职级':'部门'}礼宾顺位，下方排序预览已同步刷新`);
+}
+
+function openProtoModal(type, idx){
+  protoEditType = type;
+  protoEditIdx = idx;
+  const cfg = getProtoCfg();
+  const isRank = type === 'rank';
+  $('protoModalTitle').textContent = (idx >= 0 ? '编辑' : '新增') + (isRank ? '职级' : '部门');
+  $('protoNameLbl').textContent = isRank ? '职级名称' : '部门名称';
+  $('pmTypeRow').classList.toggle('hidden', isRank);
+  if(idx >= 0){
+    const item = (isRank ? cfg.ranks : cfg.depts)[idx];
+    $('pmName').value = item.name || '';
+    $('pmNote').value = item.note || '';
+    if(!isRank) $('pmType').value = item.type || '部机关';
+  } else {
+    $('pmName').value = '';
+    $('pmNote').value = '';
+    if(!isRank) $('pmType').value = '部机关';
+  }
+  $('protoModal').classList.remove('hidden');
+}
+
+function saveProtoItem(){
+  const name = $('pmName').value.trim();
+  if(!name){ toast('名称不能为空'); return; }
+  const cfg = getProtoCfg();
+  const isRank = protoEditType === 'rank';
+  const arr = isRank ? cfg.ranks : cfg.depts;
+  const dupIdx = arr.findIndex((x, i) => x.name === name && i !== protoEditIdx);
+  if(dupIdx >= 0){ toast('该名称已存在，请勿重复添加'); return; }
+
+  const item = isRank
+    ? { id: 'R' + Date.now(), name, note: $('pmNote').value.trim() || '自定义职级' }
+    : { id: 'D' + Date.now(), name, type: $('pmType').value, note: $('pmNote').value.trim() || '自定义部门' };
+
+  if(protoEditIdx >= 0){
+    item.id = arr[protoEditIdx].id;
+    arr[protoEditIdx] = item;
+  } else {
+    arr.push(item);
+  }
+  window.TREA_STORE.saveProtocolConfig(cfg);
+  $('protoModal').classList.add('hidden');
+  render();
+  toast(protoEditIdx >= 0 ? '礼宾维度已更新' : `已新增${isRank?'职级':'部门'}「${name}」`);
+}
+
+function delProto(type, idx){
+  const cfg = getProtoCfg();
+  const arr = type === 'rank' ? cfg.ranks : cfg.depts;
+  if(arr.length <= 1){ toast('至少保留一项配置'); return; }
+  const removed = arr.splice(idx, 1)[0];
+  window.TREA_STORE.saveProtocolConfig(cfg);
+  render();
+  toast(`已删除「${removed.name}」，排序预览已重新计算`);
+}
+
+function saveProtocolAll(){
+  const cfg = getProtoCfg();
+  window.TREA_STORE.saveProtocolConfig(cfg);
+  toast('✅ 礼宾顺序配置已保存，已同步生效于排座算法与桌签打印');
+}
+
+function resetProtocolAll(){
+  window.TREA_STORE.resetProtocolConfig();
+  render();
+  toast('已恢复默认职级与部门礼宾顺序');
+}
+
 /* ============ 初始化 ============ */
 const q=new URLSearchParams(location.search).get('page');
 const init=q&&VIEW_NAME[q]?q:'stu-list';
 showView(init);
-const navTarget='stu-list';
+const navTarget=(init==='stu-protocol')?'stu-protocol':'stu-list';
 setNavActive(document.querySelector('.nav-child[data-id="'+navTarget+'"]'));
 </script>
 </body>
