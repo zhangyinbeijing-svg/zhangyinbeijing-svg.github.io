@@ -221,7 +221,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
       <div><div class="breadcrumb">首页 / 教学管理 / 课程体系</div><h2 class="page-title">课程体系</h2></div>
       <div class="page-ops">
         <button class="btn btn-ghost" onclick="toast('导出体系清单（原型占位）')">导出</button>
-        <button class="btn btn-primary" onclick="toast('新建课程体系弹窗（原型占位）')">＋ 新建课程体系</button>
+        <button class="btn btn-primary" onclick="openSysModal(null)">＋ 新建课程体系</button>
       </div>
     </div>
     <div class="sys-layout">
@@ -237,7 +237,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
             <div><h3 style="font-size:16px;font-weight:700" id="sysName">—</h3>
             <p style="font-size:12px;color:var(--text-3);margin-top:6px" id="sysDesc"></p></div>
             <div style="display:flex;gap:8px">
-              <button class="btn btn-ghost" onclick="toast('编辑体系信息（原型占位）')">编辑</button>
+              <button class="btn btn-ghost" onclick="openSysModal(curSys)">编辑</button>
               <button class="btn btn-primary" onclick="openCourseModal(null,true)">＋ 体系下新建课程</button>
             </div>
           </div>
@@ -339,6 +339,29 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
     <button class="btn btn-primary" id="dwEdit">编辑</button>
   </div>
 </div>
+
+<!-- ================= 新建/编辑课程体系弹窗 ================= -->
+<div class="mask hidden" id="sysModal"><div class="modal" style="width:540px">
+  <div class="modal-head"><span id="smTitle">新建课程体系</span><span class="btn-text js-close">✕</span></div>
+  <div class="modal-body">
+    <div class="f-grid">
+      <div class="f-row full"><label><span class="req">*</span>课程体系名称</label><input class="input" id="smName" placeholder="如：涉外法治与国际规则课程体系"></div>
+      <div class="f-row"><label>体系编码</label><input class="input" id="smCode" placeholder="自动生成，如：S6"></div>
+      <div class="f-row"><label>关联/引用班次</label><input class="input" id="smRefs" placeholder="如：2503/2505（选填）"></div>
+      <div class="f-row full">
+        <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;color:var(--text);">
+          <input type="checkbox" id="smKey" style="width:15px;height:15px;accent-color:#1F4E79;">
+          <span>★ 设为院级重点课程体系（左侧体系树置顶标星显示）</span>
+        </label>
+      </div>
+      <div class="f-row full"><label><span class="req">*</span>体系建设说明</label><textarea class="input" rows="3" id="smDesc" placeholder="请填写该课程体系的培养目标、核心专题方向及适用干部群体…"></textarea></div>
+    </div>
+  </div>
+  <div class="modal-foot">
+    <button class="btn btn-ghost js-close">取消</button>
+    <button class="btn btn-primary" onclick="saveSysModal()">保存课程体系</button>
+  </div>
+</div></div>
 
 <!-- ================= 新建/编辑课程弹窗 ================= -->
 <div class="mask hidden" id="courseModal"><div class="modal">
@@ -519,6 +542,66 @@ function renderSysDetail(){
     <td><span class="tag ${ST_CLS[c.status]}">${c.status}</span></td>
     <td><button class="btn-text" onclick="openCourseModal('${c.id}')">编辑</button><button class="btn-text" onclick="toast('跳转教案库（4.4-P01）')">教案</button></td>
   </tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--text-3);padding:24px">该体系下暂无课程</td></tr>';
+}
+
+let editSysId=null;
+function openSysModal(id){
+  editSysId=id||null;
+  $('smTitle').textContent=id?'编辑课程体系':'新建课程体系';
+  if(id){
+    const s=SYSTEMS.find(x=>x.id===id);
+    if(!s)return;
+    $('smName').value=s.name||'';
+    $('smCode').value=s.id||'';
+    $('smCode').disabled=true;
+    $('smRefs').value=s.refs||'';
+    $('smKey').checked=!!s.key;
+    $('smDesc').value=s.desc||'';
+  }else{
+    $('smName').value='';
+    $('smCode').value='S'+(SYSTEMS.length+1);
+    $('smCode').disabled=false;
+    $('smRefs').value='';
+    $('smKey').checked=false;
+    $('smDesc').value='';
+  }
+  $('sysModal').classList.remove('hidden');
+  setTimeout(()=>$('smName').focus(),30);
+}
+function saveSysModal(){
+  const name=$('smName').value.trim();
+  const desc=$('smDesc').value.trim();
+  if(!name){toast('请填写课程体系名称');return}
+  if(!desc){toast('请填写体系建设说明');return}
+  const dup=SYSTEMS.find(s=>s.name===name&&s.id!==editSysId);
+  if(dup){toast('该课程体系名称已存在，请勿重复创建');return}
+  if(editSysId){
+    const s=SYSTEMS.find(x=>x.id===editSysId);
+    if(s){
+      s.name=name;
+      s.refs=$('smRefs').value.trim()||'—';
+      s.key=$('smKey').checked;
+      s.desc=desc;
+    }
+    curSys=editSysId;
+    toast('已更新课程体系「'+name+'」');
+  }else{
+    const rawCode=$('smCode').value.trim();
+    const newId=(rawCode&&!SYSTEMS.some(x=>x.id===rawCode))?rawCode:('S'+(SYSTEMS.length+1)+'_'+String(Date.now()).slice(-3));
+    SYSTEMS.push({
+      id:newId,
+      name:name,
+      key:$('smKey').checked,
+      desc:desc,
+      refs:$('smRefs').value.trim()||'—'
+    });
+    curSys=newId;
+    toast('已新建课程体系「'+name+'」');
+  }
+  $('sysModal').classList.add('hidden');
+  initFilters();
+  renderSysTree();
+  renderSysDetail();
 }
 
 /* ============ 课程管理页 ============ */
