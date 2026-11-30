@@ -239,6 +239,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
             <div id="sysTags" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"></div></div>
             <div style="display:flex;gap:8px">
               <button class="btn btn-ghost" onclick="openSysModal(curSys)">编辑</button>
+              <button class="btn btn-ghost" style="border-color:#93c5fd;color:#1d4ed8;background:#eff6ff;" onclick="openPullCourseModal()">✨ 智能推荐拉入课程</button>
               <button class="btn btn-primary" onclick="openCourseModal(null,true)">＋ 体系下新建课程</button>
             </div>
           </div>
@@ -368,6 +369,50 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
   <div class="modal-foot">
     <button class="btn btn-ghost js-close">取消</button>
     <button class="btn btn-primary" onclick="saveSysModal()">保存课程体系</button>
+  </div>
+</div></div>
+
+<!-- ================= 跨体系智能推荐与拉入已有课程弹窗 ================= -->
+<div class="mask hidden" id="pullCourseModal"><div class="modal" style="width:760px;max-height:86vh">
+  <div class="modal-head"><span id="pcmTitle">✨ 跨体系智能推荐拉入已有课程</span><span class="btn-text js-close">✕</span></div>
+  <div class="modal-body" style="overflow-y:auto;max-height:calc(86vh - 122px)">
+    <div id="pcmBanner" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px 12px;font-size:12.5px;color:#1e3a8a;margin-bottom:12px;line-height:1.6;"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+      <select class="sel" id="pcmSrcSys" style="width:210px" onchange="renderPullList()"></select>
+      <input class="input" id="pcmKw" style="flex:1;min-width:160px" placeholder="搜索课程名称 / 课程标签…" oninput="renderPullList()">
+      <label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--text-2);cursor:pointer;white-space:nowrap;">
+        <input type="checkbox" id="pcmOnlyMatch" onchange="renderPullList()"> 仅看标签命中推荐
+      </label>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding:8px 10px;background:#f8fafc;border:1px solid var(--line);border-radius:6px;font-size:12.5px;">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <span style="font-weight:700;color:var(--text-2);">拉入方式：</span>
+        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="radio" name="pcmMode" value="ref" checked> 引用共享（推荐，保留原体系归属）</label>
+        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="radio" name="pcmMode" value="move"> 迁移归属（从原体系移至本体系）</label>
+      </div>
+      <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--primary-2);font-weight:600;">
+        <input type="checkbox" id="pcmCheckAll" onchange="togglePullAll(this.checked)"> 全选当前列表
+      </label>
+    </div>
+    <table class="data-table" style="width:100%">
+      <thead>
+        <tr>
+          <th style="width:36px">选</th>
+          <th style="width:118px">智能推荐度</th>
+          <th>课程名称 / 课时</th>
+          <th style="width:175px">原属课程体系</th>
+          <th style="width:175px">课程标签（★为命中）</th>
+        </tr>
+      </thead>
+      <tbody id="pcmBody"></tbody>
+    </table>
+  </div>
+  <div class="modal-foot" style="justify-content:space-between;align-items:center">
+    <span id="pcmSelCount" style="font-size:12.5px;color:var(--text-2);">已勾选 <b>0</b> 门课程</span>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost js-close">取消</button>
+      <button class="btn btn-primary" onclick="confirmPullCourses()">确认拉入本课程体系</button>
+    </div>
   </div>
 </div></div>
 
@@ -531,10 +576,13 @@ const sysName=id=>(SYSTEMS.find(s=>s.id===id)||{name:'—'}).name;
 
 /* ============ 课程体系页 ============ */
 let curSys='S1';
+function coursesInSys(sysId){
+  return COURSES.filter(c=>c.sys===sysId||(c.extraSys&&c.extraSys.includes(sysId)));
+}
 function renderSysTree(kw){
   kw=(kw||'').trim();
   $('sysTree').innerHTML=SYSTEMS.filter(s=>!kw||s.name.includes(kw)).map(s=>{
-    const cs=COURSES.filter(c=>c.sys===s.id);
+    const cs=coursesInSys(s.id);
     return `<div class="sys-node ${s.id===curSys?'active':''}" onclick="selectSys('${s.id}')">
       <div class="sn-name">${s.key?'<span class="key-star">★</span>':''}${s.name}</div>
       <div class="sn-meta">课程 ${cs.length} 门 · 课时 ${cs.reduce((a,c)=>a+c.hours,0)}</div></div>`;
@@ -542,7 +590,7 @@ function renderSysTree(kw){
 }
 function selectSys(id){curSys=id;renderSysTree();renderSysDetail()}
 function renderSysDetail(){
-  const s=SYSTEMS.find(x=>x.id===curSys),cs=COURSES.filter(c=>c.sys===curSys);
+  const s=SYSTEMS.find(x=>x.id===curSys),cs=coursesInSys(curSys);
   $('sysName').textContent=(s.key?'★ ':'')+s.name;
   $('sysDesc').textContent=s.desc;
   if($('sysTags'))$('sysTags').innerHTML=(s.tags||[]).map(t=>`<span class="tag ${RES_TAG_CLS[t]||'tag-gray'}">${t}</span>`).join('');
@@ -550,13 +598,117 @@ function renderSysDetail(){
   $('sysHours').textContent=cs.reduce((a,c)=>a+c.hours,0)+' 课时';
   $('sysKey').textContent=cs.filter(c=>c.key).length+' 门';
   $('sysRefs').textContent=s.refs||'—';
-  $('sysCourseBody').innerHTML=cs.map(c=>`<tr>
-    <td class="c-name" onclick="openDrawer('${c.id}')">${c.name}</td>
+  $('sysCourseBody').innerHTML=cs.map(c=>{
+    const isRef=c.sys!==curSys;
+    return `<tr>
+    <td class="c-name" onclick="openDrawer('${c.id}')">${c.name}${isRef?` <span class="tag tag-purple" style="margin-left:4px;font-weight:400" title="原属：${sysName(c.sys)}">跨体系引用</span>`:''}</td>
     <td>${c.type}</td><td>${c.level}</td><td>${c.hours}</td>
     <td><div class="tags">${tagHtml(c.tags)}</div></td>
     <td><span class="tag ${ST_CLS[c.status]}">${c.status}</span></td>
-    <td><button class="btn-text" onclick="openCourseModal('${c.id}')">编辑</button><button class="btn-text" onclick="toast('跳转教案库（4.4-P01）')">教案</button></td>
-  </tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--text-3);padding:24px">该体系下暂无课程</td></tr>';
+    <td><button class="btn-text" onclick="openCourseModal('${c.id}')">编辑</button><button class="btn-text" onclick="toast('跳转教案库（4.4-P01）')">教案</button>${isRef?`<button class="btn-text danger" onclick="removePulledCourse('${c.id}')">移出</button>`:''}</td>
+  </tr>`;
+  }).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--text-3);padding:24px">该体系下暂无课程，可点击右上角「✨ 智能推荐拉入课程」或「＋ 体系下新建课程」</td></tr>';
+}
+function removePulledCourse(cid){
+  const c=COURSES.find(x=>x.id===cid);
+  if(c&&c.extraSys){
+    c.extraSys=c.extraSys.filter(id=>id!==curSys);
+    renderSysTree();renderSysDetail();
+    toast('已将「'+c.name+'」移出当前课程体系（不影响原属体系）');
+  }
+}
+
+/* ============ 跨体系智能推荐与课程拉入 ============ */
+let pcmSelected=new Set();
+function openPullCourseModal(){
+  const s=SYSTEMS.find(x=>x.id===curSys);if(!s)return;
+  pcmSelected=new Set();
+  $('pcmTitle').textContent='✨ 跨体系智能推荐拉入已有课程 · '+s.name;
+  const sysTags=s.tags||[];
+  $('pcmBanner').innerHTML=sysTags.length
+    ? `<b>🎯 智能推荐依据：</b>当前体系「<b>${s.name}</b>」已配置标签 ${sysTags.map(t=>`<span class="tag ${RES_TAG_CLS[t]||'tag-blue'}" style="margin:0 2px">${t}</span>`).join('')}，系统已自动扫描其他课程体系，按<b>标签命中数从高到低</b>智能推荐匹配课程。`
+    : `<b>💡 提示：</b>当前体系「<b>${s.name}</b>」暂未配置标签（可点击「编辑」配置体系标签以获得更精准的标签推荐），以下为您展示其他课程体系的全部可拉入课程。`;
+  $('pcmSrcSys').innerHTML='<option value="">全部其他课程体系</option>'+SYSTEMS.filter(x=>x.id!==curSys).map(x=>`<option value="${x.id}">${x.name}</option>`).join('');
+  $('pcmKw').value='';
+  $('pcmOnlyMatch').checked=false;
+  $('pcmCheckAll').checked=false;
+  renderPullList();
+  $('pullCourseModal').classList.remove('hidden');
+}
+function getPullCandidates(){
+  const s=SYSTEMS.find(x=>x.id===curSys)||{tags:[]};
+  const sysTags=new Set(s.tags||[]);
+  const srcSys=$('pcmSrcSys').value;
+  const kw=($('pcmKw').value||'').trim().toLowerCase();
+  const onlyMatch=$('pcmOnlyMatch').checked;
+  const existingIds=new Set(coursesInSys(curSys).map(c=>c.id));
+  return COURSES.filter(c=>!existingIds.has(c.id))
+    .filter(c=>!srcSys||c.sys===srcSys)
+    .filter(c=>!kw||c.name.toLowerCase().includes(kw)||(c.tags||[]).some(t=>t.toLowerCase().includes(kw))||c.field.toLowerCase().includes(kw))
+    .map(c=>{
+      const matched=(c.tags||[]).filter(t=>sysTags.has(t));
+      return {c, matched, score:matched.length};
+    })
+    .filter(x=>!onlyMatch||x.score>0)
+    .sort((a,b)=>b.score-a.score || (b.c.key?1:0)-(a.c.key?1:0) || b.c.hours-a.c.hours);
+}
+function renderPullList(){
+  const list=getPullCandidates();
+  const body=$('pcmBody');
+  if(!list.length){
+    body.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--text-3);padding:24px">暂无可拉入的其他体系课程（可能均已在本体系内或不符合筛选条件）</td></tr>';
+  }else{
+    body.innerHTML=list.map(({c,matched,score})=>{
+      const checked=pcmSelected.has(c.id);
+      const badge=score>=2
+        ? `<span class="tag tag-red">🔥 强推荐 · 命中${score}项</span>`
+        : (score===1 ? `<span class="tag tag-orange">✨ 推荐 · 命中1项</span>` : `<span class="tag tag-gray">常规可选</span>`);
+      const tagsHtml=(c.tags||[]).map(t=>{
+        const hit=matched.includes(t);
+        return `<span class="tag ${hit?(RES_TAG_CLS[t]||'tag-blue'):'tag-gray'}" style="${hit?'border:1px solid currentColor;font-weight:700;':''}">${hit?'★ ':''}${t}</span>`;
+      }).join(' ');
+      return `<tr style="${score>0?'background:#fafcff':''};cursor:pointer" onclick="togglePullOne('${c.id}')">
+        <td onclick="event.stopPropagation()"><input type="checkbox" ${checked?'checked':''} onchange="togglePullOne('${c.id}')"></td>
+        <td>${badge}</td>
+        <td><b>${c.name}</b><div style="font-size:11.5px;color:var(--text-3);margin-top:2px">${c.type} · ${c.level} · ${c.hours} 课时 · ${c.field}</div></td>
+        <td style="font-size:12px;color:var(--text-2)">${sysName(c.sys)}</td>
+        <td><div class="tags">${tagsHtml||'—'}</div></td>
+      </tr>`;
+    }).join('');
+  }
+  $('pcmSelCount').innerHTML=`已勾选 <b>${pcmSelected.size}</b> 门课程`;
+  const allChecked=list.length>0&&list.every(x=>pcmSelected.has(x.c.id));
+  $('pcmCheckAll').checked=allChecked;
+}
+function togglePullOne(cid){
+  if(pcmSelected.has(cid))pcmSelected.delete(cid);else pcmSelected.add(cid);
+  renderPullList();
+}
+function togglePullAll(checked){
+  const list=getPullCandidates();
+  list.forEach(x=>{if(checked)pcmSelected.add(x.c.id);else pcmSelected.delete(x.c.id)});
+  renderPullList();
+}
+function confirmPullCourses(){
+  if(!pcmSelected.size){toast('请至少勾选一门要拉入的课程');return}
+  const mode=(document.querySelector('input[name="pcmMode"]:checked')||{}).value||'ref';
+  let cnt=0;
+  pcmSelected.forEach(cid=>{
+    const c=COURSES.find(x=>x.id===cid);
+    if(!c)return;
+    if(mode==='move'){
+      c.sys=curSys;
+      if(c.extraSys)c.extraSys=c.extraSys.filter(id=>id!==curSys);
+    }else{
+      c.extraSys=c.extraSys||[];
+      if(c.sys!==curSys&&!c.extraSys.includes(curSys))c.extraSys.push(curSys);
+    }
+    cnt++;
+  });
+  $('pullCourseModal').classList.add('hidden');
+  renderSysTree();
+  renderSysDetail();
+  toast(`✅ 已成功${mode==='move'?'迁移':'引用拉入'} ${cnt} 门课程至「${sysName(curSys)}」`);
 }
 
 let editSysId=null, smSelTags=[], smCurGroup='全部';
