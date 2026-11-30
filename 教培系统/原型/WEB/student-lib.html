@@ -150,6 +150,27 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
 .f-2col{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:rgba(40,45,52,.92);color:#fff;padding:10px 18px;border-radius:var(--r);font-size:13px;z-index:300;box-shadow:var(--shadow);max-width:70%}
 @media (max-width:1100px){.grid-2{grid-template-columns:1fr}}
+
+/* ============ 学员参训档案 · 360° 学员画像样式 ============ */
+.sp-hero{background:linear-gradient(135deg,#1F4E79 0%,#0f2942 100%);color:#fff;border-radius:12px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:16px;box-shadow:0 8px 24px rgba(15,41,66,.2)}
+.sp-hero-ava{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;flex:none}
+.sp-score-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:12px;padding:12px 20px;min-width:190px;text-align:center}
+.sp-kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.sp-kpi{background:#fff;border-radius:8px;padding:14px 12px;box-shadow:var(--shadow);border:1px solid #eef2f6}
+.sp-kpi .k-lbl{font-size:12px;color:var(--text-3);margin-bottom:5px}
+.sp-kpi .k-val{font-size:22px;font-weight:800;font-family:Consolas,monospace;color:var(--primary);line-height:1.15}
+.sp-kpi .k-sub{font-size:11.5px;color:var(--text-2);margin-top:4px}
+.sp-summary-box{background:linear-gradient(90deg,#f0fdf4,#eff6ff);border:1px solid #bfdbfe;border-radius:8px;padding:12px 14px;font-size:12.5px;color:#1e293b;line-height:1.75;margin-top:10px}
+.sp-chg-tl{border-left:2px solid #cbd5e1;margin-left:8px;padding-left:16px;display:flex;flex-direction:column;gap:12px}
+.sp-chg-item{position:relative;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 13px;font-size:12.5px}
+.sp-chg-item::before{content:"";position:absolute;left:-23px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--primary-2);border:2px solid #fff;box-shadow:0 0 0 2px #bfdbfe}
+.sp-chg-item.latest{background:#eff6ff;border-color:#93c5fd}
+.sp-chg-item.latest::before{background:#10b981;box-shadow:0 0 0 2px #a7f3d0}
+.sp-subtabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+.sp-subtab{padding:8px 16px;font-size:13.5px;cursor:pointer;color:var(--text-2);border-bottom:2px solid transparent;margin-bottom:-2px;font-weight:600}
+.sp-subtab:hover{color:var(--primary)}
+.sp-subtab.active{color:var(--primary);border-bottom-color:var(--primary)}
+@media (max-width:1100px){.sp-kpi-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -200,6 +221,27 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
      <div style="border:1px dashed var(--line);border-radius:var(--r);padding:18px;text-align:center;color:var(--text-3);font-size:13px;cursor:pointer" onclick="toast('照片上传+质检：清晰度/角度/遮挡/唯一性（原型占位）')">⬆ 点击上传照片（质检合格后写入人脸底库）</div></div>
   </div>
   <div class="modal-foot"><button class="btn btn-ghost js-close">取消</button><button class="btn btn-primary" onclick="sSave()">保存</button></div>
+</div></div>
+
+<!-- 登记学员任职/司局/职级变更弹窗 -->
+<div class="mask hidden" id="chgModal"><div class="modal" style="width:500px">
+  <div class="modal-head"><span>📝 登记学员司局 / 职级变更记录</span><span class="btn-text" onclick="$('chgModal').classList.add('hidden')">✕</span></div>
+  <div class="modal-body">
+    <div class="alert" style="margin-bottom:12px;font-size:12px"><span>📌</span><span>变更后将自动更新学员当前司局与职级，同时永久保留历史任职快照，确保往期参训档案中「参训当时身份」真实可追溯。</span></div>
+    <div class="f-2col">
+      <div class="f-row"><label><span class="req">*</span>变更生效年月</label><input class="input" id="cgDate" placeholder="如：2026-10"></div>
+      <div class="f-row"><label>数据来源</label>
+        <select class="sel" id="cgSource"><option>部人事系统离线交换包</option><option>调训报名表核对更新</option><option>教务管理员手工维护</option></select>
+      </div>
+    </div>
+    <div class="f-2col">
+      <div class="f-row"><label><span class="req">*</span>变更后司局 / 使领馆</label><input class="input" id="cgDept" placeholder="如：***政策规划司"></div>
+      <div class="f-row"><label><span class="req">*</span>变更后职级</label><select class="sel" id="cgRank"><option>正司级</option><option>副司级</option><option>正处级</option><option>副处级</option><option>一级主任科员</option><option>二级主任科员</option><option>其他</option></select></div>
+    </div>
+    <div class="f-row"><label>变更后职务（选填）</label><input class="input" id="cgPos" placeholder="如：司长 / 副司长 / 处长 / 参赞"></div>
+    <div class="f-row" style="margin-bottom:0"><label>变更说明</label><input class="input" id="cgNote" placeholder="如：部内平级交流调动 / 职级晋升"></div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-ghost" onclick="$('chgModal').classList.add('hidden')">取消</button><button class="btn btn-primary" onclick="saveChangeLog()">保存变更并写入日志</button></div>
 </div></div>
 
 <!-- 礼宾维度（职级/部门）新增与编辑弹窗 -->
@@ -453,58 +495,295 @@ function sSave(){
   const name=$('sfName').value.trim(),idc=$('sfIdc').value.trim();
   if(!name){toast('姓名不能为空');return}
   if(!idc||idc.length<8){toast('身份证号格式不正确');return}
-  if(editSid){const s=findS(editSid);Object.assign(s,{name,type:$('sfType').value,dept:$('sfDept').value,rank:$('sfRank').value,idc,phone:$('sfPhone').value});}
+  if(editSid){
+    const s=findS(editSid);
+    const newDept=$('sfDept').value.trim(),newRank=$('sfRank').value;
+    if(s.dept!==newDept||s.rank!==newRank){
+      const logs=getStuChangeLogs(s);
+      logs.unshift({
+        date:new Date().toISOString().slice(0,7),
+        type:'任职/职级变更',
+        from:`${s.dept} · ${s.rank}`,
+        to:`${newDept} · ${newRank}`,
+        source:'教务管理员手工维护',
+        cls:'档案信息更新',
+        note:'编辑学员档案触发司局/职级变更，系统自动留痕'
+      });
+      s.changeLogs=logs;
+    }
+    Object.assign(s,{name,type:$('sfType').value,dept:newDept,rank:newRank,idc,phone:$('sfPhone').value});
+  }
   else{if(STUDENTS.some(x=>x.idc===idc)){toast('该身份证号已存在，请勿重复录入');return}
     STUDENTS.unshift({id:'S'+Date.now()%1000,name,type:$('sfType').value,dept:$('sfDept').value,rank:$('sfRank').value,idc,phone:$('sfPhone').value,photo:'待采集',trainCount:0,hours:0,credit:0,history:[],leaves:[],attend:{due:0,real:0,leave:0,rate:'—'},certs:[],track:[]});}
   $('sModal').classList.add('hidden');render();toast(editSid?'学员信息已更新':'「'+name+'」已录入学员库');
 }
 
-/* ============ 4.7-P03 参训档案 ============ */
+/* ============ 4.7-P03 学员参训档案 · 360° 学员画像与信息变更日志 ============ */
+let archTab='history';
+
+const DEFAULT_STU_CHANGELOGS = {
+  S01:[
+    {date:'2026-09',type:'当前任职（在训）',from:'***欧洲司 · 正处级',to:'***欧洲司 · 正处级（处长）',source:'部人事系统离线交换包 (2026Q3)',cls:'党校班（第26期）',note:'定期离线增量同步校验一致，已同步更新排座礼宾权重'},
+    {date:'2025-04',type:'司局调动与职级晋升',from:'***政策规划司 · 副处级（副处长）',to:'***欧洲司 · 正处级（处长）',source:'部人事系统离线交换包 (2025Q2)',cls:'政能班（第8期）',note:'由政策规划司调任欧洲司并晋升正处级，2025年前参训快照保留原身份'},
+    {date:'2023-06',type:'初次建档参训',from:'—',to:'***政策规划司 · 副处级（副处长）',source:'首次调训建档',cls:'中青班（2023期）',note:'首次入库建立学员全生命周期成长档案'}
+  ],
+  S05:[
+    {date:'2025-03',type:'司局调整与职级晋升',from:'***欧洲司 · 正处级（处长）',to:'***政策规划司 · 副司级（副司长）',source:'部人事系统离线交换包 (2025Q1)',cls:'党校班（第25期）',note:'2023年参训为欧洲司处长，2025年晋升调任政策规划司副司长，系统自动留痕并更新礼宾顺位'},
+    {date:'2023-05',type:'历史参训建档',from:'—',to:'***欧洲司 · 正处级（处长）',source:'部人事系统离线交换包 (2023Q2)',cls:'司处级专题研修班（2023）',note:'初次建档入库'}
+  ],
+  S03:[
+    {date:'2025-11',type:'驻外轮换与晋升',from:'***领事司 · 副处级（一等秘书）',to:'中国驻某国大使馆 · 正处级（参赞）',source:'部人事系统离线交换包 (2025Q4)',cls:'驻外干部轮训班（2025）',note:'外派驻外使馆任职，系统保留原部机关参训历史快照'},
+    {date:'2023-09',type:'历史参训建档',from:'—',to:'***领事司 · 副处级（副处长）',source:'首次调训建档',cls:'外事骨干班（2023）',note:'初次入库建档'}
+  ]
+};
+
+function getStuChangeLogs(s){
+  if(!s.changeLogs){
+    if(DEFAULT_STU_CHANGELOGS[s.id]){
+      s.changeLogs=DEFAULT_STU_CHANGELOGS[s.id].map(x=>({...x}));
+    }else{
+      const oldest=s.history&&s.history.length?s.history[s.history.length-1]:null;
+      s.changeLogs=[
+        {date:oldest?oldest.time:'2026-09',type:'当前任职建档',from:'—',to:`${s.dept} · ${s.rank}`,source:'部人事系统离线交换包',cls:oldest?oldest.cls:'初始建档',note:'已纳入学院学员数字画像与变更留痕管理'}
+      ];
+    }
+  }
+  return s.changeLogs;
+}
+
+function buildStuRadarSvg(dims){
+  const labels=['政治理论','业务素养','出勤纪律','考核成绩','训后转化'];
+  const cx=155,cy=128,R=84,N=5;
+  const pt=(val,idx,scale=1)=>{
+    const ang=-Math.PI/2+idx*(2*Math.PI/N);
+    const r=(Math.max(0,Math.min(100,val))/100)*R*scale;
+    return [cx+r*Math.cos(ang),cy+r*Math.sin(ang)];
+  };
+  let grid='';
+  [0.25,0.5,0.75,1].forEach(sc=>{
+    const pts=Array.from({length:N},(_,i)=>pt(100,i,sc).map(v=>v.toFixed(1)).join(',')).join(' ');
+    grid+=`<polygon points="${pts}" fill="none" stroke="#e2e8f0" stroke-width="1"/>`;
+  });
+  let axes='',lbls='';
+  for(let i=0;i<N;i++){
+    const [x,y]=pt(100,i,1);
+    axes+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1"/>`;
+    const [lx,ly]=pt(100,i,1.24);
+    lbls+=`<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" font-size="11.5" fill="#475569" font-weight="600">${labels[i]} (${dims[i]})</text>`;
+  }
+  const myPts=dims.map((v,i)=>pt(v,i).map(n=>n.toFixed(1)).join(',')).join(' ');
+  const dots=dims.map((v,i)=>{const [x,y]=pt(v,i);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.8" fill="#1F4E79" stroke="#fff" stroke-width="1.5"/>`}).join('');
+  return `<svg viewBox="0 0 310 252" style="width:100%;max-width:320px;display:block;margin:0 auto">${grid}${axes}<polygon points="${myPts}" fill="rgba(31,78,121,0.22)" stroke="#1F4E79" stroke-width="2.2"/>${dots}${lbls}</svg>`;
+}
+
+function openChgModal(){
+  const s=findS(archS)||STUDENTS[0];
+  $('cgDate').value=new Date().toISOString().slice(0,7);
+  $('cgDept').value=s.dept;
+  $('cgRank').value=RANKS.includes(s.rank)?s.rank:'其他';
+  $('cgPos').value='';
+  $('cgNote').value='';
+  $('chgModal').classList.remove('hidden');
+}
+
+function saveChangeLog(){
+  const s=findS(archS)||STUDENTS[0];
+  const dt=$('cgDate').value.trim()||new Date().toISOString().slice(0,7);
+  const newDept=$('cgDept').value.trim();
+  const newRank=$('cgRank').value;
+  const pos=$('cgPos').value.trim();
+  const src=$('cgSource').value;
+  const note=$('cgNote').value.trim()||'司局/职级变更已同步归档，历史参训快照保留原身份';
+  if(!newDept){toast('请填写变更后司局/使领馆');return}
+  const logs=getStuChangeLogs(s);
+  logs.unshift({
+    date:dt,
+    type:(s.rank!==newRank?'司局/职级晋升变更':'司局岗位调动'),
+    from:`${s.dept} · ${s.rank}`,
+    to:`${newDept} · ${newRank}${pos?'（'+pos+'）':''}`,
+    source:src,
+    cls:'档案同步更新',
+    note
+  });
+  s.dept=newDept;
+  s.rank=newRank;
+  $('chgModal').classList.add('hidden');
+  render();
+  toast(`✅ 已记录【${s.name}】任职变更：现为「${newDept} · ${newRank}」，历史快照已保留`);
+}
+
 function vArchive(){
   const s=findS(archS)||STUDENTS[0];
+  const logs=getStuChangeLogs(s);
   const rate=typeof s.attend.rate==='number'?s.attend.rate:null;
-  return `<div class="filter-bar">
-   <select class="sel" style="width:240px" onchange="archS=this.value;render()">
-    ${STUDENTS.map(x=>`<option value="${x.id}" ${x.id===s.id?'selected':''}>${x.name}（${x.dept}）</option>`).join('')}</select>
-   <span style="font-size:12px;color:var(--text-3)">档案涵盖：学籍信息、参训档案（学时学分）、成绩数据、资质证书、请假记录、考勤情况、训后成效跟踪反馈，由管理员统一维护</span></div>
-  <div class="stat-cards">
-   <div class="stat"><div class="n">${s.hours}</div><div class="l">累计学时</div></div>
-   <div class="stat"><div class="n g">${s.credit}</div><div class="l">累计学分</div></div>
-   <div class="stat"><div class="n">${s.certs.length}</div><div class="l">资质证书</div></div>
-   <div class="stat"><div class="n ${rate!==null&&rate<90?'r':'g'}">${rate===null?'—':rate+'%'}</div><div class="l">总体出勤率</div></div>
-   <div class="stat"><div class="n o">${s.leaves.filter(l=>l.status==='审批中').length}</div><div class="l">待审请假</div></div></div>
-  <div class="grid-2">
-   <div class="card"><div class="card-body">
-    <div class="sec-title" style="margin-top:0">📖 学籍信息</div>
-    <div class="d-grid"><span class="k">姓名</span><span>${s.name}</span>
-     <span class="k">人员类型</span><span><span class="tag ${TYPE_CLS[s.type]}">${s.type}</span></span>
-     <span class="k">部门/职级</span><span>${s.dept} · ${s.rank}</span>
-     <span class="k">身份证号</span><span>${s.idc}</span>
-     <span class="k">照片/底库</span><span><span class="tag ${PH_CLS[s.photo]}">${s.photo}</span>${s.photo==='已采集'?' · 已写入人脸底库':''}</span></div>
-    <div class="sec-title">⏱ 学时学分登记（按班次自动核算 + 人工补登）</div>
-    <table class="data-table"><thead><tr><th>班次</th><th>学时</th><th>学分</th><th>登记方式</th></tr></thead><tbody>
-    ${[...new Set(s.history.map(h=>h.cls))].map(c=>{const n=s.history.filter(h=>h.cls===c).length;return `<tr><td>${c}</td><td>${n*46}</td><td>${n*3}</td><td><span class="tag tag-green">考勤自动核算</span></td></tr>`}).join('')||'<tr><td colspan="4" style="color:var(--text-3)">暂无登记</td></tr>'}
-    </tbody></table>
-    <button class="btn-text" onclick="toast('人工补登学时学分：需填写原因并留痕（原型占位）')">＋ 人工补登</button>
-    <div class="sec-title">📊 成绩数据（高分标绿 / ≤60 标红）</div>
-    <table class="data-table"><thead><tr><th>课程</th><th>班次</th><th>成绩</th><th>教学评价</th></tr></thead><tbody>
-    ${s.history.filter(h=>typeof h.score==='number').map(h=>`<tr><td>${h.course}</td><td>${h.cls}</td><td><span class="${scoreCls(h.score)}">${h.score}</span></td><td>${h.eval}</td></tr>`).join('')||'<tr><td colspan="4" style="color:var(--text-3)">暂无成绩（在训班次结课考核后录入/导入）</td></tr>'}
-    </tbody></table></div></div>
-   <div class="card"><div class="card-body">
-    <div class="sec-title" style="margin-top:0">📜 资质证书（电子签章 PDF）</div>
-    ${s.certs.length?`<div style="display:flex;flex-direction:column;gap:8px">${s.certs.map(c=>`<div style="display:flex;align-items:center;gap:10px;background:#f7f9fc;border-radius:var(--r);padding:10px 12px;font-size:13px">🏅 <span style="flex:1">${c[0]}<span style="color:var(--text-3);font-size:12px">（${c[1]}）</span></span><a onclick="toast('下载电子证书 PDF（原型占位）')">下载</a><a onclick="toast('在线预览证书（原型占位）')">预览</a></div>`).join('')}</div>`:'<p class="mini-note">暂无证书，结课考核完成后自动生成</p>'}
-    <div class="sec-title">📅 考勤情况与请假记录</div>
-    <div style="display:flex;gap:14px;font-size:12px;color:var(--text-2);margin-bottom:8px">应到 <b>${s.attend.due}</b> · 实到 <b>${s.attend.real}</b> · 请假 <b>${s.attend.leave}</b> · 出勤率 <b class="${rate!==null&&rate<90?'score-low':'score-high'}">${rate===null?'—':rate+'%'}</b>
-     <button class="btn-text" style="margin-left:auto" onclick="location.href='training.html?page=train-attend'">考勤明细 →</button></div>
-    <table class="data-table"><thead><tr><th>日期</th><th>类型</th><th>事由</th><th>状态</th></tr></thead><tbody>
-    ${s.leaves.map(l=>`<tr><td>${l.date}</td><td>${l.type}</td><td>${l.reason}</td><td><span class="tag ${l.status==='已批准'?'tag-green':'tag-orange'}">${l.status}</span></td></tr>`).join('')||'<tr><td colspan="4" style="color:var(--text-3)">无请假记录</td></tr>'}
-    </tbody></table>
-    <button class="btn-text" onclick="toast('请假登记：填写类型/事由，走审批流（组织员/带班老师处理）')">＋ 请假登记</button>
-    <div class="sec-title">🔁 训后成效跟踪反馈</div>
-    ${s.track.length?`<div class="tl">${s.track.map(t=>`<div class="tl-item"><div class="tl-t">${t.date} · ${t.way}</div><div class="tl-s">${t.note}</div></div>`).join('')}</div>`:'<p class="mini-note">暂无训后反馈（培训结束后回访学员及派出单位自动归集）</p>'}
-    <button class="btn-text" onclick="toast('登记训后回访记录（原型占位）')">＋ 登记回访</button>
-    <p class="mini-note">训后反馈形成“培训—实践—反馈—课程优化”闭环，同步纳入结班报告与课程优化输入。</p></div></div>
-  </div>`;
+  const scores=(s.history||[]).map(h=>h.score).filter(v=>typeof v==='number');
+  const avgScore=scores.length?+(scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1):null;
+  const excCnt=scores.filter(v=>v>=90).length;
+  const targetHours=120;
+  const hourPct=Math.min(100,Math.round((s.hours/targetHours)*100));
+  const portraitScore=Math.round((avgScore||85)*0.45+(rate||92)*0.30+Math.min(100,hourPct)*0.25);
+
+  // 实时读取礼宾顺位
+  const sortedProto=window.TREA_STORE&&window.TREA_STORE.sortByProtocol?window.TREA_STORE.sortByProtocol(STUDENTS):STUDENTS;
+  const protoRank=sortedProto.findIndex(x=>x.id===s.id)+1;
+
+  const dims=[
+    Math.min(98,Math.round((avgScore||86)+2)),
+    Math.min(98,Math.round((avgScore||85))),
+    Math.round(rate||90),
+    Math.round(avgScore||85),
+    s.track&&s.track.length?94:82
+  ];
+
+  const summaryText = s.hours===0
+    ? `【新入库待训学员】${s.name}（${s.dept} · ${s.rank}）尚未产生参训学时记录，当前人脸底库状态为「${s.photo}」，建议纳入下一期主体班调训计划。`
+    : `【学员学习画像总结】${s.name}累计参训 ${s.trainCount} 期、修满 ${s.hours} 学时（${s.credit} 学分），${s.hours>=targetHours?'已超额完成干部教育年度学时要求':'正稳步推进年度学时进度'}；总体出勤率 ${rate!==null?rate+'%':'—'}，结业考核均分 ${avgScore!==null?avgScore+' 分':'待考核'}（获电子证书 ${s.certs.length} 份）。${logs.length>1?'档案完整记录其 '+logs.length+' 次司局/职级成长轨迹，历次参训身份快照清晰可追溯。':''}${s.track&&s.track.length?' 派出单位训后回访反馈积极，岗位转化成效显著。':''}`;
+
+  return `
+  <!-- 顶部切换与操作条 -->
+  <div class="filter-bar" style="margin-bottom:14px">
+    <button class="btn btn-ghost" onclick="showView('stu-list');setNavActive(document.querySelector('.nav-child[data-id=stu-list]'))">← 返回学员库</button>
+    <select class="sel" style="width:270px" onchange="archS=this.value;render()">
+      ${STUDENTS.map(x=>`<option value="${x.id}" ${x.id===s.id?'selected':''}>${x.name}（${x.dept} · ${x.rank}）</option>`).join('')}
+    </select>
+    <button class="btn btn-ghost" style="border-color:#93c5fd;color:#1d4ed8;background:#eff6ff" onclick="openChgModal()">＋ 登记任职/职级变更</button>
+    <button class="btn btn-ghost" style="margin-left:auto" onclick="toast('已生成部人事系统离线加密交换包（含基础资料增量同步与参训情况反向推送）')">🔄 部人事离线交换包同步</button>
+  </div>
+
+  <!-- 1. 学员数字画像名片卡 (Hero) -->
+  <div class="sp-hero">
+    <div style="display:flex;align-items:center;gap:16px;flex:1;min-width:260px">
+      <div class="sp-hero-ava">${s.name[0]}</div>
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="font-size:21px;font-weight:800">${s.name}</span>
+          <span class="tag" style="background:rgba(255,255,255,.2);color:#fff;font-weight:700">${s.type}</span>
+          <span class="tag" style="background:rgba(251,191,36,.22);border:1px solid rgba(251,191,36,.55);color:#fde68a;font-weight:700">🏛️ 当前礼宾顺位 #${protoRank}</span>
+          <span class="tag" style="background:${s.photo==='已采集'?'rgba(16,185,129,.25)':'rgba(245,158,11,.25)'};color:#fff">人脸底库：${s.photo}</span>
+        </div>
+        <div style="font-size:13px;opacity:.92;margin-top:6px">当前任职：<b>${s.dept} · ${s.rank}</b> ｜ 身份证：${s.idc} ｜ 电话：${s.phone}</div>
+        <div style="font-size:12px;opacity:.78;margin-top:4px">累计参训 ${s.trainCount} 期 · 任职变更记录 ${logs.length} 条 · 已开启离网交换同步追踪</div>
+      </div>
+    </div>
+    <div class="sp-score-card">
+      <div style="font-size:30px;font-weight:800;font-family:Consolas,monospace;color:#6ee7b7;line-height:1">${portraitScore}</div>
+      <div style="font-size:11.5px;opacity:.9;margin-top:4px">学员学习画像指数</div>
+      <div style="margin-top:8px;text-align:left;font-size:11px;opacity:.85">
+        <div style="display:flex;justify-content:space-between;margin-bottom:3px"><span>年度学时达标</span><span>${s.hours}/${targetHours}h (${hourPct}%)</span></div>
+        <div style="height:6px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden"><div style="height:100%;width:${hourPct}%;background:#34d399;border-radius:999px"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 核心学习 KPI 五宫格 -->
+  <div class="sp-kpi-grid">
+    <div class="sp-kpi"><div class="k-lbl">累计参训学时</div><div class="k-val">${s.hours} <span style="font-size:13px;font-weight:400">学时</span></div><div class="k-sub">参训 ${s.trainCount} 期班次</div></div>
+    <div class="sp-kpi"><div class="k-lbl">累计获得学分</div><div class="k-val" style="color:var(--success)">${s.credit} <span style="font-size:13px;font-weight:400">学分</span></div><div class="k-sub">按班次自动核算</div></div>
+    <div class="sp-kpi"><div class="k-lbl">考核平均成绩</div><div class="k-val ${avgScore!==null?scoreCls(avgScore):''}">${avgScore!==null?avgScore:'—'}</div><div class="k-sub">${scores.length?'优秀 '+excCnt+'/'+scores.length+' 门':'暂无结课成绩'}</div></div>
+    <div class="sp-kpi"><div class="k-lbl">总体出勤率</div><div class="k-val ${rate!==null&&rate<90?'score-low':'score-high'}">${rate!==null?rate+'%':'—'}</div><div class="k-sub">实到 ${s.attend.real}/${s.attend.due} · 请假 ${s.attend.leave}</div></div>
+    <div class="sp-kpi"><div class="k-lbl">电子资质证书</div><div class="k-val">${s.certs.length} <span style="font-size:13px;font-weight:400">份</span></div><div class="k-sub">含电子签章 PDF</div></div>
+  </div>
+
+  <!-- 3. 学员画像雷达总结 + 司局/职级变更日志（左右双栏） -->
+  <div class="grid-2" style="margin-bottom:16px">
+    <div class="card"><div class="card-body">
+      <div class="sec-title" style="margin-top:0">🕸 学员五维学习画像与智能总结</div>
+      ${buildStuRadarSvg(dims)}
+      <div class="sp-summary-box">${summaryText}</div>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div>
+          <div class="sec-title" style="margin:0">🪪 学员信息变更日志（司局 / 使领馆 / 职级轨迹）</div>
+          <div style="font-size:11.5px;color:var(--text-3);margin-top:2px">完整留痕跨年度任职变动，往期参训档案永久锁定当时身份快照</div>
+        </div>
+        <button class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px" onclick="openChgModal()">＋ 登记变更</button>
+      </div>
+      <div class="sp-chg-tl">
+        ${logs.map((lg,i)=>`
+          <div class="sp-chg-item ${i===0?'latest':''}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
+              <b>${lg.date} · ${lg.type}</b>
+              <span class="tag ${i===0?'tag-green':'tag-blue'}" style="font-size:11px">${lg.source}</span>
+            </div>
+            ${lg.from&&lg.from!=='—'
+              ? `<div style="margin:4px 0;color:var(--text)"><span style="color:var(--text-3);text-decoration:line-through">${lg.from}</span> <b style="color:var(--primary-2);margin:0 4px">→</b> <b style="color:var(--primary)">${lg.to}</b></div>`
+              : `<div style="margin:4px 0;color:var(--primary)"><b>${lg.to}</b></div>`}
+            <div style="font-size:11.5px;color:var(--text-3)">关联节点：${lg.cls||'—'} ｜ ${lg.note}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div></div>
+  </div>
+
+  <!-- 4. 全量参训档案明细（宽幅 Tab 切换，零横向溢出） -->
+  <div class="card"><div class="card-body">
+    <div class="sp-subtabs">
+      <div class="sp-subtab ${archTab==='history'?'active':''}" onclick="archTab='history';render()">📚 参训履历、学时学分与考核成绩 (${s.history.length})</div>
+      <div class="sp-subtab ${archTab==='attend'?'active':''}" onclick="archTab='attend';render()">📅 考勤情况与请假记录 (${s.leaves.length})</div>
+      <div class="sp-subtab ${archTab==='cert'?'active':''}" onclick="archTab='cert';render()">📜 电子证书与训后成效跟踪 (${s.certs.length})</div>
+      <div class="sp-subtab ${archTab==='sync'?'active':''}" onclick="archTab='sync';render()">🔄 部人事离线数据交换日志</div>
+    </div>
+
+    ${archTab==='history'?`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;color:var(--text-3)">
+        <span>说明：每条参训记录均固化保存「参训当时司局与职级」快照，不受后续调动晋升影响。</span>
+        <button class="btn-text" onclick="toast('人工补登学时学分：需填写原因并留痕（原型占位）')">＋ 人工补登学时/学分</button>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>参训时间</th><th>培训班次</th><th>主修课程</th><th>参训当时司局与职级（快照）</th><th>考核成绩</th><th>等次</th><th>结业证书</th></tr></thead>
+        <tbody>
+          ${s.history.map(h=>`<tr>
+            <td style="font-family:Consolas,monospace">${h.time}</td>
+            <td><b>${h.cls}</b></td>
+            <td>${h.course}</td>
+            <td><span class="tag tag-gray">${h.deptAt||s.dept} · ${h.rankAt||s.rank}</span></td>
+            <td><span class="${scoreCls(h.score)}">${h.score}</span></td>
+            <td>${h.eval!=='—'?`<span class="tag ${h.eval==='优秀'?'tag-green':h.eval==='良好'?'tag-blue':'tag-orange'}">${h.eval}</span>`:'—'}</td>
+            <td>${h.cert!=='—'?`<span class="tag tag-cyan">${h.cert}</span>`:'—'}</td>
+          </tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--text-3);padding:24px">暂无参训记录</td></tr>'}
+        </tbody>
+      </table>
+    `:archTab==='attend'?`
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:12px;font-size:13px">
+        <span>应到课次：<b>${s.attend.due}</b></span>
+        <span>实到课次：<b style="color:var(--success)">${s.attend.real}</b></span>
+        <span>请假次数：<b style="color:var(--warning)">${s.attend.leave}</b></span>
+        <span>总体出勤率：<b class="${rate!==null&&rate<90?'score-low':'score-high'}">${rate!==null?rate+'%':'—'}</b></span>
+        <div style="margin-left:auto;display:flex;gap:10px">
+          <button class="btn-text" onclick="toast('请假登记：填写类型/事由，走审批流（组织员/带班老师处理）')">＋ 请假登记</button>
+          <button class="btn-text" onclick="location.href='training.html?page=train-attend'">查看班次考勤明细 →</button>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead><tr><th style="width:140px">请假日期</th><th style="width:120px">请假类型</th><th>请假事由</th><th style="width:120px">审批状态</th></tr></thead>
+        <tbody>
+          ${s.leaves.map(l=>`<tr><td style="font-family:Consolas,monospace">${l.date}</td><td><span class="tag tag-blue">${l.type}</span></td><td>${l.reason}</td><td><span class="tag ${l.status==='已批准'?'tag-green':'tag-orange'}">${l.status}</span></td></tr>`).join('')||'<tr><td colspan="4" style="text-align:center;color:var(--text-3);padding:24px">无请假记录，出勤表现良好</td></tr>'}
+        </tbody>
+      </table>
+    `:archTab==='cert'?`
+      <div class="grid-2">
+        <div>
+          <div class="sec-title" style="margin-top:0">🏅 电子资质证书（电子签章 PDF）</div>
+          ${s.certs.length?`<div style="display:flex;flex-direction:column;gap:8px">${s.certs.map(c=>`<div style="display:flex;align-items:center;gap:10px;background:#f7f9fc;border:1px solid #e2e8f0;border-radius:6px;padding:10px 12px;font-size:13px">🏅 <span style="flex:1"><b>${c[0]}</b><span style="color:var(--text-3);font-size:12px">（签发：${c[1]}）</span></span><a onclick="toast('下载电子证书 PDF（原型占位）')">下载</a><a onclick="toast('在线预览电子签章证书（原型占位）')">预览</a></div>`).join('')}</div>`:'<p class="mini-note">暂无证书，结课考核完成后自动生成</p>'}
+        </div>
+        <div>
+          <div class="sec-title" style="margin-top:0">🔁 训后成效跟踪反馈 <button class="btn-text" style="margin-left:auto" onclick="toast('登记训后回访记录（原型占位）')">＋ 登记回访</button></div>
+          ${s.track.length?`<div class="tl">${s.track.map(t=>`<div class="tl-item"><div class="tl-t">${t.date} · ${t.way}</div><div class="tl-s">${t.note}</div></div>`).join('')}</div>`:'<p class="mini-note">暂无训后反馈（培训结束后回访学员及派出单位自动归集）</p>'}
+        </div>
+      </div>
+    `:`
+      <div class="alert" style="margin-bottom:12px"><span>🛡️</span><span><b>纯内网非直连数据交换机制：</b>支持在学院内网与部人事系统物理隔离场景下，通过国密签名离线交换包（JSON/Excel 加密摆渡包）实现<b>① 定期导入同步学员司局/使领馆/职务/职级变更</b>，以及<b>② 反向打包推送学员参训学时、考核结果与证书情况</b>回传部人事系统。</span></div>
+      <table class="data-table">
+        <thead><tr><th>交换时间</th><th>交换方向</th><th>交换包批次号</th><th>涉及变更/推送内容</th><th>校验状态</th></tr></thead>
+        <tbody>
+          <tr><td style="font-family:Consolas,monospace">2026-09-25 14:20</td><td><span class="tag tag-purple">反向推送 → 部人事</span></td><td style="font-family:Consolas,monospace">EXP-HR-2026Q3-08</td><td>推送 ${s.name} 2026年度参训 ${s.hours} 学时、考核成绩与电子证书清单</td><td><span class="tag tag-green">SM3 验签通过</span></td></tr>
+          <tr><td style="font-family:Consolas,monospace">2026-09-01 09:10</td><td><span class="tag tag-blue">同步导入 ← 部人事</span></td><td style="font-family:Consolas,monospace">IMP-HR-2026Q3-02</td><td>核对司局/使领馆、职务及职级变动，触发自动变更留痕</td><td><span class="tag tag-green">同步成功</span></td></tr>
+        </tbody>
+      </table>
+    `}
+  </div></div>`;
 }
 
 /* ============ 4.7-P02 礼宾顺序配置（职级 > 部门 双维度） ============ */
