@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>学院内网动态令牌 APP · 离线 OTP 原型</title>
+<style>
+:root {
+  --navy: #0F2942;
+  --navy-2: #1F4E79;
+  --accent: #2563EB;
+  --emerald: #10B981;
+  --amber: #F59E0B;
+  --rose: #EF4444;
+  --bg: #F1F5F9;
+  --card: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --line: #E2E8F0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 20%, #1e293b 0%, #0b1120 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 20px;
+  color: var(--text);
+}
+
+/* 桌面端展示手机外框 */
+.phone-shell {
+  width: 390px;
+  height: 790px;
+  max-height: 94vh;
+  background: var(--bg);
+  border-radius: 42px;
+  border: 10px solid #1e293b;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255,255,255,0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+.phone-notch {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 132px; height: 24px;
+  background: #1e293b;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+  z-index: 30;
+}
+
+/* 手机状态栏 + App 顶栏 */
+.status-bar {
+  background: var(--navy);
+  color: #fff;
+  padding: 10px 22px 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.app-header {
+  background: linear-gradient(160deg, var(--navy), var(--navy-2));
+  color: #fff;
+  padding: 12px 18px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.app-title-wrap { display: flex; align-items: center; gap: 10px; }
+.app-logo {
+  width: 34px; height: 34px; border-radius: 9px;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.28);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 16px;
+}
+.app-title { font-size: 15.5px; font-weight: 700; line-height: 1.2; }
+.app-sub { font-size: 11px; opacity: 0.78; margin-top: 2px; }
+.offline-pill {
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(110, 231, 183, 0.45);
+  color: #a7f3d0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.app-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hidden { display: none !important; }
+
+/* 未绑定引导页 */
+.empty-hero {
+  background: #fff;
+  border-radius: 18px;
+  padding: 28px 20px 24px;
+  text-align: center;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+.empty-icon {
+  width: 72px; height: 72px;
+  margin: 0 auto 14px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  color: var(--navy-2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 34px;
+}
+.empty-hero h2 { font-size: 18px; color: var(--navy); margin-bottom: 8px; }
+.empty-hero p { font-size: 12.5px; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
+
+.m-btn {
+  width: 100%;
+  height: 46px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.12s, opacity 0.15s;
+}
+.m-btn:active { transform: scale(0.98); }
+.m-btn-primary {
+  background: linear-gradient(135deg, var(--navy-2), var(--navy));
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(31, 78, 121, 0.28);
+}
+.m-btn-ghost {
+  background: #fff;
+  color: var(--navy-2);
+  border: 1px solid #cbd5e1;
+}
+.m-btn-danger {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.guide-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.guide-card h3 { font-size: 13.5px; color: var(--navy); margin-bottom: 10px; }
+.guide-step {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 12px; color: var(--muted); line-height: 1.6;
+  margin-bottom: 8px;
+}
+.guide-num {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #eff6ff; color: var(--navy-2);
+  font-weight: 800; font-size: 11px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* 扫码取景器页 */
+.scanner-wrap {
+  background: #0f172a;
+  border-radius: 18px;
+  padding: 18px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.viewfinder {
+  width: 218px; height: 218px;
+  border-radius: 16px;
+  background: radial-gradient(circle, rgba(30,41,59,0.7), rgba(2,6,23,0.95));
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vf-corner {
+  position: absolute; width: 24px; height: 24px;
+  border-color: #38bdf8; border-style: solid; border-width: 0;
+}
+.vf-tl { top: 10px; left: 10px; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 6px; }
+.vf-tr { top: 10px; right: 10px; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 6px; }
+.vf-bl { bottom: 10px; left: 10px; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 6px; }
+.vf-br { bottom: 10px; right: 10px; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 6px; }
+.scan-laser {
+  position: absolute;
+  left: 16px; right: 16px; height: 2px;
+  background: linear-gradient(90deg, transparent, #38bdf8, #a5f3fc, #38bdf8, transparent);
+  box-shadow: 0 0 12px #38bdf8;
+  animation: scanMove 2.2s ease-in-out infinite;
+}
+@keyframes scanMove {
+  0% { top: 18px; opacity: 0.4; }
+  50% { top: 196px; opacity: 1; }
+  100% { top: 18px; opacity: 0.4; }
+}
+.detect-pill {
+  width: 100%;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 12px;
+  color: #d1fae5;
+  line-height: 1.55;
+}
+.paste-box {
+  width: 100%;
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+}
+.paste-box textarea {
+  width: 100%; height: 64px;
+  border: 1px solid #cbd5e1; border-radius: 8px;
+  padding: 8px; font-size: 11.5px; font-family: Consolas, monospace;
+  resize: none; outline: none; margin: 6px 0 8px;
+}
+
+/* 已绑定动态令牌主页 */
+.user-badge-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+.u-ava {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy-2), var(--navy));
+  color: #fff; font-weight: 800; font-size: 18px;
+  display: flex; align-items: center; justify-content: center; flex: none;
+}
+.token-main-card {
+  background: linear-gradient(155deg, #0F2942 0%, #1F4E79 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 24px 20px 22px;
+  text-align: center;
+  box-shadow: 0 14px 32px rgba(15, 41, 66, 0.28);
+  position: relative;
+  overflow: hidden;
+}
+.token-main-card::before {
+  content: "";
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+.token-label { font-size: 12px; opacity: 0.8; letter-spacing: 0.5px; }
+.otp-big-code {
+  font-family: Consolas, "SF Mono", Monaco, monospace;
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  margin: 14px 0 16px;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  cursor: pointer;
+  user-select: all;
+}
+.ring-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.ring-wrap {
+  width: 58px; height: 58px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.ring-wrap svg { transform: rotate(-90deg); }
+.ring-num {
+  position: absolute;
+  font-family: Consolas, monospace;
+  font-size: 16px; font-weight: 800;
+}
+.copy-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.28);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px; font-weight: 600;
+  cursor: pointer;
+}
+.meta-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.meta-row { display: flex; justify-content: space-between; align-items: center; }
+.meta-row b { color: var(--text); }
+
+/* 弹窗 */
+.m-mask {
+  position: absolute; inset: 0;
+  background: rgba(15, 23, 42, 0.62);
+  display: flex; align-items: flex-end; justify-content: center;
+  z-index: 40;
+  padding: 14px;
+}
+.m-sheet {
+  width: 100%;
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px 18px;
+  box-shadow: 0 -8px 30px rgba(0,0,0,0.25);
+}
+.m-toast {
+  position: absolute;
+  bottom: 24px; left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.92);
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 50;
+}
+
+/* 桌面端右侧操作联动提示卡 */
+.side-guide {
+  width: 300px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 18px;
+  padding: 20px;
+  color: #e2e8f0;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.side-guide h3 { font-size: 15px; color: #fff; margin-bottom: 10px; }
+.side-guide a {
+  display: block;
+  margin-top: 8px;
+  padding: 9px 12px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  color: #bfdbfe;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+}
+.side-guide a:hover { background: rgba(255,255,255,0.18); }
+
+@media (max-width: 760px) {
+  .side-guide { display: none; }
+}
+@media (max-width: 480px) {
+  body { padding: 0; background: var(--bg); }
+  .phone-shell { width: 100vw; height: 100vh; max-height: 100vh; border: none; border-radius: 0; }
+  .phone-notch { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="phone-shell">
+  <div class="phone-notch"></div>
+  <div class="status-bar">
+    <span id="phoneClock">09:41</span>
+    <span>🔒 离线模式 · 无网络</span>
+  </div>
+  <header class="app-header">
+    <div class="app-title-wrap">
+      <div class="app-logo">盾</div>
+      <div>
+        <div class="app-title">学院内网动态令牌</div>
+        <div class="app-sub">等保三级离线双因素认证 APP</div>
+      </div>
+    </div>
+    <span class="offline-pill">● 纯离线 20s</span>
+  </header>
+
+  <main class="app-body">
+    <!-- 视图 1：未绑定初始引导页 -->
+    <div id="viewUnbound">
+      <div class="empty-hero">
+        <div class="empty-icon">📷</div>
+        <h2>尚未绑定内网账号</h2>
+        <p>本令牌全程<b>离线运行、零外网通信</b>。请打开电脑后台「个人账户安全设置」，点击下方按钮扫描二维码即可完成绑定。</p>
+        <button class="m-btn m-btn-primary" onclick="openScanner()">📷 扫一扫 · 绑定内网账号</button>
+      </div>
+
+      <div class="guide-card" style="margin-top:14px;">
+        <h3>离线绑定与二次登录流程</h3>
+        <div class="guide-step"><span class="guide-num">1</span><span>在电脑内网登录后台，进入右上角「<b>个人账户安全设置</b>」生成专属离线二维码。</span></div>
+        <div class="guide-step"><span class="guide-num">2</span><span>点击「扫一扫」读取二维码内的<b>用户信息与加密种子密钥</b>并确认绑定。</span></div>
+        <div class="guide-step"><span class="guide-num">3</span><span>绑定后本页自动显示 <b>6 位动态验证码（每 20 秒刷新）</b>，用于 WEB 端二次登录；换机可随时解绑重绑。</span></div>
+      </div>
+    </div>
+
+    <!-- 视图 2：扫码取景器页 -->
+    <div id="viewScanner" class="hidden">
+      <div class="scanner-wrap">
+        <div style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+          <b>📷 离线二维码扫描</b>
+          <span style="color:#94a3b8;cursor:pointer;" onclick="closeScanner()">✕ 取消</span>
+        </div>
+
+        <div class="viewfinder">
+          <div class="vf-corner vf-tl"></div>
+          <div class="vf-corner vf-tr"></div>
+          <div class="vf-corner vf-bl"></div>
+          <div class="vf-corner vf-br"></div>
+          <div class="scan-laser"></div>
+          <div style="text-align:center;font-size:11.5px;color:#94a3b8;padding:0 16px;">
+            将后台「个人账户安全设置」二维码<br>放入框内即可离线识别
+          </div>
+        </div>
+
+        <div id="detectedQrArea" class="detect-pill"></div>
+      </div>
+
+      <div class="paste-box">
+        <div style="font-size:12.5px;font-weight:700;color:var(--navy);">📋 或手动粘贴后台复制的离线绑定码</div>
+        <textarea id="manualPayloadInput" placeholder="粘贴 otpauth://totp/... 离线绑定字符串"></textarea>
+        <button class="m-btn m-btn-ghost" style="height:38px;font-size:13px;" onclick="parseManualPayload()">解析绑定码并获取用户信息</button>
+      </div>
+    </div>
+
+    <!-- 视图 3：已绑定动态令牌主页 -->
+    <div id="viewBound" class="hidden">
+      <div class="user-badge-card">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="u-ava" id="bAvatar">张</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:var(--navy);" id="bName">张三</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;" id="bAccount">admin_train · 教务管理办</div>
+          </div>
+        </div>
+        <span style="font-size:11px;padding:3px 9px;border-radius:999px;background:#ecfdf5;color:#047857;font-weight:700;" id="bRole">三级管理员</span>
+      </div>
+
+      <div class="token-main-card">
+        <div class="token-label">当前 6 位离线动态验证码（每 20 秒自动刷新）</div>
+        <div class="otp-big-code" id="otpCodeDisplay" title="点击复制" onclick="copyOtpCode()">000 000</div>
+
+        <div class="ring-row">
+          <div class="ring-wrap">
+            <svg width="58" height="58" viewBox="0 0 58 58">
+              <circle cx="29" cy="29" r="24" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="4.5"></circle>
+              <circle id="ringProgress" cx="29" cy="29" r="24" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="0"></circle>
+            </svg>
+            <span class="ring-num" id="ringSec">20s</span>
+          </div>
+          <div style="text-align:left;font-size:11.5px;opacity:0.88;line-height:1.55;">
+            <div id="ringStatusText">安全有效 · 本地时钟同步</div>
+            <div style="opacity:0.75;">算法：RFC 6238 TOTP (20s)</div>
+          </div>
+        </div>
+
+        <button class="copy-chip" onclick="copyOtpCode()">📋 一键复制 6 位动态码</button>
+      </div>
+
+      <div class="meta-card">
+        <div class="meta-row"><span>绑定机构</span><b>**学院教培管理系统</b></div>
+        <div class="meta-row"><span>绑定时间</span><b id="bTime">—</b></div>
+        <div class="meta-row"><span>密钥指纹</span><b id="bSecretMask" style="font-family:Consolas,monospace;">—</b></div>
+        <div class="meta-row"><span>网络依赖</span><b style="color:#059669;">纯离线计算（无需联网）</b></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px;">
+        <button class="m-btn m-btn-ghost" style="height:42px;font-size:13px;" onclick="openScanner()">📷 重新扫码换绑</button>
+        <button class="m-btn m-btn-danger" style="height:42px;font-size:13px;" onclick="openUnbindSheet()">🔓 解绑令牌</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 扫码确认绑定弹窗 -->
+  <div class="m-mask hidden" id="confirmBindMask">
+    <div class="m-sheet">
+      <div style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:6px;">✅ 扫码识别成功 · 确认绑定</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">已离线解析二维码中的用户信息与加密密钥，请核对无误后绑定：</div>
+      <div style="background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12.5px;line-height:1.85;margin-bottom:16px;" id="confirmBindInfo"></div>
+      <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:10px;">
+        <button class="m-btn m-btn-ghost" style="height:42px;font-size:13.5px;" onclick="closeConfirmBind()">取消</button>
+        <button class="m-btn m-btn-primary" style="height:42px;font-size:13.5px;" onclick="confirmBindNow()">确认绑定此账号</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 解绑确认弹窗 -->
+  <div class="m-mask hidden" id="unbindSheetMask">
+    <div class="m-sheet">
+      <div style="font-size:16px;font-weight:800;color:#dc2626;margin-bottom:8px;">⚠️ 确认解绑当前动态令牌？</div>
+      <p style="font-size:12.5px;color:var(--muted);line-height:1.65;margin-bottom:16px;">
+        解绑后本机将清除当前账号的离线种子密钥，动态验证码将停止生成。解绑后您可随时点击「扫一扫」重新扫码绑定。
+      </p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button class="m-btn m-btn-ghost" style="height:42px;font-size:13.5px;" onclick="closeUnbindSheet()">取消</button>
+        <button class="m-btn m-btn-danger" style="height:42px;font-size:13.5px;" onclick="confirmUnbindNow()">确认解绑</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 桌面端右侧交互联动说明卡 -->
+<aside class="side-guide">
+  <h3>📱 离线令牌联动演示指南</h3>
+  <p>本页面与 WEB 后台共享同一套 <b>RFC 6238 20 秒 TOTP 算法</b>（纯前端离线运算，无需服务器）：</p>
+  <p style="margin-top:8px;">
+    1. 在 WEB 后台「<b>个人账户安全设置</b>」生成离线二维码；<br>
+    2. 在左侧手机点击「<b>扫一扫</b>」即可直接识别后台二维码并获取用户信息；<br>
+    3. 绑定后手机每 <b>20 秒</b>刷新 6 位动态码，可直接填入后台激活或用于 <b>WEB 登录页</b>二次验证；<br>
+    4. 支持随时<b>解绑</b>后重新扫码绑定。
+  </p>
+  <a href="../WEB/login.html" target="_blank">🔑 打开 WEB 登录页（测试二次登录）</a>
+  <a href="../WEB/account-security.html" target="_blank">🔐 打开后台个人账户安全设置</a>
+  <a href="../WEB/base.html?page=base-security" target="_blank">⚙️ 打开后台等保三与 OTP 开关</a>
+  <a href="../home.html">🏠 返回项目交付门户</a>
+</aside>
+
+<script>
+const BIND_KEY = 'TREA_PHONE_OTP_BINDING_V1';
+const PERIOD = 20;
+const CIRCUMFERENCE = 2 * Math.PI * 24; // 150.796
+let currentBinding = null;
+let candidateBind = null;
+let ticker = null;
+
+// ===== 纯 JS 同步 RFC 6238 TOTP (与 WEB/store.js 100% 一致) =====
+function base32ToBytes(b32) {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  const clean = String(b32 || '').toUpperCase().replace(/[^A-Z2-7]/g, '');
+  let bits = 0, val = 0;
+  const out = [];
+  for (let i = 0; i < clean.length; i++) {
+    const idx = alphabet.indexOf(clean[i]);
+    if (idx < 0) continue;
+    val = (val << 5) | idx;
+    bits += 5;
+    if (bits >= 8) {
+      out.push((val >>> (bits - 8)) & 0xff);
+      bits -= 8;
+    }
+  }
+  return out;
+}
+
+function sha1(bytes) {
+  const msg = bytes.slice();
+  const bitLen = msg.length * 8;
+  msg.push(0x80);
+  while ((msg.length % 64) !== 56) msg.push(0);
+  for (let i = 7; i >= 0; i--) {
+    msg.push(i < 4 ? ((bitLen >>> (i * 8)) & 0xff) : 0);
+  }
+  let h0 = 0x67452301, h1 = 0xEFCDAB89, h2 = 0x98BADCFE, h3 = 0x10325476, h4 = 0xC3D2E1F0;
+  const w = new Array(80);
+  for (let i = 0; i < msg.length; i += 64) {
+    for (let j = 0; j < 16; j++) {
+      w[j] = ((msg[i + j * 4] << 24) | (msg[i + j * 4 + 1] << 16) | (msg[i + j * 4 + 2] << 8) | msg[i + j * 4 + 3]) >>> 0;
+    }
+    for (let j = 16; j < 80; j++) {
+      const n = w[j - 3] ^ w[j - 8] ^ w[j - 14] ^ w[j - 16];
+      w[j] = ((n << 1) | (n >>> 31)) >>> 0;
+    }
+    let a = h0, b = h1, c = h2, d = h3, e = h4;
+    for (let j = 0; j < 80; j++) {
+      let f, k;
+      if (j < 20) { f = (b & c) | ((~b) & d); k = 0x5A827999; }
+      else if (j < 40) { f = b ^ c ^ d; k = 0x6ED9EBA1; }
+      else if (j < 60) { f = (b & c) | (b & d) | (c & d); k = 0x8F1BBCDC; }
+      else { f = b ^ c ^ d; k = 0xCA62C1D6; }
+      const temp = ((((a << 5) | (a >>> 27)) >>> 0) + f + e + k + w[j]) >>> 0;
+      e = d; d = c; c = ((b << 30) | (b >>> 2)) >>> 0; b = a; a = temp;
+    }
+    h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0; h4 = (h4 + e) >>> 0;
+  }
+  const out = [];
+  [h0, h1, h2, h3, h4].forEach(h => {
+    out.push((h >>> 24) & 0xff, (h >>> 16) & 0xff, (h >>> 8) & 0xff, h & 0xff);
+  });
+  return out;
+}
+
+function hmacSha1(keyBytes, msgBytes) {
+  let key = keyBytes.slice();
+  if (key.length > 64) key = sha1(key);
+  while (key.length < 64) key.push(0);
+  const oPad = key.map(b => b ^ 0x5c);
+  const iPad = key.map(b => b ^ 0x36);
+  return sha1(oPad.concat(sha1(iPad.concat(msgBytes))));
+}
+
+function generateTotp(secret, period = PERIOD, timeMs = Date.now()) {
+  const key = base32ToBytes(secret);
+  const counter = Math.floor(timeMs / 1000 / period);
+  const msg = [0, 0, 0, 0, (counter >>> 24) & 0xff, (counter >>> 16) & 0xff, (counter >>> 8) & 0xff, counter & 0xff];
+  const hmac = hmacSha1(key, msg);
+  const offset = hmac[19] & 0x0f;
+  const bin = ((hmac[offset] & 0x7f) << 24) | ((hmac[offset + 1] & 0xff) << 16) | ((hmac[offset + 2] & 0xff) << 8) | (hmac[offset + 3] & 0xff);
+  return String(bin % 1000000).padStart(6, '0');
+}
+
+function showToast(msg) {
+  const old = document.querySelector('.m-toast');
+  if (old) old.remove();
+  const t = document.createElement('div');
+  t.className = 'm-toast';
+  t.textContent = msg;
+  document.querySelector('.phone-shell').appendChild(t);
+  setTimeout(() => t.remove(), 2200);
+}
+
+function loadBinding() {
+  try {
+    const raw = localStorage.getItem(BIND_KEY);
+    if (raw) currentBinding = JSON.parse(raw);
+  } catch (e) {}
+}
+
+function saveBinding(obj) {
+  currentBinding = obj;
+  try {
+    if (obj) localStorage.setItem(BIND_KEY, JSON.stringify(obj));
+    else localStorage.removeItem(BIND_KEY);
+  } catch (e) {}
+}
+
+function updateClock() {
+  const d = new Date();
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  document.getElementById('phoneClock').textContent = `${hh}:${mm}`;
+}
+
+function renderView() {
+  const vU = document.getElementById('viewUnbound');
+  const vS = document.getElementById('viewScanner');
+  const vB = document.getElementById('viewBound');
+  vU.classList.add('hidden');
+  vS.classList.add('hidden');
+  vB.classList.add('hidden');
+
+  if (currentBinding && currentBinding.secret) {
+    vB.classList.remove('hidden');
+    document.getElementById('bAvatar').textContent = (currentBinding.name || '用')[0];
+    document.getElementById('bName').textContent = currentBinding.name || '内网用户';
+    document.getElementById('bAccount').textContent = `${currentBinding.account || 'user'} · ${currentBinding.dept || '学院教务'}`;
+    document.getElementById('bRole').textContent = currentBinding.role || '管理员';
+    document.getElementById('bTime').textContent = currentBinding.boundAt || '—';
+    const s = currentBinding.secret;
+    document.getElementById('bSecretMask').textContent = s.slice(0, 4) + ' •••• ' + s.slice(-4);
+    startTicker();
+  } else {
+    stopTicker();
+    vU.classList.remove('hidden');
+  }
+}
+
+function startTicker() {
+  stopTicker();
+  const ring = document.getElementById('ringProgress');
+  const ringSec = document.getElementById('ringSec');
+  const codeEl = document.getElementById('otpCodeDisplay');
+  const statusEl = document.getElementById('ringStatusText');
+  ring.setAttribute('stroke-dasharray', CIRCUMFERENCE.toFixed(2));
+
+  const tick = () => {
+    if (!currentBinding || !currentBinding.secret) return;
+    const now = Date.now();
+    const secInPeriod = (now / 1000) % PERIOD;
+    const remainExact = PERIOD - secInPeriod;
+    const remainInt = Math.max(1, Math.ceil(remainExact));
+    const code = generateTotp(currentBinding.secret, PERIOD, now);
+    codeEl.textContent = code.slice(0, 3) + ' ' + code.slice(3);
+    ringSec.textContent = remainInt + 's';
+
+    const offset = CIRCUMFERENCE * (1 - remainExact / PERIOD);
+    ring.setAttribute('stroke-dashoffset', offset.toFixed(2));
+    if (remainInt <= 5) {
+      ring.setAttribute('stroke', '#f59e0b');
+      ringSec.style.color = '#fde68a';
+      statusEl.textContent = '即将刷新下一组验证码…';
+    } else {
+      ring.setAttribute('stroke', '#38bdf8');
+      ringSec.style.color = '#ffffff';
+      statusEl.textContent = '安全有效 · 本地时钟同步';
+    }
+  };
+  tick();
+  ticker = setInterval(tick, 200);
+}
+
+function stopTicker() {
+  if (ticker) { clearInterval(ticker); ticker = null; }
+}
+
+function copyOtpCode() {
+  if (!currentBinding || !currentBinding.secret) return;
+  const code = generateTotp(currentBinding.secret, PERIOD, Date.now());
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(() => showToast(`已复制 6 位动态码：${code}`));
+  } else {
+    showToast(`当前 6 位动态码：${code}`);
+  }
+}
+
+// ===== 扫码逻辑 =====
+function getDetectedBackendQr() {
+  try {
+    const raw = localStorage.getItem('TREA_OTP_PENDING_QR_V1');
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  try {
+    const hint = localStorage.getItem('TREA_OTP_LOGIN_HINT_V1');
+    if (hint) return JSON.parse(hint);
+  } catch (e) {}
+  // 默认演示二维码（对应 login.html 预置的 admin_train / 张三）
+  return {
+    uid: 'U101',
+    account: 'admin_train',
+    name: '张三',
+    dept: '教务管理办',
+    role: '三级管理员',
+    secret: 'JBSWY3DPEHPK3PXP',
+    period: 20,
+    isDefaultDemo: true
+  };
+}
+
+function openScanner() {
+  stopTicker();
+  document.getElementById('viewUnbound').classList.add('hidden');
+  document.getElementById('viewBound').classList.add('hidden');
+  document.getElementById('viewScanner').classList.remove('hidden');
+
+  const detected = getDetectedBackendQr();
+  const area = document.getElementById('detectedQrArea');
+  const tag = detected.isDefaultDemo ? '默认演示账号二维码' : '后台「个人账户安全设置」实时二维码';
+  area.innerHTML = `
+    <div style="font-weight:700;margin-bottom:4px;">🎯 已捕获${tag}</div>
+    <div>用户：<b>${detected.name}</b>（${detected.account}）· ${detected.dept} / ${detected.role}</div>
+    <button class="m-btn m-btn-primary" style="height:38px;font-size:13px;margin-top:10px;background:#10b981;box-shadow:none;" onclick="scanDetectedQr()">
+      ✅ 对准并离线读取此二维码
+    </button>
+  `;
+}
+
+function closeScanner() {
+  renderView();
+}
+
+function scanDetectedQr() {
+  const detected = getDetectedBackendQr();
+  openConfirmBind(detected);
+}
+
+function parseManualPayload() {
+  const raw = (document.getElementById('manualPayloadInput').value || '').trim();
+  if (!raw.startsWith('otpauth://totp/')) {
+    showToast('请输入以 otpauth://totp/ 开头的离线绑定码');
+    return;
+  }
+  try {
+    const u = new URL(raw);
+    const secret = u.searchParams.get('secret') || '';
+    if (!secret) throw new Error('missing secret');
+    const pathPart = decodeURIComponent(u.pathname.replace(/^\/+/, ''));
+    const acc = pathPart.includes(':') ? pathPart.split(':').pop() : pathPart;
+    openConfirmBind({
+      uid: u.searchParams.get('uid') || 'U101',
+      account: acc || 'admin_train',
+      name: u.searchParams.get('name') || '内网用户',
+      dept: u.searchParams.get('dept') || '学院教务',
+      role: u.searchParams.get('role') || '管理员',
+      secret: secret.toUpperCase(),
+      period: parseInt(u.searchParams.get('period') || '20', 10) || 20
+    });
+  } catch (e) {
+    showToast('绑定码格式无法解析，请重新从后台复制');
+  }
+}
+
+function openConfirmBind(info) {
+  candidateBind = info;
+  document.getElementById('confirmBindInfo').innerHTML = `
+    <div><b>绑定系统：</b>干部**学院教培管理系统（内网）</div>
+    <div><b>用户姓名：</b>${info.name}（${info.account}）</div>
+    <div><b>所属部门：</b>${info.dept} · ${info.role}</div>
+    <div><b>刷新策略：</b>6 位数字 / 每 ${info.period || 20} 秒离线刷新</div>
+    <div><b>密钥摘要：</b><code style="font-family:Consolas,monospace;">${info.secret.slice(0,4)} •••• ${info.secret.slice(-4)}</code></div>
+  `;
+  document.getElementById('confirmBindMask').classList.remove('hidden');
+}
+
+function closeConfirmBind() {
+  candidateBind = null;
+  document.getElementById('confirmBindMask').classList.add('hidden');
+}
+
+function confirmBindNow() {
+  if (!candidateBind) return;
+  saveBinding(Object.assign({}, candidateBind, {
+    boundAt: new Date().toLocaleString('zh-CN', { hour12: false })
+  }));
+  closeConfirmBind();
+  renderView();
+  showToast(`🎉 已绑定 ${currentBinding.name} (${currentBinding.account})，每 20s 刷新动态码`);
+}
+
+function openUnbindSheet() {
+  document.getElementById('unbindSheetMask').classList.remove('hidden');
+}
+
+function closeUnbindSheet() {
+  document.getElementById('unbindSheetMask').classList.add('hidden');
+}
+
+function confirmUnbindNow() {
+  saveBinding(null);
+  closeUnbindSheet();
+  renderView();
+  showToast('已解绑动态令牌，可重新扫码绑定');
+}
+
+// 初始化
+updateClock();
+setInterval(updateClock, 15000);
+loadBinding();
+const mode = new URLSearchParams(location.search).get('mode');
+if (mode === 'scan') {
+  openScanner();
+} else {
+  renderView();
+}
+</script>
+</body>
+</html>

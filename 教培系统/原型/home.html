@@ -1189,12 +1189,63 @@ body {
         <div class="proto-card" onclick="openProto('WEB/login.html')">
           <div>
             <div class="proto-top">
-              <span class="proto-name">系统登录页</span>
+              <span class="proto-name">系统登录页（含 OTP 二次验证）</span>
               <span class="proto-file">WEB/login.html</span>
             </div>
-            <p class="proto-desc">安可涉密内网专版登录页，内置多角色快速一键切换演示体验面板（办训/处长/院长/教师/三员）。</p>
+            <p class="proto-desc">安可涉密内网专版登录页，支持等保三级密码与失败锁定校验、6 位 OTP 动态验证码二次登录及多角色一键切换。</p>
             <div class="proto-tags">
-              <span class="p-tag">安全登录</span><span class="p-tag">角色一键切换</span><span class="p-tag">分保专版</span>
+              <span class="p-tag">6位OTP二次登录</span><span class="p-tag">等保三锁定</span><span class="p-tag">角色一键切换</span>
+            </div>
+          </div>
+          <div class="proto-foot">
+            <span class="proto-status">● 已就绪</span>
+            <span class="proto-link-btn">进入原型 ↗</span>
+          </div>
+        </div>
+
+        <div class="proto-card" onclick="openProto('WEB/base.html?page=base-security')">
+          <div>
+            <div class="proto-top">
+              <span class="proto-name">安全与等保三级策略配置</span>
+              <span class="proto-file">WEB/base.html?page=base-security</span>
+            </div>
+            <p class="proto-desc">配置等保三级密码复杂度、有效期、历史不可重复、连续失败锁定、会话超时，以及 OTP 二次校验总控开关与生效范围。</p>
+            <div class="proto-tags">
+              <span class="p-tag">等保三级基线</span><span class="p-tag">密码规则</span><span class="p-tag">OTP总控开关</span>
+            </div>
+          </div>
+          <div class="proto-foot">
+            <span class="proto-status">● 已就绪</span>
+            <span class="proto-link-btn">进入原型 ↗</span>
+          </div>
+        </div>
+
+        <div class="proto-card" onclick="openProto('WEB/account-security.html')">
+          <div>
+            <div class="proto-top">
+              <span class="proto-name">个人账户安全设置（离线扫码绑定）</span>
+              <span class="proto-file">WEB/account-security.html</span>
+            </div>
+            <p class="proto-desc">个人账户安全评分、离线生成 OTP 绑定二维码与激活校验、令牌解绑/换机重绑、实时联动等保三级规则修改密码。</p>
+            <div class="proto-tags">
+              <span class="p-tag">离线二维码</span><span class="p-tag">OTP绑定解绑</span><span class="p-tag">个人密码安全</span>
+            </div>
+          </div>
+          <div class="proto-foot">
+            <span class="proto-status">● 已就绪</span>
+            <span class="proto-link-btn">进入原型 ↗</span>
+          </div>
+        </div>
+
+        <div class="proto-card" onclick="openProto('phone/otp-token.html')">
+          <div>
+            <div class="proto-top">
+              <span class="proto-name">📱 手机离线动态令牌 APP</span>
+              <span class="proto-file">phone/otp-token.html</span>
+            </div>
+            <p class="proto-desc">纯内网离线手机令牌原型：打开即可扫后台二维码获取用户信息并绑定，每 20 秒自动刷新 6 位动态验证码，支持解绑重绑。</p>
+            <div class="proto-tags">
+              <span class="p-tag">移动端原型</span><span class="p-tag">离线扫码</span><span class="p-tag">20s动态码</span>
             </div>
           </div>
           <div class="proto-foot">

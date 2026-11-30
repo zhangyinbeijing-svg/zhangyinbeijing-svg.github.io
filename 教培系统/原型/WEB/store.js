@@ -930,6 +930,341 @@
         ]
       };
     }
+
+    // ====== 等保三级安全策略与 20 秒离线 OTP 动态令牌引擎 ======
+    _defaultSecurityPolicy() {
+      return {
+        minLen: 10,
+        reqUpper: true,
+        reqLower: true,
+        reqDigit: true,
+        reqSpecial: true,
+        forbidWeak: true,
+        expireDays: 90,
+        historyCount: 5,
+        forceFirstChange: true,
+        maxFailCount: 5,
+        lockMinutes: 30,
+        sessionTimeout: 30,
+        singleSession: true,
+        otpEnabled: true,
+        otpScope: 'all', // 'all' | 'privileged' | 'optional'
+        otpPeriod: 20,
+        otpUnboundMode: 'guide', // 'guide' | 'block'
+        updatedAt: '2026-10-15 09:30:00',
+        updatedBy: '陈保密 (安全保密管理员)'
+      };
+    }
+
+    getSecurityPolicy() {
+      if (!this.data.securityPolicy) {
+        this.data.securityPolicy = this._defaultSecurityPolicy();
+        this.save();
+      }
+      return Object.assign(this._defaultSecurityPolicy(), this.data.securityPolicy);
+    }
+
+    saveSecurityPolicy(patch) {
+      const cur = this.getSecurityPolicy();
+      const u = this.getCurrentUser();
+      this.data.securityPolicy = Object.assign({}, cur, patch, {
+        updatedAt: new Date().toLocaleString('zh-CN', { hour12: false }),
+        updatedBy: (u ? `${u.name} (${u.role})` : '系统管理员')
+      });
+      this.save();
+      return this.data.securityPolicy;
+    }
+
+    resetSecurityPolicy() {
+      this.data.securityPolicy = this._defaultSecurityPolicy();
+      this.save();
+      return this.data.securityPolicy;
+    }
+
+    getAccountMetaByRole(roleName) {
+      const map = {
+        '办训人员': { id: 'U101', account: 'admin_train', name: '张三', role: '三级管理员', dept: '教务管理办' },
+        '处领导': { id: 'U102', account: 'admin_dept', name: '李处长', role: '二级管理员', dept: '教务管理处' },
+        '院领导': { id: 'U100', account: 'admin_dean', name: '李院长', role: '一级管理员', dept: '院务会' },
+        '教研教师': { id: 'T01', account: 'teacher_ou', name: '欧阳文华', role: '教研教师', dept: '中国国际问题研究院' },
+        '系统管理员': { id: 'SEC-01', account: 'admin_sys', name: '刘系统', role: '系统管理员', dept: '信息技术处' },
+        '安全保密管理员': { id: 'SEC-02', account: 'admin_sec', name: '陈保密', role: '安全保密管理员', dept: '保密办公室' },
+        '安全审计员': { id: 'SEC-03', account: 'admin_aud', name: '张审计', role: '安全审计员', dept: '纪检监督室' }
+      };
+      return map[roleName] || map['办训人员'];
+    }
+
+    getAccountMetaById(userId) {
+      const all = [
+        { id: 'U101', account: 'admin_train', name: '张三', role: '三级管理员', dept: '教务管理办' },
+        { id: 'U102', account: 'admin_dept', name: '李处长', role: '二级管理员', dept: '教务管理处' },
+        { id: 'U100', account: 'admin_dean', name: '李院长', role: '一级管理员', dept: '院务会' },
+        { id: 'T01', account: 'teacher_ou', name: '欧阳文华', role: '教研教师', dept: '中国国际问题研究院' },
+        { id: 'SEC-01', account: 'admin_sys', name: '刘系统', role: '系统管理员', dept: '信息技术处' },
+        { id: 'SEC-02', account: 'admin_sec', name: '陈保密', role: '安全保密管理员', dept: '保密办公室' },
+        { id: 'SEC-03', account: 'admin_aud', name: '张审计', role: '安全审计员', dept: '纪检监督室' }
+      ];
+      return all.find(a => a.id === userId) || all[0];
+    }
+
+    _defaultUserSecurityMap() {
+      return {
+        'U101': {
+          otpBound: true,
+          otpSecret: 'JBSWY3DPEHPK3PXP',
+          otpBoundAt: '2026-10-12 14:22:10',
+          otpDevice: '国产涉密内网令牌 APP (离线版)',
+          pwdUpdatedAt: '2026-10-01 09:00:00',
+          lastLoginAt: '2026-11-30 09:15:24',
+          lastLoginIp: '10.168.5.42 (五层教务内网段)',
+          loginLogs: [
+            { time: '2026-11-30 09:15:24', ip: '10.168.5.42', method: '账号密码 + 6位OTP动态令牌', result: '成功' },
+            { time: '2026-11-29 14:08:11', ip: '10.168.5.42', method: '账号密码 + 6位OTP动态令牌', result: '成功' },
+            { time: '2026-11-28 08:52:03', ip: '10.168.5.42', method: '账号密码 + 6位OTP动态令牌', result: '成功' }
+          ]
+        },
+        'SEC-01': {
+          otpBound: true,
+          otpSecret: 'MFRGGZDFMZTWQ2LK',
+          otpBoundAt: '2026-10-08 10:12:00',
+          otpDevice: '国产涉密内网令牌 APP (离线版)',
+          pwdUpdatedAt: '2026-10-05 11:00:00',
+          lastLoginAt: '2026-11-29 16:40:12',
+          lastLoginIp: '10.168.1.15 (机房管理终端)',
+          loginLogs: [
+            { time: '2026-11-29 16:40:12', ip: '10.168.1.15', method: '账号密码 + 6位OTP动态令牌', result: '成功' }
+          ]
+        }
+      };
+    }
+
+    getUserSecurity(userId) {
+      if (!this.data.userSecurity) {
+        this.data.userSecurity = this._defaultUserSecurityMap();
+        this.save();
+      }
+      const uid = userId || (this.data.currentUser && this.data.currentUser.id) || 'U101';
+      if (!this.data.userSecurity[uid]) {
+        this.data.userSecurity[uid] = {
+          otpBound: false,
+          otpSecret: '',
+          otpBoundAt: '',
+          otpDevice: '',
+          pwdUpdatedAt: '2026-09-20 10:00:00',
+          lastLoginAt: '2026-11-29 10:12:00',
+          lastLoginIp: '10.168.5.68 (办公内网终端)',
+          loginLogs: [
+            { time: '2026-11-29 10:12:00', ip: '10.168.5.68', method: '账号密码 + 图形验证码', result: '成功' }
+          ]
+        };
+        this.save();
+      }
+      return this.data.userSecurity[uid];
+    }
+
+    saveUserSecurity(userId, patch) {
+      const uid = userId || (this.data.currentUser && this.data.currentUser.id) || 'U101';
+      const cur = this.getUserSecurity(uid);
+      this.data.userSecurity[uid] = Object.assign({}, cur, patch);
+      this.save();
+      return this.data.userSecurity[uid];
+    }
+
+    appendLoginLog(userId, method, result) {
+      const uid = userId || (this.data.currentUser && this.data.currentUser.id) || 'U101';
+      const sec = this.getUserSecurity(uid);
+      const now = new Date().toLocaleString('zh-CN', { hour12: false });
+      sec.loginLogs = sec.loginLogs || [];
+      sec.loginLogs.unshift({ time: now, ip: '10.168.5.42', method, result });
+      if (sec.loginLogs.length > 20) sec.loginLogs.length = 20;
+      if (result === '成功') sec.lastLoginAt = now;
+      this.save();
+    }
+
+    isOtpRequiredForRole(roleName) {
+      const pol = this.getSecurityPolicy();
+      if (!pol.otpEnabled) return false;
+      if (pol.otpScope === 'all') return true;
+      if (pol.otpScope === 'privileged') {
+        const priv = ['院领导', '处领导', '一级管理员', '二级管理员', '系统管理员', '安全保密管理员', '安全审计员'];
+        return priv.includes(roleName);
+      }
+      // optional: only require if user already bound OTP
+      const meta = this.getAccountMetaByRole(roleName);
+      const sec = this.getUserSecurity(meta.id);
+      return !!(sec && sec.otpBound);
+    }
+
+    validatePasswordByPolicy(pwd, username = '') {
+      const pol = this.getSecurityPolicy();
+      const s = String(pwd || '');
+      const checks = [
+        { key: 'len', label: `密码长度不少于 ${pol.minLen} 位`, pass: s.length >= pol.minLen }
+      ];
+      if (pol.reqUpper) checks.push({ key: 'upper', label: '包含至少 1 个大写字母 (A-Z)', pass: /[A-Z]/.test(s) });
+      if (pol.reqLower) checks.push({ key: 'lower', label: '包含至少 1 个小写字母 (a-z)', pass: /[a-z]/.test(s) });
+      if (pol.reqDigit) checks.push({ key: 'digit', label: '包含至少 1 个数字 (0-9)', pass: /[0-9]/.test(s) });
+      if (pol.reqSpecial) checks.push({ key: 'special', label: '包含至少 1 个特殊字符 (!@#$%^&*等)', pass: /[^A-Za-z0-9]/.test(s) });
+      if (pol.forbidWeak) {
+        const low = s.toLowerCase();
+        const weakList = ['123456', 'password', 'qwerty', 'admin123', '888888'];
+        const hasWeak = weakList.some(w => low.includes(w)) || (username && username.length >= 3 && low.includes(username.toLowerCase()));
+        checks.push({ key: 'weak', label: '不含常见弱口令及本人登录账号', pass: s.length > 0 && !hasWeak });
+      }
+      return { pass: checks.every(c => c.pass), checks };
+    }
+
+    generateBase32Secret(len = 16) {
+      const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+      let out = '';
+      for (let i = 0; i < len; i++) {
+        out += alphabet[Math.floor(Math.random() * alphabet.length)];
+      }
+      return out;
+    }
+
+    // 纯 JS 同步 RFC 6238 TOTP (HMAC-SHA1，支持 20 秒刷新周期，零外网依赖)
+    _base32ToBytes(b32) {
+      const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+      const clean = String(b32 || '').toUpperCase().replace(/[^A-Z2-7]/g, '');
+      let bits = 0, val = 0;
+      const out = [];
+      for (let i = 0; i < clean.length; i++) {
+        const idx = alphabet.indexOf(clean[i]);
+        if (idx < 0) continue;
+        val = (val << 5) | idx;
+        bits += 5;
+        if (bits >= 8) {
+          out.push((val >>> (bits - 8)) & 0xff);
+          bits -= 8;
+        }
+      }
+      return out;
+    }
+
+    _sha1(bytes) {
+      const msg = bytes.slice();
+      const bitLen = msg.length * 8;
+      msg.push(0x80);
+      while ((msg.length % 64) !== 56) msg.push(0);
+      for (let i = 7; i >= 0; i--) {
+        msg.push(i < 4 ? ((bitLen >>> (i * 8)) & 0xff) : 0);
+      }
+      let h0 = 0x67452301, h1 = 0xEFCDAB89, h2 = 0x98BADCFE, h3 = 0x10325476, h4 = 0xC3D2E1F0;
+      const w = new Array(80);
+      for (let i = 0; i < msg.length; i += 64) {
+        for (let j = 0; j < 16; j++) {
+          w[j] = ((msg[i + j * 4] << 24) | (msg[i + j * 4 + 1] << 16) | (msg[i + j * 4 + 2] << 8) | msg[i + j * 4 + 3]) >>> 0;
+        }
+        for (let j = 16; j < 80; j++) {
+          const n = w[j - 3] ^ w[j - 8] ^ w[j - 14] ^ w[j - 16];
+          w[j] = ((n << 1) | (n >>> 31)) >>> 0;
+        }
+        let a = h0, b = h1, c = h2, d = h3, e = h4;
+        for (let j = 0; j < 80; j++) {
+          let f, k;
+          if (j < 20) { f = (b & c) | ((~b) & d); k = 0x5A827999; }
+          else if (j < 40) { f = b ^ c ^ d; k = 0x6ED9EBA1; }
+          else if (j < 60) { f = (b & c) | (b & d) | (c & d); k = 0x8F1BBCDC; }
+          else { f = b ^ c ^ d; k = 0xCA62C1D6; }
+          const temp = ((((a << 5) | (a >>> 27)) >>> 0) + f + e + k + w[j]) >>> 0;
+          e = d; d = c; c = ((b << 30) | (b >>> 2)) >>> 0; b = a; a = temp;
+        }
+        h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0; h4 = (h4 + e) >>> 0;
+      }
+      const out = [];
+      [h0, h1, h2, h3, h4].forEach(h => {
+        out.push((h >>> 24) & 0xff, (h >>> 16) & 0xff, (h >>> 8) & 0xff, h & 0xff);
+      });
+      return out;
+    }
+
+    _hmacSha1(keyBytes, msgBytes) {
+      let key = keyBytes.slice();
+      if (key.length > 64) key = this._sha1(key);
+      while (key.length < 64) key.push(0);
+      const oPad = key.map(b => b ^ 0x5c);
+      const iPad = key.map(b => b ^ 0x36);
+      return this._sha1(oPad.concat(this._sha1(iPad.concat(msgBytes))));
+    }
+
+    generateTotp(secret, period = 20, timeMs = Date.now()) {
+      const key = this._base32ToBytes(secret);
+      const counter = Math.floor(timeMs / 1000 / period);
+      const msg = [0, 0, 0, 0, (counter >>> 24) & 0xff, (counter >>> 16) & 0xff, (counter >>> 8) & 0xff, counter & 0xff];
+      const hmac = this._hmacSha1(key, msg);
+      const offset = hmac[19] & 0x0f;
+      const bin = ((hmac[offset] & 0x7f) << 24) | ((hmac[offset + 1] & 0xff) << 16) | ((hmac[offset + 2] & 0xff) << 8) | (hmac[offset + 3] & 0xff);
+      return String(bin % 1000000).padStart(6, '0');
+    }
+
+    verifyTotp(secret, inputCode, period = 20, windowSteps = 1) {
+      const code = String(inputCode || '').replace(/\s+/g, '');
+      if (!/^\d{6}$/.test(code) || !secret) return false;
+      const now = Date.now();
+      for (let w = -windowSteps; w <= windowSteps; w++) {
+        if (this.generateTotp(secret, period, now + w * period * 1000) === code) return true;
+      }
+      return false;
+    }
+
+    buildOtpPayload(meta, secret, period = 20) {
+      return `otpauth://totp/${encodeURIComponent('学院教培系统:' + meta.account)}?secret=${secret}&issuer=${encodeURIComponent('干部学院教培系统')}&name=${encodeURIComponent(meta.name)}&dept=${encodeURIComponent(meta.dept)}&role=${encodeURIComponent(meta.role)}&uid=${encodeURIComponent(meta.id)}&period=${period}&digits=6`;
+    }
+
+    renderQrSvg(payload, size = 188) {
+      const n = 25;
+      const grid = Array.from({ length: n }, () => Array(n).fill(0));
+      const drawFinder = (r0, c0) => {
+        for (let r = 0; r < 7; r++) {
+          for (let c = 0; c < 7; c++) {
+            const border = r === 0 || r === 6 || c === 0 || c === 6;
+            const inner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            grid[r0 + r][c0 + c] = (border || inner) ? 1 : 0;
+          }
+        }
+      };
+      drawFinder(0, 0);
+      drawFinder(0, n - 7);
+      drawFinder(n - 7, 0);
+      // Alignment pattern at (16,16)
+      for (let r = 0; r < 5; r++) {
+        for (let c = 0; c < 5; c++) {
+          grid[16 + r][16 + c] = (r === 0 || r === 4 || c === 0 || c === 4 || (r === 2 && c === 2)) ? 1 : 0;
+        }
+      }
+      // Timing patterns
+      for (let i = 8; i < n - 8; i++) {
+        grid[6][i] = i % 2 === 0 ? 1 : 0;
+        grid[i][6] = i % 2 === 0 ? 1 : 0;
+      }
+      // Deterministic hash seed from payload
+      let seed = 2166136261;
+      for (let i = 0; i < payload.length; i++) {
+        seed ^= payload.charCodeAt(i);
+        seed = Math.imul(seed, 16777619) >>> 0;
+      }
+      const inReserved = (r, c) =>
+        (r < 8 && c < 8) || (r < 8 && c >= n - 8) || (r >= n - 8 && c < 8) ||
+        (r >= 16 && r <= 20 && c >= 16 && c <= 20) || r === 6 || c === 6;
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (inReserved(r, c)) continue;
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          grid[r][c] = (seed >>> 24) > 120 ? 1 : 0;
+        }
+      }
+      const cell = size / (n + 4);
+      let rects = `<rect width="${size}" height="${size}" fill="#ffffff" rx="8"/>`;
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (grid[r][c]) {
+            rects += `<rect x="${((c + 2) * cell).toFixed(2)}" y="${((r + 2) * cell).toFixed(2)}" width="${(cell + 0.15).toFixed(2)}" height="${(cell + 0.15).toFixed(2)}" fill="#0f172a"/>`;
+          }
+        }
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${rects}</svg>`;
+    }
   }
 
   global.TREA_STORE = new TreaStore();

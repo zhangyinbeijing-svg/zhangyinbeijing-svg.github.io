@@ -113,7 +113,8 @@
       id: 'base', icon: '⚙️', name: '基础设置',
       children: [
         { id: 'base-log', name: '系统操作日志', url: 'base.html?page=base-log', pg: '4.11-P03' },
-        { id: 'base-rule', name: 'FY经费规则库', url: 'base.html?page=base-rule', pg: '4.11-P04' }
+        { id: 'base-rule', name: 'FY经费规则库', url: 'base.html?page=base-rule', pg: '4.11-P04' },
+        { id: 'base-security', name: '安全与等保策略', url: 'base.html?page=base-security', pg: '4.11-P05' }
       ]
     },
     {
@@ -336,6 +337,8 @@
             <div class="dd-role">当前角色：<b>${curUser.role}</b></div>
           </div>
           <div class="dd-item" onclick="location.href='notice.html'">🔔 我的通知与待办</div>
+          <div class="dd-item" onclick="location.href='account-security.html'">🔐 个人账户安全设置（OTP令牌）</div>
+          <div class="dd-item" onclick="window.open('../phone/otp-token.html', '_blank')">📱 手机离线动态令牌 APP</div>
           <div class="dd-divider"></div>
           <div style="padding:6px 14px 2px;font-size:11px;color:var(--text-3)">快速切换角色演示：</div>
           <div class="dd-item" onclick="switchRole('办训人员')">👤 办训人员 (三级管理员 · 张三)</div>

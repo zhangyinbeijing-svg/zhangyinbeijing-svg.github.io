@@ -240,13 +240,15 @@ const VIEW_NAME={
  'base-category':'培训类别管理',
  'base-course':'课程分类管理',
  'base-log':'系统日志管理',
- 'base-rule':'经费规则库'
+ 'base-rule':'经费规则库',
+ 'base-security':'安全与等保策略配置'
 };
 const VIEW_OPS={
  'base-category':['＋ 新增类别','批量导入','导出树形结构'],
  'base-course':['＋ 新增分类','关联课程统计','导出分类清单'],
  'base-log':['时间范围筛选','导出操作日志','异常监控配置'],
- 'base-rule':['＋ 新增规则','发布新版本','导出规则库']
+ 'base-rule':['＋ 新增规则','发布新版本','导出规则库'],
+ 'base-security':['恢复等保三基线','个人账户安全中心','保存安全策略']
 };
 let logTab='list';
 
@@ -262,11 +264,14 @@ function showView(id){
   render();
 }
 function opClick(o){
-  if(o==='+ 新增类别'||o==='+ 新增分类'){openCatModal(null);return}
-  if(o==='+ 新增规则'){openRuleModal();return}
+  if(o==='+ 新增类别'||o==='+ 新增分类'||o==='＋ 新增类别'||o==='＋ 新增分类'){openCatModal(null);return}
+  if(o==='+ 新增规则'||o==='＋ 新增规则'){openRuleModal();return}
+  if(o==='保存安全策略'){saveSecPolicy();return}
+  if(o==='恢复等保三基线'){resetSecPolicy();return}
+  if(o==='个人账户安全中心'){location.href='account-security.html';return}
   if(o.indexOf('批量')>=0||o.indexOf('导出')>=0){toast(o+'（原型占位）');return}
   if(o=='时间范围筛选'){logTab='filter';render();return}
-  if(o=='异常监控配置'){toast('配置监控规则：登录失败阈值、敏感访问告警等（原型占位）');return}
+  if(o=='异常监控配置'){showView('base-security');return}
   toast('「'+o+'」功能演示（原型占位）');
 }
 
@@ -526,6 +531,182 @@ function ruleSave(){
   $('ruleModal').classList.add('hidden');render();toast(editRuleNo?'规则已更新':'新规则已添加（需财务管理员审批后生效）');
 }
 
+/* ============ 安全与等保策略配置 (4.11-P05) ============ */
+function vSecurityPolicy(){
+  const p = window.TREA_STORE ? window.TREA_STORE.getSecurityPolicy() : {
+    minLen:10, reqUpper:true, reqLower:true, reqDigit:true, reqSpecial:true, forbidWeak:true,
+    expireDays:90, historyCount:5, forceFirstChange:true, maxFailCount:5, lockMinutes:30,
+    sessionTimeout:30, singleSession:true, otpEnabled:true, otpScope:'all', otpPeriod:20, otpUnboundMode:'guide',
+    updatedAt:'2026-10-15 09:30:00', updatedBy:'陈保密 (安全保密管理员)'
+  };
+  const charTypes = [p.reqUpper,p.reqLower,p.reqDigit,p.reqSpecial].filter(Boolean).length;
+  const scopeText = {all:'全员强制开启', privileged:'三员及审批领导强制', optional:'用户自主选配'}[p.otpScope] || '全员强制开启';
+  return `
+  <div class="alert">🛡️ 本模块严格对标 <b>GB/T 22239-2019《网络安全等级保护基本要求》第三级</b>（身份鉴别、口令复杂度、登录失败处理、会话超时与双因素认证），修改保存后将<b>实时生效于登录页与个人账户安全中心</b>。</div>
+
+  <div class="stat-cards">
+    <div class="stat"><div class="n">≥ ${p.minLen} 位</div><div class="l">密码最小长度（含 ${charTypes} 类字符）</div></div>
+    <div class="stat"><div class="n o">${p.maxFailCount} 次 / ${p.lockMinutes} 分</div><div class="l">连续失败锁定阈值</div></div>
+    <div class="stat"><div class="n">${p.sessionTimeout} 分钟</div><div class="l">空闲会话自动超时</div></div>
+    <div class="stat"><div class="n ${p.otpEnabled?'g':'r'}">${p.otpEnabled?'已启用':'已关闭'}</div><div class="l">OTP 6位动态校验（${p.otpEnabled?scopeText:'仅密码登录'}）</div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;">
+    <div class="card"><div class="card-body">
+      <div class="sec-title">🔐 密码规则限制（等保三级基线）</div>
+      <div class="f-2col">
+        <div class="f-row">
+          <label>最小密码长度（等保三建议 ≥ 8/10 位）</label>
+          <input class="input" type="number" id="spMinLen" min="8" max="20" value="${p.minLen}">
+        </div>
+        <div class="f-row">
+          <label>密码最长有效期（天，到期强制更换）</label>
+          <input class="input" type="number" id="spExpireDays" min="30" max="180" value="${p.expireDays}">
+        </div>
+      </div>
+      <div class="f-row">
+        <label>密码字符组成要求（勾选须同时包含）</label>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;padding:8px 10px;background:#f8fafc;border:1px solid var(--line);border-radius:var(--r);font-size:13px;">
+          <label style="display:inline-flex;align-items:center;gap:5px;margin:0;cursor:pointer;"><input type="checkbox" id="spReqUpper" ${p.reqUpper?'checked':''}> 大写字母 (A-Z)</label>
+          <label style="display:inline-flex;align-items:center;gap:5px;margin:0;cursor:pointer;"><input type="checkbox" id="spReqLower" ${p.reqLower?'checked':''}> 小写字母 (a-z)</label>
+          <label style="display:inline-flex;align-items:center;gap:5px;margin:0;cursor:pointer;"><input type="checkbox" id="spReqDigit" ${p.reqDigit?'checked':''}> 数字 (0-9)</label>
+          <label style="display:inline-flex;align-items:center;gap:5px;margin:0;cursor:pointer;"><input type="checkbox" id="spReqSpecial" ${p.reqSpecial?'checked':''}> 特殊字符 (!@#$%等)</label>
+        </div>
+      </div>
+      <div class="f-2col">
+        <div class="f-row">
+          <label>历史密码不可重复次数</label>
+          <input class="input" type="number" id="spHistoryCount" min="1" max="10" value="${p.historyCount}">
+        </div>
+        <div class="f-row">
+          <label>弱口令与账号相似度检测</label>
+          <select class="sel" id="spForbidWeak">
+            <option value="1" ${p.forbidWeak?'selected':''}>开启（拦截常见弱口令及账号名）</option>
+            <option value="0" ${!p.forbidWeak?'selected':''}>关闭</option>
+          </select>
+        </div>
+      </div>
+      <div class="f-row" style="margin-bottom:0;">
+        <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;color:var(--text);">
+          <input type="checkbox" id="spForceFirst" ${p.forceFirstChange?'checked':''}>
+          首次登录或管理员重置密码后，强制要求用户修改初始密码
+        </label>
+      </div>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <div class="sec-title">⏱️ 登录失败处理与会话安全控制</div>
+      <div class="f-2col">
+        <div class="f-row">
+          <label>连续登录失败锁定次数（等保三 ≤ 5 次）</label>
+          <input class="input" type="number" id="spMaxFail" min="3" max="10" value="${p.maxFailCount}">
+        </div>
+        <div class="f-row">
+          <label>账号自动锁定时长（分钟）</label>
+          <input class="input" type="number" id="spLockMin" min="5" max="120" value="${p.lockMinutes}">
+        </div>
+      </div>
+      <div class="f-2col">
+        <div class="f-row">
+          <label>空闲会话超时退出（分钟，等保三 ≤ 30 分）</label>
+          <input class="input" type="number" id="spSessionTimeout" min="5" max="60" value="${p.sessionTimeout}">
+        </div>
+        <div class="f-row">
+          <label>同账号多端并发登录控制</label>
+          <select class="sel" id="spSingleSession">
+            <option value="1" ${p.singleSession?'selected':''}>禁止并发（新登录自动踢出旧会话）</option>
+            <option value="0" ${!p.singleSession?'selected':''}>允许同账号多端同时在线</option>
+          </select>
+        </div>
+      </div>
+      <div class="mini-note" style="background:#f8fafc;padding:10px 12px;border-radius:var(--r);border-left:3px solid var(--primary-2);">
+        最近策略变更：<b>${p.updatedBy || '陈保密'}</b> 于 <b>${p.updatedAt || '2026-10-15 09:30:00'}</b> 保存生效，变更操作已自动写入安全审计日志（不可篡改）。
+      </div>
+    </div></div>
+  </div>
+
+  <div class="card" style="margin-top:16px;"><div class="card-body">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line);">
+      <div>
+        <div class="sec-title" style="margin:0;">🔑 OTP 6位动态验证码二次校验总控开关（纯内网离线方案）</div>
+        <div style="font-size:12px;color:var(--text-3);margin-top:3px;">采用 RFC 6238 TOTP 离线算法，手机端无需连接外网，扫码同步密钥后每 20 秒本地生成 6 位动态验证码。</div>
+      </div>
+      <label style="display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13.5px;background:${p.otpEnabled?'#ecfdf5':'#f1f5f9'};color:${p.otpEnabled?'#047857':'#475569'};border:1px solid ${p.otpEnabled?'#6ee7b7':'#cbd5e1'};">
+        <input type="checkbox" id="spOtpEnabled" ${p.otpEnabled?'checked':''} onchange="toggleOtpPreview(this.checked)" style="width:16px;height:16px;accent-color:#059669;">
+        <span id="spOtpSwitchText">${p.otpEnabled ? '已开启 OTP 二次校验' : '已关闭 OTP 二次校验'}</span>
+      </label>
+    </div>
+
+    <div class="f-2col">
+      <div class="f-row">
+        <label>OTP 强制生效范围</label>
+        <select class="sel" id="spOtpScope">
+          <option value="all" ${p.otpScope==='all'?'selected':''}>全员强制启用（所有内网账号登录均需 6 位 OTP）</option>
+          <option value="privileged" ${p.otpScope==='privileged'?'selected':''}>仅三员及审批领导强制（其余账号自主选配）</option>
+          <option value="optional" ${p.otpScope==='optional'?'selected':''}>全员自主选配（仅对已绑定令牌的账号触发）</option>
+        </select>
+      </div>
+      <div class="f-row">
+        <label>未绑定令牌用户登录处理策略</label>
+        <select class="sel" id="spOtpUnbound">
+          <option value="guide" ${p.otpUnboundMode==='guide'?'selected':''}>允许首次登录后引导至「个人账户安全设置」扫码绑定</option>
+          <option value="block" ${p.otpUnboundMode==='block'?'selected':''}>禁止登录，须由安全保密管理员现场协助重置绑定</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="f-2col">
+      <div class="f-row" style="margin-bottom:0;">
+        <label>动态验证码长度与刷新周期</label>
+        <input class="input" value="6 位纯数字 · 每 20 秒自动刷新（允许 ±1 窗口时间漂移容错）" disabled style="background:#f8fafc;color:var(--text-2);">
+      </div>
+      <div class="f-row" style="margin-bottom:0;display:flex;align-items:flex-end;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+        <button class="btn btn-ghost" onclick="location.href='account-security.html'">🔐 个人账户安全设置（绑定二维码）</button>
+        <button class="btn btn-ghost" onclick="window.open('../phone/otp-token.html','_blank')">📱 打开手机令牌演示</button>
+        <button class="btn btn-primary" onclick="saveSecPolicy()">💾 保存并生效策略</button>
+      </div>
+    </div>
+  </div></div>`;
+}
+
+function toggleOtpPreview(checked){
+  const el = $('spOtpSwitchText');
+  if(el) el.textContent = checked ? '已开启 OTP 二次校验' : '已关闭 OTP 二次校验';
+}
+
+function saveSecPolicy(){
+  if(!window.TREA_STORE){ toast('状态中心未就绪'); return; }
+  const patch = {
+    minLen: Math.max(8, Math.min(20, parseInt($('spMinLen').value, 10) || 10)),
+    expireDays: Math.max(30, Math.min(180, parseInt($('spExpireDays').value, 10) || 90)),
+    reqUpper: $('spReqUpper').checked,
+    reqLower: $('spReqLower').checked,
+    reqDigit: $('spReqDigit').checked,
+    reqSpecial: $('spReqSpecial').checked,
+    historyCount: Math.max(1, Math.min(10, parseInt($('spHistoryCount').value, 10) || 5)),
+    forbidWeak: $('spForbidWeak').value === '1',
+    forceFirstChange: $('spForceFirst').checked,
+    maxFailCount: Math.max(3, Math.min(10, parseInt($('spMaxFail').value, 10) || 5)),
+    lockMinutes: Math.max(5, Math.min(120, parseInt($('spLockMin').value, 10) || 30)),
+    sessionTimeout: Math.max(5, Math.min(60, parseInt($('spSessionTimeout').value, 10) || 30)),
+    singleSession: $('spSingleSession').value === '1',
+    otpEnabled: $('spOtpEnabled').checked,
+    otpScope: $('spOtpScope').value,
+    otpPeriod: 20,
+    otpUnboundMode: $('spOtpUnbound').value
+  };
+  window.TREA_STORE.saveSecurityPolicy(patch);
+  render();
+  toast('安全与等保三级策略已保存并实时生效（登录页与个人安全中心已同步）');
+}
+
+function resetSecPolicy(){
+  if(!window.TREA_STORE) return;
+  window.TREA_STORE.resetSecurityPolicy();
+  render();
+  toast('已恢复等保三级默认基线策略（密码≥10位、OTP 全员强制开启）');
+}
+
 /* ============ 路由渲染 ============ */
 function render(){
   const b=$('viewBody');
@@ -533,6 +714,7 @@ function render(){
   else if(curView==='base-course')b.innerHTML=vCourseCategory();
   else if(curView==='base-log')b.innerHTML=vLogList();
   else if(curView==='base-rule')b.innerHTML=vRuleLibrary();
+  else if(curView==='base-security')b.innerHTML=vSecurityPolicy();
 }
 
 /* ============ 初始化 ============ */
