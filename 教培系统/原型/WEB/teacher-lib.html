@@ -1559,14 +1559,14 @@ function vPortraitList(){
       <div style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-3)">
         <span>排名算法</span>
         <span class="tp-help" tabindex="0">?<div class="tp-help-pop">
-          <div style="font-weight:700;color:var(--primary);margin-bottom:6px">📐 领域名师综合排名算法公式（V1.0）</div>
-          <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:6px 8px;border-radius:6px;font-family:Consolas,monospace;margin-bottom:6px;color:#0f172a">
-            S = 0.55×Q_adj + 0.25×W_norm + 0.10×R_stab + 0.10×C_bonus
+          <div style="font-weight:700;color:var(--primary);margin-bottom:6px">📊 领域名师排名规则（满分 100 分）</div>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:7px 10px;border-radius:6px;font-weight:700;margin-bottom:8px;color:#0f172a;font-size:12px">
+            综合指数 = 教学质量 55% + 授课工作量 25% + 稳定性与履约 10% + 教研荣誉 10%
           </div>
-          <div>• <b>Q_adj (55%)</b>：学员评教(65%)+督导(35%) 经时间衰减与<b>贝叶斯平滑(m=3)</b>防小样本虚高；</div>
-          <div>• <b>W_norm (25%)</b>：有效折算课时按同领域<b>对数饱和归一化</b>；</div>
-          <div>• <b>R_stab (10%)</b>：邀约履约率(60%) + 评教方差稳定性(40%)；</div>
-          <div>• <b>C_bonus (10%)</b>：国家级/省部级/院级精品课与教学获奖贡献。</div>
+          <div style="margin-bottom:4px">• <b>教学质量（55%）</b>：综合学员评教（65%）与督导巡课（35%），近期授课占比更高；对授课次数极少的新教师自动校准，防止仅讲 1 次课偶得高分就排第一；</div>
+          <div style="margin-bottom:4px">• <b>授课工作量（25%）</b>：在同领域内比较有效授课课时，承担党校班/合班大课有适当加成，同时避免单纯靠“堆课时”拉高排名；</div>
+          <div style="margin-bottom:4px">• <b>稳定性与履约（10%）</b>：看重邀约按时履约与历次课堂发挥稳定，避免评分大起大落；</div>
+          <div>• <b>教研荣誉（10%）</b>：国家级、省部级及院级精品课程与教学获奖额外加分。</div>
         </div></span>
       </div>
     </div>
