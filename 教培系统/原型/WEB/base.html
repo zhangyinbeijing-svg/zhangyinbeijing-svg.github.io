@@ -248,7 +248,7 @@ const VIEW_OPS={
  'base-course':['＋ 新增分类','关联课程统计','导出分类清单'],
  'base-log':['时间范围筛选','导出操作日志','异常监控配置'],
  'base-rule':['＋ 新增规则','发布新版本','导出规则库'],
- 'base-security':['恢复等保三基线','个人账户安全中心','保存安全策略']
+ 'base-security':['保存安全策略']
 };
 let logTab='list';
 
@@ -542,7 +542,7 @@ function vSecurityPolicy(){
   const charTypes = [p.reqUpper,p.reqLower,p.reqDigit,p.reqSpecial].filter(Boolean).length;
   const scopeText = {all:'全员强制开启', privileged:'三员及审批领导强制', optional:'用户自主选配'}[p.otpScope] || '全员强制开启';
   return `
-  <div class="alert">🛡️ 本模块严格对标 <b>GB/T 22239-2019《网络安全等级保护基本要求》第三级</b>（身份鉴别、口令复杂度、登录失败处理、会话超时与双因素认证），修改保存后将<b>实时生效于登录页与个人账户安全中心</b>。</div>
+  <div class="alert"><span>🛡️</span><span>本模块严格对标 <b>GB/T 22239-2019《网络安全等级保护基本要求》第三级</b>（身份鉴别、口令复杂度、登录失败处理、会话超时与双因素认证），修改保存后将<b>实时生效于登录页与个人账户安全中心</b>。</span></div>
 
   <div class="stat-cards">
     <div class="stat"><div class="n">≥ ${p.minLen} 位</div><div class="l">密码最小长度（含 ${charTypes} 类字符）</div></div>
