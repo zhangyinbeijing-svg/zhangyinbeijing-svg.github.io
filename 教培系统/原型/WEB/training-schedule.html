@@ -502,6 +502,19 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
   </div>
 </div></div>
 
+<!-- 本节课学员礼宾顺序预览弹层 -->
+<div class="mask hidden" id="protoPreviewModal" style="z-index:265"><div class="modal" style="width:760px;max-height:84vh">
+  <div class="modal-head"><span id="protoPreviewTitle">📋 本节课学员礼宾顺序预览</span><span class="btn-text" onclick="closeProtoPreviewModal()">✕ 关闭</span></div>
+  <div class="modal-body" style="overflow-y:auto;max-height:calc(84vh - 118px)" id="protoPreviewBody"></div>
+  <div class="modal-foot" style="justify-content:space-between;align-items:center">
+    <span style="font-size:12px;color:var(--text-3)">规则：职级优先级 &gt; 部门优先级（同职级按部门顺位高者排前）</span>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost" onclick="location.href='student-lib.html?page=stu-protocol'">⚙️ 调整礼宾顺序规则</button>
+      <button class="btn btn-primary" onclick="closeProtoPreviewModal()">关闭</button>
+    </div>
+  </div>
+</div></div>
+
 <!-- 时段多教室并发占用看板弹窗 -->
 <div class="mask hidden" id="concurrentModal" style="z-index:270"><div class="modal" style="width:780px;max-height:86vh">
   <div class="modal-head">
@@ -1449,8 +1462,19 @@ const SURNAMES=['孙','王','陈','何','吴','林','郑','赵','周','马','李
 const GIVEN=['建国','志远','秀兰','敏哲','海燕','卫东','静怡','子墨','雅婷','文彬','丽华','国强','亚琪','俊杰','晨曦','晓峰','咏梅','韬正','启明','若彤','宏伟','英杰','淑华','从周','明轩','雨桐','凯文','清雅','立志','汉章'];
 function rankOf(i,c){const p=i/c;if(i===0)return '副司级';if(p<.2)return '正处级';if(p<.45)return '副处级';if(p<.7)return '一级主任科员';if(p<.85)return '二级主任科员';return '其他'}
 /* 按分组生成确定性演示学员名单（姓名/职级稳定，便于原型反复操作） */
+const PROTO_FALLBACK_DEPTS=['办公厅','***政策规划司','***欧洲司','***领事司','***机关党委','中国驻某国大使馆','中国驻某总领馆','***服务中心','某省外事办公室','某央企国际合作部'];
+function getProtoCfgSafe(){return window.TREA_STORE&&window.TREA_STORE.getProtocolConfig?window.TREA_STORE.getProtocolConfig():{ranks:Object.keys(RANK_ORDER).map(n=>({name:n})),depts:PROTO_FALLBACK_DEPTS.map(n=>({name:n}))}}
+function compareStuProtocol(a,b){
+  const cfg=getProtoCfgSafe();
+  const rIdx=n=>{const i=cfg.ranks.findIndex(x=>x.name===n);return i===-1?9999:i};
+  const dIdx=n=>{const i=cfg.depts.findIndex(x=>x.name===n);return i===-1?9999:i};
+  const ra=rIdx(a.r),rb=rIdx(b.r);if(ra!==rb)return ra-rb;
+  const da=dIdx(a.dept),db=dIdx(b.dept);if(da!==db)return da-db;
+  return String(a.n||'').localeCompare(String(b.n||''),'zh-Hans-CN');
+}
 function rosterOf(g,count){const seed=[...g].reduce((a,ch)=>a+ch.charCodeAt(0),0);const arr=[];
-  for(let i=0;i<count;i++)arr.push({id:g+'#'+i,n:SURNAMES[(seed+i*7)%SURNAMES.length]+GIVEN[(seed+i*13)%GIVEN.length],r:rankOf(i,count),g});
+  const dList=PROTO_FALLBACK_DEPTS;
+  for(let i=0;i<count;i++)arr.push({id:g+'#'+i,n:SURNAMES[(seed+i*7)%SURNAMES.length]+GIVEN[(seed+i*13)%GIVEN.length],r:rankOf(i,count),dept:dList[(seed+i*5)%dList.length],g});
   return arr}
 function cardRoster(c){return c.groups.reduce((a,g)=>{const gr=GROUPS.find(x=>x.n===g);return gr?a.concat(rosterOf(g,gr.c)):a},[])}
 function seatRoom(c){return ROOMS.find(r=>r.n===c.room)}
@@ -1458,7 +1482,7 @@ function ensureSeat(c){const room=seatRoom(c),cap=room.rows*room.cols;
   if(!c.seatArr||c.seatCap!==cap){const old=c.seatArr||[];c.seatArr=new Array(cap).fill(null);old.forEach((p,i)=>{if(i<cap)c.seatArr[i]=p});c.seatCap=cap}
   return c.seatArr}
 function unseated(c){const s=new Set(c.seatArr.filter(Boolean).map(p=>p.id));
-  return cardRoster(c).filter(p=>!s.has(p.id)).sort((a,b)=>RANK_ORDER[a.r]-RANK_ORDER[b.r])}
+  return cardRoster(c).filter(p=>!s.has(p.id)).sort(compareStuProtocol)}
 function seatOrder(rows,cols){
   const mid=(cols-1)/2,order=[];
   const colIdx=[...Array(cols).keys()].sort((a,b)=>Math.abs(a-mid)-Math.abs(b-mid));
@@ -1515,6 +1539,7 @@ function renderPreview(){
   <div class="pv-sec">座位排布预览（一键生成：职级从高到低、从中间到两侧、从前到后）</div>
   <div class="pv-tools">
    <span class="pv-stats">已坐 <b>${seatedN}</b>/${rosterN} 人 · 空位 <b>${cap-seatedN}</b>${rosterN>cap?' · <span style="color:var(--danger)">座位不足 '+(rosterN-cap)+' 人</span>':''}</span>
+   <button class="btn btn-ghost btn-sm" style="border-color:#93c5fd;color:#1d4ed8;background:#eff6ff;" onclick="openProtoPreviewModal()">📋 礼宾顺序预览</button>
    <button class="btn btn-ghost btn-sm" onclick="doGen()">⚡ 一键生成座位</button>
    <button class="btn btn-ghost btn-sm" onclick="doFill()">✨ 补排空座位</button>
    <button class="btn btn-ghost btn-sm" onclick="doClear()">🧹 一键清空</button>
@@ -1602,6 +1627,45 @@ function openPicker(idx,mode){
   $('pickModal').classList.remove('hidden');
 }
 function closePicker(){$('pickModal').classList.add('hidden')}
+function openProtoPreviewModal(){
+  const c=curCard();if(!c)return;
+  const cfg=getProtoCfgSafe();
+  const list=cardRoster(c).sort(compareStuProtocol);
+  const rIdx=n=>{const i=cfg.ranks.findIndex(x=>x.name===n);return i===-1?null:i+1};
+  const dIdx=n=>{const i=cfg.depts.findIndex(x=>x.name===n);return i===-1?null:i+1};
+  const rankCnt={};list.forEach(s=>{rankCnt[s.r]=(rankCnt[s.r]||0)+1});
+  const seatPosMap={};
+  (c.seatArr||[]).forEach((p,idx)=>{if(p)seatPosMap[p.id]=seatName(c,idx)});
+  $('protoPreviewTitle').textContent=`📋 本节课学员礼宾顺序预览 · ${c.course}（共 ${list.length} 人）`;
+  $('protoPreviewBody').innerHTML=`
+    <table class="data-table" style="width:100%;border-collapse:collapse;font-size:12.5px">
+      <thead>
+        <tr>
+          <th style="width:72px">礼宾序</th>
+          <th style="width:82px">学员姓名</th>
+          <th style="width:138px">职级（顺位）</th>
+          <th style="width:178px">部门（顺位）</th>
+          <th style="width:102px">当前座位</th>
+          <th>排序依据</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${list.map((s,idx)=>{
+          const ri=rIdx(s.r),di=dIdx(s.dept),same=(rankCnt[s.r]||0)>1,pos=seatPosMap[s.id];
+          return `<tr style="${same?'background:#fafcff':''}">
+            <td><b style="color:var(--primary);font-family:Consolas,monospace">#${String(idx+1).padStart(2,'0')}</b></td>
+            <td><b>${s.n}</b></td>
+            <td><span class="tag ${rankTag(s.r)}">${s.r}</span> <span style="font-size:11px;color:var(--text-3)">${ri?'第'+ri+'位':'未配'}</span></td>
+            <td>${s.dept} <span style="font-size:11px;color:var(--text-3)">${di?'(第'+di+'位)':''}</span></td>
+            <td>${pos?`<span class="tag tag-green">${pos}</span>`:'<span class="tag tag-gray">未入座</span>'}</td>
+            <td style="font-size:11.5px;color:var(--text-2)">${same?`同职级按部门第 ${di||'末'} 位`:`按职级第 ${ri||'末'} 位`}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+  $('protoPreviewModal').classList.remove('hidden');
+}
+function closeProtoPreviewModal(){$('protoPreviewModal').classList.add('hidden')}
 function renderPickList(kw){
   const c=curCard();kw=(kw||'').trim();
   const list=unseated(c).filter(p=>!kw||p.n.includes(kw)||p.g.includes(kw)||p.r.includes(kw));

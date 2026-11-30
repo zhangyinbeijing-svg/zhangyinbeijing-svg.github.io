@@ -592,46 +592,7 @@ function vProtocol(){
         </tbody>
       </table>
     </div></div>
-  </div>
-
-  <!-- 底部实时排序预览 -->
-  <div class="card" style="margin-top:16px;"><div class="card-body">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-      <div class="sec-title" style="margin:0;">🎯 实时礼宾排序预览（基于当前学员库 ${sorted.length} 名学员即时验算）</div>
-      <span style="font-size:12px;color:var(--text-3);">调整上方任意职级或部门顺位，下方学员礼宾序号实时重排</span>
-    </div>
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th style="width:92px">最终礼宾序</th>
-          <th style="width:100px">学员姓名</th>
-          <th style="width:165px">第一维度：职级（顺位）</th>
-          <th style="width:215px">第二维度：部门（顺位）</th>
-          <th>排序判定说明</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${sorted.map((s, idx) => {
-          const ri = rIdx(s.rank);
-          const di = dIdx(s.dept);
-          const sameRank = (rankCounts[s.rank] || 0) > 1;
-          return `
-            <tr style="${sameRank ? 'background:#fafcff;' : ''}">
-              <td><b style="color:var(--primary);font-family:Consolas,monospace;font-size:14px;">#${String(idx+1).padStart(2,'0')}</b></td>
-              <td><b>${s.name}</b></td>
-              <td><span class="tag tag-orange">${s.rank}</span> <span style="font-size:12px;color:var(--text-3);">${ri ? '职级第 ' + ri + ' 位' : '未配置(末位)'}</span></td>
-              <td><b>${s.dept}</b> <span style="font-size:12px;color:var(--text-3);">${di ? '（部门第 ' + di + ' 位）' : '（未配置）'}</span></td>
-              <td style="font-size:12px;color:var(--text-2);">
-                ${sameRank
-                  ? `<span class="tag tag-purple" style="margin-right:4px;">同职级比部门</span>共 ${rankCounts[s.rank]} 名「${s.rank}」，按部门第 ${di || '末'} 位排定`
-                  : `按第一维度「${s.rank}（第 ${ri || '末'} 位）」直接排定`}
-              </td>
-            </tr>
-          `;
-        }).join('')}
-      </tbody>
-    </table>
-  </div></div>`;
+  </div>`;
 }
 
 function moveProto(type, idx, delta){
@@ -644,7 +605,7 @@ function moveProto(type, idx, delta){
   arr[target] = tmp;
   window.TREA_STORE.saveProtocolConfig(cfg);
   render();
-  toast(`已调整${type==='rank'?'职级':'部门'}礼宾顺位，下方排序预览已同步刷新`);
+  toast(`已调整${type==='rank'?'职级':'部门'}礼宾顺位，已同步生效于教室排座`);
 }
 
 function openProtoModal(type, idx){
@@ -700,7 +661,7 @@ function delProto(type, idx){
   const removed = arr.splice(idx, 1)[0];
   window.TREA_STORE.saveProtocolConfig(cfg);
   render();
-  toast(`已删除「${removed.name}」，排序预览已重新计算`);
+  toast(`已删除「${removed.name}」`);
 }
 
 function saveProtocolAll(){
