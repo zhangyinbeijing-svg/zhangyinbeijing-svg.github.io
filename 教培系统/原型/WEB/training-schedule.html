@@ -1538,8 +1538,7 @@ function renderPreview(){
   </div>
   <div class="pv-sec">座位排布预览（一键生成：职级从高到低、从中间到两侧、从前到后）</div>
   <div class="pv-tools">
-   <span class="pv-stats">已坐 <b>${seatedN}</b>/${rosterN} 人 · 空位 <b>${cap-seatedN}</b>${rosterN>cap?' · <span style="color:var(--danger)">座位不足 '+(rosterN-cap)+' 人</span>':''}</span>
-   <button class="btn btn-ghost btn-sm" style="border-color:#93c5fd;color:#1d4ed8;background:#eff6ff;" onclick="openProtoPreviewModal()">📋 礼宾顺序预览</button>
+   <span class="pv-stats" style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;"><span>已坐 <b>${seatedN}</b>/${rosterN} 人 · 空位 <b>${cap-seatedN}</b>${rosterN>cap?' · <span style="color:var(--danger)">座位不足 '+(rosterN-cap)+' 人</span>':''}</span><button class="btn btn-ghost btn-sm" style="border-color:#93c5fd;color:#1d4ed8;background:#eff6ff;" onclick="openProtoPreviewModal()">📋 礼宾顺序预览</button></span>
    <button class="btn btn-ghost btn-sm" onclick="doGen()">⚡ 一键生成座位</button>
    <button class="btn btn-ghost btn-sm" onclick="doFill()">✨ 补排空座位</button>
    <button class="btn btn-ghost btn-sm" onclick="doClear()">🧹 一键清空</button>
