@@ -187,6 +187,9 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
 .tn-cnt{font-size:11px;color:var(--text-3);background:#f0f2f5;border-radius:999px;padding:0 6px}
 .tn-children{margin-left:16px;border-left:1px dashed var(--line);padding-left:4px}
 #catModal .f-row{margin-bottom:14px}
+.pcm-help{position:relative;display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd;font-size:12px;font-weight:800;cursor:help;margin-left:8px;vertical-align:middle}
+.pcm-help-pop{display:none;position:absolute;top:26px;left:-140px;width:440px;max-width:78vw;background:#ffffff;border:1px solid #bfdbfe;border-radius:8px;padding:11px 14px;box-shadow:0 10px 28px rgba(15,23,42,.18);font-size:12.5px;font-weight:400;color:#1e3a8a;line-height:1.65;z-index:50;text-align:left;white-space:normal}
+.pcm-help:hover .pcm-help-pop,.pcm-help:focus .pcm-help-pop{display:block}
 </style>
 </head>
 <body>
@@ -373,10 +376,15 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
 </div></div>
 
 <!-- ================= 跨体系智能推荐与拉入已有课程弹窗 ================= -->
-<div class="mask hidden" id="pullCourseModal"><div class="modal" style="width:760px;max-height:86vh">
-  <div class="modal-head"><span id="pcmTitle">✨ 跨体系智能推荐拉入已有课程</span><span class="btn-text js-close">✕</span></div>
+<div class="mask hidden" id="pullCourseModal"><div class="modal" style="width:760px;max-height:86vh;overflow:visible">
+  <div class="modal-head" style="border-radius:var(--r-modal) var(--r-modal) 0 0">
+    <div style="display:flex;align-items:center;">
+      <span id="pcmTitle">✨ 跨体系智能推荐拉入已有课程</span>
+      <span class="pcm-help" tabindex="0" aria-label="推荐规则说明">?<div class="pcm-help-pop" id="pcmBanner"></div></span>
+    </div>
+    <span class="btn-text js-close">✕</span>
+  </div>
   <div class="modal-body" style="overflow-y:auto;max-height:calc(86vh - 122px)">
-    <div id="pcmBanner" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px 12px;font-size:12.5px;color:#1e3a8a;margin-bottom:12px;line-height:1.6;"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
       <select class="sel" id="pcmSrcSys" style="width:210px" onchange="renderPullList()"></select>
       <input class="input" id="pcmKw" style="flex:1;min-width:160px" placeholder="搜索课程名称 / 课程标签…" oninput="renderPullList()">
