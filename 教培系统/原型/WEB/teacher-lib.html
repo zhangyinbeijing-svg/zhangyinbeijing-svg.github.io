@@ -594,7 +594,7 @@ const NAV=[
    {id:'res-case',name:'案例库',pg:'4.4-P03'},{id:'res-self',name:'自他资源库',pg:'4.4-P04'},
    {id:'res-bank',name:'题库试卷库',pg:'4.4-P05'},{id:'res-tag',name:'标签管理',pg:'4.4-P06'}]},
  {id:'edu',icon:'📊',name:'教务组织',children:[{id:'edu-plan',name:'教学计划管理',pg:'4.5-P01'},{id:'edu-data',name:'教务数据管理',pg:'4.5-P02'},{id:'edu-report',name:'多维度报表',pg:'4.5-P03'},{id:'edu-export',name:'数据导出与集成',pg:'4.5-P04'},{id:'edu-settle',name:'结算报告模板',pg:'4.5-P05'}]},
- {id:'teacher',icon:'👥',name:'师资库',children:[{id:'tea-list',name:'师资信息',pg:'4.6-P01'},{id:'tea-tag',name:'分级分类标签',pg:'4.6-P03'},{id:'tea-archive',name:'授课质量档案',pg:'4.6-P02'},{id:'tea-report',name:'综合评价报告',pg:'4.6-P05'}]},
+ {id:'teacher',icon:'👥',name:'师资库',children:[{id:'tea-list',name:'师资信息',pg:'4.6-P01'},{id:'tea-tag',name:'分级分类',pg:'4.6-P03'},{id:'tea-archive',name:'授课质量档案',pg:'4.6-P02'},{id:'tea-report',name:'综合评价报告',pg:'4.6-P05'}]},
  {id:'student',icon:'✪',name:'学员库',children:[{id:'stu-list',name:'学员信息',pg:'4.7-P01'}]},
  {id:'room',icon:'🏫',name:'教室设备',children:[{id:'room-point',name:'教学点管理',pg:'4.8-P01'},{id:'room-room',name:'教室设备',pg:'4.8-P02'},{id:'room-device',name:'人脸考勤设备',pg:'4.8-P03'}]},
  {id:'approve',icon:'✅',name:'审批管理',children:[{id:'apv-my',name:'我的审批',pg:'4.9-P01'},{id:'apv-record',name:'审批记录',pg:'4.9-P03'}]},
@@ -660,7 +660,7 @@ let INVITES=[
 
 let viewMode='card',curView='tea-list',archT='T01',repT='T01',portraitId=null,portraitField='全部',portraitSubTab='quality';
 const PORTRAIT_FILTER={kw:'',src:'',level:'',period:'all',sortBy:'s_total'};
-const VIEW_NAME={'tea-list':'师资信息','tea-tag':'分级分类标签','tea-portrait':'教师画像','tea-archive':'教师画像','tea-invite':'授课邀请函','tea-report':'教师画像'};
+const VIEW_NAME={'tea-list':'师资信息','tea-tag':'分级分类','tea-portrait':'教师画像','tea-archive':'教师画像','tea-invite':'授课邀请函','tea-report':'教师画像'};
 const VIEW_OPS={'tea-list':['+ 新增师资','批量导入','导出'],'tea-tag':['+ 新增评价标签'],'tea-portrait':['导出名师榜单'],'tea-invite':['+ 新建邀请函']};
 
 function showView(id){

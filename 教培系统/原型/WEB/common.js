@@ -65,7 +65,7 @@
       id: 'teacher', icon: '👥', name: '师资库',
       children: [
         { id: 'tea-list', name: '师资信息', url: 'teacher-lib.html?page=tea-list', pg: '4.6-P01' },
-        { id: 'tea-tag', name: '分级分类标签', url: 'teacher-lib.html?page=tea-tag', pg: '4.6-P03' },
+        { id: 'tea-tag', name: '分级分类', url: 'teacher-lib.html?page=tea-tag', pg: '4.6-P03' },
         { id: 'tea-portrait', name: '教师画像', url: 'teacher-lib.html?page=tea-portrait', pg: '4.6-P02' }
       ]
     },
