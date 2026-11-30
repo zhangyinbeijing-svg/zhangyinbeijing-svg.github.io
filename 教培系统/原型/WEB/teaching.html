@@ -235,7 +235,8 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
         <div class="card" style="margin-bottom:16px"><div class="card-body">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
             <div><h3 style="font-size:16px;font-weight:700" id="sysName">—</h3>
-            <p style="font-size:12px;color:var(--text-3);margin-top:6px" id="sysDesc"></p></div>
+            <p style="font-size:12px;color:var(--text-3);margin-top:6px" id="sysDesc"></p>
+            <div id="sysTags" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"></div></div>
             <div style="display:flex;gap:8px">
               <button class="btn btn-ghost" onclick="openSysModal(curSys)">编辑</button>
               <button class="btn btn-primary" onclick="openCourseModal(null,true)">＋ 体系下新建课程</button>
@@ -341,13 +342,20 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
 </div>
 
 <!-- ================= 新建/编辑课程体系弹窗 ================= -->
-<div class="mask hidden" id="sysModal"><div class="modal" style="width:540px">
+<div class="mask hidden" id="sysModal"><div class="modal" style="width:580px">
   <div class="modal-head"><span id="smTitle">新建课程体系</span><span class="btn-text js-close">✕</span></div>
   <div class="modal-body">
     <div class="f-grid">
       <div class="f-row full"><label><span class="req">*</span>课程体系名称</label><input class="input" id="smName" placeholder="如：涉外法治与国际规则课程体系"></div>
-      <div class="f-row"><label>体系编码</label><input class="input" id="smCode" placeholder="自动生成，如：S6"></div>
-      <div class="f-row"><label>关联/引用班次</label><input class="input" id="smRefs" placeholder="如：2503/2505（选填）"></div>
+      <div class="f-row full">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <label style="margin:0;">体系标签 <span style="font-size:11.5px;color:var(--text-3);font-weight:400;">（调用「资源管理-标签管理」标签分组）</span></label>
+          <a href="resource.html?page=res-tag" target="_blank" style="font-size:12px;">管理标签分组 ↗</a>
+        </div>
+        <div id="smTagGroupTabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;"></div>
+        <div id="smTagPicker" style="background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;max-height:175px;overflow-y:auto;"></div>
+        <div id="smSelectedTags" style="margin-top:8px;font-size:12px;color:var(--text-3);display:flex;align-items:center;gap:6px;flex-wrap:wrap;"></div>
+      </div>
       <div class="f-row full">
         <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;color:var(--text);">
           <input type="checkbox" id="smKey" style="width:15px;height:15px;accent-color:#1F4E79;">
@@ -488,12 +496,18 @@ function showView(v){
 }
 
 /* ============ 示例数据（V3.2 五-（一）-1 教学管理） ============ */
+const RES_TAG_GROUPS=[
+ {g:'教学类标签',items:[['理论','tag-blue'],['党性','tag-red'],['政策','tag-orange'],['技能','tag-green'],['案例教学','tag-purple']]},
+ {g:'业务类标签',items:[['外交业务','tag-cyan'],['谈判','tag-purple'],['礼仪','tag-green'],['领事保护','tag-blue']]},
+ {g:'管理类标签',items:[['重点资源','tag-orange'],['内部资料','tag-gray'],['可对外共享','tag-green']]}
+];
+const RES_TAG_CLS=Object.fromEntries(RES_TAG_GROUPS.flatMap(x=>x.items));
 const SYSTEMS=[
- {id:'S1',name:'习近平外交思想课程体系',key:true,desc:'围绕习近平外交思想核心要义建设，含概论、专题与实践类课程。',refs:'2503/2505/2498'},
- {id:'S2',name:'新时代中国特色社会主义思想课程体系',key:true,desc:'党的创新理论主课业主课课程体系。',refs:'2503/2501'},
- {id:'S3',name:'党性教育课程体系',key:false,desc:'党性修养、党章党规与革命传统教育课程。',refs:'2505/2502'},
- {id:'S4',name:'外交业务能力课程体系',key:false,desc:'外交礼仪、谈判、领事、文书等业务技能课程。',refs:'2505/2506'},
- {id:'S5',name:'形势与政策课程体系',key:false,desc:'宏观经济与地区热点问题解读课程。',refs:'2503'}
+ {id:'S1',name:'习近平外交思想课程体系',key:true,tags:['理论','政策','重点资源'],desc:'围绕习近平外交思想核心要义建设，含概论、专题与实践类课程。',refs:'2503/2505/2498'},
+ {id:'S2',name:'新时代中国特色社会主义思想课程体系',key:true,tags:['理论','党性','重点资源'],desc:'党的创新理论主课业主课课程体系。',refs:'2503/2501'},
+ {id:'S3',name:'党性教育课程体系',key:false,tags:['党性','案例教学'],desc:'党性修养、党章党规与革命传统教育课程。',refs:'2505/2502'},
+ {id:'S4',name:'外交业务能力课程体系',key:false,tags:['外交业务','谈判','礼仪','领事保护'],desc:'外交礼仪、谈判、领事、文书等业务技能课程。',refs:'2505/2506'},
+ {id:'S5',name:'形势与政策课程体系',key:false,tags:['政策','案例教学'],desc:'宏观经济与地区热点问题解读课程。',refs:'2503'}
 ];
 const FIELDS=['外交理论','党建党性','宏观经济','业务技能','形势政策','国际法'];
 let COURSES=[
@@ -531,6 +545,7 @@ function renderSysDetail(){
   const s=SYSTEMS.find(x=>x.id===curSys),cs=COURSES.filter(c=>c.sys===curSys);
   $('sysName').textContent=(s.key?'★ ':'')+s.name;
   $('sysDesc').textContent=s.desc;
+  if($('sysTags'))$('sysTags').innerHTML=(s.tags||[]).map(t=>`<span class="tag ${RES_TAG_CLS[t]||'tag-gray'}">${t}</span>`).join('');
   $('sysCount').textContent=cs.length+' 门';
   $('sysHours').textContent=cs.reduce((a,c)=>a+c.hours,0)+' 课时';
   $('sysKey').textContent=cs.filter(c=>c.key).length+' 门';
@@ -544,27 +559,49 @@ function renderSysDetail(){
   </tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--text-3);padding:24px">该体系下暂无课程</td></tr>';
 }
 
-let editSysId=null;
+let editSysId=null, smSelTags=[], smCurGroup='全部';
+function renderSysTagPicker(){
+  const tabs=['全部',...RES_TAG_GROUPS.map(x=>x.g)];
+  $('smTagGroupTabs').innerHTML=tabs.map(g=>`<button type="button" class="btn ${smCurGroup===g?'btn-primary':'btn-ghost'}" style="height:26px;padding:0 10px;font-size:12px;" onclick="smCurGroup='${g}';renderSysTagPicker()">${g}</button>`).join('');
+  const groups=smCurGroup==='全部'?RES_TAG_GROUPS:RES_TAG_GROUPS.filter(x=>x.g===smCurGroup);
+  $('smTagPicker').innerHTML=groups.map(grp=>`
+    <div>
+      <div style="font-size:11.5px;font-weight:700;color:var(--text-2);margin-bottom:5px;">${grp.g}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        ${grp.items.map(([t,cls])=>{
+          const on=smSelTags.includes(t);
+          return `<span class="tag ${on?cls:'tag-gray'}" style="cursor:pointer;user-select:none;border:1px solid ${on?'currentColor':'#cbd5e1'};opacity:${on?'1':'0.78'};font-weight:${on?'700':'400'};" onclick="toggleSysTag('${t}')">${on?'✓ ':''}${t}</span>`;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+  $('smSelectedTags').innerHTML=smSelTags.length
+    ? '<span>已选标签：</span>'+smSelTags.map(t=>`<span class="tag ${RES_TAG_CLS[t]||'tag-gray'}" style="cursor:pointer;" title="点击移除" onclick="toggleSysTag('${t}')">${t} ✕</span>`).join('')
+    : '<span>未选择标签（点击上方分组标签即可多选）</span>';
+}
+function toggleSysTag(t){
+  const i=smSelTags.indexOf(t);
+  if(i>=0)smSelTags.splice(i,1);else smSelTags.push(t);
+  renderSysTagPicker();
+}
 function openSysModal(id){
   editSysId=id||null;
+  smCurGroup='全部';
   $('smTitle').textContent=id?'编辑课程体系':'新建课程体系';
   if(id){
     const s=SYSTEMS.find(x=>x.id===id);
     if(!s)return;
     $('smName').value=s.name||'';
-    $('smCode').value=s.id||'';
-    $('smCode').disabled=true;
-    $('smRefs').value=s.refs||'';
+    smSelTags=[...(s.tags||[])];
     $('smKey').checked=!!s.key;
     $('smDesc').value=s.desc||'';
   }else{
     $('smName').value='';
-    $('smCode').value='S'+(SYSTEMS.length+1);
-    $('smCode').disabled=false;
-    $('smRefs').value='';
+    smSelTags=[];
     $('smKey').checked=false;
     $('smDesc').value='';
   }
+  renderSysTagPicker();
   $('sysModal').classList.remove('hidden');
   setTimeout(()=>$('smName').focus(),30);
 }
@@ -579,21 +616,21 @@ function saveSysModal(){
     const s=SYSTEMS.find(x=>x.id===editSysId);
     if(s){
       s.name=name;
-      s.refs=$('smRefs').value.trim()||'—';
+      s.tags=[...smSelTags];
       s.key=$('smKey').checked;
       s.desc=desc;
     }
     curSys=editSysId;
     toast('已更新课程体系「'+name+'」');
   }else{
-    const rawCode=$('smCode').value.trim();
-    const newId=(rawCode&&!SYSTEMS.some(x=>x.id===rawCode))?rawCode:('S'+(SYSTEMS.length+1)+'_'+String(Date.now()).slice(-3));
+    const newId='S'+(SYSTEMS.length+1)+'_'+String(Date.now()).slice(-3);
     SYSTEMS.push({
       id:newId,
       name:name,
       key:$('smKey').checked,
+      tags:[...smSelTags],
       desc:desc,
-      refs:$('smRefs').value.trim()||'—'
+      refs:'—'
     });
     curSys=newId;
     toast('已新建课程体系「'+name+'」');
