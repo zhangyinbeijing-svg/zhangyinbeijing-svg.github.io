@@ -362,6 +362,32 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
   #tableSignModal .modal { box-shadow: none !important; border: none !important; width: 100% !important; max-width: 100% !important; padding: 0 !important; }
   #tableSignModal .modal-head, #tableSignModal .modal-foot, #tableSignModal .btn { display: none !important; }
 }
+
+/* ============ 排课智能冲突拦截机器人小助手 ============ */
+.ai-bot-wrap{position:fixed;right:24px;bottom:22px;z-index:290;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.ai-bot-bubble{pointer-events:auto;width:360px;max-width:90vw;background:#fff;border-radius:14px;box-shadow:0 14px 36px rgba(15,23,42,.22);border:1.5px solid #bfdbfe;overflow:hidden;transform-origin:bottom right;animation:botPop .24s cubic-bezier(.22,1,.36,1);position:relative}
+.ai-bot-bubble.alert-mode{border-color:#fca5a5;box-shadow:0 14px 38px rgba(198,40,40,.24)}
+.ai-bot-bubble.warn-mode{border-color:#fcd34d;box-shadow:0 14px 36px rgba(245,127,23,.22)}
+@keyframes botPop{from{opacity:0;transform:scale(.88) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.ai-bot-hd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(135deg,#1F4E79,#2E75B6);color:#fff;font-size:13px;font-weight:700}
+.ai-bot-bubble.alert-mode .ai-bot-hd{background:linear-gradient(135deg,#b91c1c,#dc2626)}
+.ai-bot-bubble.warn-mode .ai-bot-hd{background:linear-gradient(135deg,#b45309,#d97706)}
+.ai-bot-bd{padding:12px 14px;font-size:12.5px;color:#1e293b;line-height:1.65}
+.ai-bot-conflict-box{background:#fef2f2;border-left:3px solid #dc2626;border-radius:6px;padding:8px 10px;margin:8px 0;font-size:12px;color:#7f1d1d}
+.ai-bot-bubble.warn-mode .ai-bot-conflict-box{background:#fffbeb;border-left-color:#d97706;color:#78350f}
+.ai-bot-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ai-bot-chip{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid #93c5fd;background:#eff6ff;color:#1d4ed8;transition:all .15s}
+.ai-bot-chip:hover{background:#1d4ed8;color:#fff}
+.ai-bot-chip.ghost{border-color:#cbd5e1;background:#f8fafc;color:#475569}
+.ai-bot-chip.ghost:hover{background:#e2e8f0;color:#0f172a}
+.ai-bot-fab{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:linear-gradient(135deg,#0f2942,#1F4E79);color:#fff;box-shadow:0 10px 26px rgba(15,41,66,.35);cursor:pointer;border:2px solid rgba(255,255,255,.28);transition:transform .15s,box-shadow .15s}
+.ai-bot-fab:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(15,41,66,.45)}
+.ai-bot-fab.alert-pulse{background:linear-gradient(135deg,#991b1b,#dc2626);animation:botShake .4s ease-in-out}
+@keyframes botFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes botShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.ai-bot-svg{width:38px;height:38px;flex:none;animation:botFloat 2.8s ease-in-out infinite}
+.ai-bot-status-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;display:inline-block;margin-right:4px}
+.ai-bot-fab.alert-pulse .ai-bot-status-dot{background:#fde047;box-shadow:0 0 10px #fde047}
 </style>
 </head>
 <body>
@@ -1143,29 +1169,186 @@ function flash(id){const el=document.querySelector('.scard[data-id="'+id+'"], .m
 function freeTeachers(d,s,except){
   return TEACHERS.filter(t=>t.st!=='full'&&!CARDS.some(c=>(c.w===curWeek || (!c.w && curWeek===39))&&c.d===d&&c.s===s&&c.teacher===t.n&&c.status!=='已作废'&&c.id!==except)).map(t=>t.n);
 }
+function freeRooms(d,s,except,minCap=0){
+  const curW=curWeek||39;
+  return ROOMS.filter(r=>r.cap>=minCap&&!CARDS.some(x=>x.id!==except&&(x.w||39)===curW&&x.d===d&&x.s===s&&x.room===r.n&&OCC.includes(x.status))).map(r=>r.n);
+}
+function setBotFace(mode){
+  const ant=$('botAntenna'),eL=$('botEyeL'),eR=$('botEyeR'),fab=$('aiBotFab'),sub=$('aiBotFabSub');
+  if(!ant||!eL||!eR||!fab)return;
+  if(mode==='alert'){
+    ant.setAttribute('fill','#fde047');eL.setAttribute('fill','#f87171');eR.setAttribute('fill','#f87171');
+    fab.classList.add('alert-pulse');
+    if(sub)sub.innerHTML='<span class="ai-bot-status-dot"></span>已拦截排课冲突！';
+  }else if(mode==='warn'){
+    ant.setAttribute('fill','#fbbf24');eL.setAttribute('fill','#fbbf24');eR.setAttribute('fill','#fbbf24');
+    fab.classList.add('alert-pulse');
+    if(sub)sub.innerHTML='<span class="ai-bot-status-dot"></span>检测到容量提醒';
+  }else{
+    ant.setAttribute('fill','#34d399');eL.setAttribute('fill','#38bdf8');eR.setAttribute('fill','#38bdf8');
+    fab.classList.remove('alert-pulse');
+    if(sub)sub.innerHTML='<span class="ai-bot-status-dot"></span>四重防冲突护航中';
+  }
+}
+function showAiBotAlert({mode='alert',title,msg,detail,actions=[]}){
+  const bub=$('aiBotBubble');if(!bub)return;
+  bub.classList.remove('hidden','alert-mode','warn-mode');
+  if(mode==='alert')bub.classList.add('alert-mode');
+  else if(mode==='warn')bub.classList.add('warn-mode');
+  $('aiBotBadgeIcon').textContent=mode==='alert'?'🚨':(mode==='warn'?'⚠️':'🤖');
+  $('aiBotTitle').textContent=title||'排课智能小助手';
+  $('aiBotBody').innerHTML=`
+    <div>${msg}</div>
+    ${detail?`<div class="ai-bot-conflict-box">${detail}</div>`:''}
+    ${actions.length?`<div class="ai-bot-actions">${actions.map(a=>`<button class="ai-bot-chip ${a.ghost?'ghost':''}" onclick="${a.fn}">${a.label}</button>`).join('')}</div>`:''}
+  `;
+  setBotFace(mode);
+}
+function hideAiBot(){
+  const bub=$('aiBotBubble');if(bub)bub.classList.add('hidden');
+  setBotFace('normal');
+}
+function showAiBotStandby(){
+  showAiBotAlert({
+    mode:'normal',
+    title:'排课智能小助手 · 实时护航中',
+    msg:'您好！我正在实时监测全院<b>教室、时段、教师、学员分组</b>四重硬冲突。拖拽排课如发生资源打架，我会第一时间红框拦截并为您推荐空闲替代方案。',
+    actions:[
+      {label:'⚡ 演示冲突拦截效果',fn:'demoBotConflict()'},
+      {label:'知道了',fn:'hideAiBot()',ghost:true}
+    ]
+  });
+}
+function toggleAiBot(){
+  const bub=$('aiBotBubble');
+  if(!bub)return;
+  if(bub.classList.contains('hidden'))showAiBotStandby();
+  else hideAiBot();
+}
+function demoBotConflict(){
+  const selfCard=CARDS.find(x=>(x.classId||'B2503')===currentClassId&&x.status!=='已排课')||CARDS[0];
+  if(!selfCard)return;
+  flash(selfCard.id);
+  const slotStr=DAYS[selfCard.d]+' '+SLOTS[selfCard.s];
+  const frees=freeRooms(selfCard.d,selfCard.s,selfCard.id,30).slice(0,2);
+  showAiBotAlert({
+    mode:'alert',
+    title:'已拦截 · 教室与时段硬冲突',
+    msg:`您好，我已拦截本次排入操作，避免发生<b>资源打架</b>！`,
+    detail:`<b>冲突资源：</b>教室301（${slotStr}）<br><b>冲突班次：</b>2505期青年干部培训班《国际谈判实务》<br><b>拦截规则：</b>四重硬冲突（教室+时段重叠）`,
+    actions:[
+      ...frees.map(rn=>({label:`✨ 一键改排：${rn}`,fn:`botQuickAssign(${selfCard.id},'room','${rn}')`})),
+      {label:'📅 查看同时段并发',fn:`openConcurrentModal(${selfCard.d},${selfCard.s})`},
+      {label:'我知道了',fn:'hideAiBot()',ghost:true}
+    ]
+  });
+}
+function botQuickAssign(cid,type,val){
+  const c=CARDS.find(x=>x.id===cid);if(!c)return;
+  applyDrop(c,type,val);
+  hideAiBot();
+}
+
 function applyDrop(c,type,val){
   if((c.classId || 'B2503') !== currentClassId){
-    toast('⛔ 无法修改其他培训班的排课卡片');
+    showAiBotAlert({mode:'warn',title:'操作提醒 · 非本班课时',msg:'当前卡片归属其他培训班，为防止误改他班课表，系统已拦截本次操作。',actions:[{label:'知道了',fn:'hideAiBot()',ghost:true}]});
     return;
   }
-  if(c.status==='已排课'){toast('已排课课时须先发起调课才能变更资源');return}
+  if(c.status==='已排课'){
+    showAiBotAlert({mode:'warn',title:'资源已锁定 · 需走调课流程',msg:`《${c.course}》已完成审批并正式锁定资源，如需变更教师或教室，请先点击右侧「发起调课」。`,actions:[{label:'知道了',fn:'hideAiBot()',ghost:true}]});
+    return;
+  }
   const curW = c.w || curWeek || 39;
+  const slotStr = DAYS[c.d]+' '+SLOTS[c.s];
   if(type==='teacher'){
-    const conflict=CARDS.some(x=>x.id!==c.id&&(x.w||39)===curW&&x.d===c.d&&x.s===c.s&&x.teacher===val&&OCC.includes(x.status));
-    if(conflict){flash(c.id);toast('⛔ '+val+' 该时段已有课程冲突（含全院其他班级占用）！推荐空闲教师：'+(freeTeachers(c.d,c.s,c.id).join('、')||'无'));return}
-    snap();c.teacher=val;toast('已排入教师：'+val)}
+    const hit=CARDS.find(x=>x.id!==c.id&&(x.w||39)===curW&&x.d===c.d&&x.s===c.s&&x.teacher===val&&OCC.includes(x.status));
+    if(hit){
+      flash(c.id);
+      const frees=freeTeachers(c.d,c.s,c.id).slice(0,2);
+      showAiBotAlert({
+        mode:'alert',
+        title:'已拦截 · 教师档期硬冲突',
+        msg:`您好，我已为您拦下本次排课！教师 <b>${val}</b> 在该时段已有授课安排，无法分身。`,
+        detail:`<b>冲突时段：</b>${slotStr}<br><b>占用班次：</b>${hit.className||'其他班次'}《${hit.course}》（${hit.room||'待定教室'}）`,
+        actions:[
+          ...frees.map(tn=>({label:`✨ 改排空闲教师：${tn}`,fn:`botQuickAssign(${c.id},'teacher','${tn}')`})),
+          {label:'📅 查看并发看板',fn:`openConcurrentModal(${c.d},${c.s})`},
+          {label:'知道了',fn:'hideAiBot()',ghost:true}
+        ]
+      });
+      return;
+    }
+    snap();c.teacher=val;toast('已排入教师：'+val);hideAiBot();}
   if(type==='room'){
-    const conflict=CARDS.some(x=>x.id!==c.id&&(x.w||39)===curW&&x.d===c.d&&x.s===c.s&&x.room===val&&OCC.includes(x.status));
-    if(conflict){flash(c.id);toast('⛔ '+val+' 该时段已被占用（含全院其他班级占用）！');return}
+    const hit=CARDS.find(x=>x.id!==c.id&&(x.w||39)===curW&&x.d===c.d&&x.s===c.s&&x.room===val&&OCC.includes(x.status));
+    if(hit){
+      flash(c.id);
+      const need=c.groups.reduce((a,g)=>a+(GROUPS.find(x=>x.n===g)||{c:0}).c,0);
+      const frees=freeRooms(c.d,c.s,c.id,need).slice(0,2);
+      showAiBotAlert({
+        mode:'alert',
+        title:'已拦截 · 教室与时段硬冲突',
+        msg:`您好，我已帮您拦截本次排入！<b>${val}</b> 在该时段已被其他班次预订占用。`,
+        detail:`<b>冲突时段：</b>${slotStr}<br><b>占用班次：</b>${hit.className||'其他班次'}《${hit.course}》（主讲：${hit.teacher||'待定'}）`,
+        actions:[
+          ...frees.map(rn=>({label:`✨ 一键改排：${rn}`,fn:`botQuickAssign(${c.id},'room','${rn}')`})),
+          {label:'📅 查看并发看板',fn:`openConcurrentModal(${c.d},${c.s})`},
+          {label:'知道了',fn:'hideAiBot()',ghost:true}
+        ]
+      });
+      return;
+    }
     const cap=(ROOMS.find(r=>r.n===val)||{cap:0}).cap,need=c.groups.reduce((a,g)=>a+(GROUPS.find(x=>x.n===g)||{c:0}).c,0);
-    if(need&&cap<need){flash(c.id);toast('⛔ '+val+' 容量 '+cap+' < 考生 '+need+' 人！推荐：'+ROOMS.filter(r=>r.cap>=need&&!CARDS.some(x=>x.id!==c.id&&(x.w||39)===curW&&x.d===c.d&&x.s===c.s&&x.room===r.n&&OCC.includes(x.status))).map(r=>r.n).join('、'));return}
-    snap();c.room=val;toast('已排入教室：'+val+'（容量校验通过）')}
+    if(need&&cap<need){
+      flash(c.id);
+      const frees=freeRooms(c.d,c.s,c.id,need).slice(0,2);
+      showAiBotAlert({
+        mode:'alert',
+        title:'已拦截 · 教室容量不足',
+        msg:`您好，<b>${val}</b> 最多容纳 <b>${cap} 人</b>，但当前已排学员分组共 <b>${need} 人</b>，座位不够哦！`,
+        detail:`<b>容量缺口：</b>还差 ${need-cap} 个座位（建议换用更大空闲教室）`,
+        actions:[
+          ...frees.map(rn=>({label:`✨ 换用大容量：${rn}`,fn:`botQuickAssign(${c.id},'room','${rn}')`})),
+          {label:'知道了',fn:'hideAiBot()',ghost:true}
+        ]
+      });
+      return;
+    }
+    snap();c.room=val;toast('已排入教室：'+val+'（容量校验通过）');hideAiBot();}
   if(type==='group'){
     if(c.groups.includes(val)){toast('该分组已在卡片中');return}
+    const gHit=CARDS.find(x=>x.id!==c.id&&(x.w||39)===curW&&x.d===c.d&&x.s===c.s&&(x.groups||[]).includes(val)&&OCC.includes(x.status));
+    if(gHit){
+      flash(c.id);
+      showAiBotAlert({
+        mode:'alert',
+        title:'已拦截 · 学员分组时段硬冲突',
+        msg:`您好，学员分组 <b>${val}</b> 在该时段已安排其他课程，不能同时在两个教室上课！`,
+        detail:`<b>冲突时段：</b>${slotStr}<br><b>冲突课程：</b>${gHit.className||'其他班次'}《${gHit.course}》（${gHit.room||'待定教室'}）`,
+        actions:[
+          {label:'📅 查看并发看板',fn:`openConcurrentModal(${c.d},${c.s})`},
+          {label:'知道了',fn:'hideAiBot()',ghost:true}
+        ]
+      });
+      return;
+    }
     snap();c.groups.push(val);
     const cap=(ROOMS.find(r=>r.n===c.room)||{cap:0}).cap,need=c.groups.reduce((a,g)=>a+(GROUPS.find(x=>x.n===g)||{c:0}).c,0);
-    if(c.room&&cap<need){flash(c.id);toast('⚠ 教室 '+c.room+' 容量 '+cap+' < 当前考生 '+need+' 人，请更换教室')}
-    else toast('已排入考生分组：'+val+'（支持合班拖入多班次分组）')}
+    if(c.room&&cap<need){
+      flash(c.id);
+      const frees=freeRooms(c.d,c.s,c.id,need).slice(0,2);
+      showAiBotAlert({
+        mode:'warn',
+        title:'容量预警 · 请更换更大教室',
+        msg:`已加入分组 <b>${val}</b>，但当前教室 <b>${c.room}</b>（容量 ${cap} 人）已小于总人数 <b>${need} 人</b>！`,
+        detail:`建议立即更换以下同时间段空闲的大容量教室：`,
+        actions:[
+          ...frees.map(rn=>({label:`✨ 一键换教室：${rn}`,fn:`botQuickAssign(${c.id},'room','${rn}')`})),
+          {label:'稍后调整',fn:'hideAiBot()',ghost:true}
+        ]
+      });
+    }else{toast('已排入考生分组：'+val+'（支持合班拖入多班次分组）');hideAiBot();}
+  }
   renderAll();
 }
 
@@ -1801,5 +1984,36 @@ function doReschedule() {
   }
 }
 </script>
+
+<!-- 排课智能冲突拦截机器人小助手 -->
+<div class="ai-bot-wrap" id="aiBotWidget">
+  <div class="ai-bot-bubble hidden" id="aiBotBubble">
+    <div class="ai-bot-hd">
+      <div style="display:flex;align-items:center;gap:7px">
+        <span id="aiBotBadgeIcon">🤖</span>
+        <span id="aiBotTitle">排课智能小助手 · 四重防冲突护航</span>
+      </div>
+      <span style="cursor:pointer;opacity:.85;font-size:14px" onclick="hideAiBot()">✕</span>
+    </div>
+    <div class="ai-bot-bd" id="aiBotBody"></div>
+  </div>
+  <div class="ai-bot-fab" id="aiBotFab" onclick="toggleAiBot()" title="点击打开排课智能小助手">
+    <svg class="ai-bot-svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+      <line x1="24" y1="6" x2="24" y2="12" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
+      <circle id="botAntenna" cx="24" cy="5" r="3.2" fill="#34d399"/>
+      <rect x="8" y="12" width="32" height="24" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+      <rect x="13" y="17" width="22" height="12" rx="6" fill="#0f2942"/>
+      <circle id="botEyeL" cx="19" cy="23" r="2.6" fill="#38bdf8"/>
+      <circle id="botEyeR" cx="29" cy="23" r="2.6" fill="#38bdf8"/>
+      <path id="botMouth" d="M20 32 Q24 35 28 32" fill="none" stroke="#1F4E79" stroke-width="2" stroke-linecap="round"/>
+      <rect x="4" y="20" width="4" height="8" rx="2" fill="#93c5fd"/>
+      <rect x="40" y="20" width="4" height="8" rx="2" fill="#93c5fd"/>
+    </svg>
+    <div style="line-height:1.25">
+      <div style="font-size:12.5px;font-weight:800">排课智能助手</div>
+      <div style="font-size:10.5px;opacity:.88" id="aiBotFabSub"><span class="ai-bot-status-dot"></span>四重防冲突护航中</div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
