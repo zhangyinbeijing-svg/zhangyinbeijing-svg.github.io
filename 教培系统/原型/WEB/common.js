@@ -525,6 +525,12 @@
     const curPageParam = searchParams.get('page') || searchParams.get('tab') || searchParams.get('scr');
     const lastNavId = sessionStorage.getItem('sidenav_last_id') || '';
 
+    // 预检：如果带了 page/tab/scr 参数，且在某个菜单组中已精确命中子项，则其他同文件名的菜单组不得再按文件名兜底误高亮
+    const hasExactParamMatch = !!(curPageParam && SYSTEM_NAVS.some(g => (g.children || []).some(c => {
+      const file = c.url.split('?')[0];
+      return (file === currentPath) && (c.id === curPageParam || c.url.includes(curPageParam));
+    })));
+
     const navItemsHtml = SYSTEM_NAVS.map(g => {
       let isGroupActive = false;
       let isGroupOpen = false;
@@ -542,11 +548,11 @@
           });
         }
         // 2. 若页面无参数但有最后点击的导航项ID且属于该页面
-        if (matchedChildIndex === -1 && lastNavId) {
+        if (matchedChildIndex === -1 && !hasExactParamMatch && lastNavId) {
           matchedChildIndex = g.children.findIndex(c => c.id === lastNavId && c.url.split('?')[0] === currentPath);
         }
-        // 3. 兜底按当前文件名匹配当前组的第一个子项
-        if (matchedChildIndex === -1 && isMatchedFile) {
+        // 3. 兜底按当前文件名匹配当前组的第一个子项（仅在无精确参数命中时生效）
+        if (matchedChildIndex === -1 && !hasExactParamMatch && isMatchedFile) {
           matchedChildIndex = g.children.findIndex(c => {
             const parts = c.url.split('?');
             const file = parts[0];

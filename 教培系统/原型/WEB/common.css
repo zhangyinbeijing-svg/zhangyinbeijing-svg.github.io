@@ -765,3 +765,26 @@ body.nav-collapsed .nav-group-dot:empty, body.nav-collapsed .nav-group-dot[data-
 }
 
 
+
+/* 统一锁定全站左侧二级导航缩进与高亮条样式，防止跨页内联样式覆盖导致左右错位 */
+aside.sidenav .nav-children {
+  background: #fafbfc !important;
+  border-left: 2px solid #eef2f6 !important;
+  margin-left: 14px !important;
+  padding: 2px 0 !important;
+}
+aside.sidenav .nav-child {
+  padding: 0 8px 0 14px !important;
+  height: 29px !important;
+  display: flex !important;
+  align-items: center !important;
+  font-size: 12.5px !important;
+}
+aside.sidenav .nav-child.active::before {
+  left: -2px !important;
+  top: 4px !important;
+  bottom: 4px !important;
+  width: 3px !important;
+  background: var(--primary-2) !important;
+  border-radius: 0 2px 2px 0 !important;
+}
