@@ -7955,22 +7955,18 @@ function wzGo(d) {
 
 /* 培训类别管理（教学字典维护）已整体迁移至 teaching.html，此处不再维护。*/
 
-/* ============ 初始化（支持 ?page= / ?class= / ?tab= / ?search= 直达及页面刷新状态保持） ============ */
+/* ============ 初始化（支持 ?page= / ?class= / ?tab= / ?search= 直达；无参数进入始终展示列表页） ============ */
 const _url = new URLSearchParams(location.search);
 let _cls = _url.get('class') || _url.get('id');
 let _tab = _url.get('tab');
 const _kw = _url.get('search');
 const q = _url.get('page');
 
-// 若 URL 未明确带 class，但处于刷新或回退状态，优先从当前会话缓存中恢复
-if (!_cls && !q) {
+// 若直接从导航栏进入培训班管理（URL 未带 class/tab/page），清理残留会话缓存，确保回到培训班列表页
+if (!_cls && !_tab && !q) {
   try {
-    const cachedCls = sessionStorage.getItem('TREA_TRAINING_CUR_CLASS');
-    const cachedTab = sessionStorage.getItem('TREA_TRAINING_CUR_TAB');
-    if (cachedCls) {
-      _cls = cachedCls;
-      if (!_tab && cachedTab) _tab = cachedTab;
-    }
+    sessionStorage.removeItem('TREA_TRAINING_CUR_CLASS');
+    sessionStorage.removeItem('TREA_TRAINING_CUR_TAB');
   } catch(e) {}
 }
 
