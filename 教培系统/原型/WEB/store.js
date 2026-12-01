@@ -415,27 +415,121 @@
       }
     ],
 
-    // 预算管控明细 (PRD 6.2 专项二 & 财务预算管理制度补充)
+    // 预算管控明细 (PRD 6.2 专项二 & 财务预算管理制度补充 V1.1 完整 9 科目)
     budgets: {
       'B2503': {
         totalLimit: 200000,
-        approvedTotal: 185000,
-        spentTotal: 121500, // 已报销核销金额
-        isLocked: true,     // 审批通过后自动锁定基线
+        approvedTotal: 158950,
+        spentTotal: 112500,
+        isLocked: true,
+        frozen: false,
+        auditStatus: '待审计', // 无需审计 | 待审计 | 已出具意见
+        auditOpinion: '',
+        auditBy: '',
+        auditTime: '',
+        settleNotes: '住宿费通过院内协议价统筹节约 ¥6,300；其余各科目执行节奏正常。',
+        classParams: {
+          students: 45,
+          staff: 3,
+          days: 20,
+          nights: 19,
+          rooms: 14,
+          roomPrice: 340,
+          mealPrice: 140,
+          materialPrice: 140,
+          teacherHighDays: 18,
+          teacherHighRate: 500,
+          teacherMidDays: 10,
+          teacherMidRate: 300,
+          teacherTravel: 4500,
+          venueExternal: false
+        },
         items: [
-          { code: 'FY-001', name: '师资费', standard: '≤500元/天(正高),≤300(中级)', control: '禁止提交', budget: 45000, spent: 38000, status: '正常', remark: '正高级专家90人天' },
-          { code: 'FY-002', name: '住宿费', standard: '≤350元/间天', control: '需特批', budget: 63000, spent: 48000, status: '特批超标', remark: '经院领导审批单间420元/天' },
-          { code: 'FY-003', name: '伙食费', standard: '≤150元/人天', control: '禁止提交', budget: 33750, spent: 22000, status: '正常', remark: '学员自助餐+工作简餐' },
-          { code: 'FY-004', name: '场地费', standard: '≤总预算30%', control: '需特批', budget: 22000, spent: 0, status: '正常', remark: '校外实训场地租赁' },
-          { code: 'FY-005', name: '资料费', standard: '≤200元/人', control: '禁止提交', budget: 9000, spent: 6500, status: '正常', remark: '教材讲义及文具包' },
-          { code: 'FY-006', name: '交通费', standard: '≤100元/人次', control: '禁止提交', budget: 4500, spent: 2000, status: '正常', remark: '统一安排大巴接送' },
-          { code: 'FY-008', name: '公务接待费', standard: '≤总预算5%', control: '需特批', budget: 2750, spent: 1500, status: '正常', remark: '符合外事接待规定' },
-          { code: 'FY-009', name: '调研考察费', standard: '≤总预算15%', control: '需特批', budget: 5000, spent: 3500, status: '正常', remark: '现场教学点门票与讲解' }
+          {
+            code: 'FY-001', name: '师资费', standard: '副高及以上≤500元/人天，中级≤300', control: '禁止提交',
+            source: 'auto', autoAmount: 16500, budget: 16500, spent: 14000, status: '正常',
+            formula: '副高18人天×¥500 + 中级10人天×¥300 + 异地差旅¥4,500',
+            params: { highDays: 18, highRate: 500, midDays: 10, midRate: 300, travel: 4500 },
+            editReason: '', remark: '正高/副高及中级授课课酬与异地差旅'
+          },
+          {
+            code: 'FY-002', name: '住宿费', standard: '≤350元/间天', control: '需特批',
+            source: 'adjusted', autoAmount: 90440, budget: 86000, spent: 62000, status: '正常',
+            formula: '14间 × 19晚 × ¥340/间天（院内协议统筹微调）',
+            params: { rooms: 14, nights: 19, unitPrice: 340 },
+            editReason: '3名京内学员走读不住宿，按协议打包价调减 ¥4,440', remark: '京外学员集中住宿'
+          },
+          {
+            code: 'FY-003', name: '伙食费', standard: '≤150元/人天', control: '禁止提交',
+            source: 'auto', autoAmount: 33600, budget: 33600, spent: 22500, status: '正常',
+            formula: '(45学员+3工作人员) × 5有效用餐日折算 × ¥140/人天',
+            params: { persons: 48, days: 5, unitPrice: 140 },
+            editReason: '', remark: '学院机关食堂自助餐+工作简餐'
+          },
+          {
+            code: 'FY-004', name: '场地费', standard: '≤总预算30%', control: '需特批',
+            source: 'auto', autoAmount: 0, budget: 0, spent: 0, status: '正常',
+            formula: '全部使用院内教学大楼 301 报告厅（自有场地 ¥0）',
+            params: { external: false, days: 0, unitPrice: 0, deviceFee: 0, compareCount: 3, venueName: '院内301报告厅' },
+            editReason: '', remark: '优先使用院内场地'
+          },
+          {
+            code: 'FY-005', name: '资料费', standard: '≤200元/人', control: '禁止提交',
+            source: 'auto', autoAmount: 6300, budget: 6300, spent: 5500, status: '正常',
+            formula: '45人 × (教材讲义¥110 + 文具套装¥30)',
+            params: { persons: 45, bookPrice: 110, stationeryPrice: 30 },
+            editReason: '', remark: '教材讲义印制与学习文具套装'
+          },
+          {
+            code: 'FY-006', name: '交通费', standard: '市内≤100元/人次', control: '禁止提交',
+            source: 'manual', autoAmount: 0, budget: 5700, spent: 3500, status: '正常',
+            formula: '接送机大巴 2趟×¥1,500 + 市内交通 45人次×¥60',
+            manualRows: [
+              { label: '机场/车站大巴接送', qty: 2, unit: '趟', price: 1500 },
+              { label: '市内公共交通补贴', qty: 45, unit: '人次', price: 60 }
+            ],
+            editReason: '', remark: '统一大巴接送与市内交通'
+          },
+          {
+            code: 'FY-007', name: '其他费用', standard: '≤总预算10%', control: '常规校验',
+            source: 'manual', autoAmount: 0, budget: 3350, spent: 1500, status: '正常',
+            formula: '文印费¥1,200 + 参训意外险45×¥30 + 医护保障¥800',
+            manualRows: [
+              { label: '试卷与结业证书文印费', qty: 1, unit: '批', price: 1200 },
+              { label: '参训人员意外险', qty: 45, unit: '人', price: 30 },
+              { label: '课堂医护保障费', qty: 1, unit: '期', price: 800 }
+            ],
+            editReason: '', remark: '文印、保险及医护保障'
+          },
+          {
+            code: 'FY-008', name: '公务接待费', standard: '≤总预算5%', control: '需特批',
+            source: 'manual', autoAmount: 0, budget: 2500, spent: 1000, status: '正常',
+            formula: '特邀嘉宾工作餐 25人次×¥100（公函：外培函〔2026〕18号）',
+            manualRows: [
+              { label: '开班/结业特邀嘉宾工作餐（外培函〔2026〕18号）', qty: 25, unit: '人次', price: 100 }
+            ],
+            editReason: '', remark: '严格执行外事接待规定与公函清单'
+          },
+          {
+            code: 'FY-009', name: '调研考察费', standard: '≤总预算15%', control: '需特批',
+            source: 'manual', autoAmount: 0, budget: 5000, spent: 2500, status: '正常',
+            formula: '现场教学点门票讲解¥2,600 + 调研大巴¥2,400',
+            manualRows: [
+              { label: '现场教学点门票及专业讲解费', qty: 2, unit: '场', price: 1300 },
+              { label: '现场调研大巴租车费', qty: 2, unit: '趟', price: 1200 }
+            ],
+            editReason: '', remark: '现场教学点调研考察'
+          }
         ],
         bills: [
-          { id: 'BL-01', item: '师资费', amount: 18000, vendor: '专家劳务课酬发放表(9人)', invoiceNo: 'FP20260901', time: '2026-09-10', status: '已核销' },
-          { id: 'BL-02', item: '住宿费', amount: 35000, vendor: '京西宾馆结算凭证', invoiceNo: 'FP20260915', time: '2026-09-16', status: '已核销' },
-          { id: 'BL-03', item: '伙食费', amount: 15000, vendor: '学院机关食堂转账单', invoiceNo: 'FP20260920', time: '2026-09-21', status: '已核销' }
+          { id: 'BL-01', item: '师资费', amount: 14000, vendor: '专家劳务课酬发放表(9人)', invoiceNo: 'FP20260901', time: '2026-09-10', note: '第一至三周专家授课劳务费', attachments: ['正式发票', '师资课酬签收单', '银行转账凭证'], status: '已核销' },
+          { id: 'BL-02', item: '住宿费', amount: 62000, vendor: '京西外事宾馆结算中心', invoiceNo: 'FP20260915', time: '2026-09-16', note: '京外学员集中住宿费阶段结算', attachments: ['正式发票', '银行转账凭证', '供应商合同及验收单'], status: '已核销' },
+          { id: 'BL-03', item: '伙食费', amount: 22500, vendor: '学院机关食堂财务室', invoiceNo: 'FP20260920', time: '2026-09-21', note: '学员自助餐与工作简餐结算', attachments: ['正式发票', '签到表'], status: '已核销' },
+          { id: 'BL-04', item: '资料费', amount: 5500, vendor: '部机关印刷厂', invoiceNo: 'FP20260904', time: '2026-09-05', note: '外交专题讲义与文具包印制', attachments: ['正式发票', '供应商合同及验收单'], status: '已核销' },
+          { id: 'BL-05', item: '交通费', amount: 3500, vendor: '外事车队调度中心', invoiceNo: 'FP20260912', time: '2026-09-13', note: '接送机大巴与市内集体乘车', attachments: ['正式发票', '银行转账凭证'], status: '已核销' },
+          { id: 'BL-06', item: '其他费用', amount: 1500, vendor: '中保财险团体业务部', invoiceNo: 'FP20260902', time: '2026-09-03', note: '45名学员参训意外险保单', attachments: ['正式发票', '银行转账凭证'], status: '已核销' },
+          { id: 'BL-07', item: '公务接待费', amount: 1000, vendor: '学院外事餐厅', invoiceNo: 'FP20260908', time: '2026-09-08', note: '开班仪式嘉宾工作餐（外培函〔2026〕18号）', attachments: ['正式发票', '签到表'], status: '已核销' },
+          { id: 'BL-08', item: '调研考察费', amount: 2500, vendor: '外事现场教学基地管理处', invoiceNo: 'FP20260918', time: '2026-09-19', note: '现场教学点讲解费及调研用车', attachments: ['正式发票', '供应商合同及验收单'], status: '已核销' }
         ]
       }
     },
@@ -519,33 +613,186 @@
 
     getBudget(classId) {
       if (!this.data.budgets) this.data.budgets = {};
-      if (this.data.budgets[classId]) return this.data.budgets[classId];
+      if (this.data.budgets[classId]) {
+        const cur = this.data.budgets[classId];
+        // 无损迁移旧缓存：补齐 FY-007、source/formula/params 及审计字段
+        if (cur.items && !cur.items.some(it => it.code === 'FY-007')) {
+          const idx6 = cur.items.findIndex(it => it.code === 'FY-006');
+          cur.items.splice(idx6 >= 0 ? idx6 + 1 : cur.items.length, 0, {
+            code: 'FY-007', name: '其他费用', standard: '≤总预算10%', control: '常规校验',
+            source: 'manual', autoAmount: 0, budget: 3000, spent: 1200, status: '正常',
+            formula: '文印费¥1,200 + 意外险¥1,000 + 医护¥800',
+            manualRows: [
+              { label: '试卷证书文印费', qty: 1, unit: '批', price: 1200 },
+              { label: '参训意外险与医护', qty: 1, unit: '期', price: 1800 }
+            ],
+            editReason: '', remark: '文印、保险及医护保障'
+          });
+        }
+        const autoCodes = ['FY-001', 'FY-002', 'FY-003', 'FY-004', 'FY-005'];
+        (cur.items || []).forEach(it => {
+          if (!it.source) it.source = autoCodes.includes(it.code) ? 'auto' : 'manual';
+          if (typeof it.autoAmount !== 'number') it.autoAmount = it.source === 'manual' ? 0 : (it.budget || 0);
+          if (!it.formula) it.formula = it.remark || '按制度标准测算';
+          if (!it.editReason) it.editReason = '';
+          if (it.source === 'manual' && !it.manualRows) {
+            it.manualRows = [{ label: it.remark || (it.name + '明细'), qty: 1, unit: '项', price: it.budget || 0 }];
+          }
+        });
+        if (!cur.classParams) {
+          const cls = this.getClass(classId);
+          const stu = cls ? (cls.stuCount || 40) : 45;
+          const days = cls ? (cls.days || 15) : 20;
+          cur.classParams = {
+            students: stu, staff: 3, days: days, nights: Math.max(1, days - 1),
+            rooms: Math.max(6, Math.round(stu * 0.3)), roomPrice: 340,
+            mealPrice: 140, materialPrice: 140,
+            teacherHighDays: Math.max(6, Math.round(days * 0.8)), teacherHighRate: 500,
+            teacherMidDays: Math.max(4, Math.round(days * 0.4)), teacherMidRate: 300,
+            teacherTravel: 3000, venueExternal: false
+          };
+        }
+        if (typeof cur.frozen !== 'boolean') cur.frozen = false;
+        const tot = (cur.items || []).reduce((s, x) => s + (x.budget || 0), 0);
+        if (!cur.auditStatus) cur.auditStatus = tot >= 100000 ? '待审计' : '无需审计';
+        if (typeof cur.auditOpinion !== 'string') cur.auditOpinion = '';
+        if (typeof cur.settleNotes !== 'string') cur.settleNotes = '';
+        return cur;
+      }
       const cls = this.getClass(classId);
-      const total = cls ? cls.budgetTotal : 150000;
-      const spent = cls && cls.status === '已结业' ? Math.round(total * 0.95) : (cls && cls.status === '在办' ? Math.round(total * (cls.prog / 100)) : (cls && cls.status === '待结班' ? Math.round(total * 0.92) : 0));
+      const stu = cls ? (cls.stuCount || 40) : 40;
+      const days = cls ? (cls.days || 12) : 12;
+      const nights = Math.max(1, days - 1);
+      const rooms = Math.max(6, Math.round(stu * 0.35));
+      const hDays = Math.max(6, Math.round(days * 0.8));
+      const mDays = Math.max(4, Math.round(days * 0.4));
+      const mealDays = Math.max(3, Math.round(days * 0.35));
+      const f1 = hDays * 500 + mDays * 300 + 3000;
+      const f2 = rooms * nights * 340;
+      const f3 = (stu + 3) * mealDays * 140;
+      const f5 = stu * 140;
+      const f6 = 3000 + stu * 50;
+      const f7 = 1200 + stu * 30;
+      const f8 = 2000;
+      const f9 = 4500;
+      const total = f1 + f2 + f3 + f5 + f6 + f7 + f8 + f9;
+      const ratio = cls && cls.status === '已结业' ? 0.94 : (cls && cls.status === '在办' ? Math.min(0.85, (cls.prog || 55) / 100) : (cls && cls.status === '待结班' ? 0.90 : 0));
+      const mkSpent = v => Math.round(v * ratio / 100) * 100;
+      const items = [
+        { code: 'FY-001', name: '师资费', standard: '副高及以上≤500元/人天，中级≤300', control: '禁止提交', source: 'auto', autoAmount: f1, budget: f1, spent: mkSpent(f1), status: '正常', formula: `副高${hDays}人天×¥500 + 中级${mDays}人天×¥300 + 异地差旅¥3,000`, params: { highDays: hDays, highRate: 500, midDays: mDays, midRate: 300, travel: 3000 }, editReason: '', remark: '专家授课课酬与差旅' },
+        { code: 'FY-002', name: '住宿费', standard: '≤350元/间天', control: '需特批', source: 'auto', autoAmount: f2, budget: f2, spent: mkSpent(f2), status: '正常', formula: `${rooms}间 × ${nights}晚 × ¥340/间天`, params: { rooms, nights, unitPrice: 340 }, editReason: '', remark: '学院学员集中住宿' },
+        { code: 'FY-003', name: '伙食费', standard: '≤150元/人天', control: '禁止提交', source: 'auto', autoAmount: f3, budget: f3, spent: mkSpent(f3), status: '正常', formula: `(${stu}学员+3工作人员) × ${mealDays}有效用餐日 × ¥140/人天`, params: { persons: stu + 3, days: mealDays, unitPrice: 140 }, editReason: '', remark: '学员自助餐+工作简餐' },
+        { code: 'FY-004', name: '场地费', standard: '≤总预算30%', control: '需特批', source: 'auto', autoAmount: 0, budget: 0, spent: 0, status: '正常', formula: '全部使用院内教室/报告厅（自有场地 ¥0）', params: { external: false, days: 0, unitPrice: 0, deviceFee: 0, compareCount: 3, venueName: '院内教室' }, editReason: '', remark: '院内自有场地' },
+        { code: 'FY-005', name: '资料费', standard: '≤200元/人', control: '禁止提交', source: 'auto', autoAmount: f5, budget: f5, spent: mkSpent(f5), status: '正常', formula: `${stu}人 × (教材讲义¥110 + 文具套装¥30)`, params: { persons: stu, bookPrice: 110, stationeryPrice: 30 }, editReason: '', remark: '教材讲义与文具套装' },
+        { code: 'FY-006', name: '交通费', standard: '市内≤100元/人次', control: '禁止提交', source: 'manual', autoAmount: 0, budget: f6, spent: mkSpent(f6), status: '正常', formula: `接送大巴 2趟×¥1,500 + 市内交通 ${stu}人次×¥50`, manualRows: [{ label: '接送机/站大巴', qty: 2, unit: '趟', price: 1500 }, { label: '市内交通补贴', qty: stu, unit: '人次', price: 50 }], editReason: '', remark: '统一大巴接送' },
+        { code: 'FY-007', name: '其他费用', standard: '≤总预算10%', control: '常规校验', source: 'manual', autoAmount: 0, budget: f7, spent: mkSpent(f7), status: '正常', formula: `文印费¥1,200 + 意外险${stu}人×¥30`, manualRows: [{ label: '试卷证书文印费', qty: 1, unit: '批', price: 1200 }, { label: '参训意外险', qty: stu, unit: '人', price: 30 }], editReason: '', remark: '文印与意外险' },
+        { code: 'FY-008', name: '公务接待费', standard: '≤总预算5%', control: '需特批', source: 'manual', autoAmount: 0, budget: f8, spent: mkSpent(f8), status: '正常', formula: '开班/结业特邀嘉宾工作餐 20人次×¥100', manualRows: [{ label: '特邀嘉宾工作餐', qty: 20, unit: '人次', price: 100 }], editReason: '', remark: '严格执行外事接待规定' },
+        { code: 'FY-009', name: '调研考察费', standard: '≤总预算15%', control: '需特批', source: 'manual', autoAmount: 0, budget: f9, spent: mkSpent(f9), status: '正常', formula: '现场教学点门票讲解与调研用车', manualRows: [{ label: '现场教学点门票讲解', qty: 1, unit: '场', price: 2500 }, { label: '调研大巴租车', qty: 1, unit: '趟', price: 2000 }], editReason: '', remark: '现场教学点调研考察' }
+      ];
+      const spent = items.reduce((s, it) => s + it.spent, 0);
       const bg = {
         totalLimit: Math.round(total * 1.1),
         approvedTotal: total,
         spentTotal: spent,
-        isLocked: cls && cls.status !== '筹备',
-        items: [
-          { code: 'FY-001', name: '师资费', standard: '≤500元/天(正高),≤300(中级)', control: '禁止提交', budget: Math.round(total * 0.28), spent: Math.round(spent * 0.3), status: '正常', remark: '正高/副高专家授课课酬' },
-          { code: 'FY-002', name: '住宿费', standard: '≤350元/间天', control: '需特批', budget: Math.round(total * 0.32), spent: Math.round(spent * 0.35), status: '正常', remark: '学院学员集中住宿' },
-          { code: 'FY-003', name: '伙食费', standard: '≤150元/人天', control: '禁止提交', budget: Math.round(total * 0.18), spent: Math.round(spent * 0.18), status: '正常', remark: '学员自助工作餐' },
-          { code: 'FY-004', name: '场地费', standard: '≤总预算30%', control: '需特批', budget: Math.round(total * 0.10), spent: Math.round(spent * 0.08), status: '正常', remark: '实训模拟厅与多媒体教室' },
-          { code: 'FY-005', name: '资料费', standard: '≤200元/人', control: '禁止提交', budget: Math.round(total * 0.05), spent: Math.round(spent * 0.04), status: '正常', remark: '教学培训讲义印制与书籍' },
-          { code: 'FY-006', name: '交通费', standard: '≤100元/人次', control: '禁止提交', budget: Math.round(total * 0.03), spent: Math.round(spent * 0.02), status: '正常', remark: '统一安排现场研学大巴接送' },
-          { code: 'FY-008', name: '公务接待费', standard: '≤总预算5%', control: '需特批', budget: Math.round(total * 0.02), spent: Math.round(spent * 0.01), status: '正常', remark: '严格遵循外事接待规定' },
-          { code: 'FY-009', name: '调研考察费', standard: '≤总预算15%', control: '需特批', budget: Math.round(total * 0.02), spent: Math.round(spent * 0.02), status: '正常', remark: '涉外现场教学点调研与讲解' }
-        ],
+        isLocked: cls ? cls.status !== '筹备' : false,
+        frozen: false,
+        auditStatus: total >= 100000 ? (cls && cls.status === '已结业' ? '已出具意见' : '待审计') : '无需审计',
+        auditOpinion: (total >= 100000 && cls && cls.status === '已结业') ? '经财务处复核，票据齐全、开支合规，同意结案归档。' : '',
+        auditBy: (total >= 100000 && cls && cls.status === '已结业') ? '财务处 · 赵审计' : '',
+        auditTime: (total >= 100000 && cls && cls.status === '已结业') ? (cls.end || '2026-09-28') : '',
+        settleNotes: '',
+        classParams: {
+          students: stu, staff: 3, days, nights, rooms, roomPrice: 340,
+          mealPrice: 140, materialPrice: 140,
+          teacherHighDays: hDays, teacherHighRate: 500,
+          teacherMidDays: mDays, teacherMidRate: 300,
+          teacherTravel: 3000, venueExternal: false
+        },
+        items,
         bills: spent > 0 ? [
-          { id: 'BL-' + (classId || '01') + '-1', item: '师资费', amount: Math.round(spent * 0.4), vendor: '劳务报酬发放汇总表', invoiceNo: 'FP2026' + (cls ? cls.id : '01'), time: (cls ? cls.start : '2026-09-10'), status: '已核销' },
-          { id: 'BL-' + (classId || '01') + '-2', item: '住宿与伙食', amount: Math.round(spent * 0.6), vendor: '培训保障中心结算单', invoiceNo: 'FP2026' + (cls ? cls.id : '02'), time: (cls ? cls.start : '2026-09-15'), status: '已核销' }
+          { id: 'BL-' + (classId || '01') + '-1', item: '师资费', amount: mkSpent(f1), vendor: '专家劳务报酬发放汇总表', invoiceNo: 'FP2026' + (classId || '01') + '1', time: (cls ? cls.start : '2026-09-10'), note: '授课专家劳务费阶段核销', attachments: ['正式发票', '师资课酬签收单'], status: '已核销' },
+          { id: 'BL-' + (classId || '01') + '-2', item: '住宿费', amount: mkSpent(f2), vendor: '学院培训保障中心', invoiceNo: 'FP2026' + (classId || '01') + '2', time: (cls ? cls.start : '2026-09-15'), note: '集中住宿费阶段结算', attachments: ['正式发票', '银行转账凭证'], status: '已核销' }
         ] : []
       };
       this.data.budgets[classId] = bg;
       this.save();
       return bg;
+    }
+
+    // 一键按公式自动重算 A 类科目预算（保留 B 类人工录入科目）
+    autoCalculateBudget(classId, customParams = null) {
+      const bg = this.getBudget(classId);
+      const cp = customParams ? { ...bg.classParams, ...customParams } : bg.classParams;
+      bg.classParams = cp;
+      const mealDays = Math.max(3, Math.round(cp.days * 0.25));
+      const calcMap = {
+        'FY-001': {
+          amount: (cp.teacherHighDays || 12) * (cp.teacherHighRate || 500) + (cp.teacherMidDays || 8) * (cp.teacherMidRate || 300) + (cp.teacherTravel || 3000),
+          formula: `副高${cp.teacherHighDays}人天×¥${cp.teacherHighRate} + 中级${cp.teacherMidDays}人天×¥${cp.teacherMidRate} + 异地差旅¥${cp.teacherTravel}`,
+          params: { highDays: cp.teacherHighDays, highRate: cp.teacherHighRate, midDays: cp.teacherMidDays, midRate: cp.teacherMidRate, travel: cp.teacherTravel }
+        },
+        'FY-002': {
+          amount: (cp.rooms || 10) * (cp.nights || 10) * (cp.roomPrice || 340),
+          formula: `${cp.rooms}间 × ${cp.nights}晚 × ¥${cp.roomPrice}/间天`,
+          params: { rooms: cp.rooms, nights: cp.nights, unitPrice: cp.roomPrice }
+        },
+        'FY-003': {
+          amount: ((cp.students || 40) + (cp.staff || 3)) * mealDays * (cp.mealPrice || 140),
+          formula: `(${cp.students}学员+${cp.staff}工作人员) × ${mealDays}有效用餐日 × ¥${cp.mealPrice}/人天`,
+          params: { persons: (cp.students || 40) + (cp.staff || 3), days: mealDays, unitPrice: cp.mealPrice }
+        },
+        'FY-004': cp.venueExternal ? null : {
+          amount: 0,
+          formula: '全部使用院内教室/报告厅（自有场地 ¥0）',
+          params: { external: false, days: 0, unitPrice: 0, deviceFee: 0, compareCount: 3, venueName: '院内教室' }
+        },
+        'FY-005': {
+          amount: (cp.students || 40) * (cp.materialPrice || 140),
+          formula: `${cp.students}人 × ¥${cp.materialPrice}/人（教材讲义+文具套装）`,
+          params: { persons: cp.students, bookPrice: Math.max(0, (cp.materialPrice || 140) - 30), stationeryPrice: 30 }
+        }
+      };
+      bg.items.forEach(it => {
+        if (calcMap[it.code]) {
+          it.source = 'auto';
+          it.autoAmount = calcMap[it.code].amount;
+          it.budget = calcMap[it.code].amount;
+          it.formula = calcMap[it.code].formula;
+          it.params = calcMap[it.code].params;
+          it.editReason = '';
+        }
+      });
+      bg.approvedTotal = bg.items.reduce((s, x) => s + (x.budget || 0), 0);
+      bg.auditStatus = bg.approvedTotal >= 100000 ? (bg.auditStatus === '已出具意见' ? '已出具意见' : '待审计') : '无需审计';
+      this.save();
+      return bg;
+    }
+
+    // 制度 5.2 条：禁支红线关键词扫描
+    checkBannedExpense(text = '') {
+      const banned = ['KTV', 'ktv', '歌舞厅', '娱乐', '旅游', '观光', '景点游玩', '礼品', '纪念品', '酒水', '茅台', '烟酒', '私人会所', '洗衣', 'mini-bar', '罚款', '捐赠', '赞助'];
+      const hits = banned.filter(w => String(text).includes(w));
+      return { pass: hits.length === 0, hits };
+    }
+
+    // 汇总全院所有培训班财务台账（供教务数据管理-财务集中工作台实时使用）
+    getAllClassBudgets() {
+      const classes = this.data.classes || [];
+      return classes.map(cls => {
+        const bg = this.getBudget(cls.id);
+        const totalBudget = (bg.items || []).reduce((s, it) => s + (it.budget || 0), 0);
+        const totalSpent = (bg.items || []).reduce((s, it) => s + (it.spent || 0), 0);
+        const rate = totalBudget > 0 ? Math.round((totalSpent / totalBudget) * 1000) / 10 : 0;
+        const isOver = totalSpent > totalBudget && totalBudget > 0;
+        let settleStatus = '执行中';
+        if (bg.frozen) settleStatus = '已冻结';
+        else if (isOver) settleStatus = '超支预警';
+        else if (cls.status === '已结业' && (bg.auditStatus === '已出具意见' || totalBudget < 100000)) settleStatus = '已结案';
+        else if (totalBudget >= 100000 && bg.auditStatus === '待审计') settleStatus = '待审计';
+        else if (cls.status === '待结班') settleStatus = '待结算';
+        else if (cls.status === '筹备') settleStatus = '编制中';
+        return { cls, bg, totalBudget, totalSpent, diff: totalBudget - totalSpent, rate, isOver, settleStatus };
+      });
     }
 
     // ====== 用户与三员分立 ======
@@ -723,12 +970,12 @@
       const rules = {
         'FY-001': {
           name: '师资费',
-          desc: '副高及以上≤500元/天，中级≤300元/天',
-          check: (val, { days = 1, level = '副高' }) => {
+          desc: '副高及以上≤500元/人天，中级≤300元/人天（异地差旅另计）',
+          check: (val, { days = 28, level = '副高', travel = 4500 }) => {
             const limit = (level === '正高' || level === '副高') ? 500 : 300;
-            const maxAllowed = limit * days;
+            const maxAllowed = limit * days + (travel || 0);
             if (val > maxAllowed) {
-              return { pass: false, type: '禁止提交', limit: maxAllowed, suggest: maxAllowed, msg: `师资费超标！${level}每天最高${limit}元，${days}天最高为${maxAllowed}元。按规定【禁止提交】！` };
+              return { pass: false, type: '禁止提交', limit: maxAllowed, suggest: maxAllowed, msg: `师资费超标！按${days}人天上限+${travel}元差旅最高${maxAllowed.toLocaleString()}元，按规定【禁止提交】！` };
             }
             return { pass: true };
           }
@@ -779,11 +1026,22 @@
         },
         'FY-006': {
           name: '交通费',
-          desc: '市内交通≤100元/人次',
-          check: (val, { trips = 1, persons = 1 }) => {
-            const maxAllowed = 100 * trips * persons;
+          desc: '市内交通≤100元/人次（大巴接送按实结算）',
+          check: (val, { trips = 2, persons = 45, shuttle = 3000 }) => {
+            const maxAllowed = 100 * persons + (shuttle || 3000);
             if (val > maxAllowed) {
-              return { pass: false, type: '禁止提交', limit: maxAllowed, suggest: maxAllowed, msg: `交通费超标！市内交通每人次最高100元。按规定【禁止提交】！` };
+              return { pass: false, type: '禁止提交', limit: maxAllowed, suggest: maxAllowed, msg: `交通费超标！市内交通每人次最高100元（含大巴上限${maxAllowed.toLocaleString()}元）。按规定【禁止提交】！` };
+            }
+            return { pass: true };
+          }
+        },
+        'FY-007': {
+          name: '其他费用',
+          desc: '≤总预算10%（文印、通讯、意外险、医护等）',
+          check: (val, { totalBudget = 100000 }) => {
+            const maxAllowed = Math.floor(totalBudget * 0.10);
+            if (val > maxAllowed) {
+              return { pass: false, type: '需特批', limit: maxAllowed, suggest: maxAllowed, msg: `其他费用超出总预算10%上限(最高${maxAllowed.toLocaleString()}元)，须调减或履行特批说明。` };
             }
             return { pass: true };
           }

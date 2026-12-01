@@ -574,7 +574,7 @@ const NAV=[
    {id:'res-plan',name:'教案库',pg:'4.4-P01'},{id:'res-book',name:'教材库',pg:'4.4-P02'},
    {id:'res-case',name:'案例库',pg:'4.4-P03'},{id:'res-self',name:'自他资源库',pg:'4.4-P04'},
    {id:'res-bank',name:'题库试卷库',pg:'4.4-P05'},{id:'res-tag',name:'标签管理',pg:'4.4-P06'}]},
- {id:'edu',icon:'📊',name:'教务组织',children:[{id:'edu-plan',name:'教学计划管理',pg:'4.5-P01'},{id:'edu-data',name:'教务数据管理',pg:'4.5-P02'},{id:'edu-report',name:'多维度报表',pg:'4.5-P03'},{id:'edu-export',name:'数据导出与集成',pg:'4.5-P04'},{id:'edu-settle',name:'结算报告模板',pg:'4.5-P05'}]},
+ {id:'edu',icon:'📊',name:'教务组织',children:[{id:'edu-plan',name:'教学计划管理',pg:'4.5-P01'},{id:'edu-data',name:'教务数据管理',pg:'4.5-P02'},{id:'edu-report',name:'多维度报表',pg:'4.5-P03'},{id:'edu-export',name:'数据导出与集成',pg:'4.5-P04'},{id:'edu-settle',name:'报告模板',pg:'4.5-P05'}]},
  {id:'teacher',icon:'👥',name:'师资库',children:[{id:'tea-list',name:'师资信息',pg:'4.6-P01'},{id:'tea-tag',name:'分级分类标签',pg:'4.6-P03'},{id:'tea-archive',name:'授课质量档案',pg:'4.6-P02'},{id:'tea-report',name:'综合评价报告',pg:'4.6-P05'}]},
  {id:'student',icon:'✪',name:'学员库',children:[{id:'stu-list',name:'学员信息',pg:'4.7-P01'}]},
  {id:'room',icon:'🏫',name:'教室设备',children:[{id:'room-point',name:'教学点管理',pg:'4.8-P01'},{id:'room-room',name:'教室设备',pg:'4.8-P02'},{id:'room-device',name:'人脸考勤设备',pg:'4.8-P03'}]},
@@ -597,7 +597,7 @@ $('tbUser').onclick=()=>toast('个人信息 / 修改密码见 workbench.html 账
 $('tbSearch').onkeydown=e=>{if(e.key==='Enter')toast('全局搜索（原型占位）：'+e.target.value.trim())};
 
 /* ============ 视图定义 ============ */
-const VIEW_NAME={'edu-plan':'教学计划管理','edu-allsched':'全院大课表','edu-data':'教务数据管理','edu-report':'多维度报表','edu-export':'数据交互','edu-settle':'结算报告模板管理'};
+const VIEW_NAME={'edu-plan':'教学计划管理','edu-allsched':'全院大课表','edu-data':'教务数据管理','edu-report':'多维度报表','edu-export':'数据交互','edu-settle':'报告模板'};
 const VIEW_OPS={
  'edu-plan':['＋ 教学方案编制','集体备课申请','合班授课调配','现场教学点调配'],
  'edu-allsched':['＋ 教学方案编制','集体备课申请','合班授课调配','现场教学点调配'],
@@ -2725,25 +2725,80 @@ const WARNS=[
  {lv:'orange',type:'资源瓶颈预警',title:'王教授 10 月授课 18 课时，超月度建议上限（16）',sub:'建议调剂同领域教师（李教授空闲），避免师资过载'},
  {lv:'orange',type:'调训应训尽训缺口',title:'驻外使领馆干部：应训 120 人，已训 86 人，缺口 34 人',sub:'建议 2027 春季学期增设驻外干部轮训班次'},
  {lv:'orange',type:'培训质量预警',title:'《国际谈判实务》课程满意度 82.1，环比下降 5.3',sub:'评教反馈集中于案例陈旧，建议更新案例库并集体备课'}];
+let finFilterStatus='all', finFilterKw='', finFilterLock='all';
 function vData(){
   let body='';
   if(dataTab==='ledger'){
-    body=`<div class="stat-cards">
-     <div class="stat"><div class="n">5</div><div class="l">台账班次数</div></div>
-     <div class="stat"><div class="n">185.0万</div><div class="l">预算总额</div></div>
-     <div class="stat"><div class="n">128.97万</div><div class="l">已执行</div></div>
-     <div class="stat"><div class="n o">69.7%</div><div class="l">平均执行率</div></div></div>
+    const rowsAll = (window.TREA_STORE && window.TREA_STORE.getAllClassBudgets) ? window.TREA_STORE.getAllClassBudgets() : [];
+    const totalB = rowsAll.reduce((s, r) => s + r.totalBudget, 0);
+    const totalS = rowsAll.reduce((s, r) => s + r.totalSpent, 0);
+    const avgRate = totalB > 0 ? ((totalS / totalB) * 100).toFixed(1) : '0.0';
+    const warnCnt = rowsAll.filter(r => r.settleStatus === '待审计' || r.settleStatus === '超支预警' || r.settleStatus === '已冻结').length;
+    const rows = rowsAll.filter(r => {
+      if (finFilterStatus !== 'all' && r.settleStatus !== finFilterStatus) return false;
+      if (finFilterLock === 'locked' && !r.bg.isLocked) return false;
+      if (finFilterLock === 'draft' && r.bg.isLocked) return false;
+      if (finFilterKw && !(r.cls.name.includes(finFilterKw) || r.cls.id.includes(finFilterKw) || (r.cls.dept||'').includes(finFilterKw) || (r.cls.leader||'').includes(finFilterKw))) return false;
+      return true;
+    });
+    const stTag = st => st==='已结案'?'tag-green':st==='执行中'?'tag-blue':st==='待审计'||st==='待结算'?'tag-orange':st==='超支预警'||st==='已冻结'?'tag-red':'tag-gray';
+    body=`
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px">
+      <div class="stat"><div class="n">${rowsAll.length}</div><div class="l">全院台账班次</div></div>
+      <div class="stat"><div class="n">¥${(totalB/10000).toFixed(2)}万</div><div class="l">批复预算总额</div></div>
+      <div class="stat"><div class="n g">¥${(totalS/10000).toFixed(2)}万</div><div class="l">累计已报销核销</div></div>
+      <div class="stat"><div class="n o">${avgRate}%</div><div class="l">全院平均执行率</div></div>
+      <div class="stat"><div class="n ${warnCnt>0?'r':'g'}">${warnCnt}</div><div class="l">待审计 / 异常预警</div></div>
+    </div>
     <div class="card"><div class="card-body">
-     <div class="sec-title">培训预算台账（全部培训班）
-      <button class="btn btn-ghost" style="margin-left:auto;height:28px;font-size:13px" onclick="toast('按规范格式导出台账 Excel（原型占位）')">按格式导出</button></div>
-     <table class="data-table"><thead><tr><th>班次名称</th><th>承办部门</th><th>班次管理员</th><th>预算金额</th><th>已执行</th><th>执行率</th><th>结算状态</th><th>操作</th></tr></thead><tbody>
-     ${LEDGER.map(l=>{const p=Math.round(l.exec/l.budget*100);return `<tr>
-      <td class="c-name" onclick="ledgerDrawer('${l.cls}')">${l.cls}</td><td>${l.dept}</td><td>${l.admin}</td>
-      <td>¥${l.budget.toLocaleString()}</td><td>¥${l.exec.toLocaleString()}</td>
-      <td><div class="bar-row"><div class="bar"><i class="${p>=100?'g':p>80?'o':''}" style="width:${Math.min(p,100)}%"></i></div><span>${p}%</span></div></td>
-      <td><span class="tag ${ST_CLS[l.settle]||'tag-gray'}">${l.settle}</span></td>
-      <td><button class="btn-text" onclick="ledgerDrawer('${l.cls}')">明细</button><button class="btn-text" onclick="location.href='training.html?page=train-budget'">班次预算</button></td></tr>`}).join('')}
-     </tbody></table></div></div>`;
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+        <div>
+          <div class="sec-title" style="margin:0">🏛️ 培训预算与结算台账（财务人员集中管理全院培训班财务数据）</div>
+          <div style="font-size:12px;color:var(--text-3);margin-top:2px">与各培训班「预算与结算」双向实时联动，支持财务审核锁定、超支冻结支付及 ≥10 万元班次审计意见签署</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost" style="height:30px;font-size:12.5px" onclick="location.href='edu.html?page=edu-settle'">📑 报告模板中心</button>
+          <button class="btn btn-primary" style="height:30px;font-size:12.5px" onclick="toast('已按年度财务总账规范格式导出全院 '+${rows.length}+' 个班次预算与结算台账 Excel')">📤 批量导出财务总账</button>
+        </div>
+      </div>
+      <div class="filter-bar" style="margin-bottom:12px">
+        <input class="input" style="width:220px" placeholder="搜索班次编号 / 名称 / 承办 / 带班…" value="${finFilterKw}" oninput="finFilterKw=this.value.trim();render()">
+        <select class="sel" style="width:130px" onchange="finFilterLock=this.value;render()">
+          <option value="all" ${finFilterLock==='all'?'selected':''}>全部预算状态</option>
+          <option value="locked" ${finFilterLock==='locked'?'selected':''}>已审批锁定</option>
+          <option value="draft" ${finFilterLock==='draft'?'selected':''}>编制草稿中</option>
+        </select>
+        <select class="sel" style="width:136px" onchange="finFilterStatus=this.value;render()">
+          <option value="all" ${finFilterStatus==='all'?'selected':''}>全部结算/审计状态</option>
+          ${['执行中','待审计','待结算','已结案','超支预警','已冻结','编制中'].map(s=>`<option value="${s}" ${finFilterStatus===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+        <button class="btn btn-ghost" onclick="finFilterKw='';finFilterLock='all';finFilterStatus='all';render()">重置</button>
+      </div>
+      <div class="table-wrap"><table class="data-table" style="min-width:1040px">
+        <thead><tr>
+          <th>班次名称</th><th>承办 / 带班</th><th style="text-align:right">批复预算(¥)</th><th style="text-align:right">已报销核销(¥)</th><th style="text-align:right">结余/超支(¥)</th><th style="width:145px">执行进度</th><th>预算基线</th><th>结算/审计状态</th><th style="width:155px;text-align:right">财务操作</th>
+        </tr></thead>
+        <tbody>
+          ${rows.map(r=>`<tr>
+            <td>
+              <div class="c-name" onclick="ledgerDrawer('${r.cls.id}')">${r.cls.id} · ${r.cls.name}</div>
+              <div style="font-size:11px;color:var(--text-3)">${r.cls.cat||'培训班'} · ${r.cls.start||''} ~ ${r.cls.end||''}</div>
+            </td>
+            <td style="font-size:12.5px">${r.cls.dept||'教务处'}<div style="font-size:11px;color:var(--text-3)">带班：${r.cls.leader||'—'}</div></td>
+            <td style="text-align:right;font-family:Consolas;font-weight:700">¥${r.totalBudget.toLocaleString()}</td>
+            <td style="text-align:right;font-family:Consolas;font-weight:700;color:${r.isOver?'var(--danger)':'var(--text)'}">¥${r.totalSpent.toLocaleString()}</td>
+            <td style="text-align:right;font-family:Consolas;font-weight:700;color:${r.diff<0?'var(--danger)':'var(--success)'}">${r.diff<0?'超支 ¥'+Math.abs(r.diff).toLocaleString():'结余 ¥'+r.diff.toLocaleString()}</td>
+            <td><div class="bar-row"><div class="bar"><i class="${r.isOver?'r':r.rate>=85?'o':'g'}" style="width:${Math.min(100,r.rate)}%"></i></div><span style="font-family:Consolas">${r.rate}%</span></div></td>
+            <td>${r.bg.isLocked?'<span class="tag tag-green">🔒 已锁定</span>':'<span class="tag tag-orange">📝 草稿</span>'}</td>
+            <td><span class="tag ${stTag(r.settleStatus)}">${r.settleStatus}</span>${r.totalBudget>=100000?'<div style="font-size:10.5px;color:var(--text-3);margin-top:2px">≥10万必审</div>':''}</td>
+            <td style="text-align:right;white-space:nowrap">
+              <button class="btn-text" style="font-weight:700" onclick="ledgerDrawer('${r.cls.id}')">财务管理</button>
+              <button class="btn-text" onclick="location.href='training.html?class=${r.cls.id}&tab=budget'">班次页</button>
+            </td>
+          </tr>`).join('') || '<tr><td colspan="9" style="text-align:center;color:var(--text-3);padding:28px">未找到符合条件的培训班财务台账</td></tr>'}
+        </tbody>
+      </table></div>
+    </div></div>`;
   }else if(dataTab==='duty'){
     body=`<div class="card"><div class="card-body">
      <div class="sec-title">带班情况统计（培训班内精准统计工作量）</div>
@@ -2785,26 +2840,80 @@ function vData(){
     <div class="stat"><div class="n o">2</div><div class="l">筹备班次</div></div>
     <div class="stat"><div class="n">12</div><div class="l">本年结业班次</div></div>
     <div class="stat"><div class="n r">34</div><div class="l">应训尽训缺口（人）</div></div></div>`;
-  return cards+subTabs([['ledger','培训预算台账'],['duty','带班情况统计'],['study','学情统计'],['resource','师资/教室资源'],['warn','预警与缺口分析']],dataTab,'switchTabData')+body;
+  return cards+subTabs([['ledger','培训预算与结算台账'],['duty','带班情况统计'],['study','学情统计'],['resource','师资/教室资源'],['warn','预警与缺口分析']],dataTab,'switchTabData')+body;
 }
 function switchTabData(t){dataTab=t;render()}
-function ledgerDrawer(cls){
-  const l=LEDGER.find(x=>x.cls===cls);if(!l)return;
-  const p=Math.round(l.exec/l.budget*100);
-  $('dwTitle').textContent='台账明细 · '+l.cls;
-  $('dwBody').innerHTML=`<div class="d-sec">预算执行概览</div>
-   <div class="d-grid"><span class="k">班次名称</span><span>${l.cls}</span><span class="k">承办部门</span><span>${l.dept}</span>
-   <span class="k">班次管理员</span><span>${l.admin}</span><span class="k">预算金额</span><span>¥${l.budget.toLocaleString()}</span>
-   <span class="k">已执行</span><span>¥${l.exec.toLocaleString()}（${p}%）</span><span class="k">结算状态</span><span>${l.settle}</span></div>
-   <div class="d-sec">费用构成（按预算类型）</div>
-   <table class="data-table"><thead><tr><th>类型</th><th>预算</th><th>执行</th></tr></thead><tbody>
-   <tr><td>师资费</td><td>¥52,000</td><td>¥49,600</td></tr><tr><td>用车费</td><td>¥18,000</td><td>¥15,200</td></tr>
-   <tr><td>宿舍费</td><td>¥60,000</td><td>¥52,000</td></tr><tr><td>食堂费</td><td>¥45,000</td><td>¥41,300</td></tr>
-   <tr><td>教学资料费</td><td>¥20,000</td><td>¥18,400</td></tr></tbody></table>
-   <div class="d-sec">关联票据文件</div>
-   <div style="font-size:13px;color:var(--text-2);line-height:2">📎 师资费合同（3份）· 📎 用车签收单（5份）· 📎 食堂结算凭证（2份）</div>`;
-  $('dwFoot').innerHTML=`<button class="btn btn-ghost" onclick="toast('导出台账明细 Excel（原型占位）')">导出</button><button class="btn btn-primary" onclick="location.href='training.html?page=train-budget'">进入班次预算</button>`;
-  $('drawerMask').classList.remove('hidden');$('drawer').classList.remove('hidden');
+function ledgerDrawer(classId){
+  const rowsAll = (window.TREA_STORE && window.TREA_STORE.getAllClassBudgets) ? window.TREA_STORE.getAllClassBudgets() : [];
+  const row = rowsAll.find(r => r.cls.id === classId || r.cls.name === classId) || rowsAll[0];
+  if (!row) return;
+  const { cls, bg, totalBudget, totalSpent, diff, rate } = row;
+  const needAudit = totalBudget >= 100000;
+  $('dwTitle').textContent = `财务集中处置 · ${cls.id} ${cls.name}`;
+  $('dwBody').innerHTML = `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button class="btn btn-sm ${bg.isLocked?'btn-ghost':'btn-primary'}" onclick="finToggleLock('${cls.id}')">${bg.isLocked?'🔓 解锁预算基线':'🔒 锁定预算基线'}</button>
+      <button class="btn btn-sm ${bg.frozen?'btn-primary':'btn-danger'}" onclick="finToggleFreeze('${cls.id}')">${bg.frozen?'✅ 解除支付冻结':'⛔ 冻结支付权限'}</button>
+      <button class="btn btn-sm btn-ghost" onclick="toast('已套用「预算/结算报告模板」导出 ${cls.name} 财务包')">📥 导出财务报告包</button>
+    </div>
+    <div class="d-sec">财务执行概览</div>
+    <div class="d-grid">
+      <span class="k">班次名称</span><span>${cls.name}</span>
+      <span class="k">承办 / 带班</span><span>${cls.dept||'教务处'} · ${cls.leader||'—'}</span>
+      <span class="k">批复总预算</span><span style="font-family:Consolas;font-weight:700;color:var(--primary)">¥${totalBudget.toLocaleString()}</span>
+      <span class="k">累计已核销</span><span style="font-family:Consolas;font-weight:700;color:${diff<0?'var(--danger)':'var(--success)'}">¥${totalSpent.toLocaleString()}（${rate}%）</span>
+      <span class="k">基线与支付</span><span>${bg.isLocked?'已锁定':'草稿'} ｜ ${bg.frozen?'<b style="color:var(--danger)">已冻结支付</b>':'正常支付'}</span>
+      <span class="k">审计状态</span><span>${needAudit ? bg.auditStatus : '未满10万无需专项审计'}</span>
+    </div>
+    <div class="d-sec">9 科目预算与结算三对照明细</div>
+    <table class="data-table" style="min-width:0;width:100%">
+      <thead><tr><th>科目</th><th style="text-align:right">预算(¥)</th><th style="text-align:right">已核销(¥)</th><th style="text-align:right">结余/超支</th></tr></thead>
+      <tbody>
+        ${(bg.items||[]).map(it => {
+          const d = (it.budget||0) - (it.spent||0);
+          return `<tr><td><b>${it.name}</b></td><td style="text-align:right;font-family:Consolas">¥${(it.budget||0).toLocaleString()}</td><td style="text-align:right;font-family:Consolas">¥${(it.spent||0).toLocaleString()}</td><td style="text-align:right;font-family:Consolas;color:${d<0?'var(--danger)':'var(--success)'}">${d<0?'超 ¥'+Math.abs(d).toLocaleString():'余 ¥'+d.toLocaleString()}</td></tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+    <div class="d-sec">报销凭据抽查（共 ${(bg.bills||[]).length} 笔）</div>
+    <div style="font-size:12px;color:var(--text-2);line-height:1.8;max-height:130px;overflow-y:auto;background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:8px 10px">
+      ${(bg.bills||[]).map(b => `<div>• <b>${b.id}</b> [${b.item}] ¥${(b.amount||0).toLocaleString()} · ${b.vendor} (${b.invoiceNo})</div>`).join('') || '暂无报销凭据'}
+    </div>
+    ${needAudit ? `
+      <div class="d-sec">🏛️ 财务处审计意见签署（≥10 万元班次必审）</div>
+      <textarea class="input" id="finAuditInp" rows="3" style="width:100%;height:auto;padding:8px 10px" placeholder="填写财务处审计核查意见，如：票据齐全、开支符合财行〔2016〕540号规定，同意结案归档。">${bg.auditOpinion || ''}</textarea>
+      <div style="margin-top:8px;text-align:right">
+        <button class="btn btn-primary btn-sm" onclick="finSignAudit('${cls.id}')">✅ 签署审计意见并同步班次</button>
+      </div>
+    ` : ''}
+  `;
+  $('dwFoot').innerHTML = `<button class="btn btn-ghost" onclick="closeDrawer()">关闭</button><button class="btn btn-primary" onclick="location.href='training.html?class=${cls.id}&tab=budget'">进入班次预算与结算 →</button>`;
+  $('drawerMask').classList.remove('hidden'); $('drawer').classList.remove('hidden');
+}
+function finToggleLock(classId){
+  const bg = window.TREA_STORE.getBudget(classId);
+  bg.isLocked = !bg.isLocked;
+  window.TREA_STORE.save();
+  toast(bg.isLocked ? '🔒 已锁定该班次预算基线，已同步至班次详情页' : '🔓 已解锁预算基线，允许经办人调整后重提审批');
+  render(); ledgerDrawer(classId);
+}
+function finToggleFreeze(classId){
+  const bg = window.TREA_STORE.getBudget(classId);
+  bg.frozen = !bg.frozen;
+  window.TREA_STORE.save();
+  toast(bg.frozen ? '⛔ 已冻结该班次支付权限，班次页已同步禁止新增报销核销' : '✅ 已解除该班次支付冻结');
+  render(); ledgerDrawer(classId);
+}
+function finSignAudit(classId){
+  const opinion = ($('finAuditInp') ? $('finAuditInp').value : '').trim() || '经财务处复核，票据齐全、开支合规，同意结案归档。';
+  const bg = window.TREA_STORE.getBudget(classId);
+  bg.auditStatus = '已出具意见';
+  bg.auditOpinion = opinion;
+  bg.auditBy = '财务处 · 赵审计';
+  bg.auditTime = new Date().toISOString().slice(0, 10);
+  window.TREA_STORE.save();
+  toast('✅ 财务处审计意见已签署并实时回写至班次结算报告！');
+  render(); ledgerDrawer(classId);
 }
 
 /* ============ 4.5-P03 多维度报表 ============ */
@@ -2991,32 +3100,51 @@ function vExport(){
   </div></div>`;
 }
 
-/* ============ 4.5-P05 结算报告模板管理 ============ */
+/* ============ 4.5-P05 报告模板管理（涵盖预算报告 + 结算报告） ============ */
+let tplCatFilter = 'all'; // 'all' | 'budget' | 'settle'
 const TPLS=[
- {icon:'📄',name:'培训班结算报告（标准版）',scene:'班次结业结算',fmts:['Word','PDF','Excel'],ver:'V3',def:true,time:'2026-09-01'},
- {icon:'📄',name:'结算报告（财务审计版）',scene:'财务审计与事后备查',fmts:['Word','PDF'],ver:'V2',def:false,time:'2026-08-15'},
- {icon:'📄',name:'年度培训经费结算汇总',scene:'年度经费汇总上报',fmts:['Excel','PDF'],ver:'V1',def:false,time:'2026-07-20'},
- {icon:'📄',name:'后勤费用结算单（用车/宿舍/食堂）',scene:'后勤分类结算',fmts:['Excel'],ver:'V2',def:false,time:'2026-09-10'}];
+ {cat:'budget',icon:'📋',name:'培训班经费预算申请表（标准版）',scene:'开班前 9 科目自动测算与预算审批上报',placeholders:'班次参数、9科目公式明细、FY校验结论、分级审批栏',fmts:['Word','PDF','Excel'],ver:'V2',def:true,time:'2026-09-15'},
+ {cat:'budget',icon:'📋',name:'培训经费超标 / 特批专项说明报告',scene:'触发 >5 万元或需特批科目时随审批流附报',placeholders:'超标科目明细、制度标准对比、比价家数及院领导签批栏',fmts:['Word','PDF'],ver:'V1',def:false,time:'2026-09-10'},
+ {cat:'budget',icon:'📊',name:'年度全院培训经费预算汇总表',scene:'财务处向院领导/部财务司上报年度总预算',placeholders:'年度全部班次预算汇总、按类别与科目占比分析',fmts:['Excel','PDF'],ver:'V1',def:false,time:'2026-08-25'},
+ {cat:'settle',icon:'📑',name:'培训班经费结算三对照报告（标准版）',scene:'班次结业后 10 个工作日内编制正式结算报告',placeholders:'预算/执行/差异三对照表、异常说明、凭据清单',fmts:['Word','PDF','Excel'],ver:'V3',def:true,time:'2026-09-01'},
+ {cat:'settle',icon:'🏛️',name:'≥10 万元培训班财务审计意见报告',scene:'预算总额 ≥10 万元班次的财务处审计归档',placeholders:'三对照表、凭据抽查记录、财务处审计意见与签章',fmts:['Word','PDF'],ver:'V2',def:false,time:'2026-08-15'},
+ {cat:'settle',icon:'📊',name:'年度培训经费结算汇总表',scene:'年度决算汇总与财务处归档备查',placeholders:'全院年度班次结算总账、节约率与审计完成率',fmts:['Excel','PDF'],ver:'V1',def:false,time:'2026-07-20'},
+ {cat:'settle',icon:'🧾',name:'后勤分类费用结算单（住宿/伙食/用车）',scene:'与院内后勤、食堂、车队对账结算',placeholders:'住宿间夜明细、用餐人数统计、大巴趟次签收单',fmts:['Excel'],ver:'V2',def:false,time:'2026-09-10'}
+];
 function vSettle(){
-  return `<div class="res-grid">${TPLS.map((t,i)=>`
-   <div class="res-card">${t.def?'<span class="corner tag tag-green">默认模板</span>':''}
+  const bCnt = TPLS.filter(t=>t.cat==='budget').length;
+  const sCnt = TPLS.filter(t=>t.cat==='settle').length;
+  const list = TPLS.map((t,idx)=>({...t,_idx:idx})).filter(t => tplCatFilter==='all' || t.cat===tplCatFilter);
+  return `
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
+    <button class="btn ${tplCatFilter==='all'?'btn-primary':'btn-ghost'}" onclick="tplCatFilter='all';render()">全部报告模板 (${TPLS.length})</button>
+    <button class="btn ${tplCatFilter==='budget'?'btn-primary':'btn-ghost'}" onclick="tplCatFilter='budget';render()">📋 预算报告模板 (${bCnt})</button>
+    <button class="btn ${tplCatFilter==='settle'?'btn-primary':'btn-ghost'}" onclick="tplCatFilter='settle';render()">📑 结算报告模板 (${sCnt})</button>
+    <span style="margin-left:auto;font-size:12px;color:var(--text-3)">支持预算申请表与结班结算报告分别设置默认套打模板</span>
+  </div>
+  <div class="res-grid">${list.map(t=>`
+   <div class="res-card">${t.def?`<span class="corner tag tag-green">${t.cat==='budget'?'默认预算模板':'默认结算模板'}</span>`:`<span class="corner tag ${t.cat==='budget'?'tag-blue':'tag-orange'}">${t.cat==='budget'?'预算报告':'结算报告'}</span>`}
     <div class="rc-icon">${t.icon}</div><div class="rc-title">${t.name}</div>
-    <div class="rc-meta">适用场景：${t.scene}<br>导出版本：${t.ver} · 更新：${t.time}</div>
+    <div class="rc-meta">适用场景：${t.scene}<br>自动填充：${t.placeholders}<br>版本：${t.ver} · 更新：${t.time}</div>
     <div style="display:flex;gap:4px;margin-top:8px">${t.fmts.map(f=>'<span class="tag tag-blue">'+f+'</span>').join('')}</div>
     <div class="rc-ops">
-     <button class="btn-text" onclick="toast('模板预览（原型占位）')">预览</button>
-     <button class="btn-text" onclick="toast('模板编辑：固定格式占位符维护（原型占位）')">编辑</button>
-     <button class="btn-text" onclick="toast('选择班次按此模板导出结算报告（原型占位）')">套用导出</button>
-     ${t.def?'':`<button class="btn-text" onclick="setDefaultTpl(${i})">设为默认</button>`}
+     <button class="btn-text" onclick="toast('模板预览：「${t.name}」包含自动占位符：${t.placeholders}')">预览</button>
+     <button class="btn-text" onclick="toast('模板编辑：维护固定格式与字段占位符（原型占位）')">编辑</button>
+     <button class="btn-text" onclick="toast('已选择 2503期处级干部进修班 套用「${t.name}」生成导出文件')">套用导出</button>
+     ${t.def?'':`<button class="btn-text" onclick="setDefaultTpl(${t._idx})">设为默认</button>`}
     </div></div>`).join('')}</div>
   <div class="card" style="margin-top:16px"><div class="card-body">
-   <div class="sec-title">模板使用说明</div>
-   <p class="mini-note" style="margin-top:0">· 结算报告按固定模板格式导出，导出格式支持 Word、PDF、Excel 等多种文件类型；<br>
-   · 模板占位符（班次名称、费用构成、票据清单等）在导出时自动填充台账数据；<br>
-   · 票据、合同、凭证、签收单等后勤文件与培训班次绑定关联，随结算报告归档备查；<br>
-   · 模板变更留痕，纳入系统日志管理。</p></div></div>`;
+   <div class="sec-title">报告模板使用说明（预算 + 结算双类统一管理）</div>
+   <p class="mini-note" style="margin-top:0">· <b>预算报告模板</b>：供单班次「预算与结算 → 预算编制」一键套打《经费预算申请表》或《特批专项说明》，自动带入 9 科目测算公式与 FY 校验结果；<br>
+   · <b>结算报告模板</b>：供单班次「预算与结算 → 结算报告」及财务人员在「教务数据管理 → 培训预算与结算台账」中套打三对照结算报告与 ≥10 万元审计意见报告；<br>
+   · 支持 Word、PDF、Excel 多格式导出，模板变更全程留痕并纳入系统操作日志。</p></div></div>`;
 }
-function setDefaultTpl(i){TPLS.forEach((t,k)=>t.def=(k===i));render();toast('已将「'+TPLS[i].name+'」设为默认模板')}
+function setDefaultTpl(i){
+  const targetCat = TPLS[i].cat;
+  TPLS.forEach((t,k)=>{ if(t.cat===targetCat) t.def=(k===i); });
+  render();
+  toast(`已将「${TPLS[i].name}」设为默认${targetCat==='budget'?'预算':'结算'}报告模板`);
+}
 
 /* ============ 初始化 ============ */
 const urlParams = new URLSearchParams(location.search);

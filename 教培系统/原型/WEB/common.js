@@ -57,7 +57,7 @@
         { id: 'edu-plan', name: '教学计划管理', url: 'edu.html?page=edu-plan', pg: '4.5-P01' },
         { id: 'edu-data', name: '教务数据管理', url: 'edu.html?page=edu-data', pg: '4.5-P02' },
         { id: 'edu-report', name: '多维度报表', url: 'edu.html?page=edu-report', pg: '4.5-P03' },
-        { id: 'edu-settle', name: '结算报告模板', url: 'edu.html?page=edu-settle', pg: '4.5-P05' }
+        { id: 'edu-settle', name: '报告模板', url: 'edu.html?page=edu-settle', pg: '4.5-P05' }
       ]
     },
     {

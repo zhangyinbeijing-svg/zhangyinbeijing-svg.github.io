@@ -2223,7 +2223,7 @@ function goList(){
 }
 
 /* ============ 班次详情 Tab（4.3-P02~P15） ============ */
-const TABS=[['info','教学方案'],['notice','招生/调训通知'],['stu','培训考生'],['sched','班级课表'],['exam','考试管理'],['invite','授课邀请函'],['eval','教学评估'],['budget','预算管理'],['attend','考勤管理'],['stay','住宿安排'],['cert','电子证书'],['report','结班报告'],['track','训后回访']];
+const TABS=[['info','教学方案'],['notice','招生/调训通知'],['stu','培训考生'],['sched','班级课表'],['exam','考试管理'],['invite','授课邀请函'],['eval','教学评估'],['budget','预算与结算'],['attend','考勤管理'],['stay','住宿安排'],['cert','电子证书'],['report','结班报告'],['track','训后回访']];
 let curTab='info';
 
 function openDetail(id,tab){
@@ -5595,70 +5595,101 @@ function tabEval(){return `
  <p class="mini-note">系统自动识别异常值（偏离均值超阈值）、极端高分/低分并醒目标记，阈值与颜色可配置；训后转化跟踪评估形成“培训-实践-反馈-课程优化”闭环。</p>`}
 let BUDGET=[{k:'师资费',v:52000,std:50000},{k:'住宿费',v:36000,std:40000},{k:'伙食费',v:18000,std:20000},{k:'场地费',v:8000,std:10000},{k:'资料费',v:4000,std:5000},{k:'交通费',v:6000,std:6000}];
 
-/* ============ 专项二：培训经费合规管控 (FY-001~009 规则引擎闭环) ============ */
-let curBudgetSubTab = 'plan'; // 'plan' | 'settle'
+/* ============ 专项二：培训经费预算与结算管理 (V1.1 完整改造版) ============ */
+let curBudgetSubTab = 'plan'; // 'plan' | 'settle' | 'report'
+let curBillFilterItem = '';
+let curManualModalCode = 'FY-006';
 
-function tabBudget() {
-  const bg = (window.TREA_STORE && window.TREA_STORE.getBudget ? window.TREA_STORE.getBudget(curClass) : (window.TREA_STORE && window.TREA_STORE.data.budgets ? window.TREA_STORE.data.budgets[curClass] : null)) || {
-    totalLimit: 200000, approvedTotal: 185000, spentTotal: 121500, isLocked: true,
-    items: [], bills: []
-  };
-
-  const items = bg.items || [];
-  const totalBudget = items.reduce((sum, it) => sum + (it.budget || 0), 0);
-  const totalSpent = items.reduce((sum, it) => sum + (it.spent || 0), 0);
-  const spentRate = totalBudget > 0 ? ((totalSpent / totalBudget) * 100).toFixed(1) : 0;
-  const isOverSpent = totalSpent > totalBudget && totalBudget > 0;
-
-  // 运行规则引擎检查超标项
-  const checkedItems = items.map(it => {
+function runBudgetRules(items, totalBudget, cp) {
+  return (items || []).map(it => {
     let checkRes = { pass: true };
-    if (it.code === 'FY-001') checkRes = window.TREA_STORE.checkBudgetRule('FY-001', it.budget, { days: 20, level: '正高' });
-    if (it.code === 'FY-002') checkRes = window.TREA_STORE.checkBudgetRule('FY-002', it.budget, { days: 20, rooms: 7 });
-    if (it.code === 'FY-003') checkRes = window.TREA_STORE.checkBudgetRule('FY-003', it.budget, { days: 20, persons: 45 });
-    if (it.code === 'FY-004') checkRes = window.TREA_STORE.checkBudgetRule('FY-004', it.budget, { totalBudget });
-    if (it.code === 'FY-005') checkRes = window.TREA_STORE.checkBudgetRule('FY-005', it.budget, { persons: 45 });
-    if (it.code === 'FY-006') checkRes = window.TREA_STORE.checkBudgetRule('FY-006', it.budget, { trips: 1, persons: 45 });
-    if (it.code === 'FY-008') checkRes = window.TREA_STORE.checkBudgetRule('FY-008', it.budget, { totalBudget });
-    if (it.code === 'FY-009') checkRes = window.TREA_STORE.checkBudgetRule('FY-009', it.budget, { totalBudget });
+    if (window.TREA_STORE && window.TREA_STORE.checkBudgetRule) {
+      if (it.code === 'FY-001') {
+        const p = it.params || {};
+        const totalDays = (p.highDays || cp.teacherHighDays || 18) + (p.midDays || cp.teacherMidDays || 10);
+        checkRes = window.TREA_STORE.checkBudgetRule('FY-001', it.budget, { days: totalDays, level: '副高', travel: p.travel ?? cp.teacherTravel ?? 4500 });
+      }
+      if (it.code === 'FY-002') {
+        const p = it.params || {};
+        checkRes = window.TREA_STORE.checkBudgetRule('FY-002', it.budget, { days: p.nights || cp.nights || 19, rooms: p.rooms || cp.rooms || 14 });
+      }
+      if (it.code === 'FY-003') {
+        const p = it.params || {};
+        checkRes = window.TREA_STORE.checkBudgetRule('FY-003', it.budget, { days: p.days || Math.max(3, Math.round((cp.days || 20) * 0.25)), persons: p.persons || ((cp.students || 45) + (cp.staff || 3)) });
+      }
+      if (it.code === 'FY-004') checkRes = window.TREA_STORE.checkBudgetRule('FY-004', it.budget, { totalBudget });
+      if (it.code === 'FY-005') checkRes = window.TREA_STORE.checkBudgetRule('FY-005', it.budget, { persons: (it.params && it.params.persons) || cp.students || 45 });
+      if (it.code === 'FY-006') checkRes = window.TREA_STORE.checkBudgetRule('FY-006', it.budget, { persons: cp.students || 45, shuttle: 3000 });
+      if (it.code === 'FY-007') checkRes = window.TREA_STORE.checkBudgetRule('FY-007', it.budget, { totalBudget });
+      if (it.code === 'FY-008') checkRes = window.TREA_STORE.checkBudgetRule('FY-008', it.budget, { totalBudget });
+      if (it.code === 'FY-009') checkRes = window.TREA_STORE.checkBudgetRule('FY-009', it.budget, { totalBudget });
+    }
     return { ...it, checkRes };
   });
+}
 
+function tabBudget() {
+  const bg = window.TREA_STORE.getBudget(curClass);
+  const items = bg.items || [];
+  const cp = bg.classParams || { students: 45, staff: 3, days: 20, nights: 19, rooms: 14, teacherHighDays: 18, teacherMidDays: 10, venueExternal: false };
+  const totalBudget = items.reduce((sum, it) => sum + (it.budget || 0), 0);
+  const totalSpent = items.reduce((sum, it) => sum + (it.spent || 0), 0);
+  const remain = totalBudget - totalSpent;
+  const spentRate = totalBudget > 0 ? ((totalSpent / totalBudget) * 100).toFixed(1) : '0.0';
+  const isOverSpent = totalSpent > totalBudget && totalBudget > 0;
+
+  const checkedItems = runBudgetRules(items, totalBudget, cp);
   const forbidSubmitItems = checkedItems.filter(it => !it.checkRes.pass && it.control === '禁止提交');
-  const needSpecialItems = checkedItems.filter(it => !it.checkRes.pass && it.control === '需特批');
+  const needSpecialItems = checkedItems.filter(it => !it.checkRes.pass && it.control !== '禁止提交');
 
   return `
-    <!-- 顶部经费总览指示牌 -->
-    <div style="background:#f8fafc;border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
+    <!-- 顶部 5 列经费驾驶舱 KPI 条 -->
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;background:#f8fafc;border:1px solid var(--line);border-radius:var(--r-card);padding:14px 16px;margin-bottom:14px">
       <div>
-        <div style="font-size:12px;color:var(--text-3)">班次批复总预算额度</div>
-        <div style="font-size:24px;font-weight:800;color:var(--primary);font-family:Consolas">¥${totalBudget.toLocaleString()}</div>
+        <div style="font-size:11.5px;color:var(--text-3)">批复 / 测算总预算</div>
+        <div style="font-size:21px;font-weight:800;color:var(--primary);font-family:Consolas;margin-top:2px">¥${totalBudget.toLocaleString()}</div>
       </div>
       <div>
-        <div style="font-size:12px;color:var(--text-3)">累计已报销核销金额</div>
-        <div style="font-size:24px;font-weight:800;color:${isOverSpent ? 'var(--danger)' : 'var(--success)'};font-family:Consolas">
-          ¥${totalSpent.toLocaleString()} ${isOverSpent ? '<span class="tag tag-red" style="font-size:11px">已超支预警</span>' : ''}
+        <div style="font-size:11.5px;color:var(--text-3)">累计已报销核销</div>
+        <div style="font-size:21px;font-weight:800;color:${isOverSpent ? 'var(--danger)' : 'var(--success)'};font-family:Consolas;margin-top:2px">
+          ¥${totalSpent.toLocaleString()}
         </div>
       </div>
       <div>
-        <div style="font-size:12px;color:var(--text-3)">预算执行进度率</div>
-        <div style="font-size:24px;font-weight:800;color:var(--primary-2);font-family:Consolas">${spentRate}%</div>
+        <div style="font-size:11.5px;color:var(--text-3)">剩余可用余额</div>
+        <div style="font-size:21px;font-weight:800;color:${remain < 0 ? 'var(--danger)' : '#0369a1'};font-family:Consolas;margin-top:2px">
+          ${remain < 0 ? '-¥' + Math.abs(remain).toLocaleString() : '¥' + remain.toLocaleString()}
+        </div>
       </div>
       <div>
-        <div style="font-size:12px;color:var(--text-3)">基线控制状态</div>
-        <div style="margin-top:4px">
-          ${bg.isLocked ? '<span class="tag tag-green">🔒 预算已审批锁定 (报销硬基线)</span>' : '<span class="tag tag-orange">📝 编制草稿中 (未锁定)</span>'}
+        <div style="font-size:11.5px;color:var(--text-3)">预算执行进度率</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+          <span style="font-size:20px;font-weight:800;color:${Number(spentRate) > 100 ? 'var(--danger)' : 'var(--primary-2)'};font-family:Consolas">${spentRate}%</span>
+          <div class="bar" style="flex:1;min-width:48px"><i class="${Number(spentRate)>100?'r':Number(spentRate)>85?'o':'g'}" style="width:${Math.min(100, Number(spentRate))}%"></i></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11.5px;color:var(--text-3)">基线与审计状态</div>
+        <div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px">
+          ${bg.frozen ? '<span class="tag tag-red">⛔ 财务已冻结支付</span>' : (bg.isLocked ? '<span class="tag tag-green">🔒 已审批锁定</span>' : '<span class="tag tag-orange">📝 编制草稿</span>')}
+          ${totalBudget >= 100000 ? `<span class="tag ${bg.auditStatus==='已出具意见'?'tag-green':'tag-orange'}">${bg.auditStatus==='已出具意见'?'✓ 已审计':'⏳ ≥10万待审计'}</span>` : ''}
         </div>
       </div>
     </div>
 
-    <!-- 子导航选项卡 -->
-    <div style="display:flex;gap:6px;margin-bottom:14px;border-bottom:1px solid var(--line)">
-      <button class="btn ${curBudgetSubTab === 'plan' ? 'btn-primary' : 'btn-ghost'}" onclick="setBudgetSubTab('plan')">📋 预算编制与合规审核 (FY规则引擎)</button>
-      <button class="btn ${curBudgetSubTab === 'settle' ? 'btn-primary' : 'btn-ghost'}" onclick="setBudgetSubTab('settle')">⚖️ 预算执行结算三对照表 (报销核销)</button>
+    <!-- 二级子导航分段选项卡 -->
+    <div style="display:flex;gap:8px;margin-bottom:14px;border-bottom:2px solid var(--line);padding-bottom:10px;flex-wrap:wrap;align-items:center">
+      <button class="btn ${curBudgetSubTab === 'plan' ? 'btn-primary' : 'btn-ghost'}" onclick="setBudgetSubTab('plan')">📋 预算编制与自动测算</button>
+      <button class="btn ${curBudgetSubTab === 'settle' ? 'btn-primary' : 'btn-ghost'}" onclick="setBudgetSubTab('settle')">⚖️ 报销核销与三对照 (${(bg.bills||[]).length}笔)</button>
+      <button class="btn ${curBudgetSubTab === 'report' ? 'btn-primary' : 'btn-ghost'}" onclick="setBudgetSubTab('report')">📑 结算分析报告与审计</button>
+      <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="location.href='edu.html?page=edu-data'">🏛️ 前往全院财务台账 →</button>
     </div>
 
-    ${curBudgetSubTab === 'plan' ? renderBudgetPlanView(checkedItems, totalBudget, forbidSubmitItems, needSpecialItems, bg) : renderBudgetSettleView(items, totalBudget, totalSpent, bg)}
+    ${curBudgetSubTab === 'plan'
+      ? renderBudgetPlanView(checkedItems, totalBudget, forbidSubmitItems, needSpecialItems, bg, cp)
+      : (curBudgetSubTab === 'settle'
+        ? renderBudgetSettleView(items, totalBudget, totalSpent, bg)
+        : renderBudgetReportView(items, totalBudget, totalSpent, bg))}
   `;
 }
 
@@ -5667,276 +5698,780 @@ function setBudgetSubTab(tab) {
   $('dtBody').innerHTML = tabBudget();
 }
 
-function renderBudgetPlanView(items, total, forbidList, specialList, bg) {
+function renderBudgetPlanView(items, total, forbidList, specialList, bg, cp) {
   let alertBanner = '';
   if (forbidList.length > 0) {
     alertBanner = `
-      <div style="background:#fef2f2;border:1px solid #fecaca;padding:10px 14px;border-radius:var(--r);color:#991b1b;margin-bottom:12px;display:flex;align-items:center;gap:10px;font-size:13px">
-        <span style="font-size:18px">⛔</span>
-        <div><b>规则引擎硬拦截：</b>检测到 <b>${forbidList.map(it => it.name).join('、')}</b> 严重超出《培训费管理办法》法定标准！此类开支按财经纪律<b>【禁止提交审批】</b>，提交按钮已自动置灰锁定，必须调减至合规！</div>
-      </div>
-    `;
+      <div style="background:#fef2f2;border:1px solid #fecaca;padding:10px 14px;border-radius:var(--r);color:#991b1b;margin-bottom:12px;display:flex;align-items:center;gap:10px;font-size:12.5px">
+        <span style="font-size:16px">⛔</span>
+        <div><b>规则引擎硬拦截：</b>检测到 <b>${forbidList.map(it => it.name).join('、')}</b> 超出《培训费管理办法》法定上限！此类开支按财经纪律<b>【禁止提交审批】</b>，请先微调至合规标准。</div>
+      </div>`;
   } else if (specialList.length > 0 || total > 50000) {
     alertBanner = `
-      <div style="background:#fffbeb;border:1px solid #fde68a;padding:10px 14px;border-radius:var(--r);color:#92400e;margin-bottom:12px;display:flex;align-items:center;gap:10px;font-size:13px">
-        <span style="font-size:18px">⚠️</span>
-        <div><b>需履行特批程序：</b>${specialList.length > 0 ? `科目 <b>${specialList.map(it => it.name).join('、')}</b> 触发特批标准；` : ''}${total > 50000 ? '预算总额超出5万元；' : ''}系统将<b>自动强制路由至【一级审批（院领导特批）】</b>并要求提供专项说明材料。</div>
-      </div>
-    `;
+      <div style="background:#fffbeb;border:1px solid #fde68a;padding:10px 14px;border-radius:var(--r);color:#92400e;margin-bottom:12px;display:flex;align-items:center;gap:10px;font-size:12.5px">
+        <span style="font-size:16px">⚠️</span>
+        <div><b>分级审批提示：</b>${specialList.length > 0 ? `科目 <b>${specialList.map(it => it.name).join('、')}</b> 触发特批标准；` : ''}${total > 50000 ? '预算总额超过 5 万元；' : ''}系统将自动路由至 <b>【处领导复核 → 院领导一级特批】</b>${total >= 100000 ? '，且总额 ≥10 万元结班须经财务处审计。' : '。'}</div>
+      </div>`;
   } else {
     alertBanner = `
-      <div style="background:#ecfdf5;border:1px solid #a7f3d0;padding:10px 14px;border-radius:var(--r);color:#065f46;margin-bottom:12px;display:flex;align-items:center;gap:10px;font-size:13px">
-        <span style="font-size:18px">✅</span>
-        <div><b>规则引擎硬校验全部通过：</b>所有科目开支均在限额标准内，总额 ≤5万元，提交后经由处领导（二级审批）核准后即可生效锁定。</div>
-      </div>
-    `;
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;padding:10px 14px;border-radius:var(--r);color:#065f46;margin-bottom:12px;display:flex;align-items:center;gap:10px;font-size:12.5px">
+        <span style="font-size:16px">✅</span>
+        <div><b>规则引擎校验全部通过：</b>9 项科目均在制度标准内，总额 ≤5 万元，经处领导（二级审批）核准后即锁定为报销基线。</div>
+      </div>`;
   }
 
+  const srcBadge = it => {
+    if (it.source === 'adjusted') return `<span class="tag tag-purple" title="原自动测算 ¥${(it.autoAmount||0).toLocaleString()} → 现 ¥${(it.budget||0).toLocaleString()}&#10;原因：${it.editReason||'人工微调'}">已微调</span>`;
+    if (it.source === 'manual') return `<span class="tag tag-gray">人工录入</span>`;
+    return `<span class="tag tag-blue">自动测算</span>`;
+  };
+  const autoCnt = items.filter(x => x.source !== 'manual').length;
+  const manCnt = items.filter(x => x.source === 'manual').length;
+
   return `
-    ${alertBanner}
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-      <span style="font-size:13px;font-weight:700;color:var(--text-2)">各科目预算编制清单 (FY-001 ~ FY-009 规则库明细)</span>
-      <button class="btn btn-secondary btn-sm" onclick="openBudgetEditModal()">✏️ 调整各科目编制金额 (触发规则引擎)</button>
+    <!-- 班次测算参数联动条 -->
+    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:11px 14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;color:#1e3a8a;align-items:center">
+        <span><b>📐 联动测算参数：</b></span>
+        <span>学员 <b>${cp.students}人</b> + 工作人员 <b>${cp.staff}人</b></span>
+        <span>时长 <b>${cp.days}天 / ${cp.nights}晚</b></span>
+        <span>住宿 <b>${cp.rooms}间</b></span>
+        <span>授课 <b>${(cp.teacherHighDays||0)+(cp.teacherMidDays||0)}人天</b></span>
+        <span>场地 <b>${cp.venueExternal ? '含校外租用' : '院内自有(¥0)'}</b></span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" onclick="triggerAutoCalcBudget()">⚡ 一键重新自动测算</button>
+        <button class="btn btn-secondary btn-sm" onclick="openManualBudgetModal('FY-006')">＋ 录入非自动生成科目 (${manCnt}项)</button>
+      </div>
     </div>
 
+    ${alertBanner}
+
     <div class="table-wrap">
-      <table class="data-table" style="min-width:980px">
+      <table class="data-table" style="width:100%;min-width:920px">
         <thead>
           <tr>
-            <th>规则编号</th>
-            <th>开支科目</th>
-            <th>上限标准依据</th>
-            <th>管控方式</th>
-            <th>编制预算金额(¥)</th>
-            <th>实时校验状态</th>
-            <th>规则诊断提示</th>
+            <th style="width:72px">编号</th>
+            <th style="width:94px">开支科目</th>
+            <th style="width:82px">来源</th>
+            <th>计算公式 / 业务明细摘要</th>
+            <th style="width:140px">制度标准上限</th>
+            <th style="width:110px;text-align:right">预算金额(¥)</th>
+            <th style="width:92px">校验状态</th>
+            <th style="width:116px;text-align:right">操作</th>
           </tr>
         </thead>
         <tbody>
-          ${items.map(it => `
+          ${items.map((it, idx) => {
+            const isManual = ['FY-006', 'FY-007', 'FY-008', 'FY-009'].includes(it.code) || (it.code === 'FY-004' && it.source === 'manual');
+            const diffTxt = it.source === 'adjusted' ? `<div style="font-size:11px;color:#7c3aed;margin-top:2px">原测算 ¥${(it.autoAmount||0).toLocaleString()}｜${it.editReason||'人工调整'}</div>` : '';
+            return `
             <tr style="${!it.checkRes.pass ? (it.control === '禁止提交' ? 'background:#fef2f2;' : 'background:#fffbeb;') : ''}">
-              <td><span class="tag tag-gray">${it.code}</span></td>
+              <td><span class="tag tag-gray" style="font-family:Consolas">${it.code}</span></td>
               <td><b>${it.name}</b></td>
-              <td style="font-size:12px;color:var(--text-2)">${it.standard}</td>
-              <td>
-                <span class="tag ${it.control === '禁止提交' ? 'tag-red' : 'tag-orange'}">${it.control}</span>
+              <td>${srcBadge(it)}</td>
+              <td style="font-size:12px;color:var(--text-2);line-height:1.45">
+                ${it.formula || it.remark || '—'}
+                ${diffTxt}
+                ${!it.checkRes.pass ? `<div style="color:var(--danger);margin-top:2px">⚠ ${it.checkRes.msg}</div>` : ''}
               </td>
-              <td style="font-weight:700;font-family:Consolas;font-size:14px;color:${!it.checkRes.pass ? 'var(--danger)' : 'var(--text)'}">
+              <td style="font-size:11.5px;color:var(--text-3)">${it.standard}<div style="margin-top:2px"><span class="tag ${it.control==='禁止提交'?'tag-red':(it.control==='需特批'?'tag-orange':'tag-gray')}" style="font-size:10px;padding:0 6px">${it.control}</span></div></td>
+              <td style="text-align:right;font-weight:800;font-family:Consolas;font-size:14px;color:${!it.checkRes.pass ? 'var(--danger)' : 'var(--text)'}">
                 ¥${(it.budget || 0).toLocaleString()}
               </td>
               <td>
-                ${it.checkRes.pass ? '<span class="tag tag-green">合规通过</span>' : (it.control === '禁止提交' ? '<span class="tag tag-red">超标禁止</span>' : '<span class="tag tag-orange">超标需特批</span>')}
+                ${it.checkRes.pass ? '<span class="tag tag-green">合规通过</span>' : (it.control === '禁止提交' ? '<span class="tag tag-red">超标禁止</span>' : '<span class="tag tag-orange">需特批</span>')}
               </td>
-              <td style="font-size:12px;color:${it.checkRes.pass ? 'var(--text-3)' : 'var(--danger)'}">
-                ${it.checkRes.pass ? '符合标准' : it.checkRes.msg}
+              <td style="text-align:right;white-space:nowrap">
+                ${isManual
+                  ? `<button class="btn-text" onclick="openManualBudgetModal('${it.code}')">录入明细</button>`
+                  : `<button class="btn-text" onclick="openAutoAdjustModal(${idx})">微调</button>${it.source==='adjusted' ? `<button class="btn-text" style="color:#7c3aed" title="恢复自动测算值" onclick="restoreAutoItem(${idx})">↺还原</button>` : ''}`}
               </td>
-            </tr>
-          `).join('')}
-          <tr style="background:#fafbfc;font-weight:700">
-            <td colspan="4" style="text-align:right">预算总额汇总：</td>
-            <td style="font-size:16px;color:var(--primary);font-family:Consolas">¥${total.toLocaleString()}</td>
-            <td colspan="2">
-              ${total > 50000 ? '<span class="tag tag-orange">>5万元 须报院领导审批</span>' : '<span class="tag tag-green">≤5万元 处级审批即可</span>'}
+            </tr>`;
+          }).join('')}
+          <tr style="background:#f1f5f9;font-weight:700">
+            <td colspan="3">预算总额汇总</td>
+            <td style="font-size:12px;color:var(--text-2)">自动测算 ${autoCnt} 项 + 人工录入 ${manCnt} 项（共 ${items.length} 项科目）</td>
+            <td>${total > 50000 ? '<span class="tag tag-orange">>5万 院领导特批</span>' : '<span class="tag tag-green">≤5万 处级审批</span>'}</td>
+            <td style="text-align:right;font-size:16px;color:var(--primary);font-family:Consolas">¥${total.toLocaleString()}</td>
+            <td colspan="2" style="text-align:right">
+              <button class="btn-text" onclick="openBudgetDocPreview('budget')">📄 预览预算申请表</button>
             </td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:10px;align-items:center">
-      <button class="btn btn-ghost" onclick="toast('草稿暂存成功，规则校验状态已保留', 'info')">💾 暂存草稿</button>
-      <button class="btn btn-primary" ${forbidList.length > 0 ? 'disabled title="存在禁止提交项，无法提交"' : ''} onclick="submitBudgetPlanAction(${total}, ${specialList.length > 0})">
-        🚀 提交经费预算审批 (${total > 50000 || specialList.length > 0 ? '院领导特批' : '处领导审批'})
-      </button>
+    <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div style="font-size:12px;color:var(--text-3)">
+        审批路由：<b>三级管理员提交 → 处领导复核${total > 50000 || specialList.length > 0 ? ' → 院领导一级特批' : ''} → 自动锁定报销基线</b>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" onclick="toast('预算草稿已暂存，当前公式与微调记录已保留', 'info')">💾 暂存草稿</button>
+        <button class="btn btn-primary" ${forbidList.length > 0 ? 'disabled title="存在禁止提交项，请先调整至合规"' : ''} onclick="submitBudgetPlanAction(${total}, ${specialList.length > 0})">
+          🚀 提交经费预算审批 (${total > 50000 || specialList.length > 0 ? '院领导特批' : '处领导审批'})
+        </button>
+      </div>
     </div>
   `;
 }
 
 function renderBudgetSettleView(items, totalBudget, totalSpent, bg) {
   const bills = bg.bills || [];
+  const filteredBills = curBillFilterItem ? bills.filter(b => b.item === curBillFilterItem) : bills;
+  const totalDiff = totalBudget - totalSpent;
+  const totalRate = totalBudget > 0 ? ((totalSpent / totalBudget) * 100).toFixed(1) : '0.0';
+  const saveRate = totalBudget > 0 ? (((totalBudget - totalSpent) / totalBudget) * 100).toFixed(1) : '0.0';
+
   return `
-    <div style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center">
-      <div style="font-size:13px;color:var(--text-2)">
-        <b>三对照说明：</b>预算批复数 vs 实际执行数 vs 差异节约率（按财行〔2016〕540号与中央八项规定严格核销）
+    ${bg.frozen ? `<div style="background:#fef2f2;border:1px solid #fecaca;padding:10px 14px;border-radius:var(--r);color:#991b1b;margin-bottom:12px;font-size:12.5px">⛔ <b>财务处已冻结本班次支付权限：</b>检测到异常开支或超支风险，冻结期间禁止新增报销核销，请联系财务处在「教务数据管理 → 财务台账」解冻。</div>` : ''}
+    <div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <div style="font-size:12.5px;color:var(--text-2)">
+        <b>三对照表：</b>点击任意科目行可筛选下方报销凭据明细（超支项自动冻结支付，禁支项实时拦截）
       </div>
-      <button class="btn btn-secondary btn-sm" onclick="openAddBillModal()">＋ 上传报销发票/凭据</button>
+      <div style="display:flex;gap:8px">
+        ${curBillFilterItem ? `<button class="btn btn-ghost btn-sm" onclick="curBillFilterItem='';$('dtBody').innerHTML=tabBudget()">显示全部科目凭据</button>` : ''}
+        <button class="btn btn-primary btn-sm" ${bg.frozen ? 'disabled' : ''} onclick="openAddBillModal()">＋ 上传报销发票/凭据</button>
+      </div>
     </div>
 
-    <!-- 三对照表 -->
     <div class="table-wrap">
-      <table class="data-table" style="margin-bottom:10px;min-width:880px">
+      <table class="data-table" style="margin-bottom:14px;width:100%;min-width:860px">
         <thead>
           <tr>
             <th>开支科目</th>
-            <th>批复预算数(¥)</th>
-            <th>实际报销数(¥)</th>
-            <th>结余/超支金额(¥)</th>
-            <th>执行差异率</th>
-            <th>审计状态</th>
+            <th style="text-align:right">批复预算(¥)</th>
+            <th style="text-align:right">实际报销(¥)</th>
+            <th style="text-align:right">结余 / 超支(¥)</th>
+            <th style="width:190px">执行进度</th>
+            <th>核销状态</th>
           </tr>
         </thead>
         <tbody>
           ${items.map(it => {
             const diff = (it.budget || 0) - (it.spent || 0);
-            const rate = it.budget > 0 ? (((it.spent || 0) / it.budget) * 100).toFixed(1) : 0;
+            const rate = it.budget > 0 ? Number(((it.spent || 0) / it.budget * 100).toFixed(1)) : ((it.spent || 0) > 0 ? 100 : 0);
             const isOver = diff < 0;
+            const isSel = curBillFilterItem === it.name;
             return `
-              <tr>
-                <td><b>${it.name}</b></td>
-                <td style="font-family:Consolas">¥${(it.budget || 0).toLocaleString()}</td>
-                <td style="font-family:Consolas;color:${isOver ? 'var(--danger)' : 'var(--text)'};font-weight:700">¥${(it.spent || 0).toLocaleString()}</td>
-                <td style="font-family:Consolas;color:${isOver ? 'var(--danger)' : 'var(--success)'};font-weight:700">
+              <tr style="cursor:pointer;${isSel ? 'background:#eff6ff;' : ''}" onclick="curBillFilterItem=(curBillFilterItem==='${it.name}'?'':'${it.name}');$('dtBody').innerHTML=tabBudget()">
+                <td><span class="tag tag-gray" style="font-size:10.5px;margin-right:4px">${it.code}</span><b>${it.name}</b></td>
+                <td style="text-align:right;font-family:Consolas">¥${(it.budget || 0).toLocaleString()}</td>
+                <td style="text-align:right;font-family:Consolas;color:${isOver ? 'var(--danger)' : 'var(--text)'};font-weight:700">¥${(it.spent || 0).toLocaleString()}</td>
+                <td style="text-align:right;font-family:Consolas;color:${isOver ? 'var(--danger)' : 'var(--success)'};font-weight:700">
                   ${isOver ? '超支 ¥' + Math.abs(diff).toLocaleString() : '结余 ¥' + diff.toLocaleString()}
                 </td>
-                <td>${rate}%</td>
                 <td>
-                  ${isOver ? '<span class="tag tag-red">超支冻结支付</span>' : '<span class="tag tag-green">正常核销</span>'}
+                  <div style="display:flex;align-items:center;gap:8px">
+                    <div class="bar" style="flex:1"><i class="${isOver?'r':rate>=85?'o':'g'}" style="width:${Math.min(100, rate)}%"></i></div>
+                    <span style="font-family:Consolas;font-size:12px;width:44px;text-align:right">${rate}%</span>
+                  </div>
                 </td>
-              </tr>
-            `;
+                <td>
+                  ${isOver ? '<span class="tag tag-red">超支冻结支付</span>' : (rate === 0 && it.budget === 0 ? '<span class="tag tag-gray">无发生额</span>' : '<span class="tag tag-green">正常核销</span>')}
+                </td>
+              </tr>`;
           }).join('')}
+          <tr style="background:#f1f5f9;font-weight:700">
+            <td>合计汇总</td>
+            <td style="text-align:right;font-family:Consolas;color:var(--primary)">¥${totalBudget.toLocaleString()}</td>
+            <td style="text-align:right;font-family:Consolas;color:${totalDiff<0?'var(--danger)':'var(--success)'}">¥${totalSpent.toLocaleString()}</td>
+            <td style="text-align:right;font-family:Consolas;color:${totalDiff<0?'var(--danger)':'var(--success)'}">${totalDiff<0?'超支 ¥'+Math.abs(totalDiff).toLocaleString():'结余 ¥'+totalDiff.toLocaleString()}</td>
+            <td style="font-family:Consolas">执行率 ${totalRate}% ｜ 节约率 ${saveRate}%</td>
+            <td><span class="tag ${totalDiff<0?'tag-red':'tag-blue'}">${totalDiff<0?'需追加审批':'整体受控'}</span></td>
+          </tr>
         </tbody>
       </table>
     </div>
 
-    <div style="font-size:14px;font-weight:700;margin:16px 0 8px">已关联报销发票凭据明细表 (${bills.length} 笔)</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px">
+      <div style="font-size:13.5px;font-weight:700">已关联报销凭据明细 ${curBillFilterItem ? `（筛选：${curBillFilterItem}）` : ''} — 共 ${filteredBills.length} 笔</div>
+      <span style="font-size:12px;color:var(--text-3)">所有凭据关联预算基线留痕，随结算报告同步归档</span>
+    </div>
     <div class="table-wrap">
-      <table class="data-table" style="min-width:920px">
+      <table class="data-table" style="width:100%;min-width:900px">
         <thead>
           <tr>
-            <th>凭据单号</th>
-            <th>开支科目</th>
-            <th>报销金额(¥)</th>
-            <th>发票凭证编号</th>
-            <th>收款/报销单位</th>
-            <th>录入日期</th>
-            <th>财务复核状态</th>
+            <th style="width:76px">凭据号</th>
+            <th style="width:94px">开支科目</th>
+            <th style="width:100px;text-align:right">报销金额(¥)</th>
+            <th style="width:120px">发票凭证号</th>
+            <th>收款单位与支出事由</th>
+            <th style="width:185px">必备附件</th>
+            <th style="width:90px">日期</th>
+            <th style="width:86px;text-align:right">操作</th>
           </tr>
         </thead>
         <tbody>
-          ${bills.map(b => `
+          ${filteredBills.map(b => `
             <tr>
-              <td><span class="tag tag-gray">${b.id}</span></td>
+              <td><span class="tag tag-gray" style="font-family:Consolas">${b.id}</span></td>
               <td><b>${b.item}</b></td>
-              <td style="font-family:Consolas;font-weight:700">¥${b.amount.toLocaleString()}</td>
-              <td>${b.invoiceNo}</td>
-              <td>${b.vendor}</td>
-              <td>${b.time}</td>
-              <td><span class="tag tag-green">${b.status}</span></td>
+              <td style="text-align:right;font-family:Consolas;font-weight:700">¥${(b.amount||0).toLocaleString()}</td>
+              <td style="font-family:Consolas;font-size:12px">${b.invoiceNo}</td>
+              <td style="font-size:12px"><b>${b.vendor}</b><div style="color:var(--text-3);margin-top:2px">${b.note || '常规合规培训支出'}</div></td>
+              <td><div style="display:flex;flex-wrap:wrap;gap:3px">${(b.attachments||['正式发票']).map(a => `<span class="tag tag-blue" style="font-size:10px;padding:0 5px">${a}</span>`).join('')}</div></td>
+              <td style="font-family:Consolas;font-size:12px">${b.time}</td>
+              <td style="text-align:right;white-space:nowrap">
+                <button class="btn-text danger" onclick="deleteBill('${b.id}')">作废</button>
+              </td>
             </tr>
-          `).join('')}
+          `).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--text-3);padding:24px">暂无报销凭据记录</td></tr>'}
         </tbody>
       </table>
     </div>
   `;
+}
+
+function renderBudgetReportView(items, totalBudget, totalSpent, bg) {
+  const anomalies = items.filter(it => {
+    if ((it.budget || 0) <= 0 && (it.spent || 0) <= 0) return false;
+    const diff = (it.budget || 0) - (it.spent || 0);
+    const savePct = it.budget > 0 ? (diff / it.budget) * 100 : 0;
+    return diff < 0 || savePct > 20;
+  });
+  const bills = bg.bills || [];
+  const hasAtt = name => bills.some(b => (b.attachments || []).includes(name));
+  const attChecklist = [
+    { name: '正式发票', ok: hasAtt('正式发票') || bills.length > 0 },
+    { name: '银行转账凭证', ok: hasAtt('银行转账凭证') },
+    { name: '师资课酬签收单', ok: hasAtt('师资课酬签收单') || hasAtt('签到表') },
+    { name: '供应商合同及验收单', ok: hasAtt('供应商合同及验收单') }
+  ];
+  const needAudit = totalBudget >= 100000;
+
+  return `
+    <div class="grid-2" style="margin-bottom:14px">
+      <!-- 左：异常差异分析与说明 -->
+      <div class="card"><div class="card-body">
+        <div class="sec-title" style="margin-top:0">📊 异常差异科目自动识别（超支或结余 > 20%）</div>
+        ${anomalies.length ? `<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
+          ${anomalies.map(it => {
+            const diff = (it.budget || 0) - (it.spent || 0);
+            const isOver = diff < 0;
+            return `<div style="padding:8px 12px;border-radius:6px;background:${isOver?'#fef2f2':'#f0fdf4'};border:1px solid ${isOver?'#fecaca':'#bbf7d0'};font-size:12.5px;display:flex;justify-content:space-between;align-items:center">
+              <span><b>${it.name}</b>（预算 ¥${it.budget.toLocaleString()} / 实报 ¥${it.spent.toLocaleString()}）</span>
+              <span class="tag ${isOver?'tag-red':'tag-green'}">${isOver ? '超支 ¥'+Math.abs(diff).toLocaleString() : '节约 '+Math.round(diff/it.budget*100)+'%'}</span>
+            </div>`;
+          }).join('')}
+        </div>` : '<div class="mini-note" style="margin-bottom:12px">各科目预算执行偏差均在 ±20% 合理区间内。</div>'}
+        <div class="sec-title" style="margin-top:0">📝 异常原因说明与改进建议</div>
+        <textarea class="input" id="settleNotesInp" rows="4" style="width:100%;height:auto;padding:8px 10px" placeholder="填写超支/大额节约原因说明及后续班次经费测算改进建议…">${bg.settleNotes || ''}</textarea>
+        <div style="margin-top:8px;text-align:right">
+          <button class="btn btn-primary btn-sm" onclick="saveSettleNotes()">💾 保存分析说明</button>
+        </div>
+      </div></div>
+
+      <!-- 右：≥10万元财务审计 + 附件齐备度检查 -->
+      <div class="card"><div class="card-body">
+        <div class="sec-title" style="margin-top:0">🏛️ 财务处审计意见（制度 4.3 条：≥10 万元班次必审）</div>
+        <div style="background:${needAudit ? (bg.auditStatus==='已出具意见'?'#ecfdf5':'#fffbeb') : '#f8fafc'};border:1px solid ${needAudit ? (bg.auditStatus==='已出具意见'?'#a7f3d0':'#fde68a') : 'var(--line)'};border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:12.5px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <b>当前班次总额：¥${totalBudget.toLocaleString()}</b>
+            <span class="tag ${!needAudit?'tag-gray':(bg.auditStatus==='已出具意见'?'tag-green':'tag-orange')}">${needAudit ? bg.auditStatus : '未达10万无需专项审计'}</span>
+          </div>
+          ${needAudit ? `
+            <div style="color:var(--text-2);line-height:1.6">
+              ${bg.auditStatus === '已出具意见'
+                ? `审计意见：<b>${bg.auditOpinion}</b><br><span style="color:var(--text-3)">审计人：${bg.auditBy || '财务处'} ｜ 时间：${bg.auditTime || '2026-09-28'}</span>`
+                : '本班次预算总额 ≥ 10 万元，结班后须报送财务处复核并出具审计意见。财务人员亦可在「教务数据管理 → 培训预算与结算台账」直接签署。'}
+            </div>
+            ${bg.auditStatus !== '已出具意见' ? `<div style="margin-top:8px;display:flex;gap:8px">
+              <button class="btn btn-secondary btn-sm" onclick="submitFinanceAudit()">📤 提交财务处审计</button>
+              <button class="btn btn-ghost btn-sm" onclick="location.href='edu.html?page=edu-data'">前往财务台账签署 →</button>
+            </div>` : ''}
+          ` : '<div style="color:var(--text-3)">本班次预算总额未满 10 万元，完成三对照核销即可归档结算报告。</div>'}
+        </div>
+
+        <div class="sec-title" style="margin-top:0">📎 结算附件材料齐备度检查（制度 4.2.3）</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+          ${attChecklist.map(a => `
+            <div style="padding:8px 10px;border-radius:6px;background:#f8fafc;border:1px solid var(--line);font-size:12px;display:flex;justify-content:space-between;align-items:center">
+              <span>${a.name}</span>
+              <span class="tag ${a.ok?'tag-green':'tag-orange'}">${a.ok?'已齐备':'待补充'}</span>
+            </div>`).join('')}
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" onclick="location.href='edu.html?page=edu-settle'">⚙️ 管理报告模板</button>
+          <button class="btn btn-primary btn-sm" onclick="openBudgetDocPreview('settle')">📑 预览/套打《结班经费结算报告》</button>
+        </div>
+      </div></div>
+    </div>
+  `;
+}
+
+function triggerAutoCalcBudget() {
+  window.TREA_STORE.autoCalculateBudget(curClass);
+  toast('⚡ 已按班次人数、天数、授课人天与住宿间夜重新自动测算 A 类科目预算！', 'success');
+  $('dtBody').innerHTML = tabBudget();
+}
+
+function restoreAutoItem(idx) {
+  const bg = window.TREA_STORE.getBudget(curClass);
+  const it = bg.items[idx];
+  if (!it) return;
+  it.budget = it.autoAmount || 0;
+  it.source = 'auto';
+  it.editReason = '';
+  bg.approvedTotal = bg.items.reduce((s, x) => s + (x.budget || 0), 0);
+  window.TREA_STORE.save();
+  toast(`↺ 已将「${it.name}」恢复为公式自动测算值 ¥${it.budget.toLocaleString()}`, 'info');
+  $('dtBody').innerHTML = tabBudget();
+}
+
+function openAutoAdjustModal(idx) {
+  const bg = window.TREA_STORE.getBudget(curClass);
+  const it = bg.items[idx];
+  if (!it) return;
+  let modal = document.getElementById('budgetAutoAdjModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.className = 'mask';
+    modal.id = 'budgetAutoAdjModal';
+    document.body.appendChild(modal);
+  }
+  const p = it.params || {};
+  let paramFields = '';
+  if (it.code === 'FY-001') {
+    paramFields = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="f-row"><label>副高及以上人天数</label><input class="input" type="number" id="ap_hDays" value="${p.highDays||18}" oninput="previewAutoAdj('${it.code}')"></div>
+        <div class="f-row"><label>副高单价(≤500元/人天)</label><input class="input" type="number" id="ap_hRate" value="${p.highRate||500}" oninput="previewAutoAdj('${it.code}')"></div>
+        <div class="f-row"><label>中级职称人天数</label><input class="input" type="number" id="ap_mDays" value="${p.midDays||10}" oninput="previewAutoAdj('${it.code}')"></div>
+        <div class="f-row"><label>异地师资差旅预估(元)</label><input class="input" type="number" id="ap_travel" value="${p.travel||4500}" oninput="previewAutoAdj('${it.code}')"></div>
+      </div>`;
+  } else if (it.code === 'FY-002') {
+    paramFields = `
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        <div class="f-row"><label>住宿间数</label><input class="input" type="number" id="ap_rooms" value="${p.rooms||14}" oninput="previewAutoAdj('${it.code}')"></div>
+        <div class="f-row"><label>住宿晚数</label><input class="input" type="number" id="ap_nights" value="${p.nights||19}" oninput="previewAutoAdj('${it.code}')"></div>
+        <div class="f-row"><label>单间标准(≤350元)</label><input class="input" type="number" id="ap_price" value="${p.unitPrice||340}" oninput="previewAutoAdj('${it.code}')"></div>
+      </div>`;
+  } else if (it.code === 'FY-003') {
+    paramFields = `
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        <div class="f-row"><label>总人数(学员+带班)</label><input class="input" type="number" id="ap_persons" value="${p.persons||48}" oninput="previewAutoAdj('${it.code}')"></div>
+        <div class="f-row"><label>有效用餐天数</label><input class="input" type="number" id="ap_days" value="${p.days||5}" oninput="previewAutoAdj('${it.code}')"></div>
+        <div class="f-row"><label>人均餐标(≤150元)</label><input class="input" type="number" id="ap_price" value="${p.unitPrice||140}" oninput="previewAutoAdj('${it.code}')"></div>
+      </div>`;
+  } else if (it.code === 'FY-005') {
+    paramFields = `
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        <div class="f-row"><label>参训人数</label><input class="input" type="number" id="ap_persons" value="${p.persons||45}" oninput="previewAutoAdj('${it.code}')"></div>
+        <div class="f-row"><label>教材讲义单价(元)</label><input class="input" type="number" id="ap_book" value="${p.bookPrice||110}" oninput="previewAutoAdj('${it.code}')"></div>
+        <div class="f-row"><label>文具套装单价(元)</label><input class="input" type="number" id="ap_stat" value="${p.stationeryPrice||30}" oninput="previewAutoAdj('${it.code}')"></div>
+      </div>`;
+  } else {
+    paramFields = `<div class="mini-note" style="margin-bottom:10px">当前使用院内自有场地（¥0）。如需租用校外场地，可点击「录入非自动生成科目 → 校外场地费」填写三家比价与租金明细，或在此直接调整总额。</div>`;
+  }
+
+  modal.innerHTML = `
+    <div class="modal" style="width:580px">
+      <div class="modal-head">
+        <span>✏️ 微调自动测算科目 · ${it.code} ${it.name}</span>
+        <span class="btn-text" onclick="document.getElementById('budgetAutoAdjModal').classList.add('hidden')">✕</span>
+      </div>
+      <div class="modal-body">
+        <div style="background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:12px;font-size:12px">
+          <div>系统自动测算基线：<b style="color:var(--primary);font-family:Consolas;font-size:14px">¥${(it.autoAmount||0).toLocaleString()}</b>　｜　制度标准：${it.standard}</div>
+          <div style="color:var(--text-3);margin-top:3px">公式说明：${it.formula}</div>
+        </div>
+        ${paramFields}
+        <div class="f-row">
+          <label><b>最终预算金额（元）</b> <span style="font-size:11.5px;color:var(--text-3)">（修改上方参数自动联动，也可直接输入覆盖金额）</span></label>
+          <input class="input" type="number" id="ap_finalAmount" value="${it.budget}" style="font-weight:800;font-family:Consolas;font-size:15px">
+        </div>
+        <div class="f-row">
+          <label>调整说明（人工微调留痕）</label>
+          <input class="input" id="ap_reason" value="${it.editReason || ''}" placeholder="如：部分京内学员不住宿、按协议价统筹调减等">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" onclick="restoreAutoItem(${idx});document.getElementById('budgetAutoAdjModal').classList.add('hidden')">↺ 恢复自动测算</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('budgetAutoAdjModal').classList.add('hidden')">取消</button>
+        <button class="btn btn-primary" onclick="saveAutoAdj(${idx})">保存并校验规则</button>
+      </div>
+    </div>`;
+  modal.classList.remove('hidden');
+}
+
+function previewAutoAdj(code) {
+  let val = 0;
+  if (code === 'FY-001') {
+    val = (Number($('ap_hDays').value)||0)*(Number($('ap_hRate').value)||0) + (Number($('ap_mDays').value)||0)*300 + (Number($('ap_travel').value)||0);
+  } else if (code === 'FY-002') {
+    val = (Number($('ap_rooms').value)||0)*(Number($('ap_nights').value)||0)*(Number($('ap_price').value)||0);
+  } else if (code === 'FY-003') {
+    val = (Number($('ap_persons').value)||0)*(Number($('ap_days').value)||0)*(Number($('ap_price').value)||0);
+  } else if (code === 'FY-005') {
+    val = (Number($('ap_persons').value)||0)*((Number($('ap_book').value)||0)+(Number($('ap_stat').value)||0));
+  }
+  if ($('ap_finalAmount')) $('ap_finalAmount').value = Math.round(val);
+}
+
+function saveAutoAdj(idx) {
+  const bg = window.TREA_STORE.getBudget(curClass);
+  const it = bg.items[idx];
+  const newVal = Number($('ap_finalAmount').value) || 0;
+  const reason = ($('ap_reason').value || '').trim();
+  const oldVal = it.budget || 0;
+  const oldTotal = bg.items.reduce((s, x) => s + (x.budget || 0), 0);
+
+  if (it.code === 'FY-001' && $('ap_hDays')) {
+    it.params = { highDays: Number($('ap_hDays').value)||0, highRate: Number($('ap_hRate').value)||500, midDays: Number($('ap_mDays').value)||0, midRate: 300, travel: Number($('ap_travel').value)||0 };
+    it.formula = `副高${it.params.highDays}人天×¥${it.params.highRate} + 中级${it.params.midDays}人天×¥300 + 差旅¥${it.params.travel}`;
+  } else if (it.code === 'FY-002' && $('ap_rooms')) {
+    it.params = { rooms: Number($('ap_rooms').value)||0, nights: Number($('ap_nights').value)||0, unitPrice: Number($('ap_price').value)||340 };
+    it.formula = `${it.params.rooms}间 × ${it.params.nights}晚 × ¥${it.params.unitPrice}/间天`;
+  } else if (it.code === 'FY-003' && $('ap_persons')) {
+    it.params = { persons: Number($('ap_persons').value)||0, days: Number($('ap_days').value)||0, unitPrice: Number($('ap_price').value)||140 };
+    it.formula = `${it.params.persons}人 × ${it.params.days}有效用餐日 × ¥${it.params.unitPrice}/人天`;
+  } else if (it.code === 'FY-005' && $('ap_persons')) {
+    it.params = { persons: Number($('ap_persons').value)||0, bookPrice: Number($('ap_book').value)||0, stationeryPrice: Number($('ap_stat').value)||0 };
+    it.formula = `${it.params.persons}人 × (教材¥${it.params.bookPrice} + 文具¥${it.params.stationeryPrice})`;
+  }
+
+  it.budget = newVal;
+  it.source = (newVal === it.autoAmount) ? 'auto' : 'adjusted';
+  it.editReason = reason || (it.source === 'adjusted' ? '按班次实际情况人工微调' : '');
+  const newTotal = bg.items.reduce((s, x) => s + (x.budget || 0), 0);
+  bg.approvedTotal = newTotal;
+
+  // 制度 3.3.3：锁定后单项变动超 ±20% 或总额超 10% 触发重审提示
+  let warnMsg = '';
+  if (bg.isLocked && oldVal > 0 && (Math.abs(newVal - oldVal) / oldVal > 0.20 || (oldTotal > 0 && Math.abs(newTotal - oldTotal) / oldTotal > 0.10))) {
+    bg.isLocked = false;
+    warnMsg = '（变动幅度超制度阈值 ±20%/10%，已解除锁定须重新提交审批）';
+  }
+  window.TREA_STORE.save();
+  document.getElementById('budgetAutoAdjModal').classList.add('hidden');
+  toast(`已保存「${it.name}」预算 ¥${newVal.toLocaleString()}${warnMsg}`, warnMsg ? 'warning' : 'success');
+  $('dtBody').innerHTML = tabBudget();
+}
+
+/* ===== 非自动生成科目数据录入弹窗 (FY-006/007/008/009/校外FY-004) ===== */
+const MANUAL_CODES = [
+  { code: 'FY-006', name: '交通费', tip: '市内交通 ≤100 元/人次，机场/车站接送按实结算（禁止提交类）' },
+  { code: 'FY-009', name: '调研考察费', tip: '现场教学门票、讲解与调研大巴，须 ≤ 总预算 15%（需特批）' },
+  { code: 'FY-008', name: '公务接待费', tip: '严格执行中央八项规定，须附公函与接待清单，≤ 总预算 5%（需特批）' },
+  { code: 'FY-007', name: '其他费用', tip: '文印费、通讯费、参训意外险、医护保障等，≤ 总预算 10%' },
+  { code: 'FY-004', name: '校外场地费', tip: '仅使用校外租用场地时填写，制度要求比价 ≥3 家且 ≤ 总预算 30%（需特批）' }
+];
+
+function openManualBudgetModal(code) {
+  curManualModalCode = code || 'FY-006';
+  let modal = document.getElementById('budgetManualModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.className = 'mask';
+    modal.id = 'budgetManualModal';
+    document.body.appendChild(modal);
+  }
+  renderManualBudgetModal();
+  modal.classList.remove('hidden');
+}
+
+function renderManualBudgetModal() {
+  const bg = window.TREA_STORE.getBudget(curClass);
+  const it = bg.items.find(x => x.code === curManualModalCode) || bg.items[0];
+  const meta = MANUAL_CODES.find(x => x.code === curManualModalCode) || MANUAL_CODES[0];
+  if (!it.manualRows || !it.manualRows.length) {
+    it.manualRows = [{ label: it.name + '明细项', qty: 1, unit: '项', price: it.budget || 0 }];
+  }
+  const subTotal = it.manualRows.reduce((s, r) => s + (Number(r.qty)||0)*(Number(r.price)||0), 0);
+  const totalBudget = bg.items.reduce((s, x) => s + (x.code === it.code ? subTotal : (x.budget || 0)), 0);
+  const pct = totalBudget > 0 ? ((subTotal / totalBudget) * 100).toFixed(1) : '0.0';
+
+  const modal = document.getElementById('budgetManualModal');
+  modal.innerHTML = `
+    <div class="modal" style="width:780px">
+      <div class="modal-head">
+        <span>📝 非自动生成科目明细数据录入</span>
+        <span class="btn-text" onclick="document.getElementById('budgetManualModal').classList.add('hidden')">✕</span>
+      </div>
+      <div class="modal-body" style="max-height:76vh">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+          ${MANUAL_CODES.map(m => `<button class="btn btn-sm ${m.code===curManualModalCode?'btn-primary':'btn-ghost'}" onclick="curManualModalCode='${m.code}';renderManualBudgetModal()">${m.name} (${m.code})</button>`).join('')}
+        </div>
+        <div style="background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:9px 12px;margin-bottom:12px;font-size:12px;color:var(--text-2)">
+          <b>制度要求：</b>${meta.tip}
+        </div>
+        <table class="data-table" style="width:100%;min-width:0;margin-bottom:10px">
+          <thead><tr><th>费用明细项说明（如路线、公函号、比价说明）</th><th style="width:80px">数量</th><th style="width:68px">单位</th><th style="width:100px">单价(¥)</th><th style="width:100px;text-align:right">小计(¥)</th><th style="width:52px">删</th></tr></thead>
+          <tbody id="manualRowsTbody">
+            ${it.manualRows.map((r, i) => `
+              <tr>
+                <td><input class="input" style="width:100%;height:28px" value="${r.label||''}" onchange="updateManualRow(${i},'label',this.value)"></td>
+                <td><input class="input" type="number" style="width:100%;height:28px" value="${r.qty||0}" oninput="updateManualRow(${i},'qty',Number(this.value)||0)"></td>
+                <td><input class="input" style="width:100%;height:28px" value="${r.unit||'项'}" onchange="updateManualRow(${i},'unit',this.value)"></td>
+                <td><input class="input" type="number" style="width:100%;height:28px" value="${r.price||0}" oninput="updateManualRow(${i},'price',Number(this.value)||0)"></td>
+                <td style="text-align:right;font-family:Consolas;font-weight:700">¥${((Number(r.qty)||0)*(Number(r.price)||0)).toLocaleString()}</td>
+                <td style="text-align:center"><button class="btn-text danger" onclick="removeManualRow(${i})">✕</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <button class="btn btn-ghost btn-sm" onclick="addManualRow()">＋ 新增明细行</button>
+          <div style="font-size:13px">
+            当前科目小计：<b style="font-size:16px;color:var(--primary);font-family:Consolas">¥${subTotal.toLocaleString()}</b>
+            <span style="color:var(--text-3);margin-left:10px">占预算总额 <b>${pct}%</b></span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" onclick="document.getElementById('budgetManualModal').classList.add('hidden')">关闭</button>
+        <button class="btn btn-primary" onclick="saveManualBudgetModal()">💾 保存「${it.name}」明细并更新预算</button>
+      </div>
+    </div>`;
+}
+
+function updateManualRow(i, field, val) {
+  const bg = window.TREA_STORE.getBudget(curClass);
+  const it = bg.items.find(x => x.code === curManualModalCode);
+  if (!it || !it.manualRows[i]) return;
+  it.manualRows[i][field] = val;
+  if (field === 'qty' || field === 'price') renderManualBudgetModal();
+}
+function addManualRow() {
+  const bg = window.TREA_STORE.getBudget(curClass);
+  const it = bg.items.find(x => x.code === curManualModalCode);
+  if (!it) return;
+  it.manualRows.push({ label: '', qty: 1, unit: '项', price: 0 });
+  renderManualBudgetModal();
+}
+function removeManualRow(i) {
+  const bg = window.TREA_STORE.getBudget(curClass);
+  const it = bg.items.find(x => x.code === curManualModalCode);
+  if (!it || it.manualRows.length <= 1) return;
+  it.manualRows.splice(i, 1);
+  renderManualBudgetModal();
+}
+function saveManualBudgetModal() {
+  const bg = window.TREA_STORE.getBudget(curClass);
+  const it = bg.items.find(x => x.code === curManualModalCode);
+  if (!it) return;
+  const rows = (it.manualRows || []).filter(r => (r.label || '').trim() || (Number(r.price) || 0) > 0);
+  const total = rows.reduce((s, r) => s + (Number(r.qty)||0)*(Number(r.price)||0), 0);
+  it.budget = total;
+  it.source = (it.code === 'FY-004' && total === 0) ? 'auto' : 'manual';
+  it.formula = rows.length ? rows.map(r => `${r.label||'明细'}(${r.qty}${r.unit}×¥${r.price})`).join(' + ') : '未发生开支 (¥0)';
+  if (it.code === 'FY-004') bg.classParams.venueExternal = total > 0;
+  bg.approvedTotal = bg.items.reduce((s, x) => s + (x.budget || 0), 0);
+  bg.auditStatus = bg.approvedTotal >= 100000 ? (bg.auditStatus === '已出具意见' ? '已出具意见' : '待审计') : '无需审计';
+  window.TREA_STORE.save();
+  document.getElementById('budgetManualModal').classList.add('hidden');
+  toast(`✅ 已保存「${it.name}」人工明细 ¥${total.toLocaleString()}，并触发 FY 规则校验`, 'success');
+  $('dtBody').innerHTML = tabBudget();
+}
+
+/* ===== 结构化新增报销凭据弹窗（替换 prompt，含超支与禁支双拦截） ===== */
+function openAddBillModal() {
+  const bg = window.TREA_STORE.getBudget(curClass);
+  if (bg.frozen) { toast('本班次已被财务处冻结支付，无法上传报销凭据', 'error'); return; }
+  let modal = document.getElementById('billAddModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.className = 'mask';
+    modal.id = 'billAddModal';
+    document.body.appendChild(modal);
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  modal.innerHTML = `
+    <div class="modal" style="width:620px">
+      <div class="modal-head">
+        <span>🧾 新增报销核销凭据（实时禁支与超支校验）</span>
+        <span class="btn-text" onclick="document.getElementById('billAddModal').classList.add('hidden')">✕</span>
+      </div>
+      <div class="modal-body">
+        <div class="f-row">
+          <label>开支科目</label>
+          <select class="sel" id="ba_item" style="width:100%" onchange="checkAddBillLive()">
+            ${(bg.items||[]).map(it => `<option value="${it.name}">${it.code} ${it.name}（批复 ¥${(it.budget||0).toLocaleString()} / 已报 ¥${(it.spent||0).toLocaleString()} / 剩 ¥${Math.max(0,(it.budget||0)-(it.spent||0)).toLocaleString()}）</option>`).join('')}
+          </select>
+        </div>
+        <div id="ba_quotaBox" style="margin-bottom:12px"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="f-row"><label>本次报销金额（元）*</label><input class="input" type="number" id="ba_amount" placeholder="输入报销金额" oninput="checkAddBillLive()"></div>
+          <div class="f-row"><label>发票 / 凭证编号 *</label><input class="input" id="ba_inv" value="FP202609${Math.floor(1000+Math.random()*9000)}"></div>
+          <div class="f-row"><label>收款 / 开票单位 *</label><input class="input" id="ba_vendor" placeholder="如：学院机关食堂 / 外事接待中心"></div>
+          <div class="f-row"><label>开票日期</label><input class="input" type="date" id="ba_date" value="${today}"></div>
+        </div>
+        <div class="f-row">
+          <label>支出事由摘要 * <span style="font-size:11px;color:var(--text-3)">（自动扫描制度 5.2 条禁支红线：KTV/酒水/礼品/旅游等）</span></label>
+          <input class="input" id="ba_note" placeholder="简要说明经费用途" oninput="checkAddBillLive()">
+        </div>
+        <div id="ba_warnBox" style="margin-bottom:10px"></div>
+        <div class="f-row">
+          <label>必备附件材料核对（制度 4.2.3）</label>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px">
+            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" class="ba_att" value="正式发票" checked> 正式发票</label>
+            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" class="ba_att" value="银行转账凭证" checked> 银行转账凭证</label>
+            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" class="ba_att" value="师资课酬签收单"> 签到表/课酬签收单</label>
+            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" class="ba_att" value="供应商合同及验收单"> 合同及验收单</label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" onclick="document.getElementById('billAddModal').classList.add('hidden')">取消</button>
+        <button class="btn btn-primary" id="ba_submitBtn" onclick="saveAddBillModal()">✅ 确认核销入账</button>
+      </div>
+    </div>`;
+  modal.classList.remove('hidden');
+  checkAddBillLive();
+}
+
+function checkAddBillLive() {
+  const bg = window.TREA_STORE.getBudget(curClass);
+  const itemName = $('ba_item') ? $('ba_item').value : '';
+  const target = (bg.items || []).find(it => it.name === itemName);
+  const amt = Number($('ba_amount') ? $('ba_amount').value : 0) || 0;
+  const note = ($('ba_note') ? $('ba_note').value : '') + ' ' + ($('ba_vendor') ? $('ba_vendor').value : '');
+  const banned = window.TREA_STORE.checkBannedExpense(note);
+  let blocked = false;
+  let warns = [];
+
+  if (target && $('ba_quotaBox')) {
+    const remain = (target.budget || 0) - (target.spent || 0);
+    const pct = target.budget > 0 ? Math.min(100, Math.round(((target.spent || 0) + amt) / target.budget * 100)) : 100;
+    const isOver = amt > remain;
+    $('ba_quotaBox').innerHTML = `
+      <div style="background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:12px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+          <span>科目剩余可用：<b style="color:${remain<=0?'var(--danger)':'var(--success)'};font-family:Consolas">¥${remain.toLocaleString()}</b></span>
+          <span>本次核销后执行率：<b>${pct}%</b></span>
+        </div>
+        <div class="bar"><i class="${isOver?'r':pct>85?'o':'g'}" style="width:${pct}%"></i></div>
+      </div>`;
+    if (isOver && amt > 0) {
+      blocked = true;
+      warns.push(`⛔ <b>超支冻结拦截：</b>本次报销 ¥${amt.toLocaleString()} 超出「${target.name}」剩余预算 ¥${remain.toLocaleString()}（超支 ¥${(amt - remain).toLocaleString()}），按制度必须先追加预算审批，禁止直接核销！`);
+    }
+  }
+  if (!banned.pass) {
+    blocked = true;
+    warns.push(`⛔ <b>禁支红线拦截（制度 5.2 条）：</b>检测到违规关键词【${banned.hits.join('、')}】，一律不得列入培训费开支，已禁止提交！`);
+  }
+  if ($('ba_warnBox')) {
+    $('ba_warnBox').innerHTML = warns.length ? `<div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:8px 12px;border-radius:6px;font-size:12px;line-height:1.6">${warns.join('<br>')}</div>` : '';
+  }
+  if ($('ba_submitBtn')) $('ba_submitBtn').disabled = blocked;
+}
+
+function saveAddBillModal() {
+  const item = $('ba_item').value;
+  const amount = Number($('ba_amount').value) || 0;
+  const invoiceNo = ($('ba_inv').value || '').trim();
+  const vendor = ($('ba_vendor').value || '').trim();
+  const time = $('ba_date').value || new Date().toISOString().slice(0, 10);
+  const note = ($('ba_note').value || '').trim();
+  if (amount <= 0 || !vendor || !invoiceNo) { toast('请完整填写报销金额、发票号和收款单位', 'warning'); return; }
+  const attachments = Array.from(document.querySelectorAll('.ba_att:checked')).map(c => c.value);
+  const bg = window.TREA_STORE.getBudget(curClass);
+  const targetItem = bg.items.find(it => it.name === item);
+  if (targetItem) targetItem.spent = (targetItem.spent || 0) + amount;
+  bg.spentTotal = bg.items.reduce((s, x) => s + (x.spent || 0), 0);
+  bg.bills.unshift({
+    id: 'BL-' + String(bg.bills.length + 1).padStart(2, '0'),
+    item, amount, invoiceNo, vendor, time, note: note || '常规合规培训支出', attachments, status: '已核销'
+  });
+  window.TREA_STORE.save();
+  document.getElementById('billAddModal').classList.add('hidden');
+  toast(`✅ 已完成「${item}」报销核销 ¥${amount.toLocaleString()}，并同步更新全院财务台账！`, 'success');
+  $('dtBody').innerHTML = tabBudget();
+}
+
+function deleteBill(bid) {
+  const bg = window.TREA_STORE.getBudget(curClass);
+  const idx = (bg.bills || []).findIndex(b => b.id === bid);
+  if (idx < 0) return;
+  const b = bg.bills[idx];
+  const targetItem = bg.items.find(it => it.name === b.item);
+  if (targetItem) targetItem.spent = Math.max(0, (targetItem.spent || 0) - (b.amount || 0));
+  bg.bills.splice(idx, 1);
+  bg.spentTotal = bg.items.reduce((s, x) => s + (x.spent || 0), 0);
+  window.TREA_STORE.save();
+  toast(`已作废报销凭据 ${bid}，对应科目执行额已回退`, 'info');
+  $('dtBody').innerHTML = tabBudget();
+}
+
+function saveSettleNotes() {
+  const bg = window.TREA_STORE.getBudget(curClass);
+  bg.settleNotes = ($('settleNotesInp').value || '').trim();
+  window.TREA_STORE.save();
+  toast('✅ 结算差异分析与改进建议已保存', 'success');
+}
+
+function submitFinanceAudit() {
+  const bg = window.TREA_STORE.getBudget(curClass);
+  bg.auditStatus = '待审计';
+  window.TREA_STORE.save();
+  toast('📤 已推送至财务处审计队列，财务人员可在「教务数据管理 → 培训预算与结算台账」签署意见', 'success');
+  $('dtBody').innerHTML = tabBudget();
+}
+
+function openBudgetDocPreview(mode) {
+  const bg = window.TREA_STORE.getBudget(curClass);
+  const cls = CLASSES.find(x => x.id === curClass) || { id: curClass, name: '2503期处级干部进修班', dept: '教务管理办', start: '2026-09-01', end: '2026-09-30' };
+  const items = bg.items || [];
+  const totalBudget = items.reduce((s, x) => s + (x.budget || 0), 0);
+  const totalSpent = items.reduce((s, x) => s + (x.spent || 0), 0);
+  let modal = document.getElementById('budgetDocModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.className = 'mask';
+    modal.id = 'budgetDocModal';
+    document.body.appendChild(modal);
+  }
+  const isSettle = mode === 'settle';
+  modal.innerHTML = `
+    <div class="modal" style="width:760px">
+      <div class="modal-head">
+        <span>${isSettle ? '📑 结班经费结算报告（标准套打模板）' : '📄 培训班经费预算申请表（标准套打模板）'}</span>
+        <span class="btn-text" onclick="document.getElementById('budgetDocModal').classList.add('hidden')">✕</span>
+      </div>
+      <div class="modal-body" style="max-height:76vh">
+        <div style="border:1px solid #cbd5e1;border-radius:8px;padding:20px 24px;background:#fff">
+          <div style="text-align:center;border-bottom:2px solid #b91c1c;padding-bottom:10px;margin-bottom:14px">
+            <div style="color:#b91c1c;font-size:18px;font-weight:800;letter-spacing:2px">干部教育培训学院经费${isSettle ? '结算三对照报告' : '预算申请审批表'}</div>
+            <div style="font-size:12px;color:var(--text-3);margin-top:4px">班次：${cls.id} · ${cls.name} ｜ 承办：${cls.dept} ｜ 周期：${cls.start} 至 ${cls.end}</div>
+          </div>
+          <table class="data-table" style="width:100%;min-width:0;margin-bottom:12px">
+            <thead><tr><th>编号</th><th>科目</th>${isSettle ? '<th style="text-align:right">批复预算(¥)</th><th style="text-align:right">实际报销(¥)</th><th style="text-align:right">结余/超支(¥)</th>' : '<th>测算依据 / 公式</th><th style="text-align:right">预算金额(¥)</th>'}</tr></thead>
+            <tbody>
+              ${items.map(it => isSettle
+                ? `<tr><td>${it.code}</td><td>${it.name}</td><td style="text-align:right;font-family:Consolas">¥${(it.budget||0).toLocaleString()}</td><td style="text-align:right;font-family:Consolas">¥${(it.spent||0).toLocaleString()}</td><td style="text-align:right;font-family:Consolas">¥${((it.budget||0)-(it.spent||0)).toLocaleString()}</td></tr>`
+                : `<tr><td>${it.code}</td><td>${it.name}</td><td style="font-size:12px">${it.formula||it.remark}</td><td style="text-align:right;font-family:Consolas">¥${(it.budget||0).toLocaleString()}</td></tr>`
+              ).join('')}
+              <tr style="background:#f8fafc;font-weight:700"><td colspan="2">合计</td>${isSettle ? `<td style="text-align:right;font-family:Consolas">¥${totalBudget.toLocaleString()}</td><td style="text-align:right;font-family:Consolas">¥${totalSpent.toLocaleString()}</td><td style="text-align:right;font-family:Consolas">¥${(totalBudget-totalSpent).toLocaleString()}</td>` : `<td>审批层级：${totalBudget>50000?'院领导一级特批':'处领导二级审批'}</td><td style="text-align:right;font-family:Consolas">¥${totalBudget.toLocaleString()}</td>`}</tr>
+            </tbody>
+          </table>
+          ${isSettle ? `<div style="font-size:12.5px;line-height:1.7;color:var(--text-2);background:#f8fafc;padding:10px 12px;border-radius:6px">
+            <b>执行差异说明：</b>${bg.settleNotes || '各项经费开支符合管理办法规定，票据齐全。'}<br>
+            <b>财务处审计意见：</b>${totalBudget >= 100000 ? (bg.auditOpinion || '【待财务处签署审计意见】') : '预算未满 10 万元，常规财务复核通过。'}
+          </div>` : ''}
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" onclick="document.getElementById('budgetDocModal').classList.add('hidden')">关闭</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+      </div>
+    </div>`;
+  modal.classList.remove('hidden');
 }
 
 function submitBudgetPlanAction(total, hasSpecial) {
   if (hasSpecial || total > 50000) {
-    const reason = prompt('【特批流程触发提示】\\n预算总额超出5万元或存在需特批科目。\\n请按财务制度输入超标理由或比价情况说明（将随单据报送院领导）：', '根据涉外研讨实训要求及保密单人单间规定，履行一级特批程序。');
-    if (!reason) {
-      toast('已取消提交特批申请', 'info');
-      return;
-    }
-    const bg = window.TREA_STORE.data.budgets[curClass];
+    const reason = prompt('【特批流程触发提示】\n预算总额超出5万元或存在需特批科目。\n请按财务制度输入超标理由或比价情况说明（将随单据报送院领导）：', '根据涉外干部培训实际需要，按学院规定履行一级审批程序。');
+    if (!reason) { toast('已取消提交特批申请', 'info'); return; }
+    const bg = window.TREA_STORE.getBudget(curClass);
     const apv = window.TREA_STORE.submitBudgetPlan(curClass, bg.items, total, reason);
     toast(`✅ 预算申请已成功提交！系统自动路由至【${apv.level}】，单号：${apv.id}`, 'success');
   } else {
-    const bg = window.TREA_STORE.data.budgets[curClass];
+    const bg = window.TREA_STORE.getBudget(curClass);
     const apv = window.TREA_STORE.submitBudgetPlan(curClass, bg.items, total, '常规合规预算');
     toast(`✅ 预算已提交审批！单号：${apv.id}，处领导核准后生效锁定`, 'success');
   }
-  $('dtBody').innerHTML = tabBudget();
-}
-
-function openBudgetEditModal() {
-  const bg = window.TREA_STORE.data.budgets[curClass];
-  const items = bg.items || [];
-  
-  let modal = document.getElementById('budgetEditModal');
-  if (!modal) {
-    modal = document.createElement('div');
-    modal.className = 'mask';
-    modal.id = 'budgetEditModal';
-    document.body.appendChild(modal);
-  }
-
-  modal.innerHTML = `
-    <div class="modal" style="width:720px">
-      <div class="modal-head">
-        <span>✏️ 调整编制预算明细 (实时调用 FY 规则库)</span>
-        <span class="btn-text" onclick="document.getElementById('budgetEditModal').classList.add('hidden')">✕</span>
-      </div>
-      <div class="modal-body" style="max-height:75vh">
-        <div style="font-size:12px;color:var(--text-3);margin-bottom:12px">
-          输入金额即刻调用规则引擎校验，红框表示超标；禁止提交类必须调减。
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-          ${items.map((it, idx) => `
-            <div style="background:#f8fafc;padding:10px;border-radius:6px;border:1px solid var(--line)">
-              <div style="display:flex;justify-content:space-between;margin-bottom:4px">
-                <span style="font-weight:700;font-size:13px">${it.name}</span>
-                <span class="tag ${it.control === '禁止提交' ? 'tag-red' : 'tag-orange'}" style="font-size:10px">${it.control}</span>
-              </div>
-              <div style="font-size:11px;color:var(--text-3);margin-bottom:6px">${it.standard}</div>
-              <div style="display:flex;align-items:center;gap:6px">
-                <span style="font-size:13px">¥</span>
-                <input class="input" type="number" id="bedit_${idx}" value="${it.budget}" style="flex:1" oninput="validateEditField(${idx})">
-              </div>
-              <div id="bedit_tip_${idx}" style="font-size:11px;margin-top:4px;color:var(--text-3)">标准限额内</div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-      <div class="modal-foot">
-        <button class="btn btn-ghost" onclick="document.getElementById('budgetEditModal').classList.add('hidden')">取消</button>
-        <button class="btn btn-primary" onclick="saveEditedBudget()">保存新编制金额</button>
-      </div>
-    </div>
-  `;
-  modal.classList.remove('hidden');
-}
-
-function saveEditedBudget() {
-  const bg = window.TREA_STORE.data.budgets[curClass];
-  const items = bg.items || [];
-  items.forEach((it, idx) => {
-    const el = document.getElementById(`bedit_${idx}`);
-    if (el) it.budget = Number(el.value) || 0;
-  });
-  window.TREA_STORE.save();
-  document.getElementById('budgetEditModal').classList.add('hidden');
-  toast('预算明细已更新，已触发规则引擎全面评估', 'success');
-  $('dtBody').innerHTML = tabBudget();
-}
-
-function openAddBillModal() {
-  const item = prompt('请输入报销开支科目（师资费/住宿费/伙食费/资料费）：', '住宿费');
-  if (!item) return;
-  const amount = Number(prompt('请输入本次报销核销金额(元)：', '15000')) || 0;
-  const invoice = prompt('请输入发票或凭证号：', 'FP202609' + Math.floor(1000 + Math.random()*9000));
-  const vendor = prompt('请输入开具凭证单位：', '北京外事接待中心');
-
-  const bg = window.TREA_STORE.data.budgets[curClass];
-  if (!bg) return;
-
-  const targetItem = bg.items.find(it => it.name === item);
-  if (targetItem) {
-    targetItem.spent = (targetItem.spent || 0) + amount;
-  }
-  bg.spentTotal = (bg.spentTotal || 0) + amount;
-  bg.bills.unshift({
-    id: 'BL-' + (bg.bills.length + 1),
-    item: item,
-    amount: amount,
-    invoiceNo: invoice,
-    vendor: vendor,
-    time: new Date().toLocaleDateString(),
-    status: '已核销'
-  });
-
-  window.TREA_STORE.save();
-  toast('报销凭证上传成功，累计执行额已实时汇总并核销！', 'success');
   $('dtBody').innerHTML = tabBudget();
 }
 
