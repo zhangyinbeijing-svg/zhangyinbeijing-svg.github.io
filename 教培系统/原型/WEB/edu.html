@@ -2832,39 +2832,124 @@ function vReport(){
    <p class="mini-note">报表由系统自动生成，支持按月份、班次类型筛选；分数高亮规则全局统一（高分标绿 / 低分标红）。</p></div></div>`;
 }
 
-/* ============ 4.5-P04 数据导出与集成 ============ */
+/* ============ 4.5-P04 离网 + 在线双模柔性数据交换中枢 ============ */
 const EXPORTS=[
- {f:'培训班次实施情况汇总表_202609.xlsx',mod:'多维度报表',fmt:'Excel',by:'张三',time:'2026-09-25 09:32',st:'成功'},
- {f:'党校班26期_培训档案.zip',mod:'培训管理',fmt:'ZIP',by:'李四',time:'2026-09-24 16:10',st:'成功'},
- {f:'培训预算台账_2026Q3.xlsx',mod:'教务数据',fmt:'Excel',by:'张三',time:'2026-09-24 10:05',st:'成功'},
- {f:'结班报告_涉外法治专题班.pdf',mod:'结班报告',fmt:'PDF',by:'赵六',time:'2026-09-23 15:44',st:'成功'},
- {f:'学员成绩批量导出_0922.xlsx',mod:'课程成绩',fmt:'Excel',by:'王五',time:'2026-09-22 11:20',st:'失败'}];
-const INTEG=[
- {icon:'🏛',name:'部人事业务系统',desc:'学员职级、部门等基础信息自动覆盖更新，减少人工重复录入',way:'内网接口 · 每日增量同步',st:'已对接',last:'2026-09-25 06:00'},
- {icon:'📑',name:'OA 系统',desc:'审批流程状态互通、公文待办同步、短信待发送通知导出',way:'内网接口 · 实时',st:'已对接',last:'2026-09-25 09:30'},
- {icon:'🚩',name:'党校系统',desc:'培训档案、课程资源共享与数据互通',way:'文件交换 · 每周',st:'对接中',last:'2026-09-20 22:00'}];
+ {f:'部人事参训学时与考核结果回传包_2026Q3.pkg',mod:'部人事/干部司',fmt:'国密PKG',by:'张三',time:'2026-09-25 09:32',st:'成功'},
+ {f:'党校班26期_结班归档摆渡包.pkg',mod:'学院档案馆',fmt:'国密PKG',by:'李四',time:'2026-09-24 16:10',st:'成功'},
+ {f:'培训预算决算三对照表_2026Q3.xlsx',mod:'部财务司',fmt:'Excel',by:'张三',time:'2026-09-24 10:05',st:'成功'},
+ {f:'2503班结业证书与出勤汇总_欧洲司.zip',mod:'派出司局',fmt:'ZIP',by:'赵六',time:'2026-09-23 15:44',st:'成功'},
+ {f:'学员基础资料增量同步_0922.xlsx',mod:'部人事/干部司',fmt:'Excel',by:'王五',time:'2026-09-22 11:20',st:'失败'}];
+
+const DX_CHANNELS=[
+ {id:'DX1',icon:'🏛️',name:'部人事 / 干部司',mode:'offline',desc:'同步干部司局/使领馆、职务与职级变动；导出年度参训学时、成绩与电子证书清单',wayOffline:'国密离线摆渡包 (.pkg) · 柔性表格映射',wayOnline:'内网 RESTful API · SM2/SM4 每日增量',st:'已启用',last:'2026-09-25 09:10',mappings:[['现所在司局/馆','学员所属部门'],['现行政职级','礼宾职级'],['公民身份号码','身份证号(唯一键)'],['在职状态','学员状态']]},
+ {id:'DX2',icon:'💰',name:'部财务司',mode:'offline',desc:'导入培训经费 5+2 定额标准；导出培训班预算/决算三对照表与红头审批单归档件',wayOffline:'柔性 Excel 模板交换 · SM3 验签',wayOnline:'财务中间库视图 / WebService',st:'已启用',last:'2026-09-24 10:05',mappings:[['开支科目编码','预算科目'],['人均定额上限','标准值'],['班次核算编号','班次ID']]},
+ {id:'DX3',icon:'📑',name:'办公厅 / 机关 OA',mode:'online',desc:'互通年度调训计划、审批待办状态与 7 类机关标准红头呈批单',wayOffline:'标准单据包 / 二维码回扫',wayOnline:'内网 OA 标准接口 · 实时推送',st:'已启用',last:'2026-09-25 09:30',mappings:[['公文流水号','审批单号'],['拟办意见','审批备注'],['主送司局','主办单位']]},
+ {id:'DX4',icon:'🌐',name:'各派出司局 / 驻外使领馆',mode:'offline',desc:'柔性导入多表样调训报名名单与训后回访；导出本单位参训考勤与结业电子证书',wayOffline:'多表样 Excel 柔性映射导入/导出',wayOnline:'统一门户接口（按需启用）',st:'已启用',last:'2026-09-23 15:44',mappings:[['派出单位全称','所属部门'],['参训人员姓名','学员姓名'],['现任职务级别','职级']]},
+ {id:'DX5',icon:'📦',name:'学院 / 部委档案馆',mode:'offline',desc:'按六项完整性预检规范导出结班全套电子档案离线摆渡包（光盘刻录留痕）',wayOffline:'国密离线摆渡包 (.pkg) · 刻录审计',wayOnline:'档案库内网接收接口（预留）',st:'已启用',last:'2026-09-24 16:10',mappings:[['全宗号','归档批次号'],['案卷题名','班次名称'],['SM3校验码','完整性指纹']]}
+];
+
+function toggleDxMode(id){
+  const ch=DX_CHANNELS.find(x=>x.id===id);if(!ch)return;
+  ch.mode=(ch.mode==='offline')?'online':'offline';
+  render();
+  toast(`已将【${ch.name}】切换为「${ch.mode==='offline'?'离网摆渡交换':'在线接口对接'}」模式（字段映射与变更留痕引擎共用）`);
+}
+
+function openDxMappingModal(id){
+  const ch=DX_CHANNELS.find(x=>x.id===id);if(!ch)return;
+  let m=document.getElementById('dxModal');
+  if(!m){
+    m=document.createElement('div');m.className='mask';m.id='dxModal';
+    document.body.appendChild(m);
+  }
+  m.classList.remove('hidden');
+  m.innerHTML=`<div class="modal" style="width:620px">
+    <div class="modal-head"><span>⚙ 柔性字段映射配置 · ${ch.name}</span><span class="btn-text" onclick="$('dxModal').classList.add('hidden')">✕</span></div>
+    <div class="modal-body">
+      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:9px 12px;font-size:12px;color:#1e3a8a;margin-bottom:12px">
+        💡 无论当前采用<b>离网文件摆渡</b>还是<b>在线接口对接</b>，均共用同一套柔性字段映射规则，自动清洗并比对差异。
+      </div>
+      <table class="data-table"><thead><tr><th>对方系统 / 表格原始字段</th><th style="width:44px;text-align:center">→</th><th>本系统标准字段</th><th>处理规则</th></tr></thead><tbody>
+        ${ch.mappings.map(mp=>`<tr><td><code>${mp[0]}</code></td><td style="text-align:center;color:var(--primary-2)">➜</td><td><b>${mp[1]}</b></td><td><span class="tag tag-green">自动清洗+变更留痕</span></td></tr>`).join('')}
+      </tbody></table>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="$('dxModal').classList.add('hidden')">关闭</button><button class="btn btn-primary" onclick="$('dxModal').classList.add('hidden');toast('已保存【${ch.name}】柔性字段映射模板')">保存映射规则</button></div>
+  </div>`;
+}
+
+function openDxDiffPreview(id){
+  const ch=DX_CHANNELS.find(x=>x.id===id);if(!ch)return;
+  let m=document.getElementById('dxModal');
+  if(!m){
+    m=document.createElement('div');m.className='mask';m.id='dxModal';
+    document.body.appendChild(m);
+  }
+  m.classList.remove('hidden');
+  m.innerHTML=`<div class="modal" style="width:680px">
+    <div class="modal-head"><span>📥 离网交换包导入差异预览 · ${ch.name}</span><span class="btn-text" onclick="$('dxModal').classList.add('hidden')">✕</span></div>
+    <div class="modal-body">
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;padding:9px 12px;font-size:12px;color:#065f46;margin-bottom:12px">
+        ✅ 国密 SM3 完整性验签通过（批次 <code>IMP-2026Q4-01</code>）｜ 检测到 <b>2 条司局/职级变更</b>、<b>1 条新增学员</b>，确认后将自动写入变更日志并锁定往期参训身份快照。
+      </div>
+      <table class="data-table"><thead><tr><th>学员姓名</th><th>变更类型</th><th>变更前（旧快照）</th><th>变更后（新任职）</th></tr></thead><tbody>
+        <tr style="background:#eff6ff"><td><b>孙立军</b></td><td><span class="tag tag-orange">司局与职级晋升</span></td><td style="text-decoration:line-through;color:var(--text-3)">***欧洲司 · 正处级</td><td><b style="color:var(--primary)">***政策规划司 · 副司级</b></td></tr>
+        <tr style="background:#eff6ff"><td><b>陈明远</b></td><td><span class="tag tag-blue">司局调动</span></td><td style="text-decoration:line-through;color:var(--text-3)">***政策规划司 · 副处级</td><td><b style="color:var(--primary)">***欧洲司 · 正处级</b></td></tr>
+        <tr><td><b>林浩然</b></td><td><span class="tag tag-green">新增入库</span></td><td style="color:var(--text-3)">—</td><td><b>中国驻某国大使馆 · 副处级</b></td></tr>
+      </tbody></table>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="$('dxModal').classList.add('hidden')">取消</button><button class="btn btn-primary" onclick="$('dxModal').classList.add('hidden');toast('✅ 已确认入库 3 条记录，司局/职级变更已自动写入学员变更日志并更新礼宾顺位')">确认同步并写入留痕</button></div>
+  </div>`;
+}
+
 function vExport(){
-  return `<div class="grid-2">
-   <div class="card"><div class="card-body">
-    <div class="sec-title">导出任务记录<button class="btn btn-primary" style="margin-left:auto;height:28px;font-size:13px" onclick="toast('新建导出任务：选择模块/范围/格式（原型占位）')">＋ 新建导出任务</button></div>
-    <table class="data-table"><thead><tr><th>文件名</th><th>来源模块</th><th>格式</th><th>操作人</th><th>时间</th><th>状态</th><th>操作</th></tr></thead><tbody>
+  const offCnt=DX_CHANNELS.filter(x=>x.mode==='offline').length;
+  const onCnt=DX_CHANNELS.filter(x=>x.mode==='online').length;
+  return `
+  <div style="background:linear-gradient(120deg,#eff6ff,#f0fdf4);border:1px solid #bfdbfe;border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:#1e3a8a;line-height:1.65">
+    🔄 <b>离网 + 在线双模柔性数据交换中枢：</b>既支持无网环境下的表格柔性映射与国密离线摆渡包安全互传，也兼容第三方在线接口对接；两类通道共用同一套字段映射与差异留痕引擎，有效解决上级系统信息变动后的同步滞后问题。
+  </div>
+
+  <div class="stat-cards">
+    <div class="stat"><div class="n">${offCnt} 条</div><div class="l">离网文件/摆渡包通道</div></div>
+    <div class="stat"><div class="n g">${onCnt} 条</div><div class="l">在线接口直连通道</div></div>
+    <div class="stat"><div class="n">${EXPORTS.length} 批</div><div class="l">近期双向交换批次</div></div>
+    <div class="stat"><div class="n g">100%</div><div class="l">SM3 完整性验签通过率</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px"><div class="card-body">
+    <div class="sec-title" style="margin-top:0">🏛️ 上游领导单位与用户单位双模交换通道配置<span style="font-size:12px;font-weight:400;color:var(--text-3);margin-left:8px">点击「切换模式」可演示离网摆渡 ↔ 在线接口平滑演进</span></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px">
+      ${DX_CHANNELS.map(g=>`
+        <div style="border:1px solid ${g.mode==='online'?'#86efac':'#cbd5e1'};border-radius:8px;padding:14px;background:${g.mode==='online'?'#f0fdf4':'#fff'}">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <span style="font-size:18px">${g.icon}</span>
+            <b style="font-size:14px">${g.name}</b>
+            <span class="tag ${g.mode==='online'?'tag-green':'tag-blue'}" style="margin-left:auto">${g.mode==='online'?'🔌 在线接口':'📦 离网摆渡'}</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-2);line-height:1.65;margin-bottom:8px">${g.desc}</div>
+          <div style="font-size:11.5px;color:var(--text-3);background:#f8fafc;padding:6px 8px;border-radius:4px;margin-bottom:10px">
+            当前通道：<b>${g.mode==='online'?g.wayOnline:g.wayOffline}</b><br>最近交换：${g.last}
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-text" style="font-weight:700" onclick="openDxDiffPreview('${g.id}')">📥 导入差异预览</button>
+            <button class="btn-text" onclick="openDxMappingModal('${g.id}')">⚙ 字段映射</button>
+            <button class="btn-text" onclick="toast('已生成【${g.name}】标准化加密交换导出包（含 SM3 指纹）')">📤 生成导出包</button>
+            <button class="btn-text" style="margin-left:auto;color:#6d28d9" onclick="toggleDxMode('${g.id}')">⇄ 切换模式</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  </div></div>
+
+  <div class="card"><div class="card-body">
+    <div class="sec-title" style="margin-top:0">📋 双向数据交换与导出审计日志<button class="btn btn-primary" style="margin-left:auto;height:28px;font-size:13px" onclick="toast('新建标准化导出任务：支持 Excel / 国密PKG / PDF（原型占位）')">＋ 新建导出任务</button></div>
+    <table class="data-table"><thead><tr><th>交换文件 / 批次包</th><th>协作单位</th><th>格式</th><th>操作人</th><th>时间</th><th>状态</th><th>操作</th></tr></thead><tbody>
     ${EXPORTS.map(x=>`<tr><td><b>${x.f}</b></td><td>${x.mod}</td><td><span class="tag tag-blue">${x.fmt}</span></td><td>${x.by}</td><td>${x.time}</td>
      <td><span class="tag ${ST_CLS[x.st]}">${x.st}</span></td>
-     <td>${x.st==='成功'?'<button class="btn-text" onclick="toast(\'下载文件（原型占位）\')">下载</button>':'<button class="btn-text" onclick="toast(\'失败原因：数据量超限，建议分批导出（原型占位）\')">重试</button>'}</td></tr>`).join('')}
+     <td>${x.st==='成功'?'<button class="btn-text" onclick="toast(\'下载校验通过的文件包（已脱敏）\')">下载</button>':'<button class="btn-text" onclick="toast(\'失败原因：单批超限，已支持分批断点重试\')">重试</button>'}</td></tr>`).join('')}
     </tbody></table>
-    <p class="mini-note">报表、档案等数据按规范格式导出；导出行为记入系统日志，满足等保审计要求；涉密数据导出自动脱敏处理。</p></div></div>
-   <div class="card"><div class="card-body">
-    <div class="sec-title">第三方系统对接<button class="btn btn-ghost" style="margin-left:auto;height:28px;font-size:13px" onclick="toast('对接配置：接口地址/密钥/同步策略（原型占位）')">对接配置</button></div>
-    ${INTEG.map(g=>`<div style="border:1px solid var(--line);border-radius:var(--r-card);padding:14px;margin-bottom:12px">
-     <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span style="font-size:20px">${g.icon}</span><b>${g.name}</b>
-      <span class="tag ${ST_CLS[g.st]}" style="margin-left:auto">${g.st}</span></div>
-     <div style="font-size:12px;color:var(--text-2);line-height:1.9">${g.desc}<br>同步方式：${g.way} · 最近同步：${g.last}</div>
-     <div style="display:flex;gap:6px;margin-top:8px">
-      <button class="btn-text" onclick="toast('立即同步（原型占位）')">立即同步</button>
-      <button class="btn-text" onclick="toast('同步日志（原型占位）')">同步日志</button>
-      <button class="btn-text" onclick="toast('数据映射配置（原型占位）')">映射配置</button></div>
-    </div>`).join('')}
-    <p class="mini-note">本地化内网部署，以适当方式与部人事业务系统、OA 系统、党校系统等第三方数据对接，实现数据互通共享。</p></div></div></div>`;
+    <p class="mini-note">说明：所有离网摆渡导出与在线接口同步均自动写入安全审计日志并支持敏感字段脱敏，满足等保三级审计要求。</p>
+  </div></div>`;
 }
 
 /* ============ 4.5-P05 结算报告模板管理 ============ */

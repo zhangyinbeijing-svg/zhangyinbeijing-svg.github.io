@@ -427,6 +427,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
         <button class="btn btn-primary" id="btnViewWeek" style="border-radius:0;font-weight:600" onclick="switchScheduleView('week')" title="切换为周课表排课视图（默认）">周</button>
         <button class="btn btn-ghost" id="btnViewMonth" style="border-radius:0 var(--r) var(--r) 0;font-weight:600" onclick="switchScheduleView('month')" title="切换为全月日历总览">月</button>
       </div>
+      <button class="btn btn-ghost" style="border-color:#93c5fd;color:#1d4ed8;background:#eff6ff;font-weight:700" onclick="openSmartSchedModal()">✨ 智能组合推荐课表</button>
       <button class="btn btn-ghost" onclick="undo()" title="Ctrl+Z">↩ 撤销</button>
       <button class="btn btn-primary" onclick="submitSel()">保存并提交审批</button>
     </div>
@@ -506,6 +507,40 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
     <p class="mini-note">创建后从左侧拖入教师、教室、考生分组，提交审批即刻预锁定资源。</p>
   </div>
   <div class="modal-foot"><button class="btn btn-ghost js-close">取消</button><button class="btn btn-primary" onclick="mkSave()">创建课时卡片</button></div>
+</div></div>
+
+<!-- ✨ 基于历史相似课程与师资表现智能组合新课表向导弹层 -->
+<div class="mask hidden" id="smartSchedModal" style="z-index:268"><div class="modal" style="width:820px;max-width:94vw;max-height:86vh">
+  <div class="modal-head">
+    <span>✨ 智能组合推荐课表（参考 3–4 个历史相似班次 + 评教打分 + 名师表现）</span>
+    <span class="btn-text" onclick="$('smartSchedModal').classList.add('hidden')">✕ 关闭</span>
+  </div>
+  <div class="modal-body" style="overflow-y:auto;max-height:calc(86vh - 118px)">
+    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#1e3a8a;margin-bottom:14px;line-height:1.6">
+      🤖 <b>纯内网自研组课算法：</b>勾选 <b>3–4 个相似历史参考班次</b>，系统将综合「历史学员评教均分（60%）」与「领域名师画像排名（40%）」，自动优选高分课程并避开当前周资源冲突，一键组合生成一套新课表草案。
+    </div>
+    <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+      <span>第一步：勾选参考历史班次（建议 3–4 个）</span>
+      <button class="btn btn-primary btn-sm" onclick="generateSmartCombo()">⚡ 重新智能组合课表</button>
+    </div>
+    <div id="smartRefGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px"></div>
+
+    <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+      <span>第二步：算法优选组合生成的新课表草案（已自动避开本周冲突时段）</span>
+      <span id="smartAvgBadge" class="tag tag-green">预计平均评教 94.3 分</span>
+    </div>
+    <table class="data-table" style="width:100%;font-size:12.5px">
+      <thead><tr><th style="width:118px">建议时段</th><th>优选课程名称</th><th style="width:135px">推荐名师(排名)</th><th style="width:140px">来源历史班次</th><th style="width:76px">历史评教</th><th style="width:105px">推荐空闲教室</th></tr></thead>
+      <tbody id="smartComboBody"></tbody>
+    </table>
+  </div>
+  <div class="modal-foot" style="justify-content:space-between;align-items:center">
+    <span style="font-size:12px;color:var(--text-3)">导入后将以「草稿」状态落入当前周课表，支持继续拖拽微调与审批提交</span>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost" onclick="$('smartSchedModal').classList.add('hidden')">取消</button>
+      <button class="btn btn-primary" onclick="applySmartComboToWeek()">✅ 一键导入本周课表</button>
+    </div>
+  </div>
 </div></div>
 
 <!-- 座位预览弹窗（内容参照教室详情：教室信息+座位排布预览；保存落库本课次排布结果） -->
@@ -1982,6 +2017,106 @@ function doReschedule() {
     renderAll();
     toast('已作废原排课单，教室与教师资源已全额释放！请在空闲日历格中重新编排课时。', 'info');
   }
+}
+
+/* ============ ✨ 参考 3-4 个相似历史班次智能组合新课表 ============ */
+const HIST_REF_CLASSES=[
+  {id:'H1',name:'党校班（第25期）',year:'2026-03',avg:95.1,courses:[
+    {course:'习近平外交思想概论（优选）',teacher:'王教授',rank:'理论 #1',score:95.2},
+    {course:'多边外交实务（优选）',teacher:'张教授',rank:'外交 #1',score:96.2}
+  ]},
+  {id:'H2',name:'政能班（第8期）',year:'2026-04',avg:92.6,courses:[
+    {course:'宏观经济形势分析（优选）',teacher:'李教授',rank:'经济 #1',score:91.8},
+    {course:'数字经济与全球治理',teacher:'郑副教授',rank:'经济 #2',score:89.8}
+  ]},
+  {id:'H3',name:'外事骨干班（第3期）',year:'2026-05',avg:93.4,courses:[
+    {course:'国际谈判实务与模拟演练',teacher:'张教授',rank:'外交 #1',score:95.4},
+    {course:'外交礼仪与礼宾实务',teacher:'刘讲师',rank:'实训 #1',score:93.1}
+  ]},
+  {id:'H4',name:'驻外干部轮训班（2025）',year:'2025-11',avg:94.0,courses:[
+    {course:'领事保护实务（优选）',teacher:'吴处长',rank:'法治 #1',score:91.7},
+    {course:'驻外应急处突情景推演',teacher:'陈教授',rank:'党性 #1',score:92.6}
+  ]},
+  {id:'H5',name:'涉外法治专题班',year:'2026-07',avg:91.5,courses:[
+    {course:'涉外法治体系建设专题',teacher:'吴处长',rank:'法治 #1',score:91.2}
+  ]}
+];
+let smartSelRefs=new Set(['H1','H2','H3']);
+let smartComboPlan=[];
+
+function openSmartSchedModal(){
+  renderSmartRefGrid();
+  generateSmartCombo();
+  $('smartSchedModal').classList.remove('hidden');
+}
+function renderSmartRefGrid(){
+  $('smartRefGrid').innerHTML=HIST_REF_CLASSES.map(h=>{
+    const on=smartSelRefs.has(h.id);
+    return `<label style="display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border-radius:8px;border:1.5px solid ${on?'#2563eb':'#e2e8f0'};background:${on?'#eff6ff':'#fff'};cursor:pointer;font-size:12px">
+      <input type="checkbox" ${on?'checked':''} onchange="toggleSmartRef('${h.id}')" style="margin-top:2px">
+      <div><div style="font-weight:700;color:#0f172a">${h.name}</div><div style="color:#64748b;margin-top:2px">${h.year} · 均分 <b style="color:#047857">${h.avg}</b> · ${h.courses.length} 门高分课</div></div>
+    </label>`;
+  }).join('');
+}
+function toggleSmartRef(id){
+  if(smartSelRefs.has(id)){if(smartSelRefs.size<=1){toast('请至少保留 1 个参考班次');renderSmartRefGrid();return}smartSelRefs.delete(id);}
+  else smartSelRefs.add(id);
+  renderSmartRefGrid();
+  generateSmartCombo();
+}
+function generateSmartCombo(){
+  const pool=[];
+  HIST_REF_CLASSES.filter(h=>smartSelRefs.has(h.id)).forEach(h=>{
+    h.courses.forEach(c=>pool.push({...c,fromCls:h.name}));
+  });
+  pool.sort((a,b)=>b.score-a.score);
+  const top=pool.slice(0,4);
+  const curW=curWeek||39;
+  // 寻找本周空闲时段（避免与当前班次已有课冲突）
+  const freeSlots=[];
+  for(let d=0;d<5;d++){
+    for(let s=0;s<3;s++){
+      const busy=CARDS.some(x=>(x.classId||'B2503')===currentClassId&&(x.w||39)===curW&&x.d===d&&x.s===s&&x.status!=='已作废');
+      if(!busy)freeSlots.push({d,s});
+    }
+  }
+  smartComboPlan=top.map((item,i)=>{
+    const sl=freeSlots[i]||{d:i%5,s:2};
+    const rm=freeRooms(sl.d,sl.s,-1,30)[0]||'教室301';
+    return {...item,d:sl.d,s:sl.s,room:rm};
+  });
+  const avg=smartComboPlan.length?(smartComboPlan.reduce((a,x)=>a+x.score,0)/smartComboPlan.length).toFixed(1):'—';
+  $('smartAvgBadge').textContent=`已组合 ${smartComboPlan.length} 门高分课 · 预计均分 ${avg} 分`;
+  $('smartComboBody').innerHTML=smartComboPlan.map(p=>`<tr>
+    <td><span class="tag tag-blue">${DAYS[p.d]} ${SLOTS[p.s]}</span></td>
+    <td><b>${p.course}</b></td>
+    <td>${p.teacher} <span class="tag tag-orange" style="font-size:10.5px">${p.rank}</span></td>
+    <td style="font-size:12px;color:var(--text-2)">${p.fromCls}</td>
+    <td><b style="color:#047857">${p.score}</b></td>
+    <td><span class="tag tag-green">${p.room}</span></td>
+  </tr>`).join('');
+}
+function applySmartComboToWeek(){
+  if(!smartComboPlan.length){toast('暂无可导入的推荐课程');return}
+  snap();
+  const curW=curWeek||39;
+  smartComboPlan.forEach(p=>{
+    CARDS.push({
+      id:++seq,
+      classId:currentClassId,
+      className:CLASS_NAMES[currentClassId]||'2503期处级干部进修班',
+      w:curW,d:p.d,s:p.s,
+      course:p.course,
+      teacher:p.teacher,
+      room:p.room,
+      groups:['2503-第1组','2503-第2组'],
+      status:'草稿',
+      no:'PK-AUTO-'+String(noSeq++).padStart(3,'0')
+    });
+  });
+  $('smartSchedModal').classList.add('hidden');
+  renderAll();
+  toast(`✅ 已智能组合并导入 ${smartComboPlan.length} 门高分推荐课程至第 ${curW} 周课表（草稿）！`);
 }
 </script>
 
