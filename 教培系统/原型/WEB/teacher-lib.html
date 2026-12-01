@@ -215,42 +215,79 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
 @keyframes hl-pulse{0%{box-shadow:0 0 0 4px #2563EB;border-color:#2563EB;transform:scale(1.01)}30%{box-shadow:0 0 0 4px rgba(37,99,235,0.4)}100%{box-shadow:none;transform:scale(1)}}
 
 
-/* ============ 教师画像模块 (4.6-P02 重构) ============ */
-.tp-field-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding:10px 14px;background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow);align-items:center}
-.tp-ftab{padding:6px 14px;border-radius:999px;font-size:13px;cursor:pointer;border:1px solid var(--line);background:#f8fafc;color:var(--text-2);display:inline-flex;align-items:center;gap:6px;transition:all .15s}
-.tp-ftab:hover{border-color:var(--primary-2);color:var(--primary)}
-.tp-ftab.active{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:700}
+/* ============ 教师画像模块 (外交智库科技视觉升级) ============ */
+@keyframes tpSpinCW{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes tpSpinCCW{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+@keyframes tpScanLine{0%{transform:translateX(-100%)}100%{transform:translateX(220%)}}
+@keyframes tpPulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.45)}}
+@keyframes tpFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tpRadarSweep{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes tpShimmer{0%{left:-75%}100%{left:145%}}
+
+.tp-banner{position:relative;overflow:hidden;border-radius:14px;padding:18px 24px;margin-bottom:16px;background:linear-gradient(125deg,#07172C 0%,#0E2A4D 58%,#163F6E 100%);color:#fff;box-shadow:0 10px 28px rgba(7,23,44,.28);border:1px solid rgba(56,189,248,.22);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;animation:tpFadeUp .35s ease}
+.tp-banner::before{content:"";position:absolute;top:0;left:0;width:45%;height:2px;background:linear-gradient(90deg,transparent,#38bdf8,#f5d076,transparent);animation:tpScanLine 4.5s linear infinite}
+.tp-banner-bg{position:absolute;inset:0;pointer-events:none;opacity:.22}
+.tp-live-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.38);color:#7dd3fc;font-size:11.5px;font-weight:600}
+.tp-live-dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:tpPulseDot 2s infinite}
+.tp-banner-stats{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
+.tp-bstat{background:rgba(255,255,255,.07);border:1px solid rgba(148,163,184,.22);backdrop-filter:blur(6px);border-radius:10px;padding:9px 15px;min-width:110px;text-align:center}
+.tp-bstat .bv{font-family:Consolas,monospace;font-size:20px;font-weight:800;color:#f5d076;line-height:1.15}
+.tp-bstat .bl{font-size:11px;color:rgba(226,232,240,.82);margin-top:3px}
+
+.tp-field-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding:10px 14px;background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow);align-items:center;border:1px solid #e2e8f0}
+.tp-ftab{padding:6px 14px;border-radius:999px;font-size:13px;cursor:pointer;border:1px solid var(--line);background:#f8fafc;color:var(--text-2);display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+.tp-ftab:hover{border-color:#38bdf8;color:#0f2942;box-shadow:0 2px 10px rgba(56,189,248,.18)}
+.tp-ftab.active{background:linear-gradient(135deg,#0f2942,#1F4E79);color:#fff;border-color:#0f2942;font-weight:700;box-shadow:0 4px 12px rgba(15,41,66,.26)}
 .tp-ftab .cnt{font-size:11px;padding:1px 6px;border-radius:999px;background:rgba(0,0,0,.07)}
-.tp-ftab.active .cnt{background:rgba(255,255,255,.22);color:#fff}
+.tp-ftab.active .cnt{background:rgba(245,208,118,.22);color:#fde68a}
 
 .tp-podium{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
-.tp-pod-card{background:#fff;border-radius:10px;padding:16px 18px;border:1px solid var(--line);box-shadow:var(--shadow);position:relative;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.tp-pod-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(15,23,42,.12)}
-.tp-pod-1{border-top:4px solid #f59e0b;background:linear-gradient(180deg,#fffbeb 0%,#ffffff 45%)}
-.tp-pod-2{border-top:4px solid #94a3b8;background:linear-gradient(180deg,#f8fafc 0%,#ffffff 45%)}
-.tp-pod-3{border-top:4px solid #d97706;background:linear-gradient(180deg,#fff7ed 0%,#ffffff 45%)}
+.tp-pod-card{background:#fff;border-radius:12px;padding:18px 18px 14px;border:1px solid #dbeafe;box-shadow:0 6px 20px rgba(15,23,42,.07);position:relative;overflow:hidden;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,border-color .22s;animation:tpFadeUp .4s ease}
+.tp-pod-card::after{content:"";position:absolute;top:0;left:-75%;width:45%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-22deg);pointer-events:none}
+.tp-pod-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,41,66,.16);border-color:#38bdf8}
+.tp-pod-card:hover::after{animation:tpShimmer .85s ease}
+.tp-pod-1{border-top:4px solid #d9a441;background:linear-gradient(180deg,#fffbeb 0%,#ffffff 48%)}
+.tp-pod-2{border-top:4px solid #64748b;background:linear-gradient(180deg,#f8fafc 0%,#ffffff 48%)}
+.tp-pod-3{border-top:4px solid #c27803;background:linear-gradient(180deg,#fff7ed 0%,#ffffff 48%)}
+.tp-pod-ava{position:relative;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#0f2942,#2E75B6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;flex:none;box-shadow:0 4px 12px rgba(15,41,66,.22)}
+.tp-pod-ava::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px dashed rgba(56,189,248,.65);animation:tpSpinCW 16s linear infinite}
 .tp-medal{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px}
-.tp-medal-1{background:#fef3c7;color:#b45309}
-.tp-medal-2{background:#e2e8f0;color:#334155}
-.tp-medal-3{background:#ffedd5;color:#9a3412}
-.tp-score-big{font-family:Consolas,monospace;font-size:28px;font-weight:800;color:var(--primary);line-height:1}
+.tp-medal-1{background:linear-gradient(90deg,#fef3c7,#fde68a);color:#92400e;border:1px solid #f59e0b}
+.tp-medal-2{background:#e2e8f0;color:#334155;border:1px solid #cbd5e1}
+.tp-medal-3{background:#ffedd5;color:#9a3412;border:1px solid #fdba74}
+.tp-score-big{font-family:Consolas,monospace;font-size:28px;font-weight:800;background:linear-gradient(135deg,#0f2942,#0284c7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
 
 .tp-help{position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd;font-size:12px;font-weight:800;cursor:help}
 .tp-help-pop{display:none;position:absolute;top:26px;right:0;width:440px;max-width:85vw;background:#fff;border:1px solid #bfdbfe;border-radius:8px;padding:12px 14px;box-shadow:0 12px 30px rgba(15,23,42,.18);font-size:12px;color:#1e293b;line-height:1.65;z-index:80;text-align:left;font-weight:400}
 .tp-help:hover .tp-help-pop,.tp-help:focus .tp-help-pop{display:block}
 
-/* 画像详情页 */
-.tp-hero{background:linear-gradient(135deg,#1F4E79 0%,#0f2942 100%);color:#fff;border-radius:12px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(15,41,66,.22)}
-.tp-hero-ava{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;flex:none}
-.tp-rank-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(251,191,36,.2);border:1px solid rgba(251,191,36,.55);color:#fde68a;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700}
+/* 画像详情页 · 外交智库科技铭牌 */
+.tp-hero{position:relative;overflow:hidden;background:linear-gradient(130deg,#07172C 0%,#0E2A4D 55%,#173F6F 100%);color:#fff;border-radius:14px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:16px;box-shadow:0 12px 32px rgba(7,23,44,.32);border:1px solid rgba(56,189,248,.28);animation:tpFadeUp .35s ease}
+.tp-hero::before{content:"";position:absolute;top:0;left:0;width:40%;height:2px;background:linear-gradient(90deg,transparent,#38bdf8,#f5d076,transparent);animation:tpScanLine 4s linear infinite}
+.tp-hero-globe{position:absolute;right:150px;top:-24px;width:280px;height:220px;pointer-events:none;opacity:.22}
+.tp-ava-wrap{position:relative;width:82px;height:82px;flex:none;display:flex;align-items:center;justify-content:center}
+.tp-ava-ring1{position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(56,189,248,.75);animation:tpSpinCW 18s linear infinite}
+.tp-ava-ring2{position:absolute;inset:5px;border-radius:50%;border:1.5px solid transparent;border-top-color:#f5d076;border-bottom-color:rgba(245,208,118,.45);animation:tpSpinCCW 10s linear infinite}
+.tp-hero-ava{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#2E75B6,#0f2942);border:2px solid rgba(125,211,252,.65);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;box-shadow:0 0 20px rgba(56,189,248,.35)}
+.tp-rank-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,rgba(217,164,65,.24),rgba(245,208,118,.14));border:1px solid rgba(245,208,118,.6);color:#fde68a;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;box-shadow:0 0 12px rgba(245,208,118,.18)}
+.tp-gauge-box{position:relative;z-index:2;display:flex;align-items:center;gap:14px;background:rgba(7,23,44,.52);border:1px solid rgba(56,189,248,.32);backdrop-filter:blur(8px);border-radius:14px;padding:12px 18px}
+
 .tp-kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
-.tp-kpi{background:#fff;border-radius:8px;padding:14px 12px;box-shadow:var(--shadow);border:1px solid #eef2f6}
+.tp-kpi{position:relative;overflow:hidden;background:#fff;border-radius:10px;padding:14px 12px;box-shadow:0 4px 14px rgba(15,23,42,.05);border:1px solid #e2e8f0;transition:transform .2s,box-shadow .2s,border-color .2s;animation:tpFadeUp .4s ease}
+.tp-kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#0f2942,#38bdf8)}
+.tp-kpi:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(15,41,66,.12);border-color:#7dd3fc}
 .tp-kpi .k-lbl{font-size:12px;color:var(--text-3);margin-bottom:6px}
 .tp-kpi .k-val{font-size:22px;font-weight:800;font-family:Consolas,monospace;color:var(--primary);line-height:1.15}
 .tp-kpi .k-sub{font-size:11.5px;color:var(--text-2);margin-top:5px}
 
+.tp-radar-panel{background:linear-gradient(145deg,#07172C 0%,#0E2A4D 65%,#12345B 100%) !important;border:1px solid rgba(56,189,248,.3) !important;color:#fff;position:relative;overflow:hidden}
+.tp-radar-panel .sec-title{color:#e0f2fe !important}
+.tp-radar-panel::after{content:"";position:absolute;bottom:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.16),transparent 70%);pointer-events:none}
+.tp-radar-sweep{transform-origin:165px 138px;animation:tpRadarSweep 8s linear infinite}
+
 .tp-cloud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 4px}
-.tp-cloud-tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 12px;font-weight:600;border:1px solid transparent}
+.tp-cloud-tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 12px;font-weight:600;border:1px solid transparent;transition:transform .18s,box-shadow .18s;cursor:default}
+.tp-cloud-tag:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 4px 12px rgba(15,41,66,.12)}
 .tp-subtabs{display:flex;gap:8px;border-bottom:2px solid var(--line);margin-bottom:14px}
 .tp-subtab{padding:8px 16px;font-size:13.5px;cursor:pointer;color:var(--text-2);border-bottom:2px solid transparent;margin-bottom:-2px;font-weight:600}
 .tp-subtab.active{color:var(--primary);border-bottom-color:var(--primary)}
@@ -1537,7 +1574,37 @@ function vPortraitList(){
   const rankNum=t=>portraitField==='全部'?t.overallRank:t.fieldRank;
   const opt=(cur,val,lbl)=>`<option value="${val}" ${cur===val?'selected':''}>${lbl}</option>`;
 
+  const avgStuAll=scored.length?(scored.reduce((a,b)=>a+b.stu,0)/scored.length).toFixed(1):'—';
+  const topScore=scored.length?Math.max(...scored.map(x=>x.s_total)).toFixed(1):'—';
+  const fieldCount=Object.keys(fieldStats).length;
+
   return `
+  <!-- 外交智库师资全景科技横幅 -->
+  <div class="tp-banner">
+    <svg class="tp-banner-bg" viewBox="0 0 960 120" preserveAspectRatio="none">
+      <g stroke="#38bdf8" stroke-width="0.7" fill="none">
+        <ellipse cx="760" cy="60" rx="180" ry="52"/><ellipse cx="760" cy="60" rx="125" ry="52"/><ellipse cx="760" cy="60" rx="68" ry="52"/>
+        <line x1="560" y1="60" x2="950" y2="60"/><line x1="760" y1="4" x2="760" y2="116"/>
+        <path d="M580,82 Q690,14 845,42" stroke="#f5d076" stroke-dasharray="4,3"/>
+        <path d="M620,30 Q750,98 905,66" stroke="#38bdf8" stroke-dasharray="3,3"/>
+      </g>
+      <circle cx="695" cy="36" r="3" fill="#f5d076"/><circle cx="845" cy="42" r="3.5" fill="#38bdf8"/><circle cx="760" cy="60" r="2.5" fill="#34d399"/>
+    </svg>
+    <div style="position:relative;z-index:2">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+        <span style="font-size:18px;font-weight:800;letter-spacing:.5px">外交外事师资智库 · 360° 数字画像中心</span>
+        <span class="tp-live-pill"><span class="tp-live-dot"></span>纯内网四维画像算法引擎运行中</span>
+      </div>
+      <div style="font-size:12.5px;color:rgba(226,232,240,.84)">覆盖涉外政策、双边多边外交、领事保护、礼宾外事与国际传播等 ${fieldCount} 大教学领域，动态评估教学水平、课时负荷与历史演进</div>
+    </div>
+    <div class="tp-banner-stats">
+      <div class="tp-bstat"><div class="bv">${scored.length}</div><div class="bl">建档智库师资</div></div>
+      <div class="tp-bstat"><div class="bv" style="color:#38bdf8">${fieldCount}</div><div class="bl">涉外教学领域</div></div>
+      <div class="tp-bstat"><div class="bv" style="color:#34d399">${avgStuAll}</div><div class="bl">全院评教均分</div></div>
+      <div class="tp-bstat"><div class="bv">${topScore}</div><div class="bl">最高画像指数</div></div>
+    </div>
+  </div>
+
   <div class="card" style="margin-bottom:14px"><div class="card-body" style="padding:12px 16px">
     <div class="filter-bar" style="margin-bottom:0">
       <input class="input" id="tpKw" style="width:230px" placeholder="搜索教师姓名 / 单位 / 课程 / 标签…" value="${kw}" oninput="PORTRAIT_FILTER.kw=this.value.trim();render()">
@@ -1591,7 +1658,7 @@ function vPortraitList(){
           <span class="tag ${LVL_CLS[t.level]}">${t.level}</span>
         </div>
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-          <div class="t-ava" style="width:48px;height:48px;font-size:18px">${t.name[0]}</div>
+          <div class="tp-pod-ava">${t.name[0]}</div>
           <div style="flex:1;min-width:0">
             <div style="font-size:16px;font-weight:700;color:var(--text)">${t.name} <span style="font-size:12px;font-weight:400;color:var(--text-3)">${t.pos}</span></div>
             <div style="font-size:12px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.unit} · ${t.src}</div>
@@ -1673,31 +1740,49 @@ function vPortraitList(){
 
 function buildRadarSvg(dims, avgDims){
   const labels=['政治与态度','内容深度','方法互动','课堂实效','督导评价','工作量贡献'];
-  const cx=165,cy=138,R=94,N=6;
+  const cx=165,cy=138,R=92,N=6;
   const pt=(val,idx,scale=1)=>{
     const ang=-Math.PI/2+idx*(2*Math.PI/N);
     const r=(Math.max(0,Math.min(100,val))/100)*R*scale;
     return [cx+r*Math.cos(ang),cy+r*Math.sin(ang)];
   };
   let grid='';
-  [0.25,0.5,0.75,1].forEach(s=>{
+  [0.25,0.5,0.75,1].forEach((s,idx)=>{
     const pts=Array.from({length:N},(_,i)=>pt(100,i,s).map(v=>v.toFixed(1)).join(',')).join(' ');
-    grid+=`<polygon points="${pts}" fill="none" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid+=`<polygon points="${pts}" fill="${idx===3?'rgba(56,189,248,0.04)':'none'}" stroke="rgba(125,211,252,${idx===3?0.36:0.18})" stroke-width="${idx===3?1.2:1}"/>`;
   });
   let axes='',lbls='';
   for(let i=0;i<N;i++){
     const [x,y]=pt(100,i,1);
-    axes+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1"/>`;
-    const [lx,ly]=pt(100,i,1.22);
-    lbls+=`<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" font-size="11.5" fill="#475569" font-weight="600">${labels[i]} (${dims[i]})</text>`;
+    axes+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(125,211,252,0.22)" stroke-width="1"/>`;
+    const [lx,ly]=pt(100,i,1.25);
+    lbls+=`<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" font-size="11.5" fill="#e0f2fe" font-weight="600">${labels[i]} <tspan fill="#7dd3fc" font-family="Consolas,monospace">${dims[i]}</tspan></text>`;
   }
   const avgPts=avgDims.map((v,i)=>pt(v,i).map(n=>n.toFixed(1)).join(',')).join(' ');
   const myPts=dims.map((v,i)=>pt(v,i).map(n=>n.toFixed(1)).join(',')).join(' ');
-  const dots=dims.map((v,i)=>{const [x,y]=pt(v,i);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.8" fill="#1F4E79" stroke="#fff" stroke-width="1.5"/>`}).join('');
-  return `<svg viewBox="0 0 330 276" style="width:100%;max-width:340px;display:block;margin:0 auto">
+  const dots=dims.map((v,i)=>{
+    const [x,y]=pt(v,i);
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="rgba(56,189,248,0.25)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="#38bdf8" stroke="#fff" stroke-width="1.4"/>`;
+  }).join('');
+  return `<svg viewBox="0 0 330 276" style="width:100%;max-width:350px;display:block;margin:0 auto">
+    <defs>
+      <radialGradient id="tpRadarFill" cx="50%" cy="50%" r="55%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.48"/>
+        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.16"/>
+      </radialGradient>
+      <linearGradient id="tpSweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <circle cx="${cx}" cy="${cy}" r="${R+6}" fill="none" stroke="rgba(56,189,248,0.16)" stroke-dasharray="3,4"/>
     ${grid}${axes}
-    <polygon points="${avgPts}" fill="rgba(148,163,184,0.14)" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,3"/>
-    <polygon points="${myPts}" fill="rgba(31,78,121,0.22)" stroke="#1F4E79" stroke-width="2.2"/>
+    <g class="tp-radar-sweep">
+      <path d="M${cx},${cy} L${cx},${cy-R} A${R},${R} 0 0,1 ${(cx+R*0.64).toFixed(1)},${(cy-R*0.76).toFixed(1)} Z" fill="url(#tpSweepGrad)"/>
+      <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-R}" stroke="rgba(125,211,252,0.75)" stroke-width="1.3"/>
+    </g>
+    <polygon points="${avgPts}" fill="rgba(245,208,118,0.1)" stroke="#f5d076" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <polygon points="${myPts}" fill="url(#tpRadarFill)" stroke="#38bdf8" stroke-width="2.2"/>
     ${dots}${lbls}
   </svg>`;
 }
@@ -1714,8 +1799,8 @@ function buildTrendSvg(trend){
     const cx=padL+step*(i+0.5);
     const bh=(d.h/maxH)*ih;
     const by=padT+ih-bh;
-    bars+=`<rect x="${(cx-15).toFixed(1)}" y="${by.toFixed(1)}" width="30" height="${bh.toFixed(1)}" rx="4" fill="rgba(46,117,182,0.22)" stroke="#2E75B6" stroke-width="1"/>`;
-    bars+=`<text x="${cx.toFixed(1)}" y="${(by-4).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#2E75B6" font-weight="600">${d.h}h</text>`;
+    bars+=`<rect x="${(cx-15).toFixed(1)}" y="${by.toFixed(1)}" width="30" height="${bh.toFixed(1)}" rx="5" fill="url(#tpBarGrad)" stroke="#38bdf8" stroke-width="1"/>`;
+    bars+=`<text x="${cx.toFixed(1)}" y="${(by-5).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#0369a1" font-weight="700" font-family="Consolas,monospace">${d.h}h</text>`;
     const sy=padT+ih-((Math.max(minS,Math.min(maxS,d.stu))-minS)/(maxS-minS))*ih;
     const py=padT+ih-((Math.max(minS,Math.min(maxS,d.sup))-minS)/(maxS-minS))*ih;
     stuPts.push([cx,sy,d.stu]);
@@ -1723,13 +1808,25 @@ function buildTrendSvg(trend){
     xLbls+=`<text x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#64748b">${d.p}</text>`;
   });
   const poly=pts=>pts.map(p=>`${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  const areaPts=stuPts.length?`${stuPts[0][0].toFixed(1)},${padT+ih} ${poly(stuPts)} ${stuPts[stuPts.length-1][0].toFixed(1)},${padT+ih}`:'';
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">
+    <defs>
+      <linearGradient id="tpBarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#1F4E79" stop-opacity="0.1"/>
+      </linearGradient>
+      <linearGradient id="tpLineArea" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
     <line x1="${padL}" y1="${padT+ih}" x2="${W-padR}" y2="${padT+ih}" stroke="#cbd5e1"/>
     <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+ih}" stroke="#e2e8f0"/>
     ${bars}
+    ${areaPts?`<polygon points="${areaPts}" fill="url(#tpLineArea)"/>`:''}
     <polyline points="${poly(supPts)}" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3"/>
-    <polyline points="${poly(stuPts)}" fill="none" stroke="#10b981" stroke-width="2.5"/>
-    ${stuPts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#10b981" stroke="#fff" stroke-width="1.5"/><text x="${p[0].toFixed(1)}" y="${(p[1]-8).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#047857" font-weight="700">${p[2]}</text>`).join('')}
+    <polyline points="${poly(stuPts)}" fill="none" stroke="#10b981" stroke-width="2.6"/>
+    ${stuPts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6.5" fill="rgba(16,185,129,0.2)"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#10b981" stroke="#fff" stroke-width="1.5"/><text x="${p[0].toFixed(1)}" y="${(p[1]-9).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#047857" font-weight="700" font-family="Consolas,monospace">${p[2]}</text>`).join('')}
     ${xLbls}
   </svg>`;
 }
@@ -1749,25 +1846,59 @@ function vPortraitDetail(tid){
     ? `【骨干中坚级】综合画像指数 ${t.s_total.toFixed(2)} 分，教学表现稳健、履约良好。建议持续承担重点班次主干专题，结合教研课题与案例库建设冲刺一级名师梯队。`
     : `【成长帮扶级】当前综合画像指数 ${t.s_total.toFixed(2)} 分，受课时基数与课堂节奏影响仍有提升空间。建议教务处安排同领域一级名师结对磨课与集体备课，下一周期重点跟进督导听课反馈。`;
 
+  const gaugeR=36, gaugeC=2*Math.PI*gaugeR;
+  const gaugeOff=(gaugeC*(1-Math.min(100,t.s_total)/100)).toFixed(1);
+
   return `
-  <!-- 1. 身份与领域排名名片卡 -->
+  <!-- 1. 外交智库师资数字铭牌 (Hero) -->
   <div class="tp-hero">
-    <div style="display:flex;align-items:center;gap:16px;flex:1;min-width:260px">
-      <div class="tp-hero-ava">${t.name[0]}</div>
+    <svg class="tp-hero-globe" viewBox="0 0 280 220" fill="none">
+      <circle cx="150" cy="110" r="88" stroke="#38bdf8" stroke-width="1"/>
+      <ellipse cx="150" cy="110" rx="54" ry="88" stroke="#38bdf8" stroke-width="0.8"/>
+      <ellipse cx="150" cy="110" rx="22" ry="88" stroke="#38bdf8" stroke-width="0.8"/>
+      <ellipse cx="150" cy="110" rx="88" ry="34" stroke="#38bdf8" stroke-width="0.8"/>
+      <line x1="62" y1="110" x2="238" y2="110" stroke="#38bdf8" stroke-width="0.8"/>
+      <path d="M84,78 Q150,24 218,86" stroke="#f5d076" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <circle cx="84" cy="78" r="3" fill="#f5d076"/><circle cx="218" cy="86" r="3.5" fill="#38bdf8"/>
+    </svg>
+    <div style="display:flex;align-items:center;gap:18px;flex:1;min-width:260px;position:relative;z-index:2">
+      <div class="tp-ava-wrap">
+        <div class="tp-ava-ring1"></div>
+        <div class="tp-ava-ring2"></div>
+        <div class="tp-hero-ava">${t.name[0]}</div>
+      </div>
       <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+          <span class="tp-live-pill"><span class="tp-live-dot"></span>外交智库师资档案 · ID ${t.id}</span>
+          <span class="tag" style="background:rgba(56,189,248,.18);border:1px solid rgba(125,211,252,.4);color:#e0f2fe;font-weight:700">${t.level}</span>
+        </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <span style="font-size:21px;font-weight:800">${t.name}</span>
-          <span class="tag" style="background:rgba(255,255,255,.2);color:#fff;font-weight:700">${t.level}</span>
+          <span style="font-size:23px;font-weight:800;letter-spacing:.5px">${t.name}</span>
           <span class="tp-rank-badge">🏆 ${t.field}领域 第 ${t.fieldRank} 名 · ${t.fieldRank===1?'领跑全领域':'领先 '+t.beatPct+'% 同领域教师'}</span>
         </div>
-        <div style="font-size:12.5px;opacity:.88;margin-top:6px">${t.unit} · ${t.pos} ｜ ${t.src} ｜ ${t.party||'中共党员'} · ${t.edu||'博士研究生'}</div>
-        <div style="font-size:12px;opacity:.78;margin-top:4px">主攻方向：${t.dir} ｜ 课酬基准：${t.fee||'正高级：1500元/课时'}</div>
+        <div style="font-size:12.5px;color:rgba(226,232,240,.9);margin-top:6px">${t.unit} · ${t.pos} ｜ ${t.src} ｜ ${t.party||'中共党员'} · ${t.edu||'博士研究生'}</div>
+        <div style="font-size:12px;color:rgba(186,230,253,.82);margin-top:4px">主攻方向：${t.dir} ｜ 课酬基准：${t.fee||'正高级：1500元/课时'}</div>
       </div>
     </div>
-    <div style="text-align:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 22px;min-width:140px">
-      <div style="font-size:32px;font-weight:800;font-family:Consolas,monospace;color:#6ee7b7;line-height:1">${t.s_total.toFixed(2)}</div>
-      <div style="font-size:11.5px;opacity:.9;margin-top:4px">360° 画像综合指数</div>
-      <div style="font-size:11px;opacity:.75;margin-top:2px">全院总榜 #${t.overallRank} / ${t.overallTotal}</div>
+    <div class="tp-gauge-box">
+      <svg width="86" height="86" viewBox="0 0 86 86">
+        <defs>
+          <linearGradient id="tpGaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="60%" stop-color="#34d399"/>
+            <stop offset="100%" stop-color="#f5d076"/>
+          </linearGradient>
+        </defs>
+        <circle cx="43" cy="43" r="${gaugeR}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="6"/>
+        <circle cx="43" cy="43" r="${gaugeR}" fill="none" stroke="url(#tpGaugeGrad)" stroke-width="6" stroke-linecap="round"
+          stroke-dasharray="${gaugeC.toFixed(1)}" stroke-dashoffset="${gaugeOff}" transform="rotate(-90 43 43)"/>
+        <text x="43" y="47" text-anchor="middle" fill="#6ee7b7" font-size="18" font-weight="800" font-family="Consolas,monospace">${t.s_total.toFixed(1)}</text>
+      </svg>
+      <div>
+        <div style="font-size:12px;color:#e0f2fe;font-weight:700">360° 画像综合指数</div>
+        <div style="font-size:20px;font-weight:800;font-family:Consolas,monospace;color:#f5d076;margin-top:2px">#${t.overallRank} <span style="font-size:12px;font-weight:400;color:rgba(226,232,240,.75)">/ ${t.overallTotal} 全院总榜</span></div>
+        <div style="font-size:11px;color:#7dd3fc;margin-top:3px">纯内网四维算法实时核算</div>
+      </div>
     </div>
   </div>
 
@@ -1781,12 +1912,12 @@ function vPortraitDetail(tid){
     <div class="tp-kpi"><div class="k-lbl">教学质量预警</div><div class="k-val" style="font-size:16px;padding-top:4px;color:${warnFlag?'#dc2626':'#16a34a'}">${warnFlag?'⚠ 需关注':'● 正常'}</div><div class="k-sub">${warnFlag?'存在 <88 分波动场次':'无异常低分偏离'}</div></div>
   </div>
 
-  <!-- 3. 能力双层雷达图 + 特征标签云 -->
+  <!-- 3. 能力双层雷达图（深蓝星图科技板） + 特征标签云 -->
   <div class="grid-2" style="margin-bottom:16px">
-    <div class="card"><div class="card-body">
+    <div class="card tp-radar-panel"><div class="card-body">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <div class="sec-title" style="margin:0">🕸 六维教学能力雷达图（对标同领域均值）</div>
-        <span style="font-size:11.5px;color:var(--text-3)"><span style="color:#1F4E79;font-weight:700">■ 本人</span>　<span style="color:#94a3b8">┄ 领域均值</span></span>
+        <div class="sec-title" style="margin:0">🕸 六维教学能力雷达扫描（对标同领域均值）</div>
+        <span style="font-size:11.5px;color:#cbd5e1"><span style="color:#38bdf8;font-weight:700">■ 本人</span>　<span style="color:#f5d076">┄ 领域均值</span></span>
       </div>
       ${buildRadarSvg(t.dims,t.fieldAvgDims)}
     </div></div>
