@@ -1064,6 +1064,9 @@ const groupApvCnt = (g.id === 'approve') ? getApprovalPendingCount() : 0;
     try {
       initUnifiedSvgIcons();
     } catch(e) {}
+    try {
+      initUnifiedZhSelects();
+    } catch(e) {}
   }
 
   // 全站 Emoji → 朱砂云境 1.7px 统一线性 SVG 图标自动转换引擎
@@ -1209,6 +1212,169 @@ const groupApvCnt = (g.id === 'approve') ? getApprovalPendingCount() : 0;
       });
     });
     obs.observe(document.body, { childList: true, subtree: true });
+  }
+
+  // 全站自定义圆角下拉选择器（替代系统尖角蓝底原生 <select>）
+  function initUnifiedZhSelects() {
+    const isScreen = location.pathname.endsWith('screen.html') || location.href.includes('screen.html');
+    const CHEV = '<svg class="zh-sel-arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+    const CHK = '<svg class="zh-chk" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+    let portal = document.getElementById('zhSelPortal');
+    if (!portal) {
+      portal = document.createElement('div');
+      portal.id = 'zhSelPortal';
+      portal.className = 'zh-sel-portal' + (isScreen ? ' zh-sel-dark' : '');
+      document.body.appendChild(portal);
+    }
+
+    let activeCtx = null;
+
+    function closePortal() {
+      if (activeCtx) {
+        activeCtx.wrap.classList.remove('open');
+        activeCtx = null;
+      }
+      portal.classList.remove('open');
+    }
+
+    function positionPortal(ctx) {
+      const rect = ctx.trig.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const minW = Math.max(rect.width, 130);
+      portal.style.minWidth = minW + 'px';
+      portal.style.maxWidth = Math.min(vw - 16, Math.max(minW + 80, 320)) + 'px';
+      portal.style.left = Math.max(8, Math.min(rect.left, vw - minW - 8)) + 'px';
+
+      const estH = Math.min(280, Math.max(46, ctx.sel.options.length * 36 + 14));
+      const spaceBelow = vh - rect.bottom - 10;
+      const spaceAbove = rect.top - 10;
+      if (spaceBelow >= estH || spaceBelow >= spaceAbove) {
+        portal.style.top = (rect.bottom + 6) + 'px';
+        portal.style.bottom = 'auto';
+      } else {
+        portal.style.top = 'auto';
+        portal.style.bottom = (vh - rect.top + 6) + 'px';
+      }
+    }
+
+    function openPortal(ctx) {
+      if (ctx.sel.disabled) return;
+      if (activeCtx && activeCtx === ctx) {
+        closePortal();
+        return;
+      }
+      closePortal();
+      activeCtx = ctx;
+      ctx.wrap.classList.add('open');
+      portal.className = 'zh-sel-portal' + (isScreen ? ' zh-sel-dark' : '') + (ctx.isSm ? ' zh-sel-sm' : '');
+      portal.innerHTML = Array.from(ctx.sel.options).map((o, idx) =>
+        `<div class="zh-sel-opt${idx === ctx.sel.selectedIndex ? ' selected' : ''}${o.disabled ? ' disabled' : ''}" data-idx="${idx}"><span class="zh-sel-val">${o.textContent}</span>${CHK}</div>`
+      ).join('');
+      positionPortal(ctx);
+      requestAnimationFrame(() => portal.classList.add('open'));
+    }
+
+    portal.addEventListener('click', e => {
+      e.stopPropagation();
+      const optEl = e.target.closest('.zh-sel-opt');
+      if (!optEl || !activeCtx || optEl.classList.contains('disabled')) return;
+      const idx = Number(optEl.dataset.idx);
+      const sel = activeCtx.sel;
+      if (sel.selectedIndex !== idx) {
+        sel.selectedIndex = idx;
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      activeCtx.syncLabel();
+      closePortal();
+    });
+
+    function enhanceSelect(sel) {
+      if (!sel || sel.__zhSelEnhanced) return;
+      if (sel.multiple || (sel.size && sel.size > 1) || sel.classList.contains('no-zh-sel')) return;
+      if (!sel.parentNode) return;
+
+      const cs = window.getComputedStyle(sel);
+      if (cs.display === 'none') return;
+
+      sel.__zhSelEnhanced = true;
+      const rect = sel.getBoundingClientRect();
+      const isSm = (parseFloat(cs.height) > 0 && parseFloat(cs.height) <= 31) || sel.classList.contains('sel-sm') || sel.classList.contains('sm');
+      const wrap = document.createElement('div');
+      wrap.className = 'zh-sel' + (isSm ? ' zh-sel-sm' : '') + (isScreen ? ' zh-sel-dark' : '') + (sel.disabled ? ' is-disabled' : '');
+
+      // 保持原有宽度布局（内联宽度 / 表单 100% / 筛选栏自适应）
+      const inlineW = sel.style.width;
+      const inFormBox = !!sel.closest('.form-item, .form-group, .f-row, .grid-2, .grid-3, .modal-body, .modal-bd, .drawer-bd, td');
+      if (inlineW) {
+        wrap.style.width = inlineW;
+      } else if (inFormBox && (!rect.width || rect.width >= 160)) {
+        wrap.style.width = '100%';
+      } else if (rect.width > 0) {
+        wrap.style.width = Math.max(Math.ceil(rect.width) + 12, 104) + 'px';
+      } else {
+        wrap.style.minWidth = '120px';
+      }
+      if (sel.style.flex) wrap.style.flex = sel.style.flex;
+
+      const trig = document.createElement('button');
+      trig.type = 'button';
+      trig.className = 'zh-sel-trigger';
+      const valSpan = document.createElement('span');
+      valSpan.className = 'zh-sel-val';
+      trig.appendChild(valSpan);
+      trig.insertAdjacentHTML('beforeend', CHEV);
+
+      const ctx = {
+        sel, wrap, trig, isSm,
+        syncLabel() {
+          const cur = sel.options[sel.selectedIndex];
+          valSpan.textContent = cur ? cur.textContent : '';
+          wrap.classList.toggle('is-disabled', !!sel.disabled);
+        }
+      };
+
+      trig.addEventListener('click', e => {
+        e.stopPropagation();
+        openPortal(ctx);
+      });
+      sel.addEventListener('change', () => ctx.syncLabel());
+
+      // 将原生 select 保留在 wrap 内隐藏，确保 form / getElementById / onchange 100% 兼容
+      sel.parentNode.insertBefore(wrap, sel);
+      wrap.appendChild(trig);
+      wrap.appendChild(sel);
+      sel.classList.add('zh-sel-native');
+      sel.__zhSelCtx = ctx;
+      ctx.syncLabel();
+    }
+
+    function scanAll() {
+      document.querySelectorAll('select').forEach(sel => {
+        if (!sel.__zhSelEnhanced) {
+          enhanceSelect(sel);
+        } else if (sel.__zhSelCtx) {
+          sel.__zhSelCtx.syncLabel();
+        }
+      });
+    }
+
+    scanAll();
+    document.addEventListener('click', () => closePortal());
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePortal(); });
+    window.addEventListener('resize', () => { if (activeCtx) positionPortal(activeCtx); });
+    window.addEventListener('scroll', e => { if (activeCtx && e.target !== portal) closePortal(); }, true);
+
+    let rafSel = null;
+    const obsSel = new MutationObserver(() => {
+      if (rafSel) return;
+      rafSel = requestAnimationFrame(() => {
+        rafSel = null;
+        scanAll();
+      });
+    });
+    obsSel.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
   }
 
   if (document.readyState === 'loading') {

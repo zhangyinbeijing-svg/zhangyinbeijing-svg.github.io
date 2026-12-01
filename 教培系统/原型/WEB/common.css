@@ -1148,3 +1148,193 @@ svg.ico-inline {
   vertical-align: -0.15em;
   margin-right: 2px;
 }
+
+/* ==========================================================================
+   朱砂云境 · 全站自定义圆角下拉选择器（替代系统尖角蓝底原生 <select>）
+   ========================================================================== */
+select.zh-sel-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+}
+.zh-sel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  max-width: 100%;
+  user-select: none;
+  box-sizing: border-box;
+}
+.zh-sel-trigger {
+  width: 100%;
+  height: 34px;
+  padding: 0 32px 0 12px;
+  border-radius: 9px;
+  border: 1px solid #D8D0DD;
+  background: #FAF8FB;
+  color: #1F1A17;
+  font-size: 13px;
+  font-family: inherit;
+  line-height: 32px;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease;
+  box-sizing: border-box;
+}
+.zh-sel-val {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.zh-sel-trigger:hover {
+  border-color: #C7B9CE;
+  background: #FFFFFF;
+}
+.zh-sel.open .zh-sel-trigger,
+.zh-sel-trigger:focus-visible {
+  outline: none;
+  background: #FFFFFF;
+  border-color: #B88A3E;
+  box-shadow: 0 0 0 3px rgba(184, 138, 62, 0.15);
+}
+.zh-sel.is-disabled .zh-sel-trigger {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: #F4F1F5;
+}
+.zh-sel-arrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  color: #8C827A;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transition: transform .2s ease, color .16s ease;
+}
+.zh-sel.open .zh-sel-arrow {
+  transform: translateY(-50%) rotate(180deg);
+  color: #B88A3E;
+}
+.zh-sel.zh-sel-sm .zh-sel-trigger {
+  height: 30px;
+  line-height: 28px;
+  font-size: 12px;
+  padding: 0 26px 0 10px;
+  border-radius: 8px;
+}
+.zh-sel.zh-sel-sm .zh-sel-arrow {
+  right: 8px;
+  width: 13px;
+  height: 13px;
+}
+
+/* 独立 Fixed 浮层面板（永不被卡片/弹窗 overflow 裁切） */
+.zh-sel-portal {
+  position: fixed;
+  z-index: 99999;
+  background: #FFFFFF;
+  border: 1px solid #E7E2EA;
+  border-radius: 12px;
+  padding: 6px;
+  max-height: 280px;
+  overflow-y: auto;
+  box-shadow: 0 12px 32px rgba(31, 26, 23, 0.13), 0 2px 8px rgba(158, 31, 36, 0.06);
+  opacity: 0;
+  transform: translateY(-5px) scale(0.985);
+  pointer-events: none;
+  transition: opacity .15s ease, transform .17s cubic-bezier(.2, .8, .2, 1);
+  box-sizing: border-box;
+}
+.zh-sel-portal.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.zh-sel-portal::-webkit-scrollbar { width: 5px; }
+.zh-sel-portal::-webkit-scrollbar-thumb { background: #D8D0DD; border-radius: 999px; }
+.zh-sel-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #574E48;
+  cursor: pointer;
+  transition: background .13s ease, color .13s ease;
+  box-sizing: border-box;
+}
+.zh-sel-opt:hover {
+  background: #EFEAF2;
+  color: #1F1A17;
+}
+.zh-sel-opt.selected {
+  background: #FDF2F2;
+  color: #9E1F24;
+  font-weight: 700;
+}
+.zh-sel-opt.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.zh-sel-opt .zh-chk {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  opacity: 0;
+  color: #9E1F24;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.zh-sel-opt.selected .zh-chk { opacity: 1; }
+.zh-sel-portal.zh-sel-sm .zh-sel-opt {
+  min-height: 30px;
+  padding: 4px 9px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+
+/* 大屏暗色红金变体 */
+.zh-sel.zh-sel-dark .zh-sel-trigger {
+  background: rgba(34, 16, 20, 0.88);
+  border-color: rgba(217, 182, 117, 0.34);
+  color: #FBF4E8;
+  height: 30px;
+  line-height: 28px;
+  font-size: 12px;
+}
+.zh-sel.zh-sel-dark .zh-sel-arrow { color: #D9B675; }
+.zh-sel-portal.zh-sel-dark {
+  background: #1C0D11;
+  border-color: rgba(217, 182, 117, 0.35);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+.zh-sel-portal.zh-sel-dark .zh-sel-opt { color: rgba(251, 244, 232, 0.82); }
+.zh-sel-portal.zh-sel-dark .zh-sel-opt:hover { background: rgba(217, 182, 117, 0.14); color: #FFF8EC; }
+.zh-sel-portal.zh-sel-dark .zh-sel-opt.selected { background: rgba(158, 31, 36, 0.42); color: #F5DCAA; }
+.zh-sel-portal.zh-sel-dark .zh-sel-opt .zh-chk { color: #F5DCAA; }
