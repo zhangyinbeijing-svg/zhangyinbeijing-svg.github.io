@@ -57,7 +57,6 @@
         { id: 'edu-plan', name: '教学计划管理', url: 'edu.html?page=edu-plan', pg: '4.5-P01' },
         { id: 'edu-data', name: '教务数据管理', url: 'edu.html?page=edu-data', pg: '4.5-P02' },
         { id: 'edu-report', name: '多维度报表', url: 'edu.html?page=edu-report', pg: '4.5-P03' },
-        { id: 'edu-export', name: '数据导出与集成', url: 'edu.html?page=edu-export', pg: '4.5-P04' },
         { id: 'edu-settle', name: '结算报告模板', url: 'edu.html?page=edu-settle', pg: '4.5-P05' }
       ]
     },
@@ -102,11 +101,10 @@
       ]
     },
     {
-      id: 'archive', icon: '📦', name: '归档档案',
+      id: 'data', icon: '💾', name: '数据管理',
       children: [
-        { id: 'arch-check', name: '归档完整性校验', url: 'archive.html?tab=check', pg: '4.13-P01' },
-        { id: 'arch-export', name: '标准化摆渡导出包', url: 'archive.html?tab=export', pg: '4.13-P02' },
-        { id: 'arch-log', name: '摆渡导出记录审计', url: 'archive.html?tab=log', pg: '4.13-P03' }
+        { id: 'data-exchange', name: '数据交互', url: 'edu.html?page=edu-export', pg: '4.5-P04' },
+        { id: 'data-archive', name: '数据归档', url: 'archive.html', pg: '4.13-P01' }
       ]
     },
     {
