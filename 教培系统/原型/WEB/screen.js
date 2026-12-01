@@ -3,8 +3,8 @@
  * 配色遵循 PRD 3.1.1；三屏：总览 / 学情 / 资源
  * ============================================================ */
 function $(id){return document.getElementById(id)}
-const C={blue:'#4facfe',cyan:'#22d3ee',green:'#43c463',orange:'#F5A623',red:'#ff6b6b',purple:'#a78bfa',teal:'#2dd4bf'};
-const SERIES=[C.blue,C.cyan,C.green,C.orange,C.purple,C.teal,C.red];
+const C={blue:'#E5A93C',cyan:'#F5D076',green:'#34D399',orange:'#FB923C',red:'#F43F5E',purple:'#C084FC',teal:'#2DD4BF'};
+const SERIES=[C.cyan,C.red,C.green,C.orange,C.teal,C.purple,C.blue];
 
 /* ---------- 数字滚动动画 ---------- */
 function countUp(el){
@@ -30,9 +30,9 @@ function lineArea(box,labels,series,opt={}){
   let g='';
   for(let k=0;k<=4;k++){const yy=pt+ih*k/4;const val=Math.round(max*(1-k/4));
     g+=`<line x1="${pl}" y1="${yy}" x2="${W-pr}" y2="${yy}" stroke="rgba(255,255,255,.08)"/>`;
-    g+=`<text x="${pl-8}" y="${yy+4}" fill="#5f7ea6" font-size="11" text-anchor="end">${val}</text>`;}
+    g+=`<text x="${pl-8}" y="${yy+4}" fill="#C8B6A6" font-size="11" text-anchor="end">${val}</text>`;}
   let xl='';
-  labels.forEach((lb,i)=>{xl+=`<text x="${x(i)}" y="${H-8}" fill="#5f7ea6" font-size="10.5" text-anchor="middle">${lb}</text>`;});
+  labels.forEach((lb,i)=>{xl+=`<text x="${x(i)}" y="${H-8}" fill="#C8B6A6" font-size="10.5" text-anchor="middle">${lb}</text>`;});
   let defs='',paths='';
   series.forEach((s,si)=>{
     const id='lg'+box.id+si;
@@ -42,7 +42,7 @@ function lineArea(box,labels,series,opt={}){
     if(s.area!==false)
       paths+=`<polygon points="${pl},${pt+ih} ${pts} ${x(n-1)},${pt+ih}" fill="url(#${id})"/>`;
     paths+=`<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
-    s.data.forEach((v,i)=>{paths+=`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#04122b" stroke="${s.color}" stroke-width="2"><title>${labels[i]} · ${s.name}：${v}</title></circle>`;});
+    s.data.forEach((v,i)=>{paths+=`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#1B070C" stroke="${s.color}" stroke-width="2"><title>${labels[i]} · ${s.name}：${v}</title></circle>`;});
   });
   box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs>${defs}</defs>${g}${paths}${xl}</svg>`;
 }
@@ -55,15 +55,15 @@ function columns(box,labels,data,color,opt={}){
   let g='';
   for(let k=0;k<=4;k++){const yy=pt+ih*k/4;const val=Math.round(max*(1-k/4));
     g+=`<line x1="${pl}" y1="${yy}" x2="${W-pr}" y2="${yy}" stroke="rgba(255,255,255,.08)"/>`;
-    g+=`<text x="${pl-8}" y="${yy+4}" fill="#5f7ea6" font-size="11" text-anchor="end">${val}</text>`;}
+    g+=`<text x="${pl-8}" y="${yy+4}" fill="#C8B6A6" font-size="11" text-anchor="end">${val}</text>`;}
   const gid='cg'+box.id;
   let bars='';
   data.forEach((v,i)=>{
     const cx=pl+iw*(i+0.5)/n, h=(v/max)*ih, yy=pt+ih-h;
     const col=Array.isArray(color)?color[i]:color;
     bars+=`<rect x="${cx-bw/2}" y="${yy}" width="${bw}" height="${h}" rx="3" fill="url(#${gid})" opacity=".95"><title>${labels[i]}：${v}</title></rect>`;
-    bars+=`<text x="${cx}" y="${yy-6}" fill="#d6e6ff" font-size="11.5" text-anchor="middle" font-weight="700">${v}</text>`;
-    bars+=`<text x="${cx}" y="${H-9}" fill="#5f7ea6" font-size="10.5" text-anchor="middle">${labels[i]}</text>`;
+    bars+=`<text x="${cx}" y="${yy-6}" fill="#FFFDF9" font-size="11.5" text-anchor="middle" font-weight="700">${v}</text>`;
+    bars+=`<text x="${cx}" y="${H-9}" fill="#C8B6A6" font-size="10.5" text-anchor="middle">${labels[i]}</text>`;
   });
   box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
     <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
@@ -87,14 +87,14 @@ function donut(box,data,opt={}){
   let lg='',ly=52;
   data.forEach((d,i)=>{
     lg+=`<rect x="290" y="${ly-9}" width="11" height="11" rx="2" fill="${d.color}"/>`;
-    lg+=`<text x="308" y="${ly}" fill="#d6e6ff" font-size="13">${d.name}</text>`;
-    lg+=`<text x="600" y="${ly}" fill="#8fb0d9" font-size="13" text-anchor="end">${d.value} · ${(d.value/total*100).toFixed(1)}%</text>`;
+    lg+=`<text x="308" y="${ly}" fill="#FFFDF9" font-size="13">${d.name}</text>`;
+    lg+=`<text x="600" y="${ly}" fill="#DFD0C0" font-size="13" text-anchor="end">${d.value} · ${(d.value/total*100).toFixed(1)}%</text>`;
     ly+=32;
   });
   box.innerHTML=`<svg viewBox="0 0 ${W} ${H}">
     ${arcs}
     <text x="${cx}" y="${cy-4}" fill="#fff" font-size="30" font-weight="700" text-anchor="middle" font-family="Consolas,monospace">${opt.center||total}</text>
-    <text x="${cx}" y="${cy+20}" fill="#8fb0d9" font-size="12" text-anchor="middle">${opt.centerLabel||'合计'}</text>
+    <text x="${cx}" y="${cy+20}" fill="#DFD0C0" font-size="12" text-anchor="middle">${opt.centerLabel||'合计'}</text>
     ${lg}</svg>`;
 }
 
@@ -115,22 +115,22 @@ function heat(box,rows,cols,mat){
   const W=620,H=250,pl=70,pt=22,pr=10,pb=26;
   const iw=W-pl-pr, ih=H-pt-pb, cw=iw/cols.length, ch=ih/rows.length;
   const color=v=>{ // 0-100 占用率
-    if(v>=90)return'rgba(255,107,107,.9)';
-    if(v>=75)return'rgba(245,166,35,.85)';
-    if(v>=45)return'rgba(79,172,254,.8)';
+    if(v>=90)return'rgba(244,63,94,.9)';
+    if(v>=75)return'rgba(245,208,118,.85)';
+    if(v>=45)return'rgba(217,182,117,.8)';
     if(v>0)return'rgba(45,212,191,.55)';
     return'rgba(255,255,255,.06)';};
   let cells='',cl='',rl='';
   mat.forEach((row,ri)=>{
-    rl+=`<text x="${pl-8}" y="${pt+ch*ri+ch/2+4}" fill="#8fb0d9" font-size="11.5" text-anchor="end">${rows[ri]}</text>`;
+    rl+=`<text x="${pl-8}" y="${pt+ch*ri+ch/2+4}" fill="#DFD0C0" font-size="11.5" text-anchor="end">${rows[ri]}</text>`;
   });
   mat.forEach((row,ri)=>row.forEach((v,ci)=>{
     cells+=`<rect x="${pl+cw*ci+1.5}" y="${pt+ch*ri+1.5}" width="${cw-3}" height="${ch-3}" rx="3" fill="${color(v)}"><title>${rows[ri]} ${cols[ci]}：占用${v}%</title></rect>`;
-    if(v>=75)cells+=`<text x="${pl+cw*ci+cw/2}" y="${pt+ch*ri+ch/2+4}" fill="#04122b" font-size="10.5" font-weight="700" text-anchor="middle">${v}</text>`;
+    if(v>=75)cells+=`<text x="${pl+cw*ci+cw/2}" y="${pt+ch*ri+ch/2+4}" fill="#1B070C" font-size="10.5" font-weight="700" text-anchor="middle">${v}</text>`;
   }));
-  cols.forEach((c,ci)=>{cl+=`<text x="${pl+cw*ci+cw/2}" y="${pt-7}" fill="#5f7ea6" font-size="10.5" text-anchor="middle">${c}</text>`;});
+  cols.forEach((c,ci)=>{cl+=`<text x="${pl+cw*ci+cw/2}" y="${pt-7}" fill="#C8B6A6" font-size="10.5" text-anchor="middle">${c}</text>`;});
   box.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${cells}${rl}${cl}
-    <text x="${pl}" y="${H-6}" fill="#5f7ea6" font-size="10.5">■ 空闲  ■ 低  ■ 中  ■ 高  ■ 满载（占用率）</text></svg>`;
+    <text x="${pl}" y="${H-6}" fill="#C8B6A6" font-size="10.5">■ 空闲  ■ 低  ■ 中  ■ 高  ■ 满载（占用率）</text></svg>`;
 }
 
 /* ============================================================
