@@ -1101,3 +1101,50 @@ aside.sidenav .nav-collapse:hover {
 }
 .flyout-header { color: #9E1F24 !important; border-bottom-color: #E7E2EA !important; }
 .flyout-item:hover, .flyout-item.active { background: #FDF2F2 !important; color: #9E1F24 !important; }
+
+/* 全站正文线性 SVG 图标自适应规范（与导航 1.7px 线性图标完全统一） */
+svg.ico-inline {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.17em;
+  margin-right: 3px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.rc-icon svg.ico-inline,
+.ti svg.ico-inline {
+  width: 26px !important;
+  height: 26px !important;
+  color: #9E1F24 !important;
+  margin-right: 0 !important;
+  stroke-width: 1.65;
+}
+.alert > span:first-child svg.ico-inline {
+  width: 17px !important;
+  height: 17px !important;
+  color: #B88A3E !important;
+  margin-right: 2px;
+}
+.tag svg.ico-inline {
+  width: 12px !important;
+  height: 12px !important;
+  vertical-align: -0.14em;
+  margin-right: 3px;
+}
+.btn svg.ico-inline {
+  width: 14px !important;
+  height: 14px !important;
+  vertical-align: -0.18em;
+  margin-right: 2px;
+}
+.btn-text svg.ico-inline {
+  width: 13px !important;
+  height: 13px !important;
+  vertical-align: -0.15em;
+  margin-right: 2px;
+}
