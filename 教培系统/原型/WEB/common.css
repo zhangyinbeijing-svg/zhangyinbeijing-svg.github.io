@@ -788,3 +788,30 @@ aside.sidenav .nav-child.active::before {
   background: var(--primary-2) !important;
   border-radius: 0 2px 2px 0 !important;
 }
+
+/* 侧边栏收起态（图标坞模式）高权重兜底：强制折叠已展开的二级菜单、隐藏父级冗余角标与滚动条 */
+body.nav-collapsed aside.sidenav .nav-children,
+body.nav-collapsed aside.sidenav .nav-group.open > .nav-children,
+body.nav-collapsed aside.sidenav .nav-badge-parent {
+  display: none !important;
+}
+body.nav-collapsed aside.sidenav .sidenav-scroll {
+  scrollbar-width: none;
+}
+body.nav-collapsed aside.sidenav .sidenav-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+body.nav-collapsed aside.sidenav .nav-parent {
+  position: relative;
+  justify-content: center !important;
+  padding: 0 !important;
+  height: 38px !important;
+}
+body.nav-collapsed aside.sidenav .nav-group-dot {
+  top: 2px !important;
+  right: 4px !important;
+  min-width: 14px;
+  height: 14px;
+  font-size: 9px;
+}
