@@ -8,8 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>培训管理 · 干部**学院教务管理系统 原型 V1.0</title>
 <style>
-:root{--primary:#1F4E79;--primary-2:#2E75B6;--success:#2E7D32;--warning:#F57F17;--danger:#C62828;
- --text:#333;--text-2:#595959;--text-3:#8a9099;--bg:#F5F6F8;--card:#fff;--line:#e5e8ec;
+:root{--primary:#9E1F24;--primary-2:#B88A3E;--success:#2E7D32;--warning:#F57F17;--danger:#C62828;
+ --text:#333;--text-2:#595959;--text-3:#8a9099;--bg:#F4F1F5;--card:#fff;--line:#e5e8ec;
  --topbar-h:56px;--nav-w: 160px;--nav-w-c: 48px;--r:4px;--r-card:8px;--r-modal:12px;--shadow:0 2px 8px rgba(0,0,0,.08)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:14px;color:var(--text);background:var(--bg)}
@@ -17,14 +17,14 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 .hidden{display:none!important}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#c9d2dc;border-radius:4px}
 .btn{height:32px;padding:0 16px;border-radius:var(--r);font-size:14px;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex-shrink:0}
-.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:#173e61}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:#7F171B}
 .btn-primary[disabled]{background:#b9c4d0;cursor:not-allowed}
 .btn-ghost{background:#fff;border-color:var(--line);color:var(--text-2)}.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
 .btn-text{background:none;border:none;color:var(--primary-2);cursor:pointer;font-size:13px;padding:0 4px}
 .btn-text:hover{text-decoration:underline}
 .btn-text.danger{color:var(--danger)}
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;white-space:nowrap}
-.tag-blue{background:rgba(46,117,182,.12);color:var(--primary-2)}
+.tag-blue{background:rgba(184,138,62,.12);color:var(--primary-2)}
 .tag-green{background:rgba(46,125,50,.12);color:var(--success)}
 .tag-orange{background:rgba(247,127,23,.12);color:var(--warning)}
 .tag-red{background:rgba(198,40,40,.12);color:var(--danger)}
@@ -32,7 +32,7 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 .card{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow)}
 .card-body{padding:16px}
 .input,.sel{height:32px;border:1px solid var(--line);border-radius:var(--r);padding:0 10px;font-size:13px;outline:none;background:#fff;color:var(--text)}
-.input:focus,.sel:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(31,78,121,.12)}
+.input:focus,.sel:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(158,31,36,.12)}
 /* 顶部栏/导航（同框架） */
 .topbar{position:fixed;top:0;left:0;right:0;height:var(--topbar-h);background:var(--primary);color:#fff;display:flex;align-items:center;padding:0 16px;gap:16px;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .tb-logo{display:flex;align-items:center;gap:10px;min-width:230px}
@@ -60,7 +60,7 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 .nav-group.open .nav-children{display:block}
 .nav-child{padding:0 10px 0 32px;height:30px;display:flex;align-items:center;font-size:12.5px;color:var(--text-2);cursor:pointer;position:relative}
 .nav-child:hover{color:var(--primary);background:#f2f6fa}
-.nav-child.active{color:var(--primary);font-weight:700;background:rgba(31,78,121,.08)}
+.nav-child.active{color:var(--primary);font-weight:700;background:rgba(158,31,36,.08)}
 .nav-child.active::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--primary)}
 .nav-collapse{border-top:1px solid var(--line);padding:12px 16px;font-size:13px;color:var(--text-3);cursor:pointer;display:flex;gap:8px;align-items:center}
 body.nav-collapsed .sidenav{width:var(--nav-w-c)}
@@ -130,7 +130,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
 .wz-course .name{font-weight:600;color:#1e293b}
 .wz-course .sys-tag{font-size:11px;color:#64748b;background:#f1f5f9;padding:2px 8px;border-radius:3px;margin-left:6px}
 .wz-course .type-tag{font-size:11px;padding:1px 6px;border-radius:3px;font-weight:500;margin-left:4px}
-.wz-course .type-必修{background:rgba(37,99,235,0.1);color:#1d4ed8}
+.wz-course .type-必修{background:rgba(37,99,235,0.1);color:#9E1F24}
 .wz-course .type-选修{background:#f1f5f9;color:#64748b}
 .wz-course .type-专题{background:rgba(217,119,6,0.1);color:#b45309}
 .wz-course .hrs{margin-left:auto;color:#0f172a;font-weight:700;font-family:Consolas,monospace;font-size:13px;white-space:nowrap}
@@ -343,7 +343,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
           </select>
         </div>
       </div>
-      <div style="margin-top:12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px 12px;font-size:12px;color:#1e40af;line-height:1.6">
+      <div style="margin-top:12px;background:#FDF2F2;border:1px solid #EDD9B4;border-radius:6px;padding:10px 12px;font-size:12px;color:#1e40af;line-height:1.6">
         💡 <b>业务说明：</b>带班老师将负责本班次日常带班跟班、巡视考勤核准、组织学员随堂评教及结业综合鉴定。变更后将实时同步至全生命周期档案库。
       </div>
     </div>
@@ -510,7 +510,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
               <span style="color:var(--text-3)">➔</span>
               <div style="display:flex;align-items:center;gap:4px;background:#f0f9ff;padding:3px 8px;border-radius:4px;border:1px solid #bae6fd">
                 <span class="tag tag-blue" style="font-size:11px">3级 抄送知照</span>
-                <span style="font-weight:600;color:#0284c7">3级教务处领导 (王教务长/综合办)</span>
+                <span style="font-weight:600;color:#B88A3E">3级教务处领导 (王教务长/综合办)</span>
               </div>
             </div>
             <div style="font-size:11.5px;color:#b45309;margin-top:8px;background:#fffbeb;padding:6px 10px;border-radius:4px;line-height:1.5">
@@ -801,7 +801,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
     </div>
     <div class="modal-body" style="overflow-y:auto;padding:18px 22px">
       <!-- 课程归属与考核轮次提示条 -->
-      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px 14px;font-size:12px;color:#1e40af;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center">
+      <div style="background:#FDF2F2;border:1px solid #EDD9B4;border-radius:6px;padding:10px 14px;font-size:12px;color:#1e40af;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center">
         <div>
           💡 <b>多课程多轮次考核设计：</b>当前班次包含多门培训课程，每门课程可开设多次考试（随堂测验、期中考核、期末结业统考等）。
         </div>
@@ -1119,7 +1119,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
         <label style="display:block;font-size:13px;color:var(--text-2);margin-bottom:6px">对学院教学/师资的改进建议（回流闭环）</label>
         <textarea class="input" id="hfSuggest" style="width:100%;height:54px;padding:8px 10px;resize:vertical" placeholder="受访对象针对课程设置、师资授课、案例研讨等方面的意见与建议，将自动同步至教改数据库..."></textarea>
       </div>
-      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px 12px;font-size:12px;color:#1e40af;line-height:1.6">
+      <div style="background:#FDF2F2;border:1px solid #EDD9B4;border-radius:6px;padding:10px 12px;font-size:12px;color:#1e40af;line-height:1.6">
         💡 <b>成效闭环提醒：</b>提交后将自动归入本班次训后回访台账，支持即时导出台账，并作为年度教学成效评估与师资综合质量档案依据。
       </div>
     </div>
@@ -1286,7 +1286,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
         </div>
       </div>
 
-      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:9px 12px;font-size:12px;color:#1e40af;line-height:1.6">
+      <div style="background:#FDF2F2;border:1px solid #EDD9B4;border-radius:6px;padding:9px 12px;font-size:12px;color:#1e40af;line-height:1.6">
         💡 <b>学籍审核业务闭环：</b>审核通过后将即时联动开具《电子结业证书》（4.3-P07）并归集入《学员全周期档案》（4.3-P10），同时支持在【结班报告】中自动排入准予结业学员红头大名单。
       </div>
     </div>
@@ -1397,7 +1397,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
         </div>
       </div>
 
-      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px 12px;font-size:12px;color:#1e40af;line-height:1.6">
+      <div style="background:#FDF2F2;border:1px solid #EDD9B4;border-radius:6px;padding:8px 12px;font-size:12px;color:#1e40af;line-height:1.6">
         💡 <b>业务联动：</b>若需调整该学员结业审核判定或评语，可点击下方【进入结业审核】调起审核表单。
       </div>
     </div>
@@ -3270,7 +3270,7 @@ function tabInfo(){
               <span style="font-family:Consolas;font-size:12px;color:var(--text-3)">单号：${apv.id}</span>
             </div>
             <div style="font-size:12.5px;color:#15803d;margin-top:6px;line-height:1.6">
-              <b>处领导审签批示：</b>${apv.opinion || '审签同意。教学方案编制规范、课程与师资配置合理，准予按此组织实施排课。'} ｜ <b>抄送状态：</b><span style="color:#0284c7;font-weight:700">已正式抄送 3级教务处领导 (王教务长/综合办) 知悉归档 ✓</span>
+              <b>处领导审签批示：</b>${apv.opinion || '审签同意。教学方案编制规范、课程与师资配置合理，准予按此组织实施排课。'} ｜ <b>抄送状态：</b><span style="color:#B88A3E;font-weight:700">已正式抄送 3级教务处领导 (王教务长/综合办) 知悉归档 ✓</span>
             </div>
           </div>
           <div style="display:flex;gap:8px;align-items:center">
@@ -5730,7 +5730,7 @@ function renderBudgetPlanView(items, total, forbidList, specialList, bg, cp) {
 
   return `
     <!-- 班次测算参数联动条 -->
-    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:11px 14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px">
+    <div style="background:#FDF2F2;border:1px solid #EDD9B4;border-radius:8px;padding:11px 14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px">
       <div style="display:flex;flex-wrap:wrap;gap:12px;color:#1e3a8a;align-items:center">
         <span><b>📐 联动测算参数：</b></span>
         <span>学员 <b>${cp.students}人</b> + 工作人员 <b>${cp.staff}人</b></span>
@@ -5854,7 +5854,7 @@ function renderBudgetSettleView(items, totalBudget, totalSpent, bg) {
             const isOver = diff < 0;
             const isSel = curBillFilterItem === it.name;
             return `
-              <tr style="cursor:pointer;${isSel ? 'background:#eff6ff;' : ''}" onclick="curBillFilterItem=(curBillFilterItem==='${it.name}'?'':'${it.name}');$('dtBody').innerHTML=tabBudget()">
+              <tr style="cursor:pointer;${isSel ? 'background:#FDF2F2;' : ''}" onclick="curBillFilterItem=(curBillFilterItem==='${it.name}'?'':'${it.name}');$('dtBody').innerHTML=tabBudget()">
                 <td><span class="tag tag-gray" style="font-size:10.5px;margin-right:4px">${it.code}</span><b>${it.name}</b></td>
                 <td style="text-align:right;font-family:Consolas">¥${(it.budget || 0).toLocaleString()}</td>
                 <td style="text-align:right;font-family:Consolas;color:${isOver ? 'var(--danger)' : 'var(--text)'};font-weight:700">¥${(it.spent || 0).toLocaleString()}</td>
@@ -6579,8 +6579,8 @@ function tabAttend(){
       const rate = l.stuCount>0 ? l.present/l.stuCount : 0;
       const pct  = l.status==='待上课' ? 0 : Math.round(rate*100);
       const bg   = l.status==='待上课' ? '#e9edf2'
-                  : pct>=98 ? '#1F4E79'
-                  : pct>=95 ? '#2E75B6'
+                  : pct>=98 ? '#9E1F24'
+                  : pct>=95 ? '#B88A3E'
                   : pct>=90 ? '#5BA3E0'
                   : pct>=80 ? '#FFA726'
                   : '#EF5350';
@@ -6589,8 +6589,8 @@ function tabAttend(){
     }).join('')}
   </div>
   <div style="display:flex;gap:14px;font-size:11px;color:var(--text-3);margin-top:4px">
-    <span>■ <span style="color:#1F4E79">98-100%</span></span>
-    <span>■ <span style="color:#2E75B6">95-97%</span></span>
+    <span>■ <span style="color:#9E1F24">98-100%</span></span>
+    <span>■ <span style="color:#B88A3E">95-97%</span></span>
     <span>■ <span style="color:#5BA3E0">90-94%</span></span>
     <span>■ <span style="color:#FFA726">80-89%</span></span>
     <span>■ <span style="color:#EF5350">&lt;80%</span></span>
@@ -6689,7 +6689,7 @@ function tabAttend(){
   <div class="stat"><div class="n ${rate!=='—'&&+rate>=95?'green':rate!=='—'&&+rate<85?'red':''}">${rate==='—'?'—':rate+'%'}</div><div class="l">本节出勤率</div></div>
 </div>
 
-${!isDone?`<div class="alert" style="background:rgba(31,78,121,.06);border:1px solid rgba(31,78,121,.2);color:var(--primary)">📅 该节课尚未开始，考勤记录将在课程开始后由人脸门禁设备自动上报；可提前为学员办理请假登记。</div>`:''}
+${!isDone?`<div class="alert" style="background:rgba(158,31,36,.06);border:1px solid rgba(158,31,36,.2);color:var(--primary)">📅 该节课尚未开始，考勤记录将在课程开始后由人脸门禁设备自动上报；可提前为学员办理请假登记。</div>`:''}
 
 <!-- 出勤率进度条 -->
 ${isDone?`<div class="atd-progress-wrap">
@@ -8423,7 +8423,7 @@ function wzSum() {
       capBox.innerHTML = '<span style="font-size:12px;color:var(--text-3)">暂未选择课程（请在上方勾选或使用快捷推荐）</span>';
     } else {
       capBox.innerHTML = selList.slice(0, 3).map(c => `
-        <span style="background:#e0f2fe;color:#0369a1;border-radius:4px;padding:2px 8px;font-size:11px;display:inline-flex;align-items:center;gap:4px">
+        <span style="background:#FBF6EC;color:#0369a1;border-radius:4px;padding:2px 8px;font-size:11px;display:inline-flex;align-items:center;gap:4px">
           ${c.name}
           <span style="cursor:pointer;font-weight:700" onclick="event.stopPropagation();wzToggleCourse('${c.id}')" title="移除此课程">×</span>
         </span>
@@ -8705,7 +8705,7 @@ function renderSchemeFlowPreview() {
     if (currentJointLeaders.length) {
       wrap.style.display = 'block';
       box.innerHTML = currentJointLeaders.map(name => `
-        <span class="pill" style="background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;font-size:12px;padding:2px 8px;display:inline-flex;align-items:center;gap:4px">
+        <span class="pill" style="background:#FDF2F2;color:#1e40af;border:1px solid #EDD9B4;font-size:12px;padding:2px 8px;display:inline-flex;align-items:center;gap:4px">
           <span>🤝 ${name.split(' ')[0]} (会签)</span>
           <span style="cursor:pointer;color:#ef4444;font-weight:700" onclick="removeJointLeader('${name}')" title="移除此会签">✕</span>
         </span>

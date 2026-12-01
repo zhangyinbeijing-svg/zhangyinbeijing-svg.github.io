@@ -9,9 +9,9 @@
 <title>审批管理 · 干部**学院教务管理系统 原型 V1.0</title>
 <style>
 :root{
-  --primary:#1F4E79;--primary-2:#2E75B6;--primary-light:#eef4fa;
+  --primary:#9E1F24;--primary-2:#B88A3E;--primary-light:#eef4fa;
   --success:#2E7D32;--warning:#F57F17;--danger:#C62828;--info:#0288D1;
-  --text:#2c3e50;--text-2:#595959;--text-3:#8a9099;--bg:#F5F6F8;--card:#fff;--line:#e5e8ec;
+  --text:#2c3e50;--text-2:#595959;--text-3:#8a9099;--bg:#F4F1F5;--card:#fff;--line:#e5e8ec;
   --topbar-h:56px;--nav-w:160px;--nav-w-c:48px;--r:4px;--r-card:8px;--r-modal:12px;--shadow:0 2px 8px rgba(0,0,0,.08);
   --stamp-red:#c62828;
 }
@@ -21,7 +21,7 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 .hidden{display:none!important}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#c9d2dc;border-radius:4px}
 .btn{height:32px;padding:0 16px;border-radius:var(--r);font-size:13px;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .15s;font-weight:500}
-.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:#173e61}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:#7F171B}
 .btn-ghost{background:#fff;border-color:var(--line);color:var(--text-2)}.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
 .btn-danger{background:#fff;border-color:var(--danger);color:var(--danger)}.btn-danger:hover{background:rgba(198,40,40,.06)}
 .btn-success{background:var(--success);color:#fff}.btn-success:hover{background:#236327}
@@ -31,7 +31,7 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;white-space:nowrap;font-weight:500}
-.tag-blue{background:rgba(46,117,182,.12);color:var(--primary-2)}
+.tag-blue{background:rgba(184,138,62,.12);color:var(--primary-2)}
 .tag-green{background:rgba(46,125,50,.12);color:var(--success)}
 .tag-orange{background:rgba(247,127,23,.12);color:var(--warning)}
 .tag-red{background:rgba(198,40,40,.12);color:var(--danger)}
@@ -42,7 +42,7 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 .card{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow)}
 .card-body{padding:18px}
 .input,.sel{height:32px;border:1px solid var(--line);border-radius:var(--r);padding:0 10px;font-size:13px;outline:none;background:#fff;color:var(--text)}
-.input:focus,.sel:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(31,78,121,.12)}
+.input:focus,.sel:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(158,31,36,.12)}
 textarea.input{height:auto;padding:8px 10px;resize:vertical;width:100%}
 
 /* 顶部栏/导航 */
@@ -73,7 +73,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical;width:100%}
 .nav-group.open .nav-children{display:block}
 .nav-child{padding:0 10px 0 32px;height:30px;display:flex;align-items:center;font-size:12.5px;color:var(--text-2);cursor:pointer;position:relative}
 .nav-child:hover{color:var(--primary);background:#f2f6fa}
-.nav-child.active{color:var(--primary);font-weight:700;background:rgba(31,78,121,.08)}
+.nav-child.active{color:var(--primary);font-weight:700;background:rgba(158,31,36,.08)}
 .nav-child.active::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--primary)}
 
 .content{margin-left:var(--nav-w);margin-top:var(--topbar-h);padding:24px;min-height:calc(100vh - var(--topbar-h));transition:margin-left .2s}
@@ -112,7 +112,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical;width:100%}
 .floating-tooltip{position:fixed;background:rgba(15,23,42,.94);color:#fff;padding:6px 12px;border-radius:6px;font-size:12px;line-height:1.5;max-width:450px;word-break:break-all;z-index:99999;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:opacity .15s ease-out,transform .15s ease-out;display:none;opacity:0;transform:translateY(2px);backdrop-filter:blur(4px)}
 .floating-tooltip.show{display:block;opacity:1;transform:translateY(0)}
 
-.alert{border-radius:var(--r);padding:10px 14px;font-size:13px;margin-bottom:14px;display:flex;gap:8px;align-items:flex-start;background:rgba(46,117,182,.07);border:1px solid rgba(46,117,182,.2);color:var(--primary);line-height:1.7}
+.alert{border-radius:var(--r);padding:10px 14px;font-size:13px;margin-bottom:14px;display:flex;gap:8px;align-items:flex-start;background:rgba(184,138,62,.07);border:1px solid rgba(184,138,62,.2);color:var(--primary);line-height:1.7}
 .alert.warn{background:rgba(247,127,23,.07);border-color:rgba(247,127,23,.3);color:var(--warning)}
 .alert.success{background:rgba(46,125,50,.07);border-color:rgba(46,125,50,.25);color:var(--success)}
 .alert.danger{background:rgba(198,40,40,.07);border-color:rgba(198,40,40,.25);color:var(--danger)}
@@ -156,7 +156,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical;width:100%}
 .paper-sheet{background:#fff;border:1px solid #e1e6eb;border-radius:8px;padding:32px 36px;box-shadow:0 3px 12px rgba(0,0,0,.04);position:relative}
 .red-header{text-align:center;margin-bottom:24px;position:relative}
 .red-header .inst-name{font-size:24px;font-weight:800;color:#c62828;letter-spacing:3px;font-family:"SimSun","Songti SC",serif}
-.red-header .doc-kind{font-size:20px;font-weight:700;color:#1F4E79;letter-spacing:2px;margin-top:6px}
+.red-header .doc-kind{font-size:20px;font-weight:700;color:#9E1F24;letter-spacing:2px;margin-top:6px}
 .red-header .doc-meta-row{display:flex;justify-content:space-between;border-bottom:2px solid #c62828;padding-bottom:10px;margin-top:18px;font-size:12px;color:var(--text-2)}
 
 /* 骑缝印章与防伪章 */
@@ -236,7 +236,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical;width:100%}
   <div class="doc-modal-head">
     <div class="title-box">
       <span class="badge-type" id="docBadgeType">排课审批</span>
-      <h3 style="font-size:17px;font-weight:700;color:#1F4E79" id="docHeadTitle">干部**学院审批呈批单</h3>
+      <h3 style="font-size:17px;font-weight:700;color:#9E1F24" id="docHeadTitle">干部**学院审批呈批单</h3>
       <span style="font-size:12px;color:var(--text-3);margin-left:8px" id="docCode">PK-2026-0921</span>
     </div>
     <div style="display:flex;align-items:center;gap:10px">
@@ -958,7 +958,7 @@ function renderSchemeDoc(b){
           </div>
         </div>
         <div style="background:#fff;padding:12px;border-radius:6px;border:1px solid #fef08a">
-          <div style="font-weight:700;color:#0284c7;display:flex;align-items:center;justify-content:space-between">
+          <div style="font-weight:700;color:#B88A3E;display:flex;align-items:center;justify-content:space-between">
             <span>📢 抄送节点：3级教务处领导知照</span>
             <span class="tag ${b.status==='已通过'?'tag-green':'tag-gray'}" style="font-size:11px">${b.status==='已通过'?'已送达备案':'待通过后抄送'}</span>
           </div>
@@ -1119,7 +1119,7 @@ function renderBudgetDoc(b){
             const isOver=it[2].includes('超');
             return `<tr>
               <td><b>${it[0]}</b></td>
-              <td class="money ${isOver?'over':''}" style="font-size:14px;color:${isOver?'#c62828':'#1F4E79'}">¥${it[1].toLocaleString()}</td>
+              <td class="money ${isOver?'over':''}" style="font-size:14px;color:${isOver?'#c62828':'#9E1F24'}">¥${it[1].toLocaleString()}</td>
               <td>${it[2]}</td>
               <td>${isOver?'<span class="tag tag-red">超限额待特批</span>':'<span class="tag tag-green">合规达标</span>'}</td>
             </tr>`;

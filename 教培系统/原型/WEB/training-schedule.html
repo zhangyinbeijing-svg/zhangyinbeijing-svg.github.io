@@ -8,8 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>拖拽排课 · 干部**学院教务管理系统 原型 V1.0</title>
 <style>
-:root{--primary:#1F4E79;--primary-2:#2E75B6;--success:#2E7D32;--warning:#F57F17;--danger:#C62828;
- --text:#333;--text-2:#595959;--text-3:#8a9099;--bg:#F5F6F8;--card:#fff;--line:#e5e8ec;
+:root{--primary:#9E1F24;--primary-2:#B88A3E;--success:#2E7D32;--warning:#F57F17;--danger:#C62828;
+ --text:#333;--text-2:#595959;--text-3:#8a9099;--bg:#F4F1F5;--card:#fff;--line:#e5e8ec;
  --topbar-h:56px;--nav-w: 160px;--nav-w-c: 48px;--r:4px;--r-card:8px;--r-modal:12px;--shadow:0 2px 8px rgba(0,0,0,.08)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:14px;color:var(--text);background:var(--bg)}
@@ -17,14 +17,14 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 .hidden{display:none!important}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#c9d2dc;border-radius:4px}
 .btn{height:32px;padding:0 16px;border-radius:var(--r);font-size:14px;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex-shrink:0}
-.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:#173e61}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:#7F171B}
 .btn-ghost{background:#fff;border-color:var(--line);color:var(--text-2)}.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
 .btn-text{background:none;border:none;color:var(--primary-2);cursor:pointer;font-size:13px;padding:0 4px}
 .btn-text:hover{text-decoration:underline}
 .btn-text.danger{color:var(--danger)}
 .btn-sm{height:26px;padding:0 10px;font-size:12px}
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;white-space:nowrap}
-.tag-blue{background:rgba(46,117,182,.12);color:var(--primary-2)}
+.tag-blue{background:rgba(184,138,62,.12);color:var(--primary-2)}
 .tag-green{background:rgba(46,125,50,.12);color:var(--success)}
 .tag-orange{background:rgba(247,127,23,.12);color:var(--warning)}
 .tag-red{background:rgba(198,40,40,.12);color:var(--danger)}
@@ -59,7 +59,7 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 .nav-group.open .nav-children{display:block}
 .nav-child{padding:0 10px 0 32px;height:30px;display:flex;align-items:center;font-size:12.5px;color:var(--text-2);cursor:pointer;position:relative}
 .nav-child:hover{color:var(--primary);background:#f2f6fa}
-.nav-child.active{color:var(--primary);font-weight:700;background:rgba(31,78,121,.08)}
+.nav-child.active{color:var(--primary);font-weight:700;background:rgba(158,31,36,.08)}
 .nav-child.active::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--primary)}
 .nav-collapse{border-top:1px solid var(--line);padding:12px 16px;font-size:13px;color:var(--text-3);cursor:pointer;display:flex;gap:8px;align-items:center}
 body.nav-collapsed .sidenav{width:var(--nav-w-c)}
@@ -99,7 +99,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
 .month-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:10px 12px 14px}
 .month-day-cell{background:#fff;border:1px solid var(--line);border-radius:var(--r);min-height:86px;padding:6px 8px;cursor:pointer;transition:all .15s;display:flex;flex-direction:column}
 .month-day-cell:hover{border-color:var(--primary-2);box-shadow:0 4px 12px rgba(0,0,0,.08);transform:translateY(-1px)}
-.month-day-cell.is-cur-week{background:#f0f7ff;border-color:#93c5fd}
+.month-day-cell.is-cur-week{background:#f0f7ff;border-color:#D9B675}
 .month-day-cell.is-other-month{background:#fafafb;opacity:.5}
 .month-day-cell.is-weekend{background:#fdfefe}
 .month-day-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
@@ -112,7 +112,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
 .cal-time{font-size:12px;color:var(--text-3);text-align:right;padding:6px 8px 0 0}
 .cell{background:#fafbfc;border:1px dashed var(--line);border-radius:var(--r);min-height:96px;padding:4px;cursor:pointer;transition:background .15s}
 .cell:hover{background:#f0f5fa;border-color:var(--primary-2)}
-.cell.dragover{background:rgba(46,117,182,.15);border-color:var(--primary)}
+.cell.dragover{background:rgba(184,138,62,.15);border-color:var(--primary)}
 .scard{border-radius:var(--r);padding:6px 8px;font-size:12px;cursor:pointer;border-left:3px solid;height:100%;min-height:86px;position:relative}
 .scard.sel{outline:2px solid var(--primary);outline-offset:1px}
 .scard.flash-red{animation:fr .6s 2}
@@ -121,12 +121,12 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
 .sc-line{color:var(--text-2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sc-st{position:absolute;top:6px;right:6px;font-size:11px;padding:0 6px;border-radius:999px}
 .st-草稿{background:#e9edf2;color:var(--text-2);border-color:#c9d2dc}
-.st-审核中{background:rgba(46,117,182,.15);color:var(--primary-2)}
+.st-审核中{background:rgba(184,138,62,.15);color:var(--primary-2)}
 .st-已排课{background:rgba(46,125,50,.15);color:var(--success)}
 .st-审批驳回{background:rgba(198,40,40,.12);color:var(--danger)}
 .st-已作废{background:#e9edf2;color:var(--text-3);text-decoration:line-through}
 .bd-草稿{border-color:#8a9099;background:#f6f7f9}
-.bd-审核中{border-color:var(--primary-2);background:rgba(46,117,182,.07)}
+.bd-审核中{border-color:var(--primary-2);background:rgba(184,138,62,.07)}
 .bd-已排课{border-color:var(--success);background:rgba(46,125,50,.07)}
 .bd-审批驳回{border-color:var(--danger);background:rgba(198,40,40,.05)}
 .bd-已作废{border-color:#c9d2dc;background:#f2f3f5;opacity:.65}
@@ -154,10 +154,10 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
 .mini-note{font-size:12px;color:var(--text-3);margin-top:8px;line-height:1.7}
 /* 座位排布 */
 .seat-wrap{display:flex;flex-direction:column;align-items:center;padding:24px;background:#f8fafb;border-radius:8px}
-.seat-podium{padding:10px 40px;background:linear-gradient(135deg,#1F4E79,#2E75B6);color:#fff;border-radius:6px;margin-bottom:24px;font-weight:700;font-size:15px;box-shadow:0 2px 6px rgba(31,78,121,.2)}
+.seat-podium{padding:10px 40px;background:linear-gradient(135deg,#9E1F24,#B88A3E);color:#fff;border-radius:6px;margin-bottom:24px;font-weight:700;font-size:15px;box-shadow:0 2px 6px rgba(158,31,36,.2)}
 .seat-row{display:flex;gap:10px;margin-bottom:8px;justify-content:center}
 .seat{width:42px;height:36px;border-radius:6px;border:2px solid #e5e8ec;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;background:#fff;color:#333}
-.seat:hover{border-color:#2E75B6;transform:scale(1.08);box-shadow:0 4px 12px rgba(31,78,121,.15)}
+.seat:hover{border-color:#B88A3E;transform:scale(1.08);box-shadow:0 4px 12px rgba(158,31,36,.15)}
 .seat.vip{background:linear-gradient(135deg,#fff3cd,#ffe8a8);border-color:#ffc107;color:#856404;font-weight:700}
 .seat.taken{background:linear-gradient(135deg,#e3f2fd,#bbdefb);border-color:#2196f3;color:#1565c0;font-weight:600}
 .seat-labels{display:flex;gap:24px;margin-top:20px;font-size:12px;color:#595959;justify-content:center}
@@ -221,7 +221,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
   font-weight: 600;
 }
 .scard.other-class.bd-审核中 .sc-st{
-  background: #0284c7;
+  background: #B88A3E;
 }
 
 /* 多教室并发上课单元格与卡片 */
@@ -272,15 +272,15 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
   background: #fff;
 }
 .mini-course-chip.is-self{
-  background: #eff6ff;
+  background: #FDF2F2;
   border-color: #3b82f6;
   color: #1e40af;
   font-weight: 600;
 }
 .mini-course-chip.is-self:hover, .mini-course-chip.is-self.sel{
-  background: #dbeafe;
+  background: #F3D1D2;
   box-shadow: 0 2px 6px rgba(59,130,246,.25);
-  border-color: #1d4ed8;
+  border-color: #9E1F24;
 }
 .mini-course-chip.is-other{
   background: #f8fafc;
@@ -365,23 +365,23 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
 
 /* ============ 排课智能冲突拦截机器人小助手 ============ */
 .ai-bot-wrap{position:fixed;right:24px;bottom:22px;z-index:290;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
-.ai-bot-bubble{pointer-events:auto;width:360px;max-width:90vw;background:#fff;border-radius:14px;box-shadow:0 14px 36px rgba(15,23,42,.22);border:1.5px solid #bfdbfe;overflow:hidden;transform-origin:bottom right;animation:botPop .24s cubic-bezier(.22,1,.36,1);position:relative}
+.ai-bot-bubble{pointer-events:auto;width:360px;max-width:90vw;background:#fff;border-radius:14px;box-shadow:0 14px 36px rgba(15,23,42,.22);border:1.5px solid #EDD9B4;overflow:hidden;transform-origin:bottom right;animation:botPop .24s cubic-bezier(.22,1,.36,1);position:relative}
 .ai-bot-bubble.alert-mode{border-color:#fca5a5;box-shadow:0 14px 38px rgba(198,40,40,.24)}
 .ai-bot-bubble.warn-mode{border-color:#fcd34d;box-shadow:0 14px 36px rgba(245,127,23,.22)}
 @keyframes botPop{from{opacity:0;transform:scale(.88) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
-.ai-bot-hd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(135deg,#1F4E79,#2E75B6);color:#fff;font-size:13px;font-weight:700}
+.ai-bot-hd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(135deg,#9E1F24,#B88A3E);color:#fff;font-size:13px;font-weight:700}
 .ai-bot-bubble.alert-mode .ai-bot-hd{background:linear-gradient(135deg,#b91c1c,#dc2626)}
 .ai-bot-bubble.warn-mode .ai-bot-hd{background:linear-gradient(135deg,#b45309,#d97706)}
 .ai-bot-bd{padding:12px 14px;font-size:12.5px;color:#1e293b;line-height:1.65}
 .ai-bot-conflict-box{background:#fef2f2;border-left:3px solid #dc2626;border-radius:6px;padding:8px 10px;margin:8px 0;font-size:12px;color:#7f1d1d}
 .ai-bot-bubble.warn-mode .ai-bot-conflict-box{background:#fffbeb;border-left-color:#d97706;color:#78350f}
 .ai-bot-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.ai-bot-chip{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid #93c5fd;background:#eff6ff;color:#1d4ed8;transition:all .15s}
-.ai-bot-chip:hover{background:#1d4ed8;color:#fff}
+.ai-bot-chip{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid #D9B675;background:#FDF2F2;color:#9E1F24;transition:all .15s}
+.ai-bot-chip:hover{background:#9E1F24;color:#fff}
 .ai-bot-chip.ghost{border-color:#cbd5e1;background:#f8fafc;color:#475569}
 .ai-bot-chip.ghost:hover{background:#e2e8f0;color:#0f172a}
-.ai-bot-fab{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:linear-gradient(135deg,#0f2942,#1F4E79);color:#fff;box-shadow:0 10px 26px rgba(15,41,66,.35);cursor:pointer;border:2px solid rgba(255,255,255,.28);transition:transform .15s,box-shadow .15s}
-.ai-bot-fab:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(15,41,66,.45)}
+.ai-bot-fab{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:linear-gradient(135deg,#5C1115,#9E1F24);color:#fff;box-shadow:0 10px 26px rgba(92,17,21,.35);cursor:pointer;border:2px solid rgba(255,255,255,.28);transition:transform .15s,box-shadow .15s}
+.ai-bot-fab:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(92,17,21,.45)}
 .ai-bot-fab.alert-pulse{background:linear-gradient(135deg,#991b1b,#dc2626);animation:botShake .4s ease-in-out}
 @keyframes botFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes botShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
@@ -427,7 +427,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
         <button class="btn btn-primary" id="btnViewWeek" style="border-radius:0;font-weight:600" onclick="switchScheduleView('week')" title="切换为周课表排课视图（默认）">周</button>
         <button class="btn btn-ghost" id="btnViewMonth" style="border-radius:0 var(--r) var(--r) 0;font-weight:600" onclick="switchScheduleView('month')" title="切换为全月日历总览">月</button>
       </div>
-      <button class="btn btn-ghost" style="border-color:#93c5fd;color:#1d4ed8;background:#eff6ff;font-weight:700" onclick="openSmartSchedModal()">✨ 智能组合推荐课表</button>
+      <button class="btn btn-ghost" style="border-color:#D9B675;color:#9E1F24;background:#FDF2F2;font-weight:700" onclick="openSmartSchedModal()">✨ 智能组合推荐课表</button>
       <button class="btn btn-ghost" onclick="undo()" title="Ctrl+Z">↩ 撤销</button>
       <button class="btn btn-primary" onclick="submitSel()">保存并提交审批</button>
     </div>
@@ -516,7 +516,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
     <span class="btn-text" onclick="$('smartSchedModal').classList.add('hidden')">✕ 关闭</span>
   </div>
   <div class="modal-body" style="overflow-y:auto;max-height:calc(86vh - 118px)">
-    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#1e3a8a;margin-bottom:14px;line-height:1.6">
+    <div style="background:#FDF2F2;border:1px solid #EDD9B4;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#1e3a8a;margin-bottom:14px;line-height:1.6">
       🤖 <b>纯内网自研组课算法：</b>勾选 <b>3–4 个相似历史参考班次</b>，系统将综合「历史学员评教均分（60%）」与「领域名师画像排名（40%）」，自动优选高分课程并避开当前周资源冲突，一键组合生成一套新课表草案。
     </div>
     <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
@@ -593,7 +593,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
   <div class="modal-foot" style="justify-content:space-between;align-items:center">
     <span id="concurrentTipText" style="font-size:12px;color:var(--text-3)">💡 5个课程同在9/22上午8:30-10:00上课，分别占用不同教室与教师，互不冲突</span>
     <div style="display:flex;gap:10px;align-items:center">
-      <button class="btn btn-primary" id="btnConcurrentCreateCourse" onclick="openCreateCourseFromConcurrent()" style="background:#0284c7;border-color:#0284c7">➕ 新建课程</button>
+      <button class="btn btn-primary" id="btnConcurrentCreateCourse" onclick="openCreateCourseFromConcurrent()" style="background:#B88A3E;border-color:#B88A3E">➕ 新建课程</button>
       <button class="btn btn-ghost js-close" style="background:#fff;border-color:#cbd5e1">我知道了</button>
     </div>
   </div>
@@ -873,7 +873,7 @@ function renderCal(){
           const selfCards = CARDS.filter(c => (c.w||39) === mw.w && c.d === day.d && (c.classId||'B2503') === currentClassId && c.status !== '已作废');
           const otherCards = CARDS.filter(c => (c.w||39) === mw.w && c.d === day.d && (c.classId||'B2503') !== currentClassId && c.status !== '已作废');
           if(selfCards.length > 0){
-            badgeHtml += '<div class="month-day-badge" style="background:#dbeafe;color:#1e40af;font-weight:600">★ 本班 ' + selfCards.length + ' 节课</div>';
+            badgeHtml += '<div class="month-day-badge" style="background:#F3D1D2;color:#1e40af;font-weight:600">★ 本班 ' + selfCards.length + ' 节课</div>';
           }
           if(otherCards.length > 0){
             badgeHtml += '<div class="month-day-badge" style="background:#f1f5f9;color:#64748b">他班占用 ' + otherCards.length + ' 间</div>';
@@ -889,7 +889,7 @@ function renderCal(){
         mHtml += '<div class="' + cellCls + '" ' + clickHandler + '>' +
           '<div class="month-day-header">' +
             '<span class="month-day-num">' + (day.otherM ? ((day.date>15?'8/':'10/') + day.date) : (day.date + '日')) + '</span>' +
-            (isCurW && day.d === 1 ? '<span style="font-size:10px;color:#2563eb;font-weight:700">第39周</span>' : '') +
+            (isCurW && day.d === 1 ? '<span style="font-size:10px;color:#9E1F24;font-weight:700">第39周</span>' : '') +
           '</div>' +
           badgeHtml +
         '</div>';
@@ -979,7 +979,7 @@ function renderCal(){
             <div class="mini-course-chip is-self ${selfCourse.id===selId?'sel':''}" data-id="${selfCourse.id}" title="${selfCourse.course}">
               <div class="mc-header">
                 <span class="mc-room">🏫 ${selfCourse.room}</span>
-                <span class="mc-st" style="background:#2563eb;color:#fff">本班 · ${selfCourse.status}</span>
+                <span class="mc-st" style="background:#9E1F24;color:#fff">本班 · ${selfCourse.status}</span>
               </div>
               <div class="mc-course">★ ${selfCourse.course}</div>
               <div class="mc-meta"><span>👨‍🏫 ${selfCourse.teacher||'待拖入'}</span><span>👥 ${selfCourse.groups.length}组</span></div>
@@ -1108,9 +1108,9 @@ function openConcurrentModal(d, s, event){
       <div style="font-size:11px;color:#166534">占用教室 / 总数</div>
       <div style="font-size:20px;font-weight:700;color:#16a34a">${usedRooms.size} / ${ROOMS.length} <span style="font-size:12px;font-weight:400">间</span></div>
     </div>
-    <div style="background:#eff6ff;padding:10px 12px;border-radius:6px;border:1px solid #bfdbfe">
+    <div style="background:#FDF2F2;padding:10px 12px;border-radius:6px;border:1px solid #EDD9B4">
       <div style="font-size:11px;color:#1e40af">涉及办训班次</div>
-      <div style="font-size:20px;font-weight:700;color:#2563eb">${new Set(list.map(c => c.className)).size} <span style="font-size:12px;font-weight:400">个班</span></div>
+      <div style="font-size:20px;font-weight:700;color:#9E1F24">${new Set(list.map(c => c.className)).size} <span style="font-size:12px;font-weight:400">个班</span></div>
     </div>
     <div style="background:#faf5ff;padding:10px 12px;border-radius:6px;border:1px solid #e9d5ff">
       <div style="font-size:11px;color:#6b21a8">在课学员总计</div>
@@ -1220,7 +1220,7 @@ function setBotFace(mode){
     fab.classList.add('alert-pulse');
     if(sub)sub.innerHTML='<span class="ai-bot-status-dot"></span>检测到容量提醒';
   }else{
-    ant.setAttribute('fill','#34d399');eL.setAttribute('fill','#38bdf8');eR.setAttribute('fill','#38bdf8');
+    ant.setAttribute('fill','#34d399');eL.setAttribute('fill','#D9B675');eR.setAttribute('fill','#D9B675');
     fab.classList.remove('alert-pulse');
     if(sub)sub.innerHTML='<span class="ai-bot-status-dot"></span>四重防冲突护航中';
   }
@@ -1445,7 +1445,7 @@ function renderDetail(){
       <div style="padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;margin-bottom:12px;font-size:12px;color:#334155;line-height:1.6">
         <span style="font-weight:700;color:var(--primary)">📌 外部班级占用提示</span><br>
         所属班级：<b>${c.className}</b><br>
-        锁定状态：<b style="color:${c.status==='已排课'?'#16a34a':'#0284c7'}">「${c.status}」</b>（全院资源已互斥独占）
+        锁定状态：<b style="color:${c.status==='已排课'?'#16a34a':'#B88A3E'}">「${c.status}」</b>（全院资源已互斥独占）
       </div>
       <div class="d-grid">
         <span class="k">排课单号</span><span>${c.no||'—'}</span>
@@ -1756,7 +1756,7 @@ function renderPreview(){
   </div>
   <div class="pv-sec">座位排布预览（一键生成：职级从高到低、从中间到两侧、从前到后）</div>
   <div class="pv-tools">
-   <span class="pv-stats" style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;"><span>已坐 <b>${seatedN}</b>/${rosterN} 人 · 空位 <b>${cap-seatedN}</b>${rosterN>cap?' · <span style="color:var(--danger)">座位不足 '+(rosterN-cap)+' 人</span>':''}</span><button class="btn btn-ghost btn-sm" style="border-color:#93c5fd;color:#1d4ed8;background:#eff6ff;" onclick="openProtoPreviewModal()">📋 礼宾顺序预览</button></span>
+   <span class="pv-stats" style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;"><span>已坐 <b>${seatedN}</b>/${rosterN} 人 · 空位 <b>${cap-seatedN}</b>${rosterN>cap?' · <span style="color:var(--danger)">座位不足 '+(rosterN-cap)+' 人</span>':''}</span><button class="btn btn-ghost btn-sm" style="border-color:#D9B675;color:#9E1F24;background:#FDF2F2;" onclick="openProtoPreviewModal()">📋 礼宾顺序预览</button></span>
    <button class="btn btn-ghost btn-sm" onclick="doGen()">⚡ 一键生成座位</button>
    <button class="btn btn-ghost btn-sm" onclick="doFill()">✨ 补排空座位</button>
    <button class="btn btn-ghost btn-sm" onclick="doClear()">🧹 一键清空</button>
@@ -2052,7 +2052,7 @@ function openSmartSchedModal(){
 function renderSmartRefGrid(){
   $('smartRefGrid').innerHTML=HIST_REF_CLASSES.map(h=>{
     const on=smartSelRefs.has(h.id);
-    return `<label style="display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border-radius:8px;border:1.5px solid ${on?'#2563eb':'#e2e8f0'};background:${on?'#eff6ff':'#fff'};cursor:pointer;font-size:12px">
+    return `<label style="display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border-radius:8px;border:1.5px solid ${on?'#9E1F24':'#e2e8f0'};background:${on?'#FDF2F2':'#fff'};cursor:pointer;font-size:12px">
       <input type="checkbox" ${on?'checked':''} onchange="toggleSmartRef('${h.id}')" style="margin-top:2px">
       <div><div style="font-weight:700;color:#0f172a">${h.name}</div><div style="color:#64748b;margin-top:2px">${h.year} · 均分 <b style="color:#047857">${h.avg}</b> · ${h.courses.length} 门高分课</div></div>
     </label>`;
@@ -2134,15 +2134,15 @@ function applySmartComboToWeek(){
   </div>
   <div class="ai-bot-fab" id="aiBotFab" onclick="toggleAiBot()" title="点击打开排课智能小助手">
     <svg class="ai-bot-svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-      <line x1="24" y1="6" x2="24" y2="12" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="24" y1="6" x2="24" y2="12" stroke="#D9B675" stroke-width="2.5" stroke-linecap="round"/>
       <circle id="botAntenna" cx="24" cy="5" r="3.2" fill="#34d399"/>
-      <rect x="8" y="12" width="32" height="24" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
-      <rect x="13" y="17" width="22" height="12" rx="6" fill="#0f2942"/>
-      <circle id="botEyeL" cx="19" cy="23" r="2.6" fill="#38bdf8"/>
-      <circle id="botEyeR" cx="29" cy="23" r="2.6" fill="#38bdf8"/>
-      <path id="botMouth" d="M20 32 Q24 35 28 32" fill="none" stroke="#1F4E79" stroke-width="2" stroke-linecap="round"/>
-      <rect x="4" y="20" width="4" height="8" rx="2" fill="#93c5fd"/>
-      <rect x="40" y="20" width="4" height="8" rx="2" fill="#93c5fd"/>
+      <rect x="8" y="12" width="32" height="24" rx="10" fill="#ffffff" stroke="#EDD9B4" stroke-width="2"/>
+      <rect x="13" y="17" width="22" height="12" rx="6" fill="#5C1115"/>
+      <circle id="botEyeL" cx="19" cy="23" r="2.6" fill="#D9B675"/>
+      <circle id="botEyeR" cx="29" cy="23" r="2.6" fill="#D9B675"/>
+      <path id="botMouth" d="M20 32 Q24 35 28 32" fill="none" stroke="#9E1F24" stroke-width="2" stroke-linecap="round"/>
+      <rect x="4" y="20" width="4" height="8" rx="2" fill="#D9B675"/>
+      <rect x="40" y="20" width="4" height="8" rx="2" fill="#D9B675"/>
     </svg>
     <div style="line-height:1.25">
       <div style="font-size:12.5px;font-weight:800">排课智能助手</div>

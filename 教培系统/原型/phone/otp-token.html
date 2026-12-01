@@ -6,8 +6,8 @@
 <title>学院内网动态令牌 APP · 离线 OTP 原型</title>
 <style>
 :root {
-  --navy: #0F2942;
-  --navy-2: #1F4E79;
+  --navy: #5C1115;
+  --navy-2: #9E1F24;
   --accent: #2563EB;
   --emerald: #10B981;
   --amber: #F59E0B;
@@ -118,7 +118,7 @@ body {
   width: 72px; height: 72px;
   margin: 0 auto 14px;
   border-radius: 20px;
-  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  background: linear-gradient(135deg, #FDF2F2, #dbeafe);
   color: var(--navy-2);
   display: flex; align-items: center; justify-content: center;
   font-size: 34px;
@@ -144,7 +144,7 @@ body {
 .m-btn-primary {
   background: linear-gradient(135deg, var(--navy-2), var(--navy));
   color: #fff;
-  box-shadow: 0 8px 18px rgba(31, 78, 121, 0.28);
+  box-shadow: 0 8px 18px rgba(158, 31, 36, 0.28);
 }
 .m-btn-ghost {
   background: #fff;
@@ -171,7 +171,7 @@ body {
 }
 .guide-num {
   width: 20px; height: 20px; border-radius: 50%;
-  background: #eff6ff; color: var(--navy-2);
+  background: #FDF2F2; color: var(--navy-2);
   font-weight: 800; font-size: 11px; flex: none;
   display: flex; align-items: center; justify-content: center;
 }
@@ -199,7 +199,7 @@ body {
 }
 .vf-corner {
   position: absolute; width: 24px; height: 24px;
-  border-color: #38bdf8; border-style: solid; border-width: 0;
+  border-color: #D9B675; border-style: solid; border-width: 0;
 }
 .vf-tl { top: 10px; left: 10px; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 6px; }
 .vf-tr { top: 10px; right: 10px; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 6px; }
@@ -208,8 +208,8 @@ body {
 .scan-laser {
   position: absolute;
   left: 16px; right: 16px; height: 2px;
-  background: linear-gradient(90deg, transparent, #38bdf8, #a5f3fc, #38bdf8, transparent);
-  box-shadow: 0 0 12px #38bdf8;
+  background: linear-gradient(90deg, transparent, #D9B675, #a5f3fc, #D9B675, transparent);
+  box-shadow: 0 0 12px #D9B675;
   animation: scanMove 2.2s ease-in-out infinite;
 }
 @keyframes scanMove {
@@ -259,7 +259,7 @@ body {
   display: flex; align-items: center; justify-content: center; flex: none;
 }
 .token-main-card {
-  background: linear-gradient(155deg, #0F2942 0%, #1F4E79 100%);
+  background: linear-gradient(155deg, #5C1115 0%, #9E1F24 100%);
   color: #fff;
   border-radius: 22px;
   padding: 24px 20px 22px;
@@ -365,7 +365,7 @@ body {
   border: 1px solid rgba(255,255,255,0.14);
   border-radius: 18px;
   padding: 20px;
-  color: #e2e8f0;
+  color: #E7E2EA;
   font-size: 12.5px;
   line-height: 1.7;
 }
@@ -480,7 +480,7 @@ body {
           <div class="ring-wrap">
             <svg width="58" height="58" viewBox="0 0 58 58">
               <circle cx="29" cy="29" r="24" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="4.5"></circle>
-              <circle id="ringProgress" cx="29" cy="29" r="24" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="0"></circle>
+              <circle id="ringProgress" cx="29" cy="29" r="24" fill="none" stroke="#D9B675" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="0"></circle>
             </svg>
             <span class="ring-num" id="ringSec">20s</span>
           </div>
@@ -715,7 +715,7 @@ function startTicker() {
       ringSec.style.color = '#fde68a';
       statusEl.textContent = '即将刷新下一组验证码…';
     } else {
-      ring.setAttribute('stroke', '#38bdf8');
+      ring.setAttribute('stroke', '#D9B675');
       ringSec.style.color = '#ffffff';
       statusEl.textContent = '安全有效 · 本地时钟同步';
     }

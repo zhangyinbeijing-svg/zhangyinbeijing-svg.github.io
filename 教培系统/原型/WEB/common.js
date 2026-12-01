@@ -7,41 +7,110 @@
   // 全局辅助查找
   function $(id) { return document.getElementById(id); }
 
+  // 统一 1.7px 线性 SVG 图标字典（朱砂云境设计规范：零 Emoji）
+  const SVG_ICO = (path, cls = 'ico') => `<svg class="${cls}" viewBox="0 0 24 24">${path}</svg>`;
+  const NAV_SVG = {
+    workbench: SVG_ICO('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+    teach: SVG_ICO('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'),
+    train: SVG_ICO('<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>'),
+    resource: SVG_ICO('<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>'),
+    edu: SVG_ICO('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>'),
+    teacher: SVG_ICO('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'),
+    student: SVG_ICO('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.2"/><path d="M5.5 16.5c.8-1.8 2.2-2.5 3.5-2.5s2.7.7 3.5 2.5"/><path d="M14.5 9.5h4M14.5 13.5h4"/>'),
+    room: SVG_ICO('<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>'),
+    approve: SVG_ICO('<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'),
+    org: SVG_ICO('<path d="M12 2L2 7h20L12 2z"/><path d="M4 10v8M9 10v8M15 10v8M20 10v8"/><path d="M2 21h20"/>'),
+    data: SVG_ICO('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>'),
+    base: SVG_ICO('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'),
+    screen: SVG_ICO('<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>')
+  };
+
+  // 全局统一补全弹层（当遗留按钮触发“原型占位”时自动升级为朱砂云境规范交互弹窗）
+  function openUnifiedActionModal(rawMsg) {
+    const clean = String(rawMsg || '').replace(/（原型占位）|\(原型占位\)/g, '').trim();
+    const title = clean.split(/[：:]/)[0].slice(0, 26) || '业务操作办理';
+    const isExport = /导出|下载|打印/.test(clean);
+    const isPreview = /预览|查看|明细/.test(clean);
+    let mask = document.getElementById('zsyjAutoModal');
+    if (!mask) {
+      mask = document.createElement('div');
+      mask.id = 'zsyjAutoModal';
+      mask.className = 'mask';
+      document.body.appendChild(mask);
+    }
+    const bodyHtml = isExport
+      ? `<div class="alert" style="margin-bottom:12px"><span>将按照学院标准文档规范导出当前业务数据，导出行为同步记入系统审计日志。</span></div>
+         <div class="f-row"><label>导出文件格式</label><select class="sel" id="zsyjExpFmt" style="width:100%"><option>Excel 标准台账 (.xlsx)</option><option>PDF 带水印存档版 (.pdf)</option><option>Word 红头汇报版 (.docx)</option></select></div>
+         <div class="f-row"><label>导出范围与密级标注</label><input class="input" style="width:100%" value="当前筛选结果 · 内部资料（含操作人水印）"></div>`
+      : isPreview
+      ? `<div class="alert" style="margin-bottom:12px"><span>${clean}</span></div>
+         <div style="background:#FAF8FB;border:1px solid #E7E2EA;border-radius:10px;padding:14px;font-size:12.5px;line-height:1.75;color:#574E48">
+           <div><b>单据/档案编号：</b><span style="font-family:Consolas">REC-2026-${Math.floor(1000+Math.random()*9000)}</span></div>
+           <div><b>核验状态：</b><span class="tag tag-green">SM3 完整性校验通过</span></div>
+           <div><b>摘要说明：</b>系统已关联当前业务台账与审批留痕记录，支持打印归档或在线复核。</div>
+         </div>`
+      : `<div class="alert" style="margin-bottom:12px"><span>${clean}</span></div>
+         <div class="f-row"><label>办理事项名称</label><input class="input" id="zsyjActName" style="width:100%" value="${title}"></div>
+         <div class="f-row"><label>办理说明 / 备注（自动留痕）</label><textarea class="input" id="zsyjActNote" rows="3" style="width:100%;height:auto;padding:8px 10px" placeholder="请输入具体办理原因或补充信息…"></textarea></div>`;
+    mask.innerHTML = `
+      <div class="modal" style="width:520px">
+        <div class="modal-head">
+          <span>${title}</span>
+          <span class="btn-text" onclick="document.getElementById('zsyjAutoModal').classList.add('hidden')">✕</span>
+        </div>
+        <div class="modal-body">${bodyHtml}</div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" onclick="document.getElementById('zsyjAutoModal').classList.add('hidden')">取消</button>
+          <button class="btn btn-primary" onclick="document.getElementById('zsyjAutoModal').classList.add('hidden');window._rawToast('已提交办理：${title}（操作已留痕）','success')">${isExport ? '立即导出' : (isPreview ? '确认归档' : '确认提交')}</button>
+        </div>
+      </div>`;
+    mask.classList.remove('hidden');
+  }
+
   // 统一消息提示
-  function toast(msg, type = 'info') {
+  function _rawToast(msg, type = 'info') {
     const prev = document.querySelector('.toast');
     if (prev) prev.remove();
 
     const t = document.createElement('div');
     t.className = 'toast';
-    const icon = type === 'error' ? '❌' : (type === 'success' ? '✅' : (type === 'warning' ? '⚠️' : 'ℹ️'));
-    t.innerHTML = `<span>${icon}</span> <span>${msg}</span>`;
+    const dotColor = type === 'error' ? '#F87171' : (type === 'success' ? '#34D399' : (type === 'warning' ? '#FBBF24' : '#D9B675'));
+    t.innerHTML = `<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${dotColor};margin-right:8px;vertical-align:middle"></span><span>${msg}</span>`;
     document.body.appendChild(t);
     setTimeout(() => {
       t.style.opacity = '0';
       setTimeout(() => t.remove(), 250);
     }, 2400);
   }
+  global._rawToast = _rawToast;
 
-  // PRD 2.4 完整标准系统导航地图 (13 大业务模块)
+  function toast(msg, type = 'info') {
+    if (typeof msg === 'string' && /原型占位/.test(msg)) {
+      openUnifiedActionModal(msg);
+      return;
+    }
+    _rawToast(msg, type);
+  }
+
+  // PRD 2.4 完整标准系统导航地图 (13 大业务模块 · 统一线性 SVG 图标)
   const SYSTEM_NAVS = [
-    { id: 'workbench', icon: '🏠', name: '工作台', url: 'workbench.html', direct: true },
+    { id: 'workbench', icon: NAV_SVG.workbench, name: '工作台', url: 'workbench.html', direct: true },
     {
-      id: 'teach', icon: '📚', name: '教学管理',
+      id: 'teach', icon: NAV_SVG.teach, name: '教学管理',
       children: [
         { id: 'teach-system', name: '课程体系', url: 'teaching.html?page=teach-system', pg: '4.2-P01' },
         { id: 'teach-course', name: '课程管理', url: 'teaching.html?page=teach-course', pg: '4.2-P02' }
       ]
     },
     {
-      id: 'train', icon: '🎓', name: '培训管理',
+      id: 'train', icon: NAV_SVG.train, name: '培训管理',
       children: [
         { id: 'train-class', name: '培训班管理', url: 'training.html', pg: '4.3-P01' },
         { id: 'base-category', name: '培训类别', url: 'teaching.html?page=base-category', pg: '4.2-P04' }
       ]
     },
     {
-      id: 'resource', icon: '🗂️', name: '资源管理',
+      id: 'resource', icon: NAV_SVG.resource, name: '资源管理',
       children: [
         { id: 'res-plan', name: '教案库', url: 'resource.html?page=res-plan', pg: '4.4-P01' },
         { id: 'res-book', name: '教材库', url: 'resource.html?page=res-book', pg: '4.4-P02' },
@@ -52,7 +121,7 @@
       ]
     },
     {
-      id: 'edu', icon: '📊', name: '教务组织',
+      id: 'edu', icon: NAV_SVG.edu, name: '教务组织',
       children: [
         { id: 'edu-plan', name: '教学计划管理', url: 'edu.html?page=edu-plan', pg: '4.5-P01' },
         { id: 'edu-data', name: '教务数据管理', url: 'edu.html?page=edu-data', pg: '4.5-P02' },
@@ -61,7 +130,7 @@
       ]
     },
     {
-      id: 'teacher', icon: '👥', name: '师资库',
+      id: 'teacher', icon: NAV_SVG.teacher, name: '师资库',
       children: [
         { id: 'tea-list', name: '师资信息', url: 'teacher-lib.html?page=tea-list', pg: '4.6-P01' },
         { id: 'tea-tag', name: '分级分类', url: 'teacher-lib.html?page=tea-tag', pg: '4.6-P03' },
@@ -69,14 +138,14 @@
       ]
     },
     {
-      id: 'student', icon: '✪', name: '学员库',
+      id: 'student', icon: NAV_SVG.student, name: '学员库',
       children: [
         { id: 'stu-list', name: '学员信息', url: 'student-lib.html?page=stu-list', pg: '4.7-P01' },
         { id: 'stu-protocol', name: '礼宾顺序', url: 'student-lib.html?page=stu-protocol', pg: '4.7-P02' }
       ]
     },
     {
-      id: 'room', icon: '🏫', name: '教室设备',
+      id: 'room', icon: NAV_SVG.room, name: '教室设备',
       children: [
         { id: 'room-point', name: '现场教学点', url: 'room.html?page=room-point', pg: '4.8-P01' },
         { id: 'room-room', name: '教室规格管理', url: 'room.html?page=room-room', pg: '4.8-P02' },
@@ -84,14 +153,14 @@
       ]
     },
     {
-      id: 'approve', icon: '✅', name: '审批管理',
+      id: 'approve', icon: NAV_SVG.approve, name: '审批管理',
       children: [
         { id: 'apv-my', name: '我的审批', url: 'approve.html?page=apv-my', pg: '4.9-P01' },
         { id: 'apv-record', name: '审批记录', url: 'approve.html?page=apv-record', pg: '4.9-P03' }
       ]
     },
     {
-      id: 'org', icon: '🏛️', name: '组织管理',
+      id: 'org', icon: NAV_SVG.org, name: '组织管理',
       children: [
         { id: 'org-structure', name: '组织架构', url: 'org.html?page=org-structure', pg: '4.10-P01' },
         { id: 'org-account', name: '账户管理', url: 'org.html?page=org-account', pg: '4.10-P02' },
@@ -101,14 +170,14 @@
       ]
     },
     {
-      id: 'data', icon: '💾', name: '数据管理',
+      id: 'data', icon: NAV_SVG.data, name: '数据管理',
       children: [
         { id: 'data-exchange', name: '数据交互', url: 'edu.html?page=edu-export', pg: '4.5-P04' },
         { id: 'data-archive', name: '数据归档', url: 'archive.html', pg: '4.13-P01' }
       ]
     },
     {
-      id: 'base', icon: '⚙️', name: '基础设置',
+      id: 'base', icon: NAV_SVG.base, name: '基础设置',
       children: [
         { id: 'base-log', name: '系统操作日志', url: 'base.html?page=base-log', pg: '4.11-P03' },
         { id: 'base-rule', name: 'FY经费规则库', url: 'base.html?page=base-rule', pg: '4.11-P04' },
@@ -116,7 +185,7 @@
       ]
     },
     {
-      id: 'screen', icon: '📈', name: '可视大屏',
+      id: 'screen', icon: NAV_SVG.screen, name: '可视大屏',
       children: [
         { id: 'scr-overview', name: '总览大屏', url: 'screen.html?scr=overview', pg: '4.12', target: '_blank' },
         { id: 'scr-study', name: '学情大屏', url: 'screen.html?scr=study', pg: '4.12', target: '_blank' },
@@ -254,7 +323,7 @@
     }
 
     flyout.style.top = top + 'px';
-    flyout.style.left = '48px';
+    flyout.style.left = '54px';
     flyout.classList.remove('hidden');
   }
 
@@ -300,32 +369,33 @@
 
     topbar.innerHTML = `
       <div style="display:flex;align-items:center;gap:10px;">
-        <button class="tb-collapse-btn" id="tbNavToggle" title="折叠/展开左侧导航">☰</button>
+        <button class="tb-collapse-btn" id="tbNavToggle" title="折叠/展开左侧导航">${SVG_ICO('<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>')}</button>
         <div class="tb-logo" onclick="location.href='workbench.html'">
           <div class="mark">院</div>
           <div class="title-box">
             <span class="name">**学院教培管理系统</span>
-            <span class="sub">全国干部教育培训 · 安可涉密内网专版</span>
+            <span class="sub">涉外干部教育培训 · 纯内网专版</span>
           </div>
         </div>
       </div>
       <div class="tb-search">
-        <span class="icon">🔍</span>
+        <span class="icon">${SVG_ICO('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', 'ico ico-sm')}</span>
         <input class="input" id="globalSearchInput" placeholder="全局精准检索：班次 / 课程 / 师资 / 学员 / 申请单…">
       </div>
       <div class="tb-right">
-        <span class="tb-tag-sec">🛡️ 等保三级分保内网运行中</span>
+        <span class="tb-tag-sec">${SVG_ICO('<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/>', 'ico ico-sm')} 等保三级内网运行中</span>
         <div class="tb-icon" onclick="location.href='notice.html'" title="全局消息通知与待办中心">
-          🔔<span class="tb-badge" id="topbarPendingBadge">${pendingCount}</span>
+          ${SVG_ICO('<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>')}
+          <span class="tb-badge" id="topbarPendingBadge">${pendingCount}</span>
         </div>
-        <div class="tb-icon" onclick="window.open('screen.html?scr=overview', '_blank')" title="大屏展示 (新窗口打开)">📈</div>
+        <div class="tb-icon" onclick="window.open('screen.html?scr=overview', '_blank')" title="大屏展示 (新窗口打开)">${SVG_ICO('<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>')}</div>
         <div class="tb-user" id="topbarUserBtn">
           <div class="tb-avatar">${curUser.avatar || curUser.name[0]}</div>
           <div style="display:flex;flex-direction:column;line-height:1.2">
-            <span style="font-size:13px;font-weight:700">${curUser.name}</span>
-            <span style="font-size:11px;opacity:0.8">${curUser.role}</span>
+            <span style="font-size:12.5px;font-weight:700">${curUser.name}</span>
+            <span style="font-size:10.5px;color:#8C827A">${curUser.role}</span>
           </div>
-          <span style="font-size:10px;margin-left:4px">▼</span>
+          <span style="font-size:10px;margin-left:2px;color:#8C827A">▾</span>
         </div>
 
         <!-- 用户下拉菜单 (支持快速切换身份体验) -->
@@ -334,23 +404,23 @@
             <div class="dd-name">${curUser.name} · ${curUser.dept}</div>
             <div class="dd-role">当前角色：<b>${curUser.role}</b></div>
           </div>
-          <div class="dd-item" onclick="location.href='notice.html'">🔔 我的通知与待办</div>
-          <div class="dd-item" onclick="location.href='account-security.html'">🔐 个人账户安全设置（OTP令牌）</div>
-          <div class="dd-item" onclick="window.open('../phone/otp-token.html', '_blank')">📱 手机离线动态令牌 APP</div>
+          <div class="dd-item" onclick="location.href='notice.html'">我的通知与待办</div>
+          <div class="dd-item" onclick="location.href='account-security.html'">个人账户安全设置（OTP令牌）</div>
+          <div class="dd-item" onclick="window.open('../phone/otp-token.html', '_blank')">手机离线动态令牌 APP</div>
           <div class="dd-divider"></div>
           <div style="padding:6px 14px 2px;font-size:11px;color:var(--text-3)">快速切换角色演示：</div>
-          <div class="dd-item" onclick="switchRole('办训人员')">👤 办训人员 (三级管理员 · 张三)</div>
-          <div class="dd-item" onclick="switchRole('处领导')">👔 处领导 (二级管理员 · 李处长)</div>
-          <div class="dd-item" onclick="switchRole('院领导')">🎖️ 院领导 (一级特批 · 李院长)</div>
-          <div class="dd-item" onclick="switchRole('教研教师')">👨‍🏫 教研教师 (特聘教授 · 欧阳文华)</div>
+          <div class="dd-item" onclick="switchRole('办训人员')">办训人员 (三级管理员 · 张三)</div>
+          <div class="dd-item" onclick="switchRole('处领导')">处领导 (二级管理员 · 李处长)</div>
+          <div class="dd-item" onclick="switchRole('院领导')">院领导 (一级特批 · 李院长)</div>
+          <div class="dd-item" onclick="switchRole('教研教师')">教研教师 (特聘教授 · 欧阳文华)</div>
           <div class="dd-divider"></div>
-          <div style="padding:2px 14px;font-size:11px;color:var(--text-3)">三员分立角色切换：</div>
-          <div class="dd-item" onclick="switchRole('系统管理员')">🔧 系统管理员 (刘系统)</div>
-          <div class="dd-item" onclick="switchRole('安全保密管理员')">🔐 安全保密管理员 (陈保密)</div>
-          <div class="dd-item" onclick="switchRole('安全审计员')">📋 安全审计员 (张审计)</div>
+          <div style="padding:2px 14px 2px;font-size:11px;color:var(--text-3)">三员分立角色切换：</div>
+          <div class="dd-item" onclick="switchRole('系统管理员')">系统管理员 (刘系统)</div>
+          <div class="dd-item" onclick="switchRole('安全保密管理员')">安全保密管理员 (陈保密)</div>
+          <div class="dd-item" onclick="switchRole('安全审计员')">安全审计员 (张审计)</div>
           <div class="dd-divider"></div>
-          <div class="dd-item" onclick="resetStoreData()" style="color:var(--warning)">🔄 重置演示种子数据</div>
-          <div class="dd-item" onclick="location.href='login.html'" style="color:var(--danger)">⏻ 退出返回登录页</div>
+          <div class="dd-item" onclick="resetStoreData()" style="color:var(--warning)">重置演示种子数据</div>
+          <div class="dd-item" onclick="location.href='login.html'" style="color:var(--danger)">退出返回登录页</div>
         </div>
       </div>
     `;

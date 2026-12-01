@@ -8,7 +8,7 @@
 <style>
 .login-body {
   min-height: 100vh;
-  background: radial-gradient(circle at 50% 30%, #1e3a5f 0%, #0d1b2a 100%);
+  background: radial-gradient(circle at 50% 30%, #6E161B 0%, #0d1b2a 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -25,7 +25,7 @@
   overflow: hidden;
 }
 .login-banner {
-  background: linear-gradient(145deg, #1F4E79, #0d2847);
+  background: linear-gradient(145deg, #9E1F24, #0d2847);
   color: #fff;
   padding: 46px 38px;
   display: flex;
@@ -78,19 +78,19 @@
   gap: 6px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #f1f5f9;
+  background: #F4F1F5;
   color: #64748b;
   font-weight: 600;
 }
 .step-pill.active {
-  background: rgba(31, 78, 121, 0.12);
+  background: rgba(158, 31, 36, 0.12);
   color: var(--primary);
 }
 .step-pill.done {
   background: #dcfce7;
   color: #166534;
 }
-.step-line { flex: 1; height: 1px; background: #e2e8f0; }
+.step-line { flex: 1; height: 1px; background: #E7E2EA; }
 
 .form-title { font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
 .form-desc { font-size: 12px; color: var(--text-3); margin-bottom: 16px; }
@@ -105,13 +105,13 @@
   font-size: 11px;
   padding: 3px 8px;
   border-radius: 4px;
-  background: #eff6ff;
+  background: #FDF2F2;
   color: #1e40af;
   border: 1px solid #dbeafe;
   font-weight: 600;
 }
 .pol-chip.otp-on { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
-.pol-chip.otp-off { background: #f8fafc; color: #64748b; border-color: #e2e8f0; }
+.pol-chip.otp-off { background: #f8fafc; color: #64748b; border-color: #E7E2EA; }
 
 .role-tabs {
   display: grid;
@@ -132,7 +132,7 @@
 }
 .role-tab:hover { border-color: var(--primary-2); color: var(--primary); }
 .role-tab.active {
-  background: rgba(31, 78, 121, 0.08);
+  background: rgba(158, 31, 36, 0.08);
   border-color: var(--primary);
   color: var(--primary);
   font-weight: 700;
@@ -154,7 +154,7 @@
 .code-row { display: flex; gap: 10px; }
 .code-box {
   width: 104px;
-  background: #e2e8f0;
+  background: #E7E2EA;
   border-radius: 4px;
   display: flex;
   align-items: center;
@@ -172,7 +172,7 @@
   color: var(--text-3);
   margin-top: 14px;
   line-height: 1.55;
-  background: #f1f5f9;
+  background: #F4F1F5;
   padding: 9px 12px;
   border-radius: 6px;
   border-left: 3px solid var(--primary-2);
@@ -185,7 +185,7 @@
   justify-content: space-between;
   gap: 10px;
   background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E7E2EA;
   border-radius: 8px;
   padding: 10px 14px;
   margin-bottom: 18px;
@@ -217,7 +217,7 @@
 }
 .otp-digit:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.14);
+  box-shadow: 0 0 0 3px rgba(158, 31, 36, 0.14);
 }
 .otp-digit.error {
   border-color: #dc2626;
@@ -231,14 +231,14 @@
 }
 .otp-timer-bar {
   height: 5px;
-  background: #e2e8f0;
+  background: #E7E2EA;
   border-radius: 999px;
   overflow: hidden;
   margin: 8px 0 12px;
 }
 .otp-timer-fill {
   height: 100%;
-  background: linear-gradient(90deg, #1F4E79, #2E75B6);
+  background: linear-gradient(90deg, #9E1F24, #B88A3E);
   transition: width 0.25s linear;
 }
 .otp-err-msg {
@@ -250,8 +250,8 @@
 }
 .phone-helper-box {
   margin-top: 14px;
-  background: #eff6ff;
-  border: 1px dashed #93c5fd;
+  background: #FDF2F2;
+  border: 1px dashed #EDD9B4;
   border-radius: 8px;
   padding: 10px 12px;
   font-size: 12px;
@@ -612,7 +612,7 @@ function startOtpCountdown() {
     }
     if (fill) {
       fill.style.width = pct + '%';
-      fill.style.background = remain <= 5 ? '#dc2626' : 'linear-gradient(90deg, #1F4E79, #2E75B6)';
+      fill.style.background = remain <= 5 ? '#dc2626' : 'linear-gradient(90deg, #9E1F24, #B88A3E)';
     }
   };
   tick();

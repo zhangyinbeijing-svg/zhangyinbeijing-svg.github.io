@@ -10,8 +10,8 @@
 <style>
 /* ============ PRD 3.1 设计变量 ============ */
 :root{
-  --primary:#1F4E79; --primary-2:#2E75B6; --success:#2E7D32; --warning:#F57F17; --danger:#C62828;
-  --text:#333; --text-2:#595959; --text-3:#8a9099; --bg:#F5F6F8; --card:#fff; --line:#e5e8ec;
+  --primary:#9E1F24; --primary-2:#B88A3E; --success:#2E7D32; --warning:#F57F17; --danger:#C62828;
+  --text:#333; --text-2:#595959; --text-3:#8a9099; --bg:#F4F1F5; --card:#fff; --line:#e5e8ec;
   --topbar-h:56px; --nav-w: 160px; --nav-w-c: 48px;
   --r:4px; --r-card:8px; --r-modal:12px;
   --shadow:0 2px 8px rgba(0,0,0,.08);
@@ -24,13 +24,13 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 
 /* ============ 通用组件 ============ */
 .btn{height:32px;padding:0 16px;border-radius:var(--r);font-size:14px;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
-.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:#173e61}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:#7F171B}
 .btn-ghost{background:#fff;border-color:var(--line);color:var(--text-2)}.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
 .btn-text{background:none;border:none;color:var(--primary-2);cursor:pointer;font-size:13px;padding:0 4px}
 .btn-text:hover{text-decoration:underline}
 .btn-text.danger{color:var(--danger)}
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;white-space:nowrap}
-.tag-blue{background:rgba(46,117,182,.12);color:var(--primary-2)}
+.tag-blue{background:rgba(184,138,62,.12);color:var(--primary-2)}
 .tag-green{background:rgba(46,125,50,.12);color:var(--success)}
 .tag-orange{background:rgba(247,127,23,.12);color:var(--warning)}
 .tag-red{background:rgba(198,40,40,.12);color:var(--danger)}
@@ -42,7 +42,7 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 .card-body{padding:16px}
 .link{font-size:13px}
 .input,.sel{height:32px;border:1px solid var(--line);border-radius:var(--r);padding:0 10px;font-size:13px;outline:none;background:#fff;color:var(--text)}
-.input:focus,.sel:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(31,78,121,.12)}
+.input:focus,.sel:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(158,31,36,.12)}
 textarea.input{height:auto;padding:8px 10px;resize:vertical}
 
 /* ============ 顶部栏 / 导航（同框架） ============ */
@@ -64,7 +64,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
 .dropdown{position:fixed;top:52px;right:12px;width:180px;background:#fff;border-radius:var(--r);box-shadow:0 6px 24px rgba(0,0,0,.18);overflow:hidden;z-index:120}
 .dropdown .dd-head{padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--text-2)}
 .dropdown .dd-item{padding:10px 14px;font-size:14px;color:var(--text);cursor:pointer;display:flex;gap:8px;align-items:center}
-.dropdown .dd-item:hover{background:rgba(31,78,121,.06);color:var(--primary)}
+.dropdown .dd-item:hover{background:rgba(158,31,36,.06);color:var(--primary)}
 .sidenav{position:fixed;top:var(--topbar-h);left:0;bottom:0;width:var(--nav-w);background:#fff;border-right:1px solid var(--line);overflow-y:auto;z-index:90;transition:width .2s}
 .nav-parent{display:flex;align-items:center;gap:8px;padding:0 12px;height:36px;cursor:pointer;color:var(--text-2);font-size:13px;position:relative}
 .nav-parent:hover{background:#f2f6fa;color:var(--primary)}
@@ -77,7 +77,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
 .nav-group.open .nav-children{display:block}
 .nav-child{padding:0 10px 0 32px;height:30px;display:flex;align-items:center;font-size:12.5px;color:var(--text-2);cursor:pointer;position:relative}
 .nav-child:hover{color:var(--primary);background:#f2f6fa}
-.nav-child.active{color:var(--primary);font-weight:700;background:rgba(31,78,121,.08)}
+.nav-child.active{color:var(--primary);font-weight:700;background:rgba(158,31,36,.08)}
 .nav-child.active::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--primary)}
 .nav-collapse{border-top:1px solid var(--line);padding:12px 16px;font-size:13px;color:var(--text-3);cursor:pointer;display:flex;gap:8px;align-items:center}
 .nav-collapse:hover{color:var(--primary)}
@@ -98,7 +98,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
 .sys-tree{max-height:640px;overflow-y:auto}
 .sys-node{padding:12px 14px;border-radius:var(--r);cursor:pointer;border:1px solid transparent;margin-bottom:6px}
 .sys-node:hover{background:#f2f6fa}
-.sys-node.active{background:rgba(31,78,121,.08);border-color:rgba(31,78,121,.25)}
+.sys-node.active{background:rgba(158,31,36,.08);border-color:rgba(158,31,36,.25)}
 .sys-node .sn-name{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
 .sys-node.active .sn-name{color:var(--primary)}
 .sys-node .sn-meta{font-size:12px;color:var(--text-3);margin-top:4px}
@@ -172,14 +172,14 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
 .split{display:grid;grid-template-columns:320px 1fr;gap:16px;align-items:start}
 .sec-title{font-size:15px;font-weight:700;margin:0 0 10px;display:flex;align-items:center;gap:8px}
 .mini-note{font-size:12px;color:var(--text-3);margin-top:10px;line-height:1.7}
-.alert{border-radius:var(--r);padding:10px 14px;font-size:13px;margin-bottom:14px;display:flex;gap:8px;align-items:center;background:rgba(46,117,182,.07);border:1px solid rgba(46,117,182,.2);color:var(--primary)}
+.alert{border-radius:var(--r);padding:10px 14px;font-size:13px;margin-bottom:14px;display:flex;gap:8px;align-items:center;background:rgba(184,138,62,.07);border:1px solid rgba(184,138,62,.2);color:var(--primary)}
 .tree-panel{background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow);padding:12px}
 .tree-panel .tp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .tree-panel .tp-head b{font-size:14px}
 .tree-node{position:relative}
 .tn-row{display:flex;align-items:center;gap:4px;padding:6px;border-radius:var(--r);cursor:pointer;font-size:13px}
 .tn-row:hover{background:#f2f6fa}
-.tn-row.active{background:rgba(31,78,121,.1);color:var(--primary);font-weight:700}
+.tn-row.active{background:rgba(158,31,36,.1);color:var(--primary);font-weight:700}
 .tn-caret{width:14px;text-align:center;font-size:10px;color:var(--text-3);flex:none}
 .tn-caret.leaf{visibility:hidden}
 .tn-ico{flex:none}
@@ -187,18 +187,18 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
 .tn-cnt{font-size:11px;color:var(--text-3);background:#f0f2f5;border-radius:999px;padding:0 6px}
 .tn-children{margin-left:16px;border-left:1px dashed var(--line);padding-left:4px}
 #catModal .f-row{margin-bottom:14px}
-.pcm-help{position:relative;display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd;font-size:12px;font-weight:800;cursor:help;margin-left:8px;vertical-align:middle}
-.pcm-help-pop{display:none;position:absolute;top:26px;left:-140px;width:440px;max-width:78vw;background:#ffffff;border:1px solid #bfdbfe;border-radius:8px;padding:11px 14px;box-shadow:0 10px 28px rgba(15,23,42,.18);font-size:12.5px;font-weight:400;color:#1e3a8a;line-height:1.65;z-index:50;text-align:left;white-space:normal}
+.pcm-help{position:relative;display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#FDF2F2;color:#9E1F24;border:1px solid #D9B675;font-size:12px;font-weight:800;cursor:help;margin-left:8px;vertical-align:middle}
+.pcm-help-pop{display:none;position:absolute;top:26px;left:-140px;width:440px;max-width:78vw;background:#ffffff;border:1px solid #EDD9B4;border-radius:8px;padding:11px 14px;box-shadow:0 10px 28px rgba(15,23,42,.18);font-size:12.5px;font-weight:400;color:#1e3a8a;line-height:1.65;z-index:50;text-align:left;white-space:normal}
 .pcm-help:hover .pcm-help-pop,.pcm-help:focus .pcm-help-pop{display:block}
 #pullCourseModal .pcm-table{width:100%;table-layout:fixed;border-collapse:collapse}
 #pullCourseModal .pcm-table th,#pullCourseModal .pcm-table td{padding:9px 8px;vertical-align:middle;word-break:break-word;white-space:normal}
 #pullCourseModal .pcm-table .tags{display:flex;flex-wrap:wrap;gap:4px}
 .sys-cell{display:inline-flex;align-items:center;gap:5px;max-width:230px;position:relative}
-.sys-pill{display:inline-block;max-width:172px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 8px;border-radius:4px;font-size:12px;background:#f1f5f9;color:#1e3a8a;border:1px solid #dbeafe;vertical-align:middle}
+.sys-pill{display:inline-block;max-width:172px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 8px;border-radius:4px;font-size:12px;background:#f1f5f9;color:#1e3a8a;border:1px solid #F3D1D2;vertical-align:middle}
 .sys-more{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:700;background:#ede9fe;color:#6d28d9;border:1px solid #ddd6fe;cursor:pointer;flex:none}
 .sys-more-pop{display:none;position:absolute;top:24px;left:0;min-width:240px;max-width:300px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;box-shadow:0 10px 26px rgba(15,23,42,.16);z-index:60;white-space:normal;text-align:left}
 .sys-more:hover .sys-more-pop,.sys-more:focus .sys-more-pop{display:block}
-.sys-more-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;font-size:12px;color:var(--text);border-bottom:1px dashed #eef2f6}
+.sys-more-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;font-size:12px;color:var(--text);border-bottom:1px dashed #E7E2EA}
 .sys-more-item:last-child{border-bottom:none}
 .sys-chk-box{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:10px 12px;max-height:140px;overflow-y:auto}
 .sys-chk-box label{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text);cursor:pointer;margin:0}
@@ -254,7 +254,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
             <div id="sysTags" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"></div></div>
             <div style="display:flex;gap:8px">
               <button class="btn btn-ghost" onclick="openSysModal(curSys)">编辑</button>
-              <button class="btn btn-ghost" style="border-color:#93c5fd;color:#1d4ed8;background:#eff6ff;" onclick="openPullCourseModal()">✨ 智能推荐拉入课程</button>
+              <button class="btn btn-ghost" style="border-color:#D9B675;color:#9E1F24;background:#FDF2F2;" onclick="openPullCourseModal()">✨ 智能推荐拉入课程</button>
               <button class="btn btn-primary" onclick="openCourseModal(null,true)">＋ 体系下新建课程</button>
             </div>
           </div>
@@ -374,7 +374,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
       </div>
       <div class="f-row full">
         <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;color:var(--text);">
-          <input type="checkbox" id="smKey" style="width:15px;height:15px;accent-color:#1F4E79;">
+          <input type="checkbox" id="smKey" style="width:15px;height:15px;accent-color:#9E1F24;">
           <span>★ 设为院级重点课程体系（左侧体系树置顶标星显示）</span>
         </label>
       </div>

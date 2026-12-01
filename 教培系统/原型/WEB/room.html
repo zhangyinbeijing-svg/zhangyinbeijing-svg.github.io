@@ -8,8 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>教室设备 · 干部**学院教务管理系统 原型 V1.0</title>
 <style>
-:root{--primary:#1F4E79;--primary-2:#2E75B6;--success:#2E7D32;--warning:#F57F17;--danger:#C62828;
- --text:#333;--text-2:#595959;--text-3:#8a9099;--bg:#F5F6F8;--card:#fff;--line:#e5e8ec;
+:root{--primary:#9E1F24;--primary-2:#B88A3E;--success:#2E7D32;--warning:#F57F17;--danger:#C62828;
+ --text:#333;--text-2:#595959;--text-3:#8a9099;--bg:#F4F1F5;--card:#fff;--line:#e5e8ec;
  --topbar-h:56px;--nav-w: 160px;--nav-w-c: 48px;--r:4px;--r-card:8px;--r-modal:12px;--shadow:0 2px 8px rgba(0,0,0,.08)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:14px;color:var(--text);background:var(--bg)}
@@ -17,13 +17,13 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 .hidden{display:none!important}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#c9d2dc;border-radius:4px}
 .btn{height:32px;padding:0 16px;border-radius:var(--r);font-size:14px;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
-.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:#173e61}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:#7F171B}
 .btn-ghost{background:#fff;border-color:var(--line);color:var(--text-2)}.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
 .btn-text{background:none;border:none;color:var(--primary-2);cursor:pointer;font-size:13px;padding:0 4px}
 .btn-text:hover{text-decoration:underline}
 .btn-text.danger{color:var(--danger)}
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;white-space:nowrap}
-.tag-blue{background:rgba(46,117,182,.12);color:var(--primary-2)}
+.tag-blue{background:rgba(184,138,62,.12);color:var(--primary-2)}
 .tag-green{background:rgba(46,125,50,.12);color:var(--success)}
 .tag-orange{background:rgba(247,127,23,.12);color:var(--warning)}
 .tag-red{background:rgba(198,40,40,.12);color:var(--danger)}
@@ -33,7 +33,7 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 .card{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow)}
 .card-body{padding:16px}
 .input,.sel{height:32px;border:1px solid var(--line);border-radius:var(--r);padding:0 10px;font-size:13px;outline:none;background:#fff;color:var(--text)}
-.input:focus,.sel:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(31,78,121,.12)}
+.input:focus,.sel:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(158,31,36,.12)}
 /* 顶部栏/导航 */
 .topbar{position:fixed;top:0;left:0;right:0;height:var(--topbar-h);background:var(--primary);color:#fff;display:flex;align-items:center;padding:0 16px;gap:16px;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .tb-logo{display:flex;align-items:center;gap:10px;min-width:230px}
@@ -61,7 +61,7 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 .nav-group.open .nav-children{display:block}
 .nav-child{padding:0 10px 0 32px;height:30px;display:flex;align-items:center;font-size:12.5px;color:var(--text-2);cursor:pointer;position:relative}
 .nav-child:hover{color:var(--primary);background:#f2f6fa}
-.nav-child.active{color:var(--primary);font-weight:700;background:rgba(31,78,121,.08)}
+.nav-child.active{color:var(--primary);font-weight:700;background:rgba(158,31,36,.08)}
 .nav-child.active::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--primary)}
 .nav-collapse{border-top:1px solid var(--line);padding:12px 16px;font-size:13px;color:var(--text-3);cursor:pointer;display:flex;gap:8px;align-items:center}
 body.nav-collapsed .sidenav{width:var(--nav-w-c)}
@@ -101,10 +101,10 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
 .view-switch .btn{border-radius:0}
 .view-switch .btn:first-child{border-radius:var(--r) 0 0 var(--r)}
 .view-switch .btn:last-child{border-radius:0 var(--r) var(--r) 0}
-.alert{border-radius:var(--r);padding:10px 14px;font-size:13px;margin-bottom:14px;display:flex;gap:8px;align-items:center;background:rgba(46,117,182,.07);border:1px solid rgba(46,117,182,.2);color:var(--primary)}
+.alert{border-radius:var(--r);padding:10px 14px;font-size:13px;margin-bottom:14px;display:flex;gap:8px;align-items:center;background:rgba(184,138,62,.07);border:1px solid rgba(184,138,62,.2);color:var(--primary)}
 /* 考勤规则悬浮卡片提示 */
-.rule-tip-badge{position:relative;display:inline-flex;align-items:center;gap:5px;background:#fff;color:var(--primary-2);border:1px solid rgba(46,117,182,.3);padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.04);transition:all .2s;user-select:none;flex-shrink:0}
-.rule-tip-badge:hover{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 2px 8px rgba(31,78,121,.25)}
+.rule-tip-badge{position:relative;display:inline-flex;align-items:center;gap:5px;background:#fff;color:var(--primary-2);border:1px solid rgba(184,138,62,.3);padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.04);transition:all .2s;user-select:none;flex-shrink:0}
+.rule-tip-badge:hover{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 2px 8px rgba(158,31,36,.25)}
 .rule-tip-badge .rule-icon{display:inline-flex;align-items:center;justify-content:center}
 .rule-tip-badge:hover .rule-icon svg{stroke:#fff}
 .rule-tip-popover{position:absolute;top:calc(100% + 10px);right:0;width:320px;max-width:calc(100vw - 40px);box-sizing:border-box;background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(15,34,58,.16);color:var(--text);font-size:12.5px;line-height:1.6;text-align:left;white-space:normal;word-wrap:break-word;word-break:break-word;opacity:0;visibility:hidden;transform:translateY(-5px);transition:opacity .2s,transform .2s,visibility .2s;z-index:1000;pointer-events:none}
@@ -133,7 +133,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
 .seat-podium b{display:inline-block;background:var(--primary);color:#fff;padding:3px 26px;border-radius:var(--r);font-size:12px}
 .seat-row{display:flex;gap:6px;justify-content:center;margin-bottom:6px}
 .seat{width:34px;height:28px;border-radius:4px 4px 2px 2px;background:#fff;border:1px solid var(--line);font-size:10px;display:flex;align-items:center;justify-content:center;color:var(--text-3);cursor:default;flex:none}
-.seat.taken{background:rgba(46,117,182,.14);border-color:rgba(46,117,182,.4);color:var(--primary);font-weight:700}
+.seat.taken{background:rgba(184,138,62,.14);border-color:rgba(184,138,62,.4);color:var(--primary);font-weight:700}
 .seat.vip{background:rgba(247,127,23,.14);border-color:rgba(247,127,23,.45);color:var(--warning);font-weight:700}
 .seat:hover{border-color:var(--primary)}
 /* 抽屉/弹窗/Toast */

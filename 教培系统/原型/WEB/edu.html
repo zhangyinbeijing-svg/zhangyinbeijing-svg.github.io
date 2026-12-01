@@ -8,8 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>教务组织 · 干部**学院教务管理系统 原型 V1.0</title>
 <style>
-:root{--primary:#1F4E79;--primary-2:#2E75B6;--success:#2E7D32;--warning:#F57F17;--danger:#C62828;
- --text:#333;--text-2:#595959;--text-3:#8a9099;--bg:#F5F6F8;--card:#fff;--line:#e5e8ec;
+:root{--primary:#9E1F24;--primary-2:#B88A3E;--success:#2E7D32;--warning:#F57F17;--danger:#C62828;
+ --text:#333;--text-2:#595959;--text-3:#8a9099;--bg:#F4F1F5;--card:#fff;--line:#e5e8ec;
  --topbar-h:56px;--nav-w: 160px;--nav-w-c: 48px;--r:4px;--r-card:8px;--r-modal:12px;--shadow:0 2px 8px rgba(0,0,0,.08)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:14px;color:var(--text);background:var(--bg)}
@@ -17,12 +17,12 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 .hidden{display:none!important}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#c9d2dc;border-radius:4px}
 .btn{height:32px;padding:0 16px;border-radius:var(--r);font-size:14px;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
-.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:#173e61}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:#7F171B}
 .btn-ghost{background:#fff;border-color:var(--line);color:var(--text-2)}.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
 .btn-text{background:none;border:none;color:var(--primary-2);cursor:pointer;font-size:13px;padding:0 4px}
 .btn-text:hover{text-decoration:underline}
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;white-space:nowrap}
-.tag-blue{background:rgba(46,117,182,.12);color:var(--primary-2)}
+.tag-blue{background:rgba(184,138,62,.12);color:var(--primary-2)}
 .tag-green{background:rgba(46,125,50,.12);color:var(--success)}
 .tag-orange{background:rgba(247,127,23,.12);color:var(--warning)}
 .tag-red{background:rgba(198,40,40,.12);color:var(--danger)}
@@ -30,7 +30,7 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 .card{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow)}
 .card-body{padding:16px}
 .input,.sel{height:32px;border:1px solid var(--line);border-radius:var(--r);padding:0 10px;font-size:13px;outline:none;background:#fff;color:var(--text)}
-.input:focus,.sel:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(31,78,121,.12)}
+.input:focus,.sel:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(158,31,36,.12)}
 /* 顶部栏/导航 */
 .topbar{position:fixed;top:0;left:0;right:0;height:var(--topbar-h);background:var(--primary);color:#fff;display:flex;align-items:center;padding:0 16px;gap:16px;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .tb-logo{display:flex;align-items:center;gap:10px;min-width:230px}
@@ -58,7 +58,7 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 .nav-group.open .nav-children{display:block}
 .nav-child{padding:0 10px 0 32px;height:30px;display:flex;align-items:center;font-size:12.5px;color:var(--text-2);cursor:pointer;position:relative}
 .nav-child:hover{color:var(--primary);background:#f2f6fa}
-.nav-child.active{color:var(--primary);font-weight:700;background:rgba(31,78,121,.08)}
+.nav-child.active{color:var(--primary);font-weight:700;background:rgba(158,31,36,.08)}
 .nav-child.active::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--primary)}
 .nav-collapse{border-top:1px solid var(--line);padding:12px 16px;font-size:13px;color:var(--text-3);cursor:pointer;display:flex;gap:8px;align-items:center}
 body.nav-collapsed .sidenav{width:var(--nav-w-c)}
@@ -119,7 +119,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
 .month-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .month-card{border:1px solid var(--line);border-radius:var(--r-card);padding:14px;background:#fff;cursor:pointer;transition:box-shadow .15s}
 .month-card:hover{box-shadow:0 6px 16px rgba(0,0,0,.1)}
-.month-card.cur{border-color:var(--primary);background:rgba(31,78,121,.03)}
+.month-card.cur{border-color:var(--primary);background:rgba(158,31,36,.03)}
 .month-card .m-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .month-card .m-t{font-size:15px;font-weight:700}
 .month-card .m-list{font-size:12px;color:var(--text-2);line-height:1.9}
@@ -156,10 +156,10 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
 .sched-sub-tag{font-size:12px;background:#eef4fa;color:var(--primary);padding:2px 8px;border-radius:4px;font-weight:500}
 .sched-nav-box{display:flex;align-items:center;gap:8px;background:#f7f9fa;padding:4px 10px;border-radius:6px;border:1px solid var(--line)}
 .sched-nav-label{font-size:14px;font-weight:700;color:var(--primary);min-width:220px;text-align:center}
-.seg-btn-group{display:inline-flex;background:#eef2f6;border-radius:6px;padding:3px;gap:2px}
+.seg-btn-group{display:inline-flex;background:#E7E2EA;border-radius:6px;padding:3px;gap:2px}
 .seg-btn{border:none;background:transparent;padding:5px 14px;font-size:13px;font-weight:600;color:var(--text-2);border-radius:4px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:5px}
 .seg-btn:hover{color:var(--primary)}
-.seg-btn.active{background:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(31,78,121,.3)}
+.seg-btn.active{background:var(--primary);color:#fff;box-shadow:0 2px 6px rgba(158,31,36,.3)}
 
 .sched-filter-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:10px;border-top:1px dashed var(--line)}
 .sched-filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -175,13 +175,13 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
 .smo-td:last-child{border-right:none}
 .smo-td:hover{background:#fafcff}
 .smo-td.other-month{background:#fafafb;opacity:.55}
-.smo-td.is-today{background:#f0f7ff;box-shadow:inset 0 0 0 2px rgba(46,117,182,.4)}
+.smo-td.is-today{background:#f0f7ff;box-shadow:inset 0 0 0 2px rgba(184,138,62,.4)}
 .smo-cell-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
 .smo-num{font-size:13px;font-weight:700;color:var(--text);width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:50%}
 .smo-td.is-today .smo-num{background:var(--primary);color:#fff}
-.smo-cnt-badge{font-size:11px;background:rgba(31,78,121,.08);color:var(--primary);padding:1px 5px;border-radius:3px;font-weight:600}
+.smo-cnt-badge{font-size:11px;background:rgba(158,31,36,.08);color:var(--primary);padding:1px 5px;border-radius:3px;font-weight:600}
 .smo-list{display:flex;flex-direction:column;gap:3px;max-height:84px;overflow-y:hidden}
-.smo-item{font-size:11px;padding:3px 6px;border-radius:3px;border-left:3px solid #ccc;background:#f5f6f8;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:4px;transition:transform .1s,box-shadow .1s}
+.smo-item{font-size:11px;padding:3px 6px;border-radius:3px;border-left:3px solid #ccc;background:#F4F1F5;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:4px;transition:transform .1s,box-shadow .1s}
 .smo-item:hover{transform:translateX(1px);box-shadow:0 2px 5px rgba(0,0,0,.1)}
 .smo-more-btn{font-size:11px;color:var(--primary-2);cursor:pointer;text-align:right;padding-right:4px;font-weight:600;margin-top:2px}
 .smo-more-btn:hover{text-decoration:underline}
@@ -205,7 +205,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
 .swk-c-sub{font-size:12px;color:var(--text-2);margin-bottom:6px;display:flex;justify-content:space-between}
 .swk-c-foot{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-3);border-top:1px dashed #f0f0f0;padding-top:4px;margin-top:2px}
 .swk-empty-slot{height:90px;display:flex;align-items:center;justify-content:center;color:#c0c6cf;font-size:12px;border:1px dashed #e8ecf2;border-radius:6px;cursor:pointer;transition:all .15s}
-.swk-empty-slot:hover{border-color:var(--primary-2);color:var(--primary-2);background:rgba(46,117,182,.03)}
+.swk-empty-slot:hover{border-color:var(--primary-2);color:var(--primary-2);background:rgba(184,138,62,.03)}
 
 /* 按日查看 Timeline Gantt */
 .sched-day-card{background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
@@ -234,7 +234,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
 .sday-now-line::after{content:'当前时刻';position:absolute;top:2px;left:4px;font-size:10px;background:var(--danger);color:#fff;padding:1px 4px;border-radius:2px;white-space:nowrap}
 
 /* ============ 年度重点班次计划与审批流样式 ============ */
-.role-switch-bar{background:linear-gradient(135deg,#f8fafd,#edf3fa);border:1px solid #d6e2ef;border-radius:var(--r-card);padding:12px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;box-shadow:0 1px 4px rgba(31,78,121,.06)}
+.role-switch-bar{background:linear-gradient(135deg,#f8fafd,#edf3fa);border:1px solid #d6e2ef;border-radius:var(--r-card);padding:12px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;box-shadow:0 1px 4px rgba(158,31,36,.06)}
 .rsb-info{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .rsb-label{font-size:13px;font-weight:700;color:var(--text-2)}
 .rsb-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700}
@@ -242,7 +242,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
 .rsb-badge.rsb-leader{background:#fef5e7;color:#b25e00;border:1px solid #f9d8a5}
 .rsb-tip{font-size:12px;color:var(--text-3)}
 .rsb-actions{display:flex;gap:8px}
-.rsb-btn-active{background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important;box-shadow:0 2px 6px rgba(31,78,121,.25)}
+.rsb-btn-active{background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important;box-shadow:0 2px 6px rgba(158,31,36,.25)}
 
 .plan-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
 .plan-kpi-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:14px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 1px 4px rgba(0,0,0,.04);transition:transform .15s}
@@ -266,7 +266,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
 .pft-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .pft-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
-.tag-class-main{background:rgba(31,78,121,.12);color:var(--primary);font-weight:600}
+.tag-class-main{background:rgba(158,31,36,.12);color:var(--primary);font-weight:600}
 .tag-class-topic{background:rgba(106,27,154,.12);color:#6a1b9a;font-weight:600}
 .tag-class-train{background:rgba(211,84,0,.12);color:#d35400;font-weight:600}
 .tag-class-demo{background:rgba(0,121,107,.12);color:#00796b;font-weight:600}
@@ -279,13 +279,13 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
 .leader-sign-stamp{display:inline-block;border:2px dashed #c62828;color:#c62828;padding:4px 10px;border-radius:4px;font-weight:700;font-size:12px;transform:rotate(-3deg);background:rgba(198,40,40,.04)}
 .audit-timeline{display:flex;flex-direction:column;gap:12px;position:relative;padding-left:20px;border-left:2px solid #e1e7ee;margin:12px 0 16px 8px}
 .atl-item{position:relative}
-.atl-item::before{content:"";position:absolute;left:-26px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--primary);border:2px solid #fff;box-shadow:0 0 0 2px rgba(31,78,121,.2)}
+.atl-item::before{content:"";position:absolute;left:-26px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--primary);border:2px solid #fff;box-shadow:0 0 0 2px rgba(158,31,36,.2)}
 .atl-head{display:flex;justify-content:space-between;font-size:12px;color:var(--text-3);margin-bottom:2px}
 .atl-title{font-size:13px;font-weight:700;color:var(--text)}
 .atl-note{font-size:12px;color:var(--text-2);background:#f7f9fa;padding:6px 10px;border-radius:4px;margin-top:4px}
 
-.dx-help{position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd;font-size:12px;font-weight:800;cursor:help;margin-left:8px;vertical-align:middle}
-.dx-help-pop{display:none;position:absolute;top:28px;left:0;width:460px;max-width:82vw;background:#fff;border:1px solid #bfdbfe;border-radius:8px;padding:12px 14px;box-shadow:0 10px 28px rgba(15,23,42,.18);font-size:12.5px;font-weight:400;color:#1e3a8a;line-height:1.65;z-index:120;text-align:left;white-space:normal}
+.dx-help{position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#FDF2F2;color:#9E1F24;border:1px solid #D9B675;font-size:12px;font-weight:800;cursor:help;margin-left:8px;vertical-align:middle}
+.dx-help-pop{display:none;position:absolute;top:28px;left:0;width:460px;max-width:82vw;background:#fff;border:1px solid #EDD9B4;border-radius:8px;padding:12px 14px;box-shadow:0 10px 28px rgba(15,23,42,.18);font-size:12.5px;font-weight:400;color:#1e3a8a;line-height:1.65;z-index:120;text-align:left;white-space:normal}
 .dx-help:hover .dx-help-pop,.dx-help:focus .dx-help-pop{display:block}
 </style>
 </head>
@@ -510,7 +510,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
   <div class="modal-foot" style="background:#fcf8f2;border-top-color:#f2dfc6">
     <button class="btn btn-ghost" onclick="closeLeaderApproveModal()">返回</button>
     <button class="btn" style="background:#c62828;color:#fff;border:none" onclick="submitLeaderApproval(false)">✕ 驳回修订 (退回教务部)</button>
-    <button class="btn btn-primary" style="background:#1f4e79" onclick="submitLeaderApproval(true)">✓ 审签同意并正式发布下达</button>
+    <button class="btn btn-primary" style="background:#9E1F24" onclick="submitLeaderApproval(true)">✓ 审签同意并正式发布下达</button>
   </div>
 </div></div>
 
@@ -1908,7 +1908,7 @@ const SCHED_ROOMS = [
 ];
 
 const SCHED_CLASSES = [
-  { code: 'B2503', name: '2503期处级干部进修班', short: '2503处级班', color: '#1F4E79', bg: '#EBF1F7', border: '#2E75B6', headTeacher: '李敏 (13800100101)', count: 58 },
+  { code: 'B2503', name: '2503期处级干部进修班', short: '2503处级班', color: '#9E1F24', bg: '#EBF1F7', border: '#B88A3E', headTeacher: '李敏 (13800100101)', count: 58 },
   { code: 'B2505', name: '2505期青年干部培训班', short: '2505青干班', color: '#2E7D32', bg: '#E8F5E9', border: '#4CAF50', headTeacher: '张秀荣 (13800100102)', count: 65 },
   { code: 'B2508', name: '2508期驻外使领馆干部轮训班', short: '2508轮训班', color: '#D35400', bg: '#FBEFEA', border: '#E67E22', headTeacher: '王志军 (13800100103)', count: 42 },
   { code: 'B2510', name: '2510期涉外法治能力建设班', short: '2510法治班', color: '#6A1B9A', bg: '#F3E5F5', border: '#8E24AA', headTeacher: '陈建新 (13800100104)', count: 45 },
@@ -2353,7 +2353,7 @@ function vAllSched() {
           </select>
         </div>
         <div class="sched-legend">
-          <span><i class="sched-legend-dot" style="background:#1F4E79"></i>处级班</span>
+          <span><i class="sched-legend-dot" style="background:#9E1F24"></i>处级班</span>
           <span><i class="sched-legend-dot" style="background:#2E7D32"></i>青干班</span>
           <span><i class="sched-legend-dot" style="background:#D35400"></i>轮训班</span>
           <span><i class="sched-legend-dot" style="background:#6A1B9A"></i>法治班</span>
@@ -2532,7 +2532,7 @@ function vSchedWeek() {
                   ${matched.length > 0 ? `
                     <div class="swk-card-list">
                       ${matched.map(it => {
-                        const clsInfo = SCHED_CLASSES.find(c => c.code === it.clsCode) || { short: '班次', border: '#2E75B6', bg: '#f5f8fc', color: '#1F4E79' };
+                        const clsInfo = SCHED_CLASSES.find(c => c.code === it.clsCode) || { short: '班次', border: '#B88A3E', bg: '#f5f8fc', color: '#9E1F24' };
                         return `
                           <div class="swk-card" style="border-left-color:${clsInfo.border}" onclick="schedCourseDrawer('${it.id}')">
                             <div class="swk-c-head">
@@ -2666,7 +2666,7 @@ function vSchedDay() {
                         : (it.clsCode === 'B2505' ? 'linear-gradient(135deg, #2e7d32, #43a047)'
                         : it.clsCode === 'B2508' ? 'linear-gradient(135deg, #d35400, #e67e22)'
                         : it.clsCode === 'B2510' ? 'linear-gradient(135deg, #6a1b9a, #8e24aa)'
-                        : 'linear-gradient(135deg, #1f4e79, #2e75b6)');
+                        : 'linear-gradient(135deg, #9E1F24, #B88A3E)');
 
                       return `
                         <div class="sday-course-block" style="left:${leftPct}%;width:${widthPct}%;background:${bgGradient}" onclick="schedCourseDrawer('${it.id}')" title="${it.name} (${it.timeRange}) · ${it.clsName}">
@@ -3027,7 +3027,7 @@ function openDxMappingModal(id){
   m.innerHTML=`<div class="modal" style="width:620px">
     <div class="modal-head"><span>⚙ 柔性字段映射配置 · ${ch.name}</span><span class="btn-text" onclick="$('dxModal').classList.add('hidden')">✕</span></div>
     <div class="modal-body">
-      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:9px 12px;font-size:12px;color:#1e3a8a;margin-bottom:12px">
+      <div style="background:#FDF2F2;border:1px solid #EDD9B4;border-radius:6px;padding:9px 12px;font-size:12px;color:#1e3a8a;margin-bottom:12px">
         💡 无论当前采用<b>离网文件摆渡</b>还是<b>在线接口对接</b>，均共用同一套柔性字段映射规则，自动清洗并比对差异。
       </div>
       <table class="data-table"><thead><tr><th>对方系统 / 表格原始字段</th><th style="width:44px;text-align:center">→</th><th>本系统标准字段</th><th>处理规则</th></tr></thead><tbody>

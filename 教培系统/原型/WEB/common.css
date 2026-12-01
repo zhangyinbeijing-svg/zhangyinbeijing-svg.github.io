@@ -1,29 +1,43 @@
-/* ============ PRD 3.1 全局设计规范与视觉变量 ============ */
+/* ============ 朱砂云境 · 全局设计规范与视觉变量 (V1.0) ============ */
 :root {
-  --primary: #1F4E79;       /* 庄重政务蓝 - 主色 */
-  --primary-hover: #173e61;
-  --primary-2: #2E75B6;     /* 二级蓝 - 强调/操作 */
-  --primary-light: rgba(31, 78, 121, 0.08);
-  --success: #2E7D32;       /* 成功绿 */
-  --warning: #F57F17;       /* 预警橙 */
-  --danger: #C62828;        /* 拦截红/超标红 */
-  --danger-light: rgba(198, 40, 40, 0.08);
+  --primary: #9E1F24;       /* 故宫朱砂红 - 品牌主色 */
+  --primary-hover: #7F171B;
+  --primary-2: #B88A3E;     /* 哑光香槟金 - 礼宾/强调辅色 */
+  --primary-light: #FDF2F2;
+  --crimson: #9E1F24;
+  --crimson-soft: #FDF2F2;
+  --crimson-border: #F3D1D2;
+  --gold: #B88A3E;
+  --gold-light: #D9B675;
+  --gold-soft: #FBF6EC;
+  --gold-border: #EDD9B4;
 
-  --text: #2c3e50;
-  --text-2: #595959;
-  --text-3: #8a9099;
-  --bg: #F5F6F8;
-  --card: #ffffff;
-  --line: #e2e6eb;
+  --success: #1E7E5A;       /* 松石绿 */
+  --warning: #B46914;       /* 琥珀赭 */
+  --danger: #B8292F;        /* 朱砂警示红 */
+  --danger-light: #FDF2F2;
+  --info: #2B5B84;          /* 黛青蓝 */
 
-  --topbar-h: 56px;
-  --nav-w: 160px;
-  --nav-w-c: 48px;
-  --r: 4px;
-  --r-card: 8px;
-  --r-modal: 12px;
-  --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+  --text: #1F1A17;          /* 暖墨黑 */
+  --text-2: #574E48;        /* 次级正文 */
+  --text-3: #8C827A;        /* 辅助灰 */
+  --bg: #F4F1F5;            /* 烟灰主画布 */
+  --card: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-soft: #FAF8FB;
+  --surface-hover: #EFEAF2;
+  --line: #E7E2EA;
+  --border: #E7E2EA;
+  --border-strong: #D8D0DD;
+
+  --topbar-h: 58px;
+  --nav-w: 192px;
+  --nav-w-c: 54px;
+  --r: 9px;
+  --r-card: 14px;
+  --r-modal: 14px;
+  --shadow: 0 1px 3px rgba(31, 26, 23, 0.04), 0 4px 12px rgba(31, 26, 23, 0.03);
+  --shadow-lg: 0 14px 36px rgba(31, 26, 23, 0.16);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -815,3 +829,275 @@ body.nav-collapsed aside.sidenav .nav-group-dot {
   height: 14px;
   font-size: 9px;
 }
+
+/* =====================================================================
+   朱砂云境 · 全局统一设计规范覆盖层 (Design System V1.0)
+   锁定顶栏、侧栏、按钮、卡片、表格、标签、表单、进度条与线性 SVG 图标
+   ===================================================================== */
+svg.ico {
+  width: 16px; height: 16px; flex: none;
+  stroke: currentColor; fill: none;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  vertical-align: middle;
+}
+svg.ico-sm { width: 14px; height: 14px; }
+svg.ico-lg { width: 19px; height: 19px; }
+
+body {
+  background: #F4F1F5 !important;
+  color: #1F1A17;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 顶部无界云感栏 + 3px 红金天际线 */
+header.topbar {
+  height: 58px !important;
+  background: rgba(255, 253, 252, 0.94) !important;
+  backdrop-filter: blur(14px);
+  color: #1F1A17 !important;
+  border-bottom: 1px solid #E7E2EA !important;
+  box-shadow: 0 2px 12px rgba(31, 26, 23, 0.05) !important;
+}
+header.topbar::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, #7F171B 0%, #9E1F24 45%, #C9A15B 85%, #E5C88A 100%);
+  z-index: 2;
+}
+header.topbar .tb-collapse-btn {
+  background: #FAF8FB !important;
+  border: 1px solid #E7E2EA !important;
+  color: #574E48 !important;
+  border-radius: 9px !important;
+  width: 34px !important; height: 34px !important;
+}
+header.topbar .tb-collapse-btn:hover {
+  background: #FDF2F2 !important;
+  border-color: #F3D1D2 !important;
+  color: #9E1F24 !important;
+}
+header.topbar .tb-logo .mark {
+  width: 34px !important; height: 34px !important;
+  border-radius: 9px !important;
+  background: linear-gradient(145deg, #9E1F24, #7A1418) !important;
+  border: 1px solid rgba(217, 182, 117, 0.65) !important;
+  color: #FBF6EC !important;
+  font-family: "STKaiti", "KaiTi", "Microsoft YaHei", serif !important;
+  box-shadow: 0 3px 10px rgba(158, 31, 36, 0.22);
+}
+header.topbar .tb-logo .name { color: #1F1A17 !important; font-weight: 800 !important; }
+header.topbar .tb-logo .sub { color: #8C827A !important; opacity: 1 !important; }
+header.topbar .tb-search .input {
+  background: #F4F1F5 !important;
+  border: 1px solid #E7E2EA !important;
+  color: #1F1A17 !important;
+  border-radius: 10px !important;
+  height: 35px !important;
+  padding-left: 34px !important;
+}
+header.topbar .tb-search .input:focus {
+  background: #FFFFFF !important;
+  border-color: #B88A3E !important;
+  box-shadow: 0 0 0 3px rgba(184, 138, 62, 0.14) !important;
+}
+header.topbar .tb-search .input::placeholder { color: #8C827A !important; }
+header.topbar .tb-search .icon { color: #8C827A !important; top: 9px !important; left: 11px !important; opacity: 1 !important; }
+header.topbar .tb-tag-sec {
+  background: #EDF8F3 !important;
+  border: 1px solid #C6E7D8 !important;
+  color: #1E7E5A !important;
+  font-weight: 600 !important;
+  padding: 4px 11px !important;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+header.topbar .tb-icon {
+  background: #FAF8FB !important;
+  border: 1px solid #E7E2EA !important;
+  color: #574E48 !important;
+  border-radius: 9px !important;
+}
+header.topbar .tb-icon:hover {
+  background: #FDF2F2 !important;
+  border-color: #F3D1D2 !important;
+  color: #9E1F24 !important;
+}
+header.topbar .tb-user {
+  background: #FAF8FB !important;
+  border: 1px solid #E7E2EA !important;
+  border-radius: 999px !important;
+  padding: 3px 11px 3px 4px !important;
+  color: #1F1A17 !important;
+}
+header.topbar .tb-user:hover {
+  background: #FBF6EC !important;
+  border-color: #EDD9B4 !important;
+}
+header.topbar .tb-avatar {
+  background: linear-gradient(135deg, #9E1F24, #B88A3E) !important;
+  color: #FFFFFF !important;
+}
+
+/* 左侧云感胶囊导航栏 */
+aside.sidenav {
+  top: 58px !important;
+  background: #FAF8FB !important;
+  border-right: 1px solid #E7E2EA !important;
+}
+aside.sidenav .sidenav-scroll { padding: 8px 6px !important; }
+aside.sidenav .nav-parent {
+  border-radius: 9px !important;
+  margin-bottom: 2px;
+  padding: 0 10px !important;
+  height: 36px !important;
+  color: #574E48 !important;
+}
+aside.sidenav .nav-parent:hover {
+  background: #EFEAF2 !important;
+  color: #9E1F24 !important;
+}
+aside.sidenav .nav-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #8C827A;
+}
+aside.sidenav .nav-parent:hover .nav-icon,
+aside.sidenav .nav-parent.active-direct .nav-icon,
+aside.sidenav .nav-group.open > .nav-parent .nav-icon {
+  color: #9E1F24 !important;
+}
+aside.sidenav .nav-group.open > .nav-parent {
+  background: #F4EFF6 !important;
+  color: #1F1A17 !important;
+}
+aside.sidenav .nav-parent.active-direct {
+  background: #FDF2F2 !important;
+  color: #9E1F24 !important;
+  box-shadow: inset 0 0 0 1px #F3D1D2;
+}
+aside.sidenav .nav-parent.active-direct::before { display: none !important; }
+aside.sidenav .nav-children {
+  background: transparent !important;
+  border-left: 1.5px solid #E7E2EA !important;
+  margin: 2px 0 6px 16px !important;
+  padding: 2px 0 2px 6px !important;
+}
+aside.sidenav .nav-child {
+  border-radius: 7px !important;
+  padding: 0 10px !important;
+  height: 30px !important;
+  color: #574E48 !important;
+}
+aside.sidenav .nav-child:hover {
+  background: #EFEAF2 !important;
+  color: #9E1F24 !important;
+}
+aside.sidenav .nav-child.active {
+  background: #FDF2F2 !important;
+  color: #9E1F24 !important;
+  font-weight: 700 !important;
+  box-shadow: inset 0 0 0 1px #F3D1D2;
+}
+aside.sidenav .nav-child.active::before {
+  left: -8px !important;
+  background: #9E1F24 !important;
+}
+aside.sidenav .nav-collapse {
+  background: #FAF8FB !important;
+  border-top: 1px solid #E7E2EA !important;
+  color: #574E48 !important;
+}
+aside.sidenav .nav-collapse:hover {
+  background: #EFEAF2 !important;
+  color: #9E1F24 !important;
+}
+
+/* 卡片、按钮、标签、表单、表格统一朱砂云境风格 */
+.card {
+  background: #FFFFFF !important;
+  border: 1px solid #E7E2EA !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 3px rgba(31, 26, 23, 0.04), 0 4px 12px rgba(31, 26, 23, 0.03) !important;
+}
+.btn { border-radius: 9px; font-weight: 600; }
+.btn-primary {
+  background: linear-gradient(135deg, #9E1F24, #B82A30) !important;
+  border-color: #9E1F24 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px rgba(158, 31, 36, 0.2);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #86181C, #9E1F24) !important;
+}
+.btn-secondary, .btn-gold {
+  background: #FBF6EC !important;
+  border: 1px solid #EDD9B4 !important;
+  color: #8A601C !important;
+}
+.btn-secondary:hover, .btn-gold:hover {
+  background: #F5E8CC !important;
+  border-color: #B88A3E !important;
+}
+.btn-ghost {
+  background: #FFFFFF !important;
+  border: 1px solid #D8D0DD !important;
+  color: #574E48 !important;
+}
+.btn-ghost:hover {
+  border-color: #9E1F24 !important;
+  color: #9E1F24 !important;
+  background: #FDF2F2 !important;
+}
+.btn-text { color: #9E1F24 !important; }
+.btn-text.danger { color: #B8292F !important; }
+
+.input, .sel {
+  border-radius: 9px !important;
+  border-color: #D8D0DD !important;
+  background: #FAF8FB;
+}
+.input:focus, .sel:focus {
+  background: #FFFFFF !important;
+  border-color: #B88A3E !important;
+  box-shadow: 0 0 0 3px rgba(184, 138, 62, 0.14) !important;
+}
+
+.tag-blue { background: #EFF5FA !important; color: #2B5B84 !important; }
+.tag-green { background: #EDF8F3 !important; color: #1E7E5A !important; }
+.tag-orange { background: #FEF6E9 !important; color: #B46914 !important; }
+.tag-red { background: #FDF2F2 !important; color: #B8292F !important; border: 1px solid #F3D1D2; }
+.tag-gold { background: #FBF6EC !important; color: #8A601C !important; border: 1px solid #EDD9B4; }
+.tag-gray { background: #EFEAF2 !important; color: #574E48 !important; }
+.tag-purple { background: #F6F0FA !important; color: #6B3FA0 !important; }
+.tag-cyan { background: #EAF6F6 !important; color: #1B6B73 !important; }
+
+.data-table th {
+  background: #FAF8FB !important;
+  color: #8C827A !important;
+  border-bottom: 1px solid #E7E2EA !important;
+}
+.data-table td { border-bottom-color: #F2EEF4 !important; }
+.data-table tbody tr:hover { background: #FAF7FB !important; }
+
+.bar { background: #E9E4EC !important; }
+.bar > i { background: linear-gradient(90deg, #9E1F24, #B88A3E); }
+.bar > i.g { background: #1E7E5A !important; }
+.bar > i.o { background: #B88A3E !important; }
+.bar > i.r { background: #B8292F !important; }
+
+.modal { border-radius: 14px !important; border: 1px solid #E7E2EA !important; }
+.modal-head { background: #FFFFFF !important; border-bottom: 1px solid #E7E2EA !important; color: #1F1A17 !important; }
+.modal-foot { background: #FAF8FB !important; border-top: 1px solid #E7E2EA !important; }
+
+.alert {
+  background: #FBF6EC !important;
+  border: 1px solid #EDD9B4 !important;
+  border-left: 3.5px solid #B88A3E !important;
+  color: #574E48 !important;
+  border-radius: 10px !important;
+}
+.nav-flyout {
+  border: 1px solid #E7E2EA !important;
+  border-radius: 11px !important;
+  box-shadow: 0 10px 28px rgba(31, 26, 23, 0.14) !important;
+}
+.flyout-header { color: #9E1F24 !important; border-bottom-color: #E7E2EA !important; }
+.flyout-item:hover, .flyout-item.active { background: #FDF2F2 !important; color: #9E1F24 !important; }

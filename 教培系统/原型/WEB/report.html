@@ -8,8 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>结班报告与教学点 · 干部**学院教务管理系统 原型 V1.0</title>
 <style>
-:root{--primary:#1F4E79;--primary-2:#2E75B6;--success:#2E7D32;--warning:#F57F17;--danger:#C62828;
- --text:#333;--text-2:#595959;--text-3:#8a9099;--bg:#F5F6F8;--card:#fff;--line:#e5e8ec;
+:root{--primary:#9E1F24;--primary-2:#B88A3E;--success:#2E7D32;--warning:#F57F17;--danger:#C62828;
+ --text:#333;--text-2:#595959;--text-3:#8a9099;--bg:#F4F1F5;--card:#fff;--line:#e5e8ec;
  --topbar-h:56px;--nav-w: 160px;--nav-w-c: 48px;--r:4px;--r-card:8px;--r-modal:12px;--shadow:0 2px 8px rgba(0,0,0,.08)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:14px;color:var(--text);background:var(--bg)}
@@ -17,14 +17,14 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 .hidden{display:none!important}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#c9d2dc;border-radius:4px}
 .btn{height:32px;padding:0 16px;border-radius:var(--r);font-size:14px;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px}
-.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:#173e61}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:#7F171B}
 .btn-primary[disabled]{background:#b9c4d0;cursor:not-allowed}
 .btn-ghost{background:#fff;border-color:var(--line);color:var(--text-2)}.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
 .btn-text{background:none;border:none;color:var(--primary-2);cursor:pointer;font-size:13px;padding:0 4px}
 .btn-text:hover{text-decoration:underline}
 .btn-text.danger{color:var(--danger)}
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;white-space:nowrap}
-.tag-blue{background:rgba(46,117,182,.12);color:var(--primary-2)}
+.tag-blue{background:rgba(184,138,62,.12);color:var(--primary-2)}
 .tag-green{background:rgba(46,125,50,.12);color:var(--success)}
 .tag-orange{background:rgba(247,127,23,.12);color:var(--warning)}
 .tag-red{background:rgba(198,40,40,.12);color:var(--danger)}
@@ -32,7 +32,7 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 .card{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow)}
 .card-body{padding:16px}
 .input,.sel{height:32px;border:1px solid var(--line);border-radius:var(--r);padding:0 10px;font-size:13px;outline:none;background:#fff;color:var(--text)}
-.input:focus,.sel:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(31,78,121,.12)}
+.input:focus,.sel:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(158,31,36,.12)}
 /* 顶部栏/导航 */
 .topbar{position:fixed;top:0;left:0;right:0;height:var(--topbar-h);background:var(--primary);color:#fff;display:flex;align-items:center;padding:0 16px;gap:16px;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .tb-logo{display:flex;align-items:center;gap:10px;min-width:230px}
@@ -59,7 +59,7 @@ a{text-decoration:none;color:var(--primary-2);cursor:pointer}
 .nav-group.open .nav-children{display:block}
 .nav-child{padding:0 10px 0 32px;height:30px;display:flex;align-items:center;font-size:12.5px;color:var(--text-2);cursor:pointer;position:relative}
 .nav-child:hover{color:var(--primary);background:#f2f6fa}
-.nav-child.active{color:var(--primary);font-weight:700;background:rgba(31,78,121,.08)}
+.nav-child.active{color:var(--primary);font-weight:700;background:rgba(158,31,36,.08)}
 .nav-child.active::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--primary)}
 .nav-collapse{border-top:1px solid var(--line);padding:12px 16px;font-size:13px;color:var(--text-3);cursor:pointer;display:flex;gap:8px;align-items:center}
 body.nav-collapsed .sidenav{width:var(--nav-w-c)}
@@ -104,13 +104,13 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
 /* 教学点列表 */
 .site-card{border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px;cursor:pointer;transition:border-color .2s}
 .site-card:hover{border-color:var(--primary)}
-.site-card.active{border-color:var(--primary);background:rgba(31,78,121,.05)}
+.site-card.active{border-color:var(--primary);background:rgba(158,31,36,.05)}
 .site-type{font-size:12px;color:var(--primary-2);margin-bottom:8px}
 .site-name{font-size:16px;font-weight:700;margin-bottom:8px}
 .site-desc{font-size:13px;color:var(--text-2);margin-bottom:8px;line-height:1.5}
 .site-address{font-size:12px;color:var(--text-3);display:flex;align-items:center;gap:6px}
 .alert{border-radius:var(--r);padding:10px 14px;font-size:13px;margin-bottom:12px;display:flex;gap:8px;align-items:center}
-.alert-info{background:rgba(46,117,182,.08);color:var(--primary-2);border:1px solid rgba(46,117,182,.25)}
+.alert-info{background:rgba(184,138,62,.08);color:var(--primary-2);border:1px solid rgba(184,138,62,.25)}
 .toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:rgba(40,45,52,.92);color:#fff;padding:10px 18px;border-radius:var(--r);font-size:13px;z-index:300;box-shadow:var(--shadow)}
 </style>
 </head>
@@ -178,7 +178,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
         </div>
         
         <!-- 一、培训小结 -->
-        <div style="margin-top:32px;padding:20px;border:1px solid #eef2f6;border-radius:6px;background:#fff" id="secWrap-summary">
+        <div style="margin-top:32px;padding:20px;border:1px solid #E7E2EA;border-radius:6px;background:#fff" id="secWrap-summary">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)">
             <div class="section-title" style="margin-bottom:0">一、培训小结</div>
             <div style="display:flex;align-items:center;gap:8px" class="no-print">
@@ -192,7 +192,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
         </div>
         
         <!-- 二、课程安排 -->
-        <div style="margin-top:32px;padding:20px;border:1px solid #eef2f6;border-radius:6px;background:#fff" id="secWrap-courses">
+        <div style="margin-top:32px;padding:20px;border:1px solid #E7E2EA;border-radius:6px;background:#fff" id="secWrap-courses">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)">
             <div class="section-title" style="margin-bottom:0">二、课程安排与教学实施</div>
             <div style="display:flex;align-items:center;gap:8px" class="no-print">
@@ -219,7 +219,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
         </div>
         
         <!-- 三、学员名单 -->
-        <div style="margin-top:32px;padding:20px;border:1px solid #eef2f6;border-radius:6px;background:#fff" id="secWrap-students">
+        <div style="margin-top:32px;padding:20px;border:1px solid #E7E2EA;border-radius:6px;background:#fff" id="secWrap-students">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)">
             <div class="section-title" style="margin-bottom:0">三、学员名单（按礼宾顺序自动排列）</div>
             <div style="display:flex;align-items:center;gap:8px" class="no-print">
@@ -247,7 +247,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
         </div>
         
         <!-- 四、综合教学评估 -->
-        <div style="margin-top:32px;padding:20px;border:1px solid #eef2f6;border-radius:6px;background:#fff" id="secWrap-eval_general">
+        <div style="margin-top:32px;padding:20px;border:1px solid #E7E2EA;border-radius:6px;background:#fff" id="secWrap-eval_general">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)">
             <div class="section-title" style="margin-bottom:0">四、综合教学评估（16 项指标）</div>
             <div style="display:flex;align-items:center;gap:8px" class="no-print">
@@ -275,7 +275,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
         </div>
         
         <!-- 五、课程量化评估 -->
-        <div style="margin-top:32px;padding:20px;border:1px solid #eef2f6;border-radius:6px;background:#fff" id="secWrap-eval_courses">
+        <div style="margin-top:32px;padding:20px;border:1px solid #E7E2EA;border-radius:6px;background:#fff" id="secWrap-eval_courses">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)">
             <div class="section-title" style="margin-bottom:0">五、课程量化评估（教员评价）</div>
             <div style="display:flex;align-items:center;gap:8px" class="no-print">
@@ -300,7 +300,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
         </div>
         
         <!-- 六、学习日志 -->
-        <div style="margin-top:32px;padding:20px;border:1px solid #eef2f6;border-radius:6px;background:#fff" id="secWrap-logs">
+        <div style="margin-top:32px;padding:20px;border:1px solid #E7E2EA;border-radius:6px;background:#fff" id="secWrap-logs">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)">
             <div class="section-title" style="margin-bottom:0">六、学习日志与实践感悟</div>
             <div style="display:flex;align-items:center;gap:8px" class="no-print">
@@ -658,7 +658,7 @@ function scrollToSec(id) {
   if (el) {
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     el.style.transition = 'box-shadow 0.3s';
-    el.style.boxShadow = '0 0 0 3px rgba(31,78,121,0.25)';
+    el.style.boxShadow = '0 0 0 3px rgba(158,31,36,0.25)';
     setTimeout(() => { el.style.boxShadow = ''; }, 1200);
   }
 }
