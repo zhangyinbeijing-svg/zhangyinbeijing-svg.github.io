@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>客户《意见反馈》与我方方案及原型落地对照表</title>
+<title>客户意见反馈与方案原型对照表</title>
 <style>
 :root {
   --navy: #0F2942;
   --navy-2: #1F4E79;
   --blue: #2563EB;
-  --emerald: #059669;
   --bg: #F1F5F9;
   --card: #FFFFFF;
   --text: #0F172A;
@@ -27,14 +26,13 @@ body {
 }
 .container { max-width: 1320px; margin: 0 auto; }
 
-/* 顶部横幅 */
 .hero {
-  background: linear-gradient(130deg, #0B1F3A 0%, #1F4E79 58%, #2563EB 100%);
+  background: linear-gradient(130deg, #0F2942 0%, #1F4E79 65%, #2E75B6 100%);
   color: #fff;
-  border-radius: 16px;
-  padding: 28px 32px;
-  margin-bottom: 20px;
-  box-shadow: 0 12px 32px rgba(15, 41, 66, 0.22);
+  border-radius: 14px;
+  padding: 26px 30px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 26px rgba(15, 41, 66, 0.18);
 }
 .hero-top {
   display: flex;
@@ -42,21 +40,10 @@ body {
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
-.hero-badge {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 3px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #E0F2FE;
-  margin-bottom: 10px;
-}
-.hero h1 { font-size: 25px; font-weight: 800; letter-spacing: 0.3px; margin-bottom: 6px; }
-.hero p { font-size: 13.5px; opacity: 0.88; max-width: 780px; }
+.hero h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+.hero p { font-size: 13.5px; opacity: 0.9; max-width: 780px; }
 .hero-kpis {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -65,29 +52,27 @@ body {
 .kpi-box {
   background: rgba(255, 255, 255, 0.11);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 12px;
-  padding: 14px 16px;
+  border-radius: 10px;
+  padding: 12px 16px;
 }
-.kpi-val { font-size: 26px; font-weight: 800; font-family: Consolas, monospace; color: #6EE7B7; line-height: 1.1; }
+.kpi-val { font-size: 24px; font-weight: 700; font-family: Consolas, monospace; color: #6EE7B7; line-height: 1.15; }
 .kpi-lbl { font-size: 12px; opacity: 0.88; margin-top: 4px; }
 
-/* 筛选工具条 */
 .toolbar {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 14px 18px;
-  margin-bottom: 18px;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
 .pill {
-  padding: 6px 14px;
+  padding: 5px 14px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
@@ -95,7 +80,6 @@ body {
   background: #F8FAFC;
   color: var(--muted);
   cursor: pointer;
-  transition: all 0.15s;
 }
 .pill:hover { border-color: var(--blue); color: var(--blue); }
 .pill.active { background: var(--navy-2); color: #fff; border-color: var(--navy-2); }
@@ -104,27 +88,26 @@ body {
   height: 34px;
   padding: 0 12px;
   border: 1px solid #CBD5E1;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 13px;
   outline: none;
 }
-.search-inp:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+.search-inp:focus { border-color: var(--blue); }
 
-/* 主对照表 */
 .card {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
   overflow: hidden;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 thead th {
   background: #1F4E79;
   color: #fff;
-  padding: 13px 14px;
+  padding: 12px 14px;
   text-align: left;
   font-weight: 700;
   white-space: nowrap;
@@ -142,18 +125,18 @@ tbody tr:hover { background: #F0F7FF; }
   align-items: center;
   justify-content: center;
   width: 26px; height: 26px;
-  border-radius: 8px;
+  border-radius: 6px;
   background: #EFF6FF;
   color: var(--navy-2);
   font-family: Consolas, monospace;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 13px;
 }
 .cat-tag {
   display: inline-block;
   margin-top: 6px;
   font-size: 11px;
-  padding: 2px 8px;
+  padding: 2px 7px;
   border-radius: 4px;
   background: #F1F5F9;
   color: var(--muted);
@@ -169,7 +152,7 @@ tbody tr:hover { background: #F0F7FF; }
   margin-top: 6px;
   line-height: 1.6;
 }
-.sol-title { font-weight: 800; color: var(--navy); font-size: 13.5px; margin-bottom: 5px; }
+.sol-title { font-weight: 700; color: var(--navy); font-size: 13.5px; margin-bottom: 5px; }
 .sol-list { padding-left: 16px; color: #334155; font-size: 12.5px; line-height: 1.7; }
 .sol-list li { margin-bottom: 3px; }
 
@@ -186,7 +169,6 @@ tbody tr:hover { background: #F0F7FF; }
   text-decoration: none;
   font-size: 12px;
   font-weight: 600;
-  transition: all 0.15s;
 }
 .proto-link:hover { background: #1D4ED8; color: #fff; }
 .proto-link.online {
@@ -198,10 +180,8 @@ tbody tr:hover { background: #F0F7FF; }
 .proto-path { font-family: Consolas, monospace; font-size: 11px; color: var(--light); }
 
 .status-ok {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
+  display: inline-block;
+  padding: 3px 10px;
   border-radius: 999px;
   background: #DCFCE7;
   color: #166534;
@@ -210,31 +190,29 @@ tbody tr:hover { background: #F0F7FF; }
   white-space: nowrap;
 }
 
-/* 底部汇报动线与文档卡 */
-.bottom-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
+.bottom-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
 .panel {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 20px 22px;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  border-radius: 12px;
+  padding: 18px 20px;
 }
-.panel h2 { font-size: 16px; color: var(--navy); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-.flow-steps { display: flex; flex-direction: column; gap: 10px; }
+.panel h2 { font-size: 15.5px; color: var(--navy); margin-bottom: 12px; }
+.flow-steps { display: flex; flex-direction: column; gap: 9px; }
 .flow-step {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: flex-start;
   background: #F8FAFC;
   border: 1px solid #E2E8F0;
   border-radius: 8px;
-  padding: 10px 12px;
+  padding: 9px 12px;
   font-size: 12.5px;
 }
 .flow-num {
-  width: 24px; height: 24px; border-radius: 50%;
+  width: 22px; height: 22px; border-radius: 50%;
   background: var(--navy-2); color: #fff;
-  font-weight: 800; font-size: 12px; flex: none;
+  font-weight: 700; font-size: 12px; flex: none;
   display: flex; align-items: center; justify-content: center;
 }
 .doc-item {
@@ -250,7 +228,7 @@ tbody tr:hover { background: #F0F7FF; }
   font-size: 12.5px;
 }
 .doc-item:last-child { margin-bottom: 0; }
-.footer-note { text-align: center; font-size: 12px; color: var(--light); margin-top: 22px; }
+.footer-note { text-align: center; font-size: 12px; color: var(--light); margin-top: 20px; }
 
 @media (max-width: 960px) {
   .hero-kpis { grid-template-columns: repeat(2, 1fr); }
@@ -264,314 +242,307 @@ tbody tr:hover { background: #F0F7FF; }
 </head>
 <body>
 <div class="container">
-  <!-- 顶部总览横幅 -->
   <header class="hero">
     <div class="hero-top">
       <div>
-        <span class="hero-badge">🏛️ 干部**学院教培管理系统 · 需求响应闭环核验</span>
-        <h1>客户《意见反馈》与方案及原型落地对照表</h1>
-        <p>逐条响应客户 3 页《意见反馈》中的全部 9 项核心意见（涵盖课程、教师、学员、资源、Dashboard 巡检机器人、UI 现代感、无外网自研算法、自动纠错与双模数据交换），全部已完成方案设计与高保真可交互原型落地。</p>
+        <h1>客户意见反馈与方案原型对照表</h1>
+        <p>逐条对应客户 3 页《意见反馈》中的 9 项意见，列明我们的具体做法、原型页面位置和配套说明文档，便于汇报和核对。</p>
       </div>
-      <div style="text-align:right;font-size:12px;opacity:0.85;">
-        <div>版本：V1.0（全量闭环版）</div>
+      <div style="text-align:right;font-size:12px;opacity:0.88;">
+        <div>版本：V1.1（同步最新导航与原型）</div>
         <div>更新日期：2026 年 12 月 01 日</div>
       </div>
     </div>
     <div class="hero-kpis">
-      <div class="kpi-box"><div class="kpi-val">9 / 9</div><div class="kpi-lbl">客户意见闭环落地率（100%）</div></div>
-      <div class="kpi-box"><div class="kpi-val">10 项</div><div class="kpi-lbl">纯内网自研智能算法矩阵</div></div>
-      <div class="kpi-box"><div class="kpi-val">3 份</div><div class="kpi-lbl">配套专项 Word 深度方案</div></div>
-      <div class="kpi-box"><div class="kpi-val">0 缺口</div><div class="kpi-lbl">所有原型已同步 GitHub Pages</div></div>
+      <div class="kpi-box"><div class="kpi-val">9 / 9</div><div class="kpi-lbl">客户意见全部对应落实</div></div>
+      <div class="kpi-box"><div class="kpi-val">10 项</div><div class="kpi-lbl">纯内网自研辅助算法</div></div>
+      <div class="kpi-box"><div class="kpi-val">3 份</div><div class="kpi-lbl">配套专项 Word 文档</div></div>
+      <div class="kpi-box"><div class="kpi-val">已同步</div><div class="kpi-lbl">原型已发布在线演示地址</div></div>
     </div>
   </header>
 
-  <!-- 筛选与检索条 -->
   <div class="toolbar">
     <div class="filter-pills" id="filterPills">
       <button class="pill active" data-cat="all" onclick="setCat('all', this)">全部意见 (9)</button>
       <button class="pill" data-cat="dim" onclick="setCat('dim', this)">一、四大业务维度 (4)</button>
-      <button class="pill" data-cat="mis" onclick="setCat('mis', this)">二、巡检机器人与 UI (2)</button>
+      <button class="pill" data-cat="mis" onclick="setCat('mis', this)">二、巡检与界面风格 (2)</button>
       <button class="pill" data-cat="hl" onclick="setCat('hl', this)">三、三大功能亮点 (3)</button>
     </div>
-    <input class="search-inp" id="searchInp" placeholder="🔍 搜索意见关键词 / 模块 / 算法…" oninput="applyFilter()">
+    <input class="search-inp" id="searchInp" placeholder="搜索意见关键词、模块或页面…" oninput="applyFilter()">
   </div>
 
-  <!-- 主对照表 -->
   <div class="card">
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th style="width:76px;">序号</th>
-            <th style="width:27%;">客户《意见反馈》原话与核心诉求</th>
-            <th style="width:36%;">我方对应方案与落地亮点</th>
-            <th style="width:22%;">原型页面位置（本地 / 在线）</th>
-            <th style="width:105px;">落地状态</th>
+            <th style="width:27%;">客户意见摘要与原话</th>
+            <th style="width:36%;">我方对应方案</th>
+            <th style="width:22%;">原型页面位置</th>
+            <th style="width:92px;">状态</th>
           </tr>
         </thead>
         <tbody id="tbody">
           <!-- 01 课程 -->
           <tr data-cat="dim">
-            <td><span class="idx-num">01</span><br><span class="cat-tag">课程维度</span></td>
+            <td><span class="idx-num">01</span><br><span class="cat-tag">课程</span></td>
             <td>
-              <strong>历史相似课程智能组合新课表与荐课</strong>
+              <strong>参考历史相似课程自动组合新课表</strong>
               <div class="quote-box">“如果不能用 AI 这个噱头，至少可以提供基于已有课程，比如选三到四个相似的或者可以参考的课程，根据学员和打分和老师的历史表现，自动组合一个新的课表出来。”</div>
             </td>
             <td>
-              <div class="sol-title">✨ 历史参考班次智能组课 + 跨体系标签荐课</div>
+              <div class="sol-title">历史参考班次自动组课 + 跨体系按标签荐课</div>
               <ul class="sol-list">
-                <li><strong>智能组合推荐课表向导</strong>：勾选 3–4 个相似历史班次，按「学员历史评教（60%）+ 领域名师排名（40%）」自动优选高分课程、匹配空闲时段与空闲教室，一键导入本周课表草稿；</li>
-                <li><strong>跨体系标签智能荐课</strong>：基于资源管理标签分组自动推荐其他体系优质课程，支持一课多体系引用共享（主体系 + 紫色 <code>+N</code> 悬浮气泡）。</li>
+                <li><strong>智能组合推荐课表</strong>：在排课页勾选 3–4 个相似历史班次，系统按往期学员评教分和教师历史表现自动挑出高分课、避开冲突时段并匹配空闲教室，一键导入本周草稿课表；</li>
+                <li><strong>跨体系按标签荐课</strong>：新建或维护课程体系时，可按资源标签自动推荐其他体系里的已有课程并拉入共用，课程管理列表支持一门课属于多个体系的展示与编辑。</li>
               </ul>
             </td>
             <td>
               <div class="link-stack">
                 <a class="proto-link" href="../原型/WEB/training-schedule.html" target="_blank">本地：拖拽排课 · 智能组合课表 ↗</a>
-                <a class="proto-link online" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/training-schedule.html" target="_blank">在线：GitHub Pages 体验 ↗</a>
-                <a class="proto-link" href="../原型/WEB/teaching.html?page=teach-system" target="_blank">本地：课程体系 · 标签荐课 ↗</a>
+                <a class="proto-link online" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/training-schedule.html" target="_blank">在线：拖拽排课演示 ↗</a>
+                <a class="proto-link" href="../原型/WEB/teaching.html?page=teach-system" target="_blank">本地：教学管理 · 课程体系 ↗</a>
                 <span class="proto-path">WEB/training-schedule.html<br>WEB/teaching.html</span>
               </div>
             </td>
-            <td><span class="status-ok">✅ 已落地</span></td>
+            <td><span class="status-ok">已实现</span></td>
           </tr>
 
           <!-- 02 教师 -->
           <tr data-cat="dim">
-            <td><span class="idx-num">02</span><br><span class="cat-tag">教师维度</span></td>
+            <td><span class="idx-num">02</span><br><span class="cat-tag">教师</span></td>
             <td>
-              <strong>工作量/质量评估、历史分析、领域排名与 KPI 画像</strong>
+              <strong>工作量与教学水平评估、历史分析、领域排名与画像</strong>
               <div class="quote-box">“对其工作量和工作质量（教学水平）进行评估记录，对历史表现进行分析，也可用一定算法给出不同领域教师的排名推荐，KPI 的综合呈现，类似画像。”</div>
             </td>
             <td>
-              <div class="sol-title">📊 教师画像模块重构（领域名师榜 + 360° 画像详情）</div>
+              <div class="sol-title">合并重构「教师画像」模块（领域排名列表 + 详情画像）</div>
               <ul class="sol-list">
-                <li><strong>四维防刷分排名算法</strong>：教学质量 55%（时间衰减 + 贝叶斯平滑防 1 节课高分刷榜）+ 工作量 25%（同领域对数饱和归一化）+ 稳定性与履约 10% + 教研荣誉 10%；</li>
-                <li><strong>领域名师榜（列表）</strong>：支持关键词搜索、按 6 大教学领域一键切换排名、TOP 3 金银铜领奖台、通俗化规则气泡；</li>
-                <li><strong>360° 画像（详情）</strong>：6 宫格 KPI 看板、SVG 六维双层雷达图（对标领域均值）、评价词云、双轴历史趋势图、工作量/质量双 Tab 明细与一键导出 PDF 报告。</li>
+                <li><strong>领域名师排名列表</strong>：支持搜索教师、按教学领域切换排名，展示前 3 名卡片和完整榜单；综合分按教学质量 55%、工作量 25%、稳定性与履约 10%、教研荣誉 10% 计算，并对仅讲 1–2 次课的新教师做了防虚高校准，规则说明用大白话悬浮展示；</li>
+                <li><strong>教师画像详情</strong>：集中展示 6 项核心 KPI、能力雷达图（叠加同领域均值对比）、评价标签词云、历年课时与评教走势图、巡课与工作量明细，并保留导出正式 PDF 评价报告功能。</li>
               </ul>
             </td>
             <td>
               <div class="link-stack">
                 <a class="proto-link" href="../原型/WEB/teacher-lib.html?page=tea-portrait" target="_blank">本地：师资库 · 教师画像 ↗</a>
-                <a class="proto-link online" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/teacher-lib.html?page=tea-portrait" target="_blank">在线：GitHub Pages 体验 ↗</a>
+                <a class="proto-link online" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/teacher-lib.html?page=tea-portrait" target="_blank">在线：教师画像演示 ↗</a>
                 <span class="proto-path">WEB/teacher-lib.html?page=tea-portrait</span>
               </div>
             </td>
-            <td><span class="status-ok">✅ 已落地</span></td>
+            <td><span class="status-ok">已实现</span></td>
           </tr>
 
           <!-- 03 学员 -->
           <tr data-cat="dim">
-            <td><span class="idx-num">03</span><br><span class="cat-tag">学员维度</span></td>
+            <td><span class="idx-num">03</span><br><span class="cat-tag">学员</span></td>
             <td>
-              <strong>司局/职级频繁变动留痕、非直连双向同步与学习画像</strong>
+              <strong>司局/职级常变留痕、非直连同步与学习画像总结</strong>
               <div class="quote-box">“学员基数非常大，所在的司局或使领馆、职务、级别会经常变化……支持非直连数据交换与部里双向同步，同时还要能对学员的学习情况进行画像总结。”</div>
             </td>
             <td>
-              <div class="sol-title">🪪 360° 学员数字画像 + 任职变更轨迹与离网同步</div>
+              <div class="sol-title">学员参训画像 + 司局/职级变更日志 + 礼宾顺序管理</div>
               <ul class="sol-list">
-                <li><strong>跨年度任职变更日志</strong>：完整记录司局/使领馆、职务与职级变动（如 2023 年 A 司局处长 → 2025 年 B 司局副司长），更新当前礼宾顺位的同时<strong>永久锁定往期参训身份快照</strong>；</li>
-                <li><strong>学员学习画像总结</strong>：五维学习雷达图 + 年度学时达标进度 + 自动生成结构化学习画像评语；</li>
-                <li><strong>双维度礼宾顺序</strong>：学员库下新增「礼宾顺序」，按「职级 > 部门」维护并联动教室排座。</li>
+                <li><strong>任职变更留痕</strong>：记录学员跨年司局、使领馆及职级变动（如 2023 年 A 司局处长 → 2025 年 B 司局副司长），更新当前身份的同时保留往期参训时的历史身份快照；</li>
+                <li><strong>学习画像总结</strong>：展示学时学分、出勤、成绩、证书 KPI，配五维学习雷达图和文字总结，并附部人事离线数据交换记录；</li>
+                <li><strong>礼宾顺序维护</strong>：学员库下新增「礼宾顺序」，按「职级优先、同职级比部门」维护顺位，直接用于教室排座与礼宾预览。</li>
               </ul>
             </td>
             <td>
               <div class="link-stack">
-                <a class="proto-link" href="../原型/WEB/student-lib.html?page=stu-archive" target="_blank">本地：学员参训档案（画像） ↗</a>
-                <a class="proto-link online" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/student-lib.html?page=stu-archive" target="_blank">在线：GitHub Pages 体验 ↗</a>
+                <a class="proto-link" href="../原型/WEB/student-lib.html?page=stu-archive" target="_blank">本地：学员库 · 参训档案（画像） ↗</a>
+                <a class="proto-link online" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/student-lib.html?page=stu-archive" target="_blank">在线：学员画像演示 ↗</a>
                 <a class="proto-link" href="../原型/WEB/student-lib.html?page=stu-protocol" target="_blank">本地：学员库 · 礼宾顺序 ↗</a>
                 <span class="proto-path">WEB/student-lib.html</span>
               </div>
             </td>
-            <td><span class="status-ok">✅ 已落地</span></td>
+            <td><span class="status-ok">已实现</span></td>
           </tr>
 
           <!-- 04 资源 -->
           <tr data-cat="dim">
-            <td><span class="idx-num">04</span><br><span class="cat-tag">资源维度</span></td>
+            <td><span class="idx-num">04</span><br><span class="cat-tag">资源</span></td>
             <td>
-              <strong>硬件防“打架”预订管理 + 软件留存检索 + 要点/历年试卷组卷</strong>
+              <strong>硬件防“打架”预订管理、软件留存检索与组卷</strong>
               <div class="quote-box">“硬件方面最可怕的是资源打架，出现冲突系统要能提示或者有个资源预订管理；软件方面主要是留存和检索，以及通过历史试卷或教学要点来组卷。”</div>
             </td>
             <td>
-              <div class="sol-title">🏫 硬件预锁定防冲突 + 六大资源库留存检索与智能组卷</div>
+              <div class="sol-title">硬件预锁定防冲突 + 教学资源留存检索 + 智能组卷</div>
               <ul class="sol-list">
-                <li><strong>硬件预订与防打架</strong>：排课提交审批即刻预锁定教室/时段/设备，四重硬冲突实时拦截 + 全院多教室并发透视 + 跨班合班建议；</li>
-                <li><strong>软件留存与秒检</strong>：六大资源库（教案/教材/案例/自他/题库试卷/标签）分类留存、教案段落级 Diff 版本回滚、三档密级权限与全局秒级检索；</li>
-                <li><strong>双模式智能组卷</strong>：按教学要点/难度抽题或复用历史试卷快速成卷，内置带防泄密水印的 A4 印刷版试卷预览。</li>
+                <li><strong>硬件防打架与预订</strong>：提交排课审批即预锁定教室、时段和设备，重叠时实时拦截并提示冲突班次，支持查看同时段全院教室占用和合班建议；</li>
+                <li><strong>软件留存与检索</strong>：教案、教材、案例、自他资源、题库试卷统一分类留存，支持教案段落级版本对比回滚、权限控制和跨库标签检索；</li>
+                <li><strong>组卷与排版</strong>：支持按教学要点/难度抽题或参考历史试卷快速组卷，并提供带水印的 A4 印刷版试卷预览。</li>
               </ul>
             </td>
             <td>
               <div class="link-stack">
-                <a class="proto-link" href="../原型/WEB/room.html" target="_blank">本地：教室设备与门禁台账 ↗</a>
-                <a class="proto-link" href="../原型/WEB/resource.html" target="_blank">本地：六大资源库与组卷 ↗</a>
-                <a class="proto-link" href="../原型/WEB/exam-paper.html" target="_blank">本地：A4 试卷排版预览 ↗</a>
-                <a class="proto-link" href="../原型/WEB/version-diff.html" target="_blank">本地：教案段落级留痕对比 ↗</a>
+                <a class="proto-link" href="../原型/WEB/room.html" target="_blank">本地：教室设备台账 ↗</a>
+                <a class="proto-link" href="../原型/WEB/resource.html" target="_blank">本地：资源管理与组卷 ↗</a>
+                <a class="proto-link" href="../原型/WEB/exam-paper.html" target="_blank">本地：试卷排版预览 ↗</a>
+                <a class="proto-link" href="../原型/WEB/version-diff.html" target="_blank">本地：教案版本对比 ↗</a>
                 <span class="proto-path">WEB/room.html · resource.html · exam-paper.html</span>
               </div>
             </td>
-            <td><span class="status-ok">✅ 已落地</span></td>
+            <td><span class="status-ok">已实现</span></td>
           </tr>
 
           <!-- 05 Dashboard巡检机器人 -->
           <tr data-cat="mis">
-            <td><span class="idx-num">05</span><br><span class="cat-tag">交叉巡检</span></td>
+            <td><span class="idx-num">05</span><br><span class="cat-tag">巡检预警</span></td>
             <td>
-              <strong>MIS 交叉对比 + 智能巡检机器人放到 Dashboard 主动报警</strong>
+              <strong>Dashboard 放置自动巡检机器人，提前提示异常与资源紧张</strong>
               <div class="quote-box">“搞一个类似智能机器人的东西，自动巡检，发现问题及时报警。放到 dashboard 里，自动提示当前课程是不是都运行正常，未来的课程是否存在资源紧张等等提示。”</div>
             </td>
             <td>
-              <div class="sol-title">🤖 工作台 Dashboard「教务智能巡检机器人」体检中心</div>
+              <div class="sol-title">工作台首页新增「教务智能巡检机器人」看板</div>
               <ul class="sol-list">
-                <li><strong>一键全院交叉巡检</strong>：内置流光扫描动效与健康度评分，自动扫描全院班次、教室、师资与学员；</li>
-                <li><strong>三栏全景主动提示</strong>：① 当前课程与门禁出勤正常运行监测；② 未来 14 天大报告厅预订率 88% 与名师饱和预警；③ 跨维度教师档期冲突与学员报课重叠主动报警，每项均支持一键直达处理。</li>
+                <li><strong>一键巡检</strong>：在工作台顶部点击「立即全院巡检」，自动交叉检查全院在办课程、教室负荷、名师档期和学员报课情况；</li>
+                <li><strong>三类清晰提示</strong>：分三栏展示「当前课程与门禁运行正常」「未来 14 天报告厅预订偏紧与热门名师课时饱和预警」「他班教师档期冲突与学员报课重叠提醒」，每条可直接点去处理。</li>
               </ul>
             </td>
             <td>
               <div class="link-stack">
                 <a class="proto-link" href="../原型/WEB/workbench.html" target="_blank">本地：首页工作台（Dashboard） ↗</a>
-                <a class="proto-link online" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/workbench.html" target="_blank">在线：GitHub Pages 体验 ↗</a>
+                <a class="proto-link online" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/workbench.html" target="_blank">在线：工作台巡检演示 ↗</a>
                 <span class="proto-path">WEB/workbench.html</span>
               </div>
             </td>
-            <td><span class="status-ok">✅ 已落地</span></td>
+            <td><span class="status-ok">已实现</span></td>
           </tr>
 
-          <!-- 06 UI前卫感 -->
+          <!-- 06 UI风格 -->
           <tr data-cat="mis">
-            <td><span class="idx-num">06</span><br><span class="cat-tag">UI 视觉</span></td>
+            <td><span class="idx-num">06</span><br><span class="cat-tag">界面风格</span></td>
             <td>
-              <strong>突破中规中矩，增强现代科技感与前卫体验</strong>
+              <strong>整体偏中规中矩，希望增加现代感与前卫感</strong>
               <div class="quote-box">“整体感觉目前的 UI 是中规中矩的风格，我提不出太多的意见，只是觉得没给人前卫的感觉。”</div>
             </td>
             <td>
-              <div class="sol-title">🎨 政务稳重底色 + 轻科技感可视化与微交互升级</div>
+              <div class="sol-title">保留政务稳重基调，重点页面引入现代可视化与智能交互</div>
               <ul class="sol-list">
-                <li><strong>视觉升级</strong>：工作台深蓝科技渐变横幅 + 流光扫描巡检机器人面板 + 拟人化排课助手悬浮球；</li>
-                <li><strong>现代数据可视化</strong>：纯矢量双层能力雷达图、双轴趋势组合图、词云卡片、TOP3 荣誉领奖台与 3 屏联动指挥大屏（总览/学情/资源），兼具机关端庄感与前沿数字感。</li>
+                <li>在工作台加入巡检机器人面板，在排课页加入对话式冲突拦截机器人，增强直观的智能化体验；</li>
+                <li>在教师画像、学员画像中引入能力雷达图、走势组合图、词云和领域排名卡片，并配套总览/学情/资源 3 屏可视大屏。</li>
               </ul>
             </td>
             <td>
               <div class="link-stack">
-                <a class="proto-link" href="../原型/WEB/screen.html?scr=overview" target="_blank">本地：三屏联动可视大屏 ↗</a>
-                <a class="proto-link online" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/screen.html?scr=overview" target="_blank">在线：GitHub Pages 体验 ↗</a>
+                <a class="proto-link" href="../原型/WEB/screen.html?scr=overview" target="_blank">本地：三屏数据可视大屏 ↗</a>
+                <a class="proto-link online" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/screen.html?scr=overview" target="_blank">在线：可视大屏演示 ↗</a>
                 <span class="proto-path">WEB/screen.html · workbench.html</span>
               </div>
             </td>
-            <td><span class="status-ok">✅ 已落地</span></td>
+            <td><span class="status-ok">已实现</span></td>
           </tr>
 
-          <!-- 07 AI噱头 -->
+          <!-- 07 AI替代算法 -->
           <tr data-cat="hl">
-            <td><span class="idx-num">07</span><br><span class="cat-tag">亮点 · AI</span></td>
+            <td><span class="idx-num">07</span><br><span class="cat-tag">智能算法</span></td>
             <td>
-              <strong>纯内网无外网 AI 时用自研算法替代，让用户感受智能化</strong>
+              <strong>内网不接互联网 AI 时，用自研算法体现智能化</strong>
               <div class="quote-box">“不接入基于因特网资源的 AI 应用我不知道能否做得到。如果做不到，可以用自己编写的算法来替代，目的是让用户觉得系统是智能的。”</div>
             </td>
             <td>
-              <div class="sol-title">🧠 零外网自研「10 大教务智能算法矩阵」</div>
+              <div class="sol-title">内置 10 项纯内网自研算法（无需外网和额外算力）</div>
               <ul class="sol-list">
-                <li>零互联网依赖、零 GPU 算力负担、100% 确定性零幻觉；</li>
-                <li>全面覆盖排课防冲突纠偏、跨班合班推荐、外交礼宾排座、领域名师防刷分排名、标签智能荐课、360° 师生画像研判、经费 5+2 硬拦截路由、智能组卷、教案 Diff 比对与六项归档预检，配套完整 Word 全景方案。</li>
+                <li>在排课防冲突纠偏、跨班合班建议、外交礼宾排座、领域名师排名、跨体系标签荐课、师生画像总结、经费 5+2 超标拦截、智能组卷、教案差异比对、归档预检 10 个高频环节用确定性算法主动帮忙；</li>
+                <li>已单独整理成 Word 方案文档，方便评审查看每项算法规则。</li>
               </ul>
             </td>
             <td>
               <div class="link-stack">
-                <a class="proto-link" href="教培系统纯内网自研智能算法全景方案V1.0.docx" target="_blank">文档：10 大自研智能算法方案.docx ↗</a>
-                <a class="proto-link" href="../原型/home.html" target="_blank">本地：项目总体交付门户 ↗</a>
+                <a class="proto-link" href="教培系统纯内网自研智能算法全景方案V1.0.docx" target="_blank">文档：10 项自研算法方案.docx ↗</a>
+                <a class="proto-link" href="../原型/home.html" target="_blank">本地：项目交付门户首页 ↗</a>
                 <span class="proto-path">需求/教培系统纯内网自研智能算法全景方案V1.0.docx</span>
               </div>
             </td>
-            <td><span class="status-ok">✅ 已落地</span></td>
+            <td><span class="status-ok">已实现</span></td>
           </tr>
 
           <!-- 08 自动纠错 -->
           <tr data-cat="hl">
-            <td><span class="idx-num">08</span><br><span class="cat-tag">亮点 · 纠错</span></td>
+            <td><span class="idx-num">08</span><br><span class="cat-tag">自动纠错</span></td>
             <td>
-              <strong>编制计划、管理教师/学员时自动纠错并给出解决建议</strong>
+              <strong>排课、管教师、管学员时主动提示冲突并给出建议</strong>
               <div class="quote-box">“编制教学计划时提示资源的冲突；管理教师或学员时，提示教学安排或所报课程的冲突，提示存在问题，如果可能提出解决建议。”</div>
             </td>
             <td>
-              <div class="sol-title">🚨 排课智能机器人实时拦截 + 跨维度纠偏建议</div>
+              <div class="sol-title">排课实时拦截一键改排 + 工作台跨模块冲突提醒</div>
               <ul class="sol-list">
-                <li><strong>拖拽排课实时纠偏</strong>：触发教室、时段、教师、分组、容量任意冲突时，红框闪烁拦截，右下角机器人变色弹出并精准播报冲突班次，直接给出<strong>「一键改排空闲教室 / 空闲教师」</strong>按钮；</li>
-                <li><strong>工作台跨维度纠错</strong>：Dashboard 巡检机器人主动揪出他班教师档期冲突与学员跨班报课时间重叠，提供一键直达处理。</li>
+                <li><strong>排课页实时纠错</strong>：拖拽排课触发教室、时段、教师、分组或容量冲突时，卡片红框拦截，右下角机器人变色弹出说明冲突班次，并给出「一键改排空闲教室 / 空闲教师」按钮；</li>
+                <li><strong>工作台主动预警</strong>：巡检面板自动提示跨班教师档期冲突与学员报课时间重叠，点一下即可跳转处理。</li>
               </ul>
             </td>
             <td>
               <div class="link-stack">
-                <a class="proto-link" href="../原型/WEB/training-schedule.html" target="_blank">本地：排课智能机器人拦截 ↗</a>
-                <a class="proto-link online" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/training-schedule.html" target="_blank">在线：GitHub Pages 体验 ↗</a>
+                <a class="proto-link" href="../原型/WEB/training-schedule.html" target="_blank">本地：拖拽排课 · 机器人纠错 ↗</a>
+                <a class="proto-link online" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/training-schedule.html" target="_blank">在线：拖拽排课演示 ↗</a>
                 <span class="proto-path">WEB/training-schedule.html · workbench.html</span>
               </div>
             </td>
-            <td><span class="status-ok">✅ 已落地</span></td>
+            <td><span class="status-ok">已实现</span></td>
           </tr>
 
           <!-- 09 数据对接 -->
           <tr data-cat="hl">
-            <td><span class="idx-num">09</span><br><span class="cat-tag">亮点 · 对接</span></td>
+            <td><span class="idx-num">09</span><br><span class="cat-tag">数据对接</span></td>
             <td>
-              <strong>多上游单位非直连数据交换，兼容第三方在线接口</strong>
+              <strong>多上游单位非直连数据交换，兼容在线接口</strong>
               <div class="quote-box">“培训学院有很多上游（领导）单位和系统，要能跟这些单位之间形成不基于真正网络连接的数据交换功能，大大方便领导单位和用户单位。”</div>
             </td>
             <td>
-              <div class="sol-title">🔄 离网 + 在线双模柔性数据交换中枢</div>
+              <div class="sol-title">整合「数据管理」一级导航（数据交互 + 数据归档）</div>
               <ul class="sol-list">
-                <li><strong>双模自由切换</strong>：既支持无网条件下的柔性表格与国密离线摆渡包（SM3 防篡改验签）安全互传，也兼容第三方 RESTful / WebService 在线接口对接，有效解决上级系统数据变更后的同步滞后问题；</li>
-                <li><strong>可视化映射与差异预览</strong>：支持配置字段映射规则、导入前高亮预览司局/职级变更差异并自动留痕，覆盖部人事、财务、OA、派出司局与档案馆 5 类协作单位。</li>
+                <li><strong>数据交互（3 大核心系统）</strong>：聚焦<strong>部人事业务系统、OA 系统、党校系统</strong>，既支持无网环境下的文件安全互传（表格映射 + 加密摆渡包），也兼容在线接口对接，解决上级系统数据变更后的同步滞后问题；</li>
+                <li><strong>按系统差异化模拟预览</strong>：点击「导入差异预览」分别按各系统业务展示——部人事（司局与职级变动）、OA（呈批单审批与调训公文）、党校（共享课程、共享师资与学分互认档案）；</li>
+                <li><strong>数据归档（3 Tab 合成页）</strong>：整合结班档案完整性校验、生成涉密摆渡包和离线摆渡审计记录。</li>
               </ul>
             </td>
             <td>
               <div class="link-stack">
-                <a class="proto-link" href="../原型/WEB/edu.html?page=edu-export" target="_blank">本地：双模柔性数据交换中枢 ↗</a>
-                <a class="proto-link online" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/edu.html?page=edu-export" target="_blank">在线：GitHub Pages 体验 ↗</a>
-                <a class="proto-link" href="../原型/WEB/archive.html" target="_blank">本地：三步涉密离线归档摆渡 ↗</a>
-                <span class="proto-path">WEB/edu.html?page=edu-export · archive.html</span>
+                <a class="proto-link" href="../原型/WEB/edu.html?page=edu-export" target="_blank">本地：数据管理 · 数据交互 ↗</a>
+                <a class="proto-link online" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/edu.html?page=edu-export" target="_blank">在线：数据交互演示 ↗</a>
+                <a class="proto-link" href="../原型/WEB/archive.html" target="_blank">本地：数据管理 · 数据归档 ↗</a>
+                <a class="proto-link online" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/archive.html" target="_blank">在线：数据归档演示 ↗</a>
+                <span class="proto-path">WEB/edu.html?page=edu-export · WEB/archive.html</span>
               </div>
             </td>
-            <td><span class="status-ok">✅ 已落地</span></td>
+            <td><span class="status-ok">已实现</span></td>
           </tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <!-- 底部：推荐汇报演示动线 + 配套 Word 文档 -->
   <div class="bottom-grid">
     <section class="panel">
-      <h2>🎯 推荐向客户汇报演示动线（5 步闭环）</h2>
+      <h2>建议汇报演示顺序（5 步）</h2>
       <div class="flow-steps">
-        <div class="flow-step"><span class="flow-num">1</span><div><strong>科技感开场（可视大屏 + Dashboard 巡检机器人）</strong>：先打开 <code>screen.html</code> 展示三屏态势，再切入 <code>workbench.html</code> 点击「立即全院巡检」，直观回应 UI 前卫感与 Dashboard 主动巡检报警。</div></div>
-        <div class="flow-step"><span class="flow-num">2</span><div><strong>课程智能编排与机器人纠错</strong>：进入 <code>training-schedule.html</code>，依次演示「✨ 智能组合推荐课表（选 3–4 个历史班次）」「排课机器人冲突拦截一键改排」「教室礼宾排座与礼宾顺序预览」。</div></div>
-        <div class="flow-step"><span class="flow-num">3</span><div><strong>教师与学员 360° 数字画像</strong>：依次打开 <code>teacher-lib.html?page=tea-portrait</code>（领域名师榜 + 双层雷达图）与 <code>student-lib.html?page=stu-archive</code>（五维学习画像 + 跨年司局职级变更轨迹）。</div></div>
-        <div class="flow-step"><span class="flow-num">4</span><div><strong>离网 + 在线双模柔性数据交换</strong>：进入 <code>edu.html?page=edu-export</code>，演示 5 大协作单位通道「离网/在线切换」「字段映射」与「SM3 验签差异预览」。</div></div>
-        <div class="flow-step"><span class="flow-num">5</span><div><strong>安全等保三与离线 OTP 收尾</strong>：演示 <code>login.html</code>（6 位 OTP 二次登录）+ <code>phone/otp-token.html</code>（纯离线 20s 动态令牌扫码），强化涉密内网硬核优势。</div></div>
+        <div class="flow-step"><span class="flow-num">1</span><div><strong>工作台与大屏开场</strong>：先看 <code>screen.html</code> 三屏态势，再进 <code>workbench.html</code> 点击「立即全院巡检」，展示当前运行监控、未来资源紧张预警和冲突提醒。</div></div>
+        <div class="flow-step"><span class="flow-num">2</span><div><strong>智能组课与排课纠错</strong>：进 <code>training-schedule.html</code>，演示「智能组合推荐课表（选 3–4 个历史班次）」「排课机器人冲突拦截一键改排」「教室礼宾排座与礼宾顺序预览」。</div></div>
+        <div class="flow-step"><span class="flow-num">3</span><div><strong>教师与学员画像</strong>：依次打开 <code>teacher-lib.html?page=tea-portrait</code>（领域排名 + 雷达图）和 <code>student-lib.html?page=stu-archive</code>（学习画像 + 司局职级变更记录）。</div></div>
+        <div class="flow-step"><span class="flow-num">4</span><div><strong>数据管理（交互与归档）</strong>：打开左侧「数据管理 → 数据交互」，分别点开部人事、OA、党校 3 个系统的「导入差异预览」和「切换模式」，再看「数据归档」3 个 Tab。</div></div>
+        <div class="flow-step"><span class="flow-num">5</span><div><strong>安全等保与离线令牌</strong>：展示 <code>login.html</code>（6 位 OTP 二次登录）配合 <code>phone/otp-token.html</code>（纯离线 20 秒动态令牌），呼应涉密内网安全要求。</div></div>
       </div>
     </section>
 
     <section class="panel">
-      <h2>📘 配套专项 Word 设计方案清单（需求目录）</h2>
+      <h2>配套专项 Word 文档（需求目录）</h2>
       <div class="doc-item">
-        <div><strong>1. 师资库教师画像模块重构设计方案 V1.0</strong><div style="font-size:11.5px;color:var(--light);margin-top:2px">含领域名师四维防刷分公式推导与 10 位教师精确算例表</div></div>
+        <div><strong>1. 师资库教师画像模块重构设计方案 V1.0</strong><div style="font-size:11.5px;color:var(--light);margin-top:2px">包含领域排名公式推导及 10 位教师实际算例验算</div></div>
         <a class="proto-link" href="师资库教师画像模块重构设计方案V1.0.docx">打开 .docx</a>
       </div>
       <div class="doc-item">
-        <div><strong>2. 教培系统纯内网自研智能算法全景方案 V1.0</strong><div style="font-size:11.5px;color:var(--light);margin-top:2px">系统内置 10 大自研智能算法逻辑、交互体验与信创指标</div></div>
+        <div><strong>2. 教培系统纯内网自研智能算法全景方案 V1.0</strong><div style="font-size:11.5px;color:var(--light);margin-top:2px">整理了系统内置的 10 项自研算法规则和对应页面</div></div>
         <a class="proto-link" href="教培系统纯内网自研智能算法全景方案V1.0.docx">打开 .docx</a>
       </div>
       <div class="doc-item">
-        <div><strong>3. 教培系统离网与在线双模柔性数据交换方案 V1.0</strong><div style="font-size:11.5px;color:var(--light);margin-top:2px">涵盖三类离网交换、标准在线接口与 5 大协作单位双向清单</div></div>
+        <div><strong>3. 教培系统离网与在线双模柔性数据交换方案 V1.0</strong><div style="font-size:11.5px;color:var(--light);margin-top:2px">说明无网文件摆渡、在线接口对接及安全审计方式</div></div>
         <a class="proto-link" href="教培系统离网与在线双模柔性数据交换方案V1.0.docx">打开 .docx</a>
-      </div>
-      <div style="margin-top:14px;padding:12px 14px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;font-size:12.5px;color:#1E3A8A;line-height:1.65">
-        <strong>✅ 核验结论：</strong>客户 3 页《意见反馈》中的全部 9 项建议均已完成<strong>方案设计 + 可交互原型 + 在线发布</strong> 100% 闭环，无遗漏未实现项。
       </div>
     </section>
   </div>
 
-  <div class="footer-note">干部**学院教培管理系统 · 客户意见反馈与方案原型对照表（纯离线自包含 HTML，支持本地直开与打印归档）</div>
+  <div class="footer-note">干部**学院教培管理系统 · 客户意见反馈与方案原型对照表（支持本地直接打开或打印存档）</div>
 </div>
 
 <script>
