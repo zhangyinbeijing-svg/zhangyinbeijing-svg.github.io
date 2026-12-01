@@ -196,6 +196,22 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
 .sp-subtab:hover{color:var(--primary)}
 .sp-subtab.active{color:var(--primary);border-bottom-color:var(--primary)}
 @media (max-width:1100px){.sp-kpi-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* 礼宾顺序紧凑拖拽表格 */
+.proto-tbl{width:100% !important;min-width:0 !important;table-layout:fixed;border-collapse:collapse}
+.proto-tbl th,.proto-tbl td{padding:7px 8px !important;font-size:12.5px;line-height:1.35;vertical-align:middle;border-bottom:1px solid #eef2f6}
+.proto-tbl th{background:#f8fafc;color:var(--text-2);font-weight:700;white-space:nowrap}
+.proto-tbl tbody tr{transition:background .15s,opacity .15s;cursor:grab}
+.proto-tbl tbody tr:hover{background:#f8fbff}
+.proto-tbl tbody tr.dragging{opacity:.4;background:#eff6ff !important;cursor:grabbing}
+.proto-tbl tbody tr.drag-over-top td{box-shadow:inset 0 2px 0 #2563eb;background:#f0f9ff !important}
+.proto-tbl tbody tr.drag-over-bot td{box-shadow:inset 0 -2px 0 #2563eb;background:#f0f9ff !important}
+.drag-grip{display:inline-flex;align-items:center;justify-content:center;color:#94a3b8;font-size:13px;letter-spacing:-1px;margin-right:5px;cursor:grab;user-select:none}
+.proto-tbl tbody tr:hover .drag-grip{color:#2563eb}
+.proto-ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proto-mv{background:none;border:none;color:#64748b;cursor:pointer;font-size:12px;padding:1px 3px;border-radius:3px}
+.proto-mv:hover:not(:disabled){background:#eff6ff;color:#1d4ed8}
+.proto-mv:disabled{opacity:.28;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -896,29 +912,37 @@ function vProtocol(){
 
   <div class="grid-2">
     <!-- 第一维度：职级礼宾顺序 -->
-    <div class="card"><div class="card-body">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <div class="card"><div class="card-body" style="padding:14px 16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
         <div>
           <div class="sec-title" style="margin:0;">🥇 第一优先级 · 职级礼宾顺序</div>
-          <div style="font-size:12px;color:var(--text-3);margin-top:2px;">顺位 #1 为最高礼宾职级，职级不同时直接按此顺序排定</div>
+          <div style="font-size:11.5px;color:var(--text-3);margin-top:2px;">按住左侧 <b>⋮⋮</b> 拖拽调整顺位，顺位 #1 为最高礼宾职级</div>
         </div>
-        <button class="btn btn-primary" style="height:28px;padding:0 12px;font-size:12.5px;" onclick="openProtoModal('rank', -1)">＋ 新增职级</button>
+        <button class="btn btn-primary" style="height:28px;padding:0 11px;font-size:12px;" onclick="openProtoModal('rank', -1)">＋ 新增职级</button>
       </div>
-      <table class="data-table">
-        <thead><tr><th style="width:62px">顺位</th><th>职级名称</th><th>说明</th><th style="width:118px">调整顺序</th><th style="width:88px">操作</th></tr></thead>
+      <table class="proto-tbl">
+        <thead><tr>
+          <th style="width:82px">顺位</th>
+          <th style="width:112px">职级名称</th>
+          <th>说明</th>
+          <th style="width:112px;text-align:right">操作</th>
+        </tr></thead>
         <tbody>
           ${cfg.ranks.map((r, i) => `
-            <tr>
-              <td><span class="tag ${i<2?'tag-red':(i<4?'tag-orange':'tag-blue')}">第 ${i+1} 位</span></td>
-              <td><b>${r.name}</b></td>
-              <td style="font-size:12px;color:var(--text-3);">${r.note || '—'}</td>
-              <td style="white-space:nowrap;">
-                <button class="btn-text" title="上移" ${i===0?'disabled style="opacity:.35;cursor:not-allowed"':''} onclick="moveProto('rank',${i},-1)">↑上移</button>
-                <button class="btn-text" title="下移" ${i===cfg.ranks.length-1?'disabled style="opacity:.35;cursor:not-allowed"':''} onclick="moveProto('rank',${i},1)">↓下移</button>
-              </td>
-              <td style="white-space:nowrap;">
-                <button class="btn-text" onclick="openProtoModal('rank',${i})">编辑</button>
-                <button class="btn-text danger" onclick="delProto('rank',${i})">删除</button>
+            <tr draggable="true"
+                ondragstart="protoDragStart(event,'rank',${i})"
+                ondragover="protoDragOver(event,'rank',${i})"
+                ondragleave="protoDragLeave(event)"
+                ondrop="protoDrop(event,'rank',${i})"
+                ondragend="protoDragEnd(event)">
+              <td style="white-space:nowrap"><span class="drag-grip" title="按住拖拽排序">⋮⋮</span><span class="tag ${i<2?'tag-red':(i<4?'tag-orange':'tag-blue')}" style="padding:1px 7px;font-size:11.5px">第${i+1}位</span></td>
+              <td class="proto-ellipsis" title="${r.name}"><b>${r.name}</b></td>
+              <td class="proto-ellipsis" style="font-size:12px;color:var(--text-3);" title="${r.note || ''}">${r.note || '—'}</td>
+              <td style="white-space:nowrap;text-align:right;">
+                <button class="proto-mv" title="上移" ${i===0?'disabled':''} onclick="moveProto('rank',${i},-1)">↑</button>
+                <button class="proto-mv" title="下移" ${i===cfg.ranks.length-1?'disabled':''} onclick="moveProto('rank',${i},1)">↓</button>
+                <button class="btn-text" style="font-size:12px;padding:0 3px" onclick="openProtoModal('rank',${i})">编辑</button>
+                <button class="btn-text danger" style="font-size:12px;padding:0 2px" onclick="delProto('rank',${i})">删除</button>
               </td>
             </tr>
           `).join('')}
@@ -927,29 +951,37 @@ function vProtocol(){
     </div></div>
 
     <!-- 第二维度：部门礼宾顺序 -->
-    <div class="card"><div class="card-body">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <div class="card"><div class="card-body" style="padding:14px 16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
         <div>
           <div class="sec-title" style="margin:0;">🥈 第二优先级 · 部门礼宾顺序（同职级时生效）</div>
-          <div style="font-size:12px;color:var(--text-3);margin-top:2px;">当多名学员职级相同时，按所属部门在此表中的顺位排定高低</div>
+          <div style="font-size:11.5px;color:var(--text-3);margin-top:2px;">按住左侧 <b>⋮⋮</b> 拖拽调整顺位，同职级学员按此顺序排定</div>
         </div>
-        <button class="btn btn-primary" style="height:28px;padding:0 12px;font-size:12.5px;" onclick="openProtoModal('dept', -1)">＋ 新增部门</button>
+        <button class="btn btn-primary" style="height:28px;padding:0 11px;font-size:12px;" onclick="openProtoModal('dept', -1)">＋ 新增部门</button>
       </div>
-      <table class="data-table">
-        <thead><tr><th style="width:62px">顺位</th><th>部门名称</th><th style="width:84px">类别</th><th style="width:118px">调整顺序</th><th style="width:88px">操作</th></tr></thead>
+      <table class="proto-tbl">
+        <thead><tr>
+          <th style="width:82px">顺位</th>
+          <th>部门名称</th>
+          <th style="width:74px">类别</th>
+          <th style="width:112px;text-align:right">操作</th>
+        </tr></thead>
         <tbody>
           ${cfg.depts.map((d, i) => `
-            <tr>
-              <td><span class="tag ${i<4?'tag-blue':'tag-gray'}">第 ${i+1} 位</span></td>
-              <td><b>${d.name}</b></td>
-              <td><span class="tag tag-cyan">${d.type || '其他'}</span></td>
-              <td style="white-space:nowrap;">
-                <button class="btn-text" title="上移" ${i===0?'disabled style="opacity:.35;cursor:not-allowed"':''} onclick="moveProto('dept',${i},-1)">↑上移</button>
-                <button class="btn-text" title="下移" ${i===cfg.depts.length-1?'disabled style="opacity:.35;cursor:not-allowed"':''} onclick="moveProto('dept',${i},1)">↓下移</button>
-              </td>
-              <td style="white-space:nowrap;">
-                <button class="btn-text" onclick="openProtoModal('dept',${i})">编辑</button>
-                <button class="btn-text danger" onclick="delProto('dept',${i})">删除</button>
+            <tr draggable="true"
+                ondragstart="protoDragStart(event,'dept',${i})"
+                ondragover="protoDragOver(event,'dept',${i})"
+                ondragleave="protoDragLeave(event)"
+                ondrop="protoDrop(event,'dept',${i})"
+                ondragend="protoDragEnd(event)">
+              <td style="white-space:nowrap"><span class="drag-grip" title="按住拖拽排序">⋮⋮</span><span class="tag ${i<4?'tag-blue':'tag-gray'}" style="padding:1px 7px;font-size:11.5px">第${i+1}位</span></td>
+              <td class="proto-ellipsis" title="${d.name}"><b>${d.name}</b></td>
+              <td style="white-space:nowrap"><span class="tag tag-cyan" style="padding:1px 6px;font-size:11px">${d.type || '其他'}</span></td>
+              <td style="white-space:nowrap;text-align:right;">
+                <button class="proto-mv" title="上移" ${i===0?'disabled':''} onclick="moveProto('dept',${i},-1)">↑</button>
+                <button class="proto-mv" title="下移" ${i===cfg.depts.length-1?'disabled':''} onclick="moveProto('dept',${i},1)">↓</button>
+                <button class="btn-text" style="font-size:12px;padding:0 3px" onclick="openProtoModal('dept',${i})">编辑</button>
+                <button class="btn-text danger" style="font-size:12px;padding:0 2px" onclick="delProto('dept',${i})">删除</button>
               </td>
             </tr>
           `).join('')}
@@ -957,6 +989,49 @@ function vProtocol(){
       </table>
     </div></div>
   </div>`;
+}
+
+let protoDragState = { type: null, idx: -1, pos: 'top' };
+function protoDragStart(e, type, idx){
+  protoDragState = { type, idx, pos: 'top' };
+  e.currentTarget.classList.add('dragging');
+  if(e.dataTransfer){ e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', `${type}:${idx}`); }
+}
+function protoDragOver(e, type, idx){
+  if(protoDragState.type !== type || protoDragState.idx === idx) return;
+  e.preventDefault();
+  if(e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+  const tr = e.currentTarget;
+  const rect = tr.getBoundingClientRect();
+  const pos = (e.clientY - rect.top) < rect.height / 2 ? 'top' : 'bot';
+  protoDragState.pos = pos;
+  tr.classList.toggle('drag-over-top', pos === 'top');
+  tr.classList.toggle('drag-over-bot', pos === 'bot');
+}
+function protoDragLeave(e){
+  e.currentTarget.classList.remove('drag-over-top', 'drag-over-bot');
+}
+function protoDrop(e, type, idx){
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over-top', 'drag-over-bot');
+  const from = protoDragState.idx;
+  if(protoDragState.type !== type || from < 0 || from === idx) return;
+  const cfg = getProtoCfg();
+  const arr = type === 'rank' ? cfg.ranks : cfg.depts;
+  const [moved] = arr.splice(from, 1);
+  let target = idx;
+  if(from < idx) target -= 1;
+  if(protoDragState.pos === 'bot') target += 1;
+  arr.splice(Math.max(0, Math.min(arr.length, target)), 0, moved);
+  window.TREA_STORE.saveProtocolConfig(cfg);
+  protoDragState = { type: null, idx: -1, pos: 'top' };
+  render();
+  toast(`已拖拽更新${type==='rank'?'职级':'部门'}礼宾顺位，已同步生效于教室排座`);
+}
+function protoDragEnd(e){
+  e.currentTarget.classList.remove('dragging');
+  document.querySelectorAll('.drag-over-top,.drag-over-bot').forEach(el => el.classList.remove('drag-over-top','drag-over-bot'));
+  protoDragState = { type: null, idx: -1, pos: 'top' };
 }
 
 function moveProto(type, idx, delta){
