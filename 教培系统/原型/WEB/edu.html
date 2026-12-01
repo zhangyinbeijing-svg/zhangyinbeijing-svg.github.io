@@ -297,7 +297,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
   <div class="tb-right">
     <span class="tb-ver">V1.0 原型</span>
     <div class="tb-icon" onclick="location.href='notice.html'" title="通知与待办中心">🔔<span class="tb-badge">5</span></div>
-    <div class="tb-icon" onclick="toast('帮助文档请参阅《教务系统详细需求文档PRD V1.0》', 'info')" title="帮助中心">❓</div>
+    <div class="tb-icon" onclick="toast('帮助中心：可按左侧导航查看各业务模块操作说明', 'info')" title="帮助中心">❓</div>
     <div class="tb-user" id="tbUser"><div class="tb-avatar">张</div><span>张三</span><span style="font-size:10px">▼</span></div>
   </div>
 </header>
@@ -1800,7 +1800,7 @@ function planDrawer(name){
       `).join('')}
     </div>
 
-    <div class="d-sec">审批全生命周期留痕轨迹</div>
+    <div class="d-sec">审批留痕记录</div>
     <div class="audit-timeline">
       ${p.logs.map(l=>`
         <div class="atl-item">
@@ -3063,7 +3063,7 @@ function openDxDiffPreview(id){
 function vExport(){
   return `
   <div class="card" style="margin-bottom:16px"><div class="card-body">
-    <div class="sec-title" style="margin-top:0">🏛️ 上游与协作系统双模数据交互配置（3 大核心系统）<span style="font-size:12px;font-weight:400;color:var(--text-3);margin-left:8px">点击「切换模式」可演示离网摆渡 ↔ 在线接口平滑演进</span></div>
+    <div class="sec-title" style="margin-top:0">🏛️ 外部系统数据交互（3 个系统）<span style="font-size:12px;font-weight:400;color:var(--text-3);margin-left:8px">支持离线摆渡与在线接口切换</span></div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
       ${DX_CHANNELS.map(g=>`
         <div style="border:1px solid ${g.mode==='online'?'#86efac':'#cbd5e1'};border-radius:8px;padding:15px;background:${g.mode==='online'?'#f0fdf4':'#fff'};display:flex;flex-direction:column;justify-content:space-between">
@@ -3134,7 +3134,7 @@ function vSettle(){
      ${t.def?'':`<button class="btn-text" onclick="setDefaultTpl(${t._idx})">设为默认</button>`}
     </div></div>`).join('')}</div>
   <div class="card" style="margin-top:16px"><div class="card-body">
-   <div class="sec-title">报告模板使用说明（预算 + 结算双类统一管理）</div>
+   <div class="sec-title">报告模板说明</div>
    <p class="mini-note" style="margin-top:0">· <b>预算报告模板</b>：供单班次「预算与结算 → 预算编制」一键套打《经费预算申请表》或《特批专项说明》，自动带入 9 科目测算公式与 FY 校验结果；<br>
    · <b>结算报告模板</b>：供单班次「预算与结算 → 结算报告」及财务人员在「教务数据管理 → 培训预算与结算台账」中套打三对照结算报告与 ≥10 万元审计意见报告；<br>
    · 支持 Word、PDF、Excel 多格式导出，模板变更全程留痕并纳入系统操作日志。</p></div></div>`;

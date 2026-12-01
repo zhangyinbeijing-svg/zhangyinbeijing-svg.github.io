@@ -213,7 +213,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
   <div class="tb-right">
     <span class="tb-ver">V1.0 原型</span>
     <div class="tb-icon" onclick="location.href='notice.html'" title="通知与待办中心">🔔<span class="tb-badge">5</span></div>
-    <div class="tb-icon" onclick="toast('帮助文档请参阅《教务系统详细需求文档PRD V1.0》', 'info')" title="帮助中心">❓</div>
+    <div class="tb-icon" onclick="toast('帮助中心：可按左侧导航查看各业务模块操作说明', 'info')" title="帮助中心">❓</div>
     <div class="tb-user" id="tbUser"><div class="tb-avatar">张</div><span>张三</span><span style="font-size:10px">▼</span></div>
   </div>
   <div class="dropdown hidden" id="userDrop">
@@ -1030,7 +1030,7 @@ function renderCategoryPage(){
           <button class="btn-text" onclick="openCatModal(null,'${c.id}')">＋子类</button>
           <button class="btn-text ${c.status==='停用'?'':'danger'}" onclick="catToggle('${c.id}')">${c.status==='停用'?'启用':'停用'}</button></td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--text-3);padding:24px">暂无二级类别</td></tr>'}
        </tbody></table>
-       <p class="mini-note">培训类别为二级分类结构，用于培训班次与课程归类；已被引用的类别不可删除，仅可停用。点击左侧树节点可筛选其下二级类别。</p>
+       <p class="mini-note">支持二级分类维护；已被引用的类别仅可停用。</p>
      </div></div>
    </div>`;
 }
@@ -1042,7 +1042,7 @@ function renderCourseCategoryPage(){
     <button class="btn btn-ghost" onclick="toast('关联课程统计（原型占位）')">关联课程统计</button>
     <button class="btn btn-ghost" onclick="toast('导出分类清单（原型占位）')">导出</button>`;
   $('catBody').innerHTML=`
-   <div class="alert">课程分类用于管理课程的层级结构（课程体系 → 课程），与「课程体系」「课程管理」共用同一数据源；在此维护分类层级与查看关联统计。</div>
+   <div class="alert">维护课程体系与课程分类层级，与课程管理共用数据源。</div>
    <div class="stat-cards">
      <div class="stat"><div class="n">${SYSTEMS.length}</div><div class="l">课程体系数</div></div>
      <div class="stat"><div class="n g">${SYSTEMS.filter(s=>s.key).length}</div><div class="l">重点体系</div></div>

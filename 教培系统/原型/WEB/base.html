@@ -143,7 +143,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
   <div class="tb-right">
     <span class="tb-ver">V1.0 原型</span>
     <div class="tb-icon" onclick="location.href='notice.html'" title="通知与待办中心">🔔<span class="tb-badge">5</span></div>
-    <div class="tb-icon" onclick="toast('帮助文档请参阅《教务系统详细需求文档PRD V1.0》', 'info')" title="帮助中心">❓</div>
+    <div class="tb-icon" onclick="toast('帮助中心：可按左侧导航查看各业务模块操作说明', 'info')" title="帮助中心">❓</div>
     <div class="tb-user" id="tbUser"><div class="tb-avatar">冯</div><span>财务管理员</span><span style="font-size:10px">▼</span></div>
   </div>
 </header>
@@ -352,7 +352,7 @@ function catToggle(id){const c=CATS.find(x=>x.id===id);c.status=c.status==='启�
 
 /* ============ 课程分类管理 (4.11-P02) ============ */
 function vCourseCategory(){
-  return `<div class="alert">课程分类用于管理体系内课程的层级结构，支持树形分类与课程关联统计。</div>
+  return `<div class="alert">维护课程体系与课程分类层级。</div>
   <div class="grid-2">
    <div class="card"><div class="card-body">${vCategory()}</div></div>
    <div class="card"><div class="card-body">
@@ -385,7 +385,7 @@ const ACTION_TYPES=['登录','创建培训班','修改学员信息','排课申�
 const RESULT_CLS={'成功':'tag-green','失败':'tag-red'};
 
 function vLogList(){
-  return `<div class="alert">系统日志自动记录用户登录与核心操作（如创建/删除培训班、修改关键数据），支持查询、导出、行为追溯、异常监控，满足等保要求。</div>
+  return `<div class="alert">记录登录与核心操作日志，支持查询、导出与安全审计。</div>
   <div class="card"><div class="card-body">
    <div class="filter-bar">
     <input class="input" id="logKw" placeholder="搜索用户名/操作内容…">
@@ -454,14 +454,14 @@ function methodChange(){
   toast(`计量方式已切换：标准值单位为「${u}」（演示）`);
 }
 function vRuleLibrary(){
-  return `<div class="alert danger">💰 经费合规管控是领导重点关注专项：规则先行、开发在后。请先由财务部门确认规则库配置（科目、标准、比例、审批分级），评审通过后开发实现，确保系统校验口径与管理办法完全一致。</div>
+  return `<div class="alert danger">💰 录入预算时自动校验科目限额与比例，触发禁止红线将不可提交审批。</div>
   <div class="stat-cards">
    <div class="stat"><div class="n">${RULES.length}</div><div class="l">规则总数</div></div>
    <div class="stat"><div class="n g">5</div><div class="l">禁止提交类</div></div>
    <div class="stat"><div class="n o">2</div><div class="l">需特批类</div></div>
    <div class="stat"><div class="n">2026-01-01</div><div class="l">最新生效版本</div></div></div>
   <div class="card"><div class="card-body">
-   <div class="sec-title">培训经费管理办法规则库（实时校验版）
+   <div class="sec-title">培训经费规则库
     <button class="btn btn-primary" style="margin-left:auto" onclick="openRuleModal()">＋ 新增规则</button></div>
    <table class="data-table"><thead><tr><th>规则编号</th><th>规则名称</th><th>适用班次</th><th>开支科目</th><th>计量方式</th><th>标准值</th><th>超标处理</th><th>审批额度分级（万）</th><th>生效日期</th><th>操作</th></tr></thead><tbody>
    ${RULES.map(r=>{
@@ -476,7 +476,7 @@ function vRuleLibrary(){
        <button class="btn-text" onclick="newVersion('${r.no}')">新版本</button></td></tr>`;
    }).join('')}
    </tbody></table>
-   <p class="mini-note">规则引擎实时校验：录入预算明细时自动计算标准值并比对，超标单元格红框 + 悬浮说明（当前值/标准值/建议值）。存在「禁止提交」类超标时，【提交审批】按钮禁用。</p>
+   <p class="mini-note">录入预算时自动比对标准值，超标项标红提示，禁止类超标将禁用提交。</p>
   </div></div>
   <div class="card" style="margin-top:16px"><div class="card-body">
    <div class="sec-title">规则版本管理与追溯</div>
@@ -542,7 +542,7 @@ function vSecurityPolicy(){
   const charTypes = [p.reqUpper,p.reqLower,p.reqDigit,p.reqSpecial].filter(Boolean).length;
   const scopeText = {all:'全员强制开启', privileged:'三员及审批领导强制', optional:'用户自主选配'}[p.otpScope] || '全员强制开启';
   return `
-  <div class="alert"><span>🛡️</span><span>本模块严格对标 <b>GB/T 22239-2019《网络安全等级保护基本要求》第三级</b>（身份鉴别、口令复杂度、登录失败处理、会话超时与双因素认证），修改保存后将<b>实时生效于登录页与个人账户安全中心</b>。</span></div>
+  <div class="alert"><span>🛡️</span><span>对标 <b>等保二级</b> 安全要求（口令复杂度、登录锁定、会话超时与 OTP 认证），保存后实时生效。</span></div>
 
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;">
     <div class="card"><div class="card-body">
@@ -621,7 +621,7 @@ function vSecurityPolicy(){
   <div class="card" style="margin-top:16px;"><div class="card-body">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line);">
       <div>
-        <div class="sec-title" style="margin:0;">🔑 OTP 6位动态验证码二次校验总控开关（纯内网离线方案）</div>
+        <div class="sec-title" style="margin:0;">🔑 手机动态令牌（OTP）总控开关</div>
         <div style="font-size:12px;color:var(--text-3);margin-top:3px;">采用 RFC 6238 TOTP 离线算法，手机端无需连接外网，扫码同步密钥后每 20 秒本地生成 6 位动态验证码。</div>
       </div>
       <label style="display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13.5px;background:${p.otpEnabled?'#ecfdf5':'#f1f5f9'};color:${p.otpEnabled?'#047857':'#475569'};border:1px solid ${p.otpEnabled?'#6ee7b7':'#cbd5e1'};">

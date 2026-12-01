@@ -232,7 +232,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
   <div class="tb-right">
     <span class="tb-ver">V1.0 原型</span>
     <div class="tb-icon" onclick="location.href='notice.html'" title="通知与待办中心">🔔<span class="tb-badge">5</span></div>
-    <div class="tb-icon" onclick="toast('帮助文档请参阅《教务系统详细需求文档PRD V1.0》', 'info')" title="帮助中心">❓</div>
+    <div class="tb-icon" onclick="toast('帮助中心：可按左侧导航查看各业务模块操作说明', 'info')" title="帮助中心">❓</div>
     <div class="tb-user" id="tbUser"><div class="tb-avatar">张</div><span>张三</span><span style="font-size:10px">▼</span></div>
   </div>
 </header>
@@ -1602,7 +1602,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
       </div>
     </div>
     <div id="wzS4" class="hidden"><div class="wz-sum" id="wzSum"></div>
-      <p class="mini-note">提交后班次进入「筹备」状态；创建人默认为班次管理员，可增设其他管理员（数据权限规则见 PRD 4.10）。</p></div>
+      <p class="mini-note">提交后进入「筹备」状态，创建人默认为班次管理员。</p></div>
   </div>
   <div class="modal-foot">
     <button class="btn btn-ghost" id="wzPrev" onclick="wzGo(-1)">上一步</button>
@@ -3390,7 +3390,7 @@ function tabInfo(){
     <b>教学方案说明：</b>采取脱产集训、专家讲授与结构化研讨相结合方式，开班前由带班团队输入初步场地安排并锁定基础教学资源，结班前组织教学成果综合汇报。
   </div>
  </div>
- <p class="mini-note">教学方案在办训期间实时联动排课日历、学籍考勤、师资授课与财务预算报销系统；结班后一键归档并输出标准化加密摆渡包。</p>`;
+ <p class="mini-note">方案联动排课、考勤、师资与预算结算，结班后统一归档。</p>`;
 }
 /* ============ 培训考生列表数据与结业审核交互 ============ */
 // 本培训班标准课程体系定义（共7门课程，合计 56 课时 / 4.0 学分）
@@ -4527,7 +4527,7 @@ function tabStu() {
         <button class="btn btn-ghost" onclick="toast('批量导入考生名单：职级/部门自动更新校验')">批量导入</button>
         <button class="btn btn-ghost" style="color:var(--primary);border-color:var(--primary-2)" onclick="batchGradAudit()">⚡ 批量结业审核</button>
         <button class="btn btn-ghost" onclick="exportStuList()">📥 导出名册与结业台账</button>
-        <button class="btn btn-ghost" onclick="toast('批量上传照片→质检→人脸底库（PRD 6.6）')">🖼 照片采集</button>
+        <button class="btn btn-ghost" onclick="toast('批量上传照片并同步至人脸门禁底库')">🖼 照片采集</button>
         <span class="right" style="margin-left:auto;font-size:12.5px;color:var(--text-2);background:#fff;padding:6px 12px;border-radius:4px;border:1px solid var(--line)">
           班次考生 <b>${total}</b> 人 ｜ 准予结业 <b style="color:var(--success)">${passCount}</b> ｜ 待结业审核 <b style="color:#d97706">${pendingCount}</b> ｜ 延期/驳回 <b style="color:var(--danger)">${postponeCount}</b>
         </span>
@@ -4628,10 +4628,7 @@ function tabStu() {
 
       <!-- 底部业务提示 -->
       <p class="mini-note" style="margin-top:12px;background:#f8fafc;padding:10px 14px;border-radius:4px;border:1px dashed #cbd5e1;line-height:1.7">
-        📌 <b>学籍资格与分课程学时学分审核规程：</b>
-        因一个培训班通常包含多门课程体系，列表中仅呈现考生的<b>累计总学时/学分</b>保持列表简洁。
-        点击<b>【详情】</b>或<b>【结业审核】</b>可调起弹层，查验本班各门课程对应的规定学时、实得学时学分、到课率与单科成绩；
-        点击<b>【请假记录】</b>可直接钻取查看详尽的请假审批流水单据、涉及课程、事由及销假凭证。
+        📌 列表显示累计学时与学分，点击【详情】或【结业审核】查看各科明细。<b>【请假记录】</b>可直接钻取查看详尽的请假审批流水单据、涉及课程、事由及销假凭证。
       </p>
     </div>
   `;
@@ -4644,7 +4641,7 @@ function tabSched(){return `
   <tr><td>PK-2503-015</td><td>宏观经济形势分析 1/6（合班）</td><td>09-23（三）14:00</td><td>李教授</td><td>报告厅</td><td>2503全部+2505全部</td><td><span class="tag tag-blue">审核中（预锁定）</span></td><td><button class="btn-text" onclick="toast('撤回申请，释放全部预锁定资源')">撤回</button></td></tr>
   <tr><td>PK-2503-016</td><td>党性修养与理想信念教育 1/6</td><td>09-25（五）10:15</td><td>张教授</td><td>研讨室201</td><td>第3组</td><td><span class="tag tag-red">审批驳回</span></td><td><button class="btn-text" onclick="toast('修改排课信息重新提交（再次预锁资源）')">修改重提</button><button class="btn-text danger" onclick="toast('放弃排课，单据作废')">作废</button></td></tr>
  </tbody></table></div>
- <p class="mini-note">状态机：审核中（提交即预锁定教师+教室）→ 已排课（正式锁定，同步班级/教师/教室三张课表）；驳回/撤回/作废自动释放资源（V3.2 审批管理状态流转）。</p>`}
+ <p class="mini-note">提交审批即预锁定教师与教室，审批通过同步课表，驳回或作废自动释放。</p>`}
 function tabGrade(){return `
  <div class="t-ops">
   <button class="btn btn-primary" onclick="toast('学员成绩导入：模板+校验预览（原型占位）')">导入学员成绩</button>
@@ -5592,7 +5589,7 @@ function tabEval(){return `
  <div class="bar-row"><span class="nm">概论课 · 王教授</span><div class="bar"><i style="width:95%"></i></div><span class="sc score-high">95.2</span></div>
  <div class="bar-row"><span class="nm">宏观经济 · 李教授</span><div class="bar mid"><i style="width:88%"></i></div><span class="sc">88.4</span></div>
  <div class="bar-row"><span class="nm">党性教育 · 张教授</span><div class="bar low"><i style="width:58%"></i></div><span class="sc score-low">58.7</span></div>
- <p class="mini-note">系统自动识别异常值（偏离均值超阈值）、极端高分/低分并醒目标记，阈值与颜色可配置；训后转化跟踪评估形成“培训-实践-反馈-课程优化”闭环。</p>`}
+ <p class="mini-note">异常分值自动标色提醒，支持训后跟踪评估。</p>`}
 let BUDGET=[{k:'师资费',v:52000,std:50000},{k:'住宿费',v:36000,std:40000},{k:'伙食费',v:18000,std:20000},{k:'场地费',v:8000,std:10000},{k:'资料费',v:4000,std:5000},{k:'交通费',v:6000,std:6000}];
 
 /* ============ 专项二：培训经费预算与结算管理 (V1.1 完整改造版) ============ */
@@ -6629,7 +6626,7 @@ function tabAttend(){
     </div>`;
   }).join('')}
 </div>
-<p class="mini-note">考勤由人脸门禁设备自动上报（PRD 6.6）；每节课独立生成考勤记录；汇总出勤率实时纳入学时核算与结班报告。点击任一节次可查看该节学员级考勤明细。</p>`;
+<p class="mini-note">考勤由人脸门禁自动上报并计入学时核算，点击节次查看学员明细。</p>`;
   } else {
     // ===== 单节详情视图 =====
     const l = ATTEND_LESSONS[attendLessonIdx];
@@ -6723,7 +6720,7 @@ ${isDone?`<div class="atd-progress-wrap">
     <tbody>${stuRows}</tbody>
   </table>
 </div>
-<p class="mini-note">刷脸识别成功→门禁自动开门+生成本节考勤记录；异常（缺勤/迟到）由组织员核实后补签/登记请假，操作留痕纳入审计；本节出勤率自动累算学时并汇入结班报告（PRD 6.6）。</p>
+<p class="mini-note">刷脸自动签到开门，异常可由组织员补签或登记请假，操作留痕。</p>
 ${isDone&&l.absent>0?`<div id="supSignPanel" class="hidden" style="margin-top:12px;padding:14px;border-radius:6px;background:#fff8f8;border:1px solid rgba(198,40,40,.2)">
   <b style="color:var(--danger)">补签登记</b>
   <div class="form-grid" style="margin-top:10px">
@@ -7205,7 +7202,7 @@ function tabCert(){
         </tbody>
       </table>
     </div>
-    <p class="mini-note">本电子证书内置国密SM2非对称加密签名与**学院防伪公章，支持离线Adobe Reader签名验真与统一档案库归集。</p>
+    <p class="mini-note">电子证书含电子签章，支持离线验真与归档。</p>
   `;
 }
 
@@ -7462,7 +7459,7 @@ function tabReport(){
 
       <div style="margin-top:12px;background:#f0f9ff;border:1px solid #bae6fd;padding:10px 14px;border-radius:4px;font-size:12px;color:#0369a1;display:flex;align-items:center;justify-content:space-between">
         <div>
-          💡 <b>公文报告管理闭环（PRD 6.7）：</b>
+          💡 <b>报告说明：</b>
           1. 结班报告内容支持按章节独立微调润色；2. 人工编辑的内容将实时保留并同步至打印预览与导出引擎；3. 结班归档后将锁定版本并自动生成带骑缝章电子公文。
         </div>
         <button class="btn btn-ghost btn-sm" onclick="window.open('report.html?page=train-report', '_blank')">进入全屏排版与打印预览 ➔</button>

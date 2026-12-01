@@ -365,7 +365,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
   <div class="tb-right">
     <span class="tb-ver">V1.0 原型</span>
     <div class="tb-icon" onclick="location.href='notice.html'" title="通知与待办中心">🔔<span class="tb-badge">5</span></div>
-    <div class="tb-icon" onclick="toast('帮助文档请参阅《教务系统详细需求文档PRD V1.0》', 'info')" title="帮助中心">❓</div>
+    <div class="tb-icon" onclick="toast('帮助中心：可按左侧导航查看各业务模块操作说明', 'info')" title="帮助中心">❓</div>
     <div class="tb-user" id="tbUser"><div class="tb-avatar">张</div><span>张三</span><span style="font-size:10px">▼</span></div>
   </div>
 </header>
@@ -377,7 +377,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
     <div><div class="breadcrumb" id="crumb">首页 / 资源管理 / 教案库</div><h2 class="page-title" id="pageTitle">教案库</h2></div>
     <div class="page-ops" id="pageOps"></div>
   </div>
-  <div class="alert" id="pageAlert">🏷 各资源库支持自定义标签化管理，标签跨库共享，实现资源智能联想推荐与多维度分类检索（V3.2 资源管理 · 标签管理）。</div>
+  <div class="alert" id="pageAlert">🏷 标签跨资源库共享，用于分类检索与筛选。</div>
 
   <!-- 通用筛选区 -->
   <div class="card" style="margin-bottom:16px" id="filterCard"><div class="card-body" style="padding:14px 16px">
@@ -544,7 +544,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
           <input type="radio" name="puPermScope" value="private" id="pu_r_private">
           <div>
             <div class="perm-rc-title"><span>🔒 个人私有 (仅自己可见)</span></div>
-            <div class="perm-rc-desc">仅创建人本人可查阅与编辑，全院检索隐藏，用于独立备课草稿。</div>
+            <div class="perm-rc-desc">仅创建人可见与编辑。</div>
           </div>
         </div>
         <div class="perm-radio-card active" id="pu_prc_group" onclick="selectPuPermScope('group')">
@@ -671,7 +671,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
         <input type="checkbox" id="chk_private">
         <div>
           <div class="perm-rc-title"><span>🔒 个人私有 (仅自己可见)</span></div>
-          <div class="perm-rc-desc">仅创建人本人可查阅与编辑，不向其他人员开放，全院检索隐藏（独占模式）。</div>
+          <div class="perm-rc-desc">仅创建人可见与编辑。</div>
         </div>
       </div>
       <div class="perm-radio-card" id="prc_group" onclick="togglePermScopeOption('group')">
@@ -685,7 +685,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
         <input type="checkbox" id="chk_public">
         <div>
           <div class="perm-rc-title"><span>🌐 全院标杆公开 (全院在职教师)</span></div>
-          <div class="perm-rc-desc">经教研部审核评优，向全院教师开放示范借阅，支持全院受控查阅。</div>
+          <div class="perm-rc-desc">全院教师受控查阅。</div>
         </div>
       </div>
     </div>
@@ -1593,7 +1593,7 @@ function renderBank(list){
     <div class="card" style="margin-bottom:16px"><div class="card-body">
       <div class="sec-title">
         <span>🧩 题库管理</span>
-        <span style="font-size:12px;color:var(--text-3);font-weight:normal;margin-left:4px">支撑分级分类试题沉淀、知识点标签化管理与协同命题</span>
+        <span style="font-size:12px;color:var(--text-3);font-weight:normal;margin-left:4px">按课程与知识点维护试题</span>
         <button class="btn btn-primary" style="margin-left:auto;height:28px;font-size:13px" onclick="openCreateBankModal()">＋ 新建题库</button>
       </div>
       <table class="data-table">
@@ -1624,8 +1624,8 @@ function renderBank(list){
     <!-- 2. 试卷管理卡片（支撑线下考试） -->
     <div class="card"><div class="card-body">
       <div class="sec-title">
-        <span>📝 试卷管理（支撑线下考试）</span>
-        <span style="font-size:12px;color:var(--text-3);font-weight:normal;margin-left:4px">标准化印刷排版、A/B卷防窥乱序、参考答案及评分细则生成</span>
+        <span>📝 试卷管理</span>
+        <span style="font-size:12px;color:var(--text-3);font-weight:normal;margin-left:4px">支持 A/B 卷乱序排版与答案导出</span>
         <button class="btn btn-primary" style="margin-left:auto;height:28px;font-size:13px" onclick="openSmartPaperModal()">🧩 智能组卷</button>
       </div>
       <table class="data-table">
@@ -2822,10 +2822,10 @@ function showLib(id){
   const alertEl = $('pageAlert');
   if(alertEl){
     if(id==='res-plan'){
-      alertEl.innerHTML='<span style="font-size:16px;flex:none">🔐</span><span><b>教案安全与权限管控中心</b>：实行「个人私有 / 指定人员 / 全院标杆公开」灵活组合隔离体系，支持「全院公开查阅+指定人员协同」创新模式，细化在线协同编辑授权与防扩散安全体系。</span>';
+      alertEl.innerHTML='<span style="font-size:16px;flex:none">🔐</span><span><b>权限说明</b>：支持个人私有、指定人员协同、全院公开组合授权，受控预览自动加水印。</span>';
       updatePlanPermCounts();
     } else {
-      alertEl.innerHTML='<span style="font-size:16px;flex:none">🏷</span><span>各资源库支持自定义标签化管理，标签跨库共享，实现资源智能联想推荐与多维度分类检索（V3.2 资源管理 · 标签管理）。</span>';
+      alertEl.innerHTML='<span style="font-size:16px;flex:none">🏷</span><span>标签跨资源库共享，用于分类检索与筛选。</span>';
     }
   }
 

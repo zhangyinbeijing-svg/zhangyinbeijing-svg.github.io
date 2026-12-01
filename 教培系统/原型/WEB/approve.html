@@ -204,7 +204,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical;width:100%}
   <div class="tb-right">
     <span class="tb-ver">V1.0 原型</span>
     <div class="tb-icon" onclick="location.href='notice.html'" title="通知与待办中心">🔔<span class="tb-badge">6</span></div>
-    <div class="tb-icon" onclick="toast('帮助文档请参阅《教务系统详细需求文档PRD V1.0》', 'info')" title="帮助中心">❓</div>
+    <div class="tb-icon" onclick="toast('帮助中心：可按左侧导航查看各业务模块操作说明', 'info')" title="帮助中心">❓</div>
     <div class="tb-user" id="tbUser"><div class="tb-avatar">张</div><span>张三（处领导·二级审批员）</span><span style="font-size:10px">▼</span></div>
   </div>
 </header>
@@ -626,10 +626,7 @@ function vTodo(){
 
   const rows=`<div class="card"><div class="card-body">
    <div class="alert">
-     <b>📌 干部**学院标准教务审批规程：</b>
-     三级教务员/组织员提请 → 二级审批员（处领导）审核（≤5万元预算、开班准入、排课与调课） → 大额预算（>5万元）自动追加一级审批（院领导终审）。
-     审批支持直接审签或调取【公文审签单】，全程流转留痕可溯源。
-   </div>
+     <b>📌 审批流程：</b>三级提请 → 处领导审核（≤5 万元预算、开班、排课/调课）→ 超 5 万元追加院领导终审。</div>
     <div class="table-wrap">
     <table class="data-table" style="min-width:1180px"><thead><tr>
      <th style="width:130px">单据编号</th><th style="width:100px">类型</th><th style="width:280px">审批标题</th><th style="width:130px">申请人 / 归属部门</th><th style="width:140px">提交时间</th><th style="width:90px">当前节点</th><th style="width:90px">资源锁定</th><th style="width:80px">状态</th><th style="width:160px">操作</th>
@@ -837,7 +834,7 @@ function openDocModal(id){
       <!-- 领导批示填报区 -->
       ${canApprove?`
       <div class="spec-box" style="background:#fffaf0;border-color:#fcd34d;margin-top:16px">
-        <div class="spec-title" style="color:#b45309">✍️ 二级审批员审签批示意见 <span style="font-size:12px;color:var(--danger)">（通过需批复明确意见，驳回必填原因）</span></div>
+        <div class="spec-title" style="color:#b45309">✍️ 审签意见 <span style="font-size:12px;color:var(--danger)">（驳回必填原因）</span></div>
         <div class="quick-ops">
           <span style="font-size:12px;color:var(--text-3);line-height:24px">快捷意见：</span>
           <span class="quick-chip" onclick="setDocOp('审签同意。本期培训班教学方案编制规范、课程与师资配置合理，准予按此方案组织实施排课，已抄送教务部领导知悉备案。')">同意·方案生效实施</span>
@@ -931,7 +928,7 @@ function renderSchemeDoc(b){
     </div>
 
     <div class="spec-box">
-      <div class="spec-title">📚 核心课程配置、课时分布与培养方案说明</div>
+      <div class="spec-title">📚 课程配置与课时分布</div>
       <div style="background:#f8fafc;padding:12px;border-radius:6px;border:1px solid #e2e8f0;font-size:13px;line-height:1.8;margin-bottom:12px">
         <b>核心课程体系构成：</b><br>
         <span style="color:var(--text);font-weight:600">${s.courses||'习近平外交思想概论(16课时) / 宏观经济形势分析(6课时) / 涉外法治与海外利益安全(8课时)'}</span><br>
@@ -944,7 +941,7 @@ function renderSchemeDoc(b){
     </div>
 
     <div class="spec-box" style="background:#fefce8;border-color:#fef08a">
-      <div class="spec-title" style="color:#854d0e">🛡️ 公文审签流转与抄送备案机制（统一审批规程）</div>
+      <div class="spec-title" style="color:#854d0e">🛡️ 审签流转与抄送</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
         <div style="background:#fff;padding:12px;border-radius:6px;border:1px solid #fef08a">
           <div style="font-weight:700;color:var(--primary);display:flex;align-items:center;justify-content:space-between">
@@ -1035,7 +1032,7 @@ function renderPlanDoc(b){
     </div>
 
     <div class="spec-box" style="background:#f0fdf4;border-color:#bbf7d0">
-      <div class="spec-title" style="color:var(--success)">🛡️ 教学资源承载力与办学合规性论证结论</div>
+      <div class="spec-title" style="color:var(--success)">🛡️ 教学资源与合规核验</div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
         <div style="background:#fff;padding:12px;border-radius:6px;border:1px solid #bbf7d0">
           <div style="font-weight:700;color:var(--success)">✓ 政治理论与主课指标</div>
@@ -1134,7 +1131,7 @@ function renderBudgetDoc(b){
     </div>
 
     <div class="spec-box" style="background:#f5f3ff;border-color:#ddd6fe">
-      <div class="spec-title" style="color:#6d28d9">⚖️ 财规限额红线合规审计与审批权限判定</div>
+      <div class="spec-title" style="color:#6d28d9">⚖️ 财务限额与权限校核</div>
       <div style="font-size:13px;line-height:1.8;color:var(--text)">
         <div><b>① 限额审计结论：</b>${bg.check}</div>
         <div><b>② 审批权限归属：</b>${bg.level}（单笔 ≤50,000元 由培训处领导终审生效；>50,000元 处领导审核后追加院领导终审）。</div>

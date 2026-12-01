@@ -222,7 +222,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
   <div class="tb-right">
     <span class="tb-ver">V1.0 原型</span>
     <div class="tb-icon" onclick="location.href='notice.html'" title="通知与待办中心">🔔<span class="tb-badge">5</span></div>
-    <div class="tb-icon" onclick="toast('帮助文档请参阅《教务系统详细需求文档PRD V1.0》', 'info')" title="帮助中心">❓</div>
+    <div class="tb-icon" onclick="toast('帮助中心：可按左侧导航查看各业务模块操作说明', 'info')" title="帮助中心">❓</div>
     <div class="tb-user" id="tbUser"><div class="tb-avatar">张</div><span>张三</span><span style="font-size:10px">▼</span></div>
   </div>
 </header>
@@ -257,7 +257,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
      <div class="f-row"><label><span class="req">*</span>身份证号</label><input class="input" id="sfIdc" placeholder="18位身份证号" maxlength="18"></div>
      <div class="f-row"><label>联系电话</label><input class="input" id="sfPhone" placeholder="联系电话"></div>
     </div>
-    <div class="alert" style="margin-bottom:14px">🔒 学员信息由管理员统一维护（学员端不接入系统）；身份证号等敏感字段存储加密、展示脱敏，访问行为留痕审计。</div>
+    <div class="alert" style="margin-bottom:14px">🔒 学员信息由管理员统一维护，敏感字段自动脱敏并留痕审计。</div>
     <div class="f-row"><label>照片（用于人脸签到底库，报名一次采集全程复用）</label>
      <div style="border:1px dashed var(--line);border-radius:var(--r);padding:18px;text-align:center;color:var(--text-3);font-size:13px;cursor:pointer" onclick="toast('照片上传+质检：清晰度/角度/遮挡/唯一性（原型占位）')">⬆ 点击上传照片（质检合格后写入人脸底库）</div></div>
   </div>
@@ -516,7 +516,7 @@ function openStu(id){
    ${s.history.length?`<table class="data-table"><thead><tr><th>课程</th><th>班次</th><th>时间</th><th>成绩</th><th>评价</th><th>证书</th></tr></thead><tbody>
    ${s.history.map(h=>`<tr><td>${h.course}</td><td>${h.cls}</td><td>${h.time}</td><td><span class="${scoreCls(h.score)}">${h.score}</span></td><td>${h.eval}</td><td>${h.cert}</td></tr>`).join('')}</tbody></table>`:'<p class="mini-note">暂无培训经历</p>'}
    <div class="d-sec">数据自动更新提示</div>
-   <div class="alert" style="margin-bottom:0">🔄 部人事业务系统同步：检测到该学员职级/部门如有变动，将按自动更新机制覆盖基础信息（受权限控制），减少人工重复录入。</div>`;
+   <div class="alert" style="margin-bottom:0">🔄 人事系统同步后自动更新职级与部门信息。</div>`;
   $('dwFoot').innerHTML=`
    <button class="btn btn-ghost" onclick="openSModal('${s.id}')">编辑</button>
    <button class="btn btn-primary" onclick="closeDrawer();archS='${s.id}';showView('stu-archive');setNavActive(document.querySelector('.nav-child[data-id=stu-archive]'))">参训档案</button>`;
@@ -875,7 +875,7 @@ function vArchive(){
         </div>
       </div>
     `:`
-      <div class="alert" style="margin-bottom:12px"><span>🛡️</span><span><b>纯内网非直连数据交换机制：</b>支持在学院内网与部人事系统物理隔离场景下，通过国密签名离线交换包（JSON/Excel 加密摆渡包）实现<b>① 定期导入同步学员司局/使领馆/职务/职级变更</b>，以及<b>② 反向打包推送学员参训学时、考核结果与证书情况</b>回传部人事系统。</span></div>
+      <div class="alert" style="margin-bottom:12px"><span>🛡️</span><span><b>人事数据同步</b>：通过离线加密包同步学员司局与职级变更，并导出参训学时与考核结果。</span></div>
       <table class="data-table">
         <thead><tr><th>交换时间</th><th>交换方向</th><th>交换包批次号</th><th>涉及变更/推送内容</th><th>校验状态</th></tr></thead>
         <tbody>
@@ -907,7 +907,7 @@ function vProtocol(){
   return `
   <div class="alert">
     <span>🏛️</span>
-    <span><b>双维度礼宾排序规则：</b>采用「<b>职级</b>」与「<b>部门</b>」两级权重定义礼宾顺序，<b>职级优先级严格高于部门</b>；当学员职级相同时，按<b>部门礼宾顺序</b>高者优先（顺位数字越小，礼宾级别越高）。配置保存后自动应用于排座算法与桌签打印。</span>
+    <span><b>礼宾排序规则</b>：按「职级优先、同职级按部门」自动排序，保存后应用于排座与桌签。</span>
   </div>
 
   <div class="grid-2">

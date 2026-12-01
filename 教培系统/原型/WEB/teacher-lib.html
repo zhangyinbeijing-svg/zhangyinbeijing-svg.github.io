@@ -302,7 +302,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
   <div class="tb-right">
     <span class="tb-ver">V1.0 原型</span>
     <div class="tb-icon" onclick="location.href='notice.html'" title="通知与待办中心">🔔<span class="tb-badge">5</span></div>
-    <div class="tb-icon" onclick="toast('帮助文档请参阅《教务系统详细需求文档PRD V1.0》', 'info')" title="帮助中心">❓</div>
+    <div class="tb-icon" onclick="toast('帮助中心：可按左侧导航查看各业务模块操作说明', 'info')" title="帮助中心">❓</div>
     <div class="tb-user" id="tbUser"><div class="tb-avatar">张</div><span>张三</span><span style="font-size:10px">▼</span></div>
   </div>
 </header>
@@ -408,7 +408,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
     <div class="form-sec">
       <div class="form-sec-head">
         <span class="form-sec-title">🏅 教学分类分级与专项标签</span>
-        <span class="form-sec-tip">PRD 6.1 专项要求：行政层级与业务分类二维标签体系，与排课联动筛选</span>
+        <span class="form-sec-tip">按教学领域与教学等级维护，排课自动匹配</span>
       </div>
       <div class="f-2col">
         <div class="f-row">
@@ -447,7 +447,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
     <div class="form-sec">
       <div class="form-sec-head">
         <span class="form-sec-title">💰 课酬基准与主讲课程推荐</span>
-        <span class="form-sec-tip">与财务预算规则库（6.2专项）硬校验标准对接，支持排课一键关联</span>
+        <span class="form-sec-tip">自动关联财务课酬标准</span>
       </div>
       <div class="f-2col">
         <div class="f-row">
@@ -494,7 +494,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
     <div class="form-sec">
       <div class="form-sec-head">
         <span class="form-sec-title">🏷️ 评价标签与特色画像</span>
-        <span class="form-sec-tip">PRD 4.6 评价标签库，支持跨库共享与智能联想推荐</span>
+        <span class="form-sec-tip">评价标签跨库共享</span>
       </div>
       <div class="f-row">
         <label>高频评价标签（勾选将直接纳入教师教学画像档案）</label>
@@ -1111,7 +1111,7 @@ const LEVEL_DESC={'一级 · 名师':'国家级/省部级教学名师，承担�
 function vTag(){
   const cnt={};LEVELS.forEach(l=>cnt[l]=TEACHERS.filter(t=>t.level===l).length);
   const fcnt={};FIELDS.forEach(f=>fcnt[f]=TEACHERS.filter(t=>t.field===f).length);
-  return `<div class="alert">🏅 分级分类标签专项：教学领域（分类）+ 教学等级（分级）双维度标签体系，创建培训班时可按课程「授课领域 + 授课等级」自动筛选符合条件的教师；评价标签支持维护，与资源库标签跨库共享。</div>
+  return `<div class="alert">🏅 按「教学领域 + 教学等级」双维度管理师资，排课自动匹配；评价标签跨库共享。</div>
   <div class="tag-layout-grid">
    <div class="card"><div class="card-body">
     <div class="sec-title"><span>教学等级（分级）</span><button class="btn btn-ghost" style="height:28px;font-size:13px;flex:none;white-space:nowrap" onclick="toast('等级规则维护：评定条件/升降级规则（原型占位）')">等级规则</button></div>
@@ -1203,7 +1203,7 @@ function vInvite(){
    <div class="stat"><div class="n g">${st['已确认']}</div><div class="l">已确认</div></div>
    <div class="stat"><div class="n r">${st['已婉拒']}</div><div class="l">已婉拒</div></div></div>
   <div class="card"><div class="card-body">
-   <div class="sec-title">邀请函列表（外聘师资邀约留痕，确认后可直接进入拖拽排课）</div>
+   <div class="sec-title">邀请函列表</div>
    <div class="table-wrap"><table class="data-table" style="min-width:1100px"><thead><tr><th>邀请单号</th><th>教师</th><th>课程</th><th>培训班次</th><th>拟授课时间</th><th>课时</th><th>课酬标准</th><th>状态</th><th style="min-width:150px">操作</th></tr></thead><tbody>
    ${INVITES.map((x,i)=>`<tr><td><b>${x.no}</b></td><td class="c-name" onclick="toast('查看邀请函详情（原型占位）')">${x.t}</td><td>${x.course}</td><td>${x.cls}</td><td>${x.date}</td><td>${x.hours}</td><td style="font-size:12px">${x.fee}</td>
     <td><span class="tag ${ST_CLS[x.status]}">${x.status}</span></td>
@@ -1916,7 +1916,7 @@ function vPortraitDetail(tid){
   <div class="grid-2" style="margin-bottom:16px">
     <div class="card tp-radar-panel"><div class="card-body">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <div class="sec-title" style="margin:0">🕸 六维教学能力雷达扫描（对标同领域均值）</div>
+        <div class="sec-title" style="margin:0">🕸 六维能力雷达</div>
         <span style="font-size:11.5px;color:#cbd5e1"><span style="color:#D9B675;font-weight:700">■ 本人</span>　<span style="color:#f5d076">┄ 领域均值</span></span>
       </div>
       ${buildRadarSvg(t.dims,t.fieldAvgDims)}
@@ -1937,7 +1937,7 @@ function vPortraitDetail(tid){
   <!-- 4. 历史表现双轴趋势分析 -->
   <div class="card" style="margin-bottom:16px"><div class="card-body">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-      <div class="sec-title" style="margin:0">📈 历史表现趋势分析（授课工作量 × 教学水平演变）</div>
+      <div class="sec-title" style="margin:0">📈 历史表现趋势</div>
       <div style="display:flex;gap:12px;align-items:center;font-size:12px;color:var(--text-2)">
         <span><i style="display:inline-block;width:10px;height:10px;background:rgba(184,138,62,.35);border:1px solid #B88A3E;margin-right:4px"></i>授课课时</span>
         <span><i style="display:inline-block;width:10px;height:3px;background:#10b981;vertical-align:middle;margin-right:4px"></i>学员评教</span>
@@ -2060,8 +2060,8 @@ setNavActive(document.querySelector('.nav-child[data-id="'+init+'"]'));
 
     <!-- 综合评价多维权重配置矩阵 -->
     <div class="sec-title" style="margin-top:10px">
-      <span>⚖️ 综合评价指标与权重矩阵配置</span>
-      <span style="font-size:12px;color:var(--text-3);font-weight:normal;margin-left:4px">（国家干院/中组部干部教育评估规范）</span>
+      <span>⚖️ 评价指标权重配置</span>
+      <span style="font-size:12px;color:var(--text-3);font-weight:normal;margin-left:4px"></span>
     </div>
     <div style="background:#F8FAFC;border:1px solid #E2E8F0;padding:12px 16px;border-radius:var(--r);margin-bottom:14px">
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:10px">

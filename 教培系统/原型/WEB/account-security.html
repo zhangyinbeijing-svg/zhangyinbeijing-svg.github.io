@@ -135,9 +135,9 @@
     <!-- 左列：离线 OTP 动态令牌绑定与管理 -->
     <div class="card">
       <div class="card-body">
-        <div class="sec-title" style="margin-top:0;">📱 离线手机动态令牌（OTP）扫码绑定与管理</div>
+        <div class="sec-title" style="margin-top:0;">📱 手机动态令牌（OTP）绑定</div>
         <div class="alert" style="margin-bottom:10px;">
-          🛡️ <b>纯物理隔离内网离线方案</b>：手机端无需连接任何互联网或内网 Wi-Fi，仅需打开手机「动态令牌 APP」离线扫描下方二维码获取用户信息与加密密钥，即可每 <b>20 秒</b>本地刷新 6 位动态验证码。
+          🛡️ 打开手机「动态令牌 APP」扫描下方二维码完成绑定，每 <b>20 秒</b>刷新一次 6 位验证码。
         </div>
 
         <div id="otpSectionBody"></div>
@@ -147,7 +147,7 @@
     <!-- 右列：个人密码修改（联动等保二级策略） -->
     <div class="card">
       <div class="card-body">
-        <div class="sec-title" style="margin-top:0;">🔑 修改个人登录密码（实时联动等保二级规则）</div>
+        <div class="sec-title" style="margin-top:0;">🔑 修改登录密码</div>
         <div class="f-row">
           <label><span class="req">*</span>当前登录密码</label>
           <input class="input" type="password" id="oldPwd" placeholder="请输入当前密码（演示可任意填写）">
@@ -253,7 +253,7 @@ function renderOtpSection(meta, sec, pol) {
     box.innerHTML = `
       <div class="bound-banner">
         <div>
-          <div style="font-size:14.5px;font-weight:700;color:#065f46;">✅ 已成功绑定离线手机动态令牌</div>
+          <div style="font-size:14.5px;font-weight:700;color:#065f46;">✅ 已绑定手机动态令牌</div>
           <div style="font-size:12px;color:#047857;margin-top:4px;">
             绑定终端：${sec.otpDevice || '手机动态令牌 APP (离线版)'} ｜ 绑定时间：${sec.otpBoundAt || '—'}
           </div>

@@ -172,7 +172,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
   <div class="tb-right">
     <span class="tb-ver">V1.0 原型</span>
     <div class="tb-icon" onclick="location.href='notice.html'" title="通知与待办中心">🔔<span class="tb-badge">5</span></div>
-    <div class="tb-icon" onclick="toast('帮助文档请参阅《教务系统详细需求文档PRD V1.0》', 'info')" title="帮助中心">❓</div>
+    <div class="tb-icon" onclick="toast('帮助中心：可按左侧导航查看各业务模块操作说明', 'info')" title="帮助中心">❓</div>
     <div class="tb-user" id="tbUser"><div class="tb-avatar">系</div><span>系统管理员</span><span style="font-size:10px">▼</span></div>
   </div>
 </header>
@@ -228,7 +228,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
      <div class="f-row"><label>初始密码策略</label><select class="sel" id="afPwd"><option>系统随机生成并短信告知</option><option>统一初始密码，首登强制修改</option></select></div>
      <div class="f-row"><label>账户状态</label><select class="sel" id="afStatus"><option>启用</option><option>停用</option></select></div>
     </div>
-    <div class="alert" style="margin:0">🔒 账户创建由「系统管理员」负责；角色授权须由「安全保密管理员」在用户权限管理中完成（三员分立，见 4.10-P05）。</div>
+    <div class="alert" style="margin:0">🔒 账户创建由系统管理员操作，角色授权由安全保密管理员完成。</div>
   </div>
   <div class="modal-foot"><button class="btn btn-ghost js-close">取消</button><button class="btn btn-primary" onclick="acctSave()">保存</button></div>
 </div></div>
@@ -561,7 +561,7 @@ function vAccount(){
     <button class="btn btn-ghost" onclick="acctFilter.kw='';acctFilter.dept='';acctFilter.role='';acctFilter.status='';render()">重置</button>
     <span style="margin-left:auto;font-size:12px;color:var(--text-3)">共 ${list.length} 个账户</span>
    </div>
-   <div class="alert">🔒 三员分立：账户的创建/删除由「系统管理员」操作；角色授权/回收由「安全保密管理员」操作；全部关键操作留痕并由「安全审计员」复核。</div>
+   <div class="alert">🔒 账户维护由系统管理员操作，角色授权由安全保密管理员操作，关键操作由安全审计员复核。</div>
    <table class="data-table"><thead><tr><th>登录账户</th><th>姓名</th><th>所属部门</th><th>角色</th><th>手机</th><th>状态</th><th>最近登录</th><th>操作</th></tr></thead><tbody>
     ${list.map(a=>{const r=ROLES.find(x=>x.id===a.role);const threeTag=r&&r.type==='三员'?`<span class="tag tag-purple">三员</span>`:'';
      return `<tr><td class="c-name" onclick="openAcct('${a.user}')">${a.user}</td>
@@ -649,7 +649,7 @@ function vUser(){
     </div></div></div>
    <div class="card" style="margin-bottom:16px"><div class="card-body">
     <div class="sec-title" style="justify-content:space-between">菜单功能权限（RBAC）<span><button class="btn btn-ghost btn-sm" onclick="permAll(true)">全选</button> <button class="btn btn-ghost btn-sm" onclick="permAll(false)">清空</button> <button class="btn btn-primary btn-sm" onclick="toast('权限配置已保存，变更留痕并待安全审计员复核')">保存权限</button></span></div>
-    <div class="alert" style="margin-bottom:10px">ℹ 勾选该角色可访问的菜单与操作；保存后对该角色下所有用户生效（会话鉴权实时下发）。</div>
+    <div class="alert" style="margin-bottom:10px">ℹ 勾选该角色可访问的菜单与操作，保存后即时生效。</div>
     <div class="perm-tree" id="permTree">${permTreeHtml(r.id)}</div>
    </div></div>
    <div class="card"><div class="card-body">
@@ -728,7 +728,7 @@ function vData(){
 }
 function dataClass(){
   return `<div class="card"><div class="card-body">
-   <div class="alert">ℹ 规则：培训班次数据查看不设限；但修改排课等须班次管理员操作。带班老师默认为班次管理员，可增设其他管理员。课程/资源库/教员/学员库等数据不限制访问及修改（按角色菜单控制）。</div>
+   <div class="alert">ℹ 培训班修改与排课需班次管理员权限；带班老师默认为班次管理员，可增设管理员。</div>
    <div class="filter-bar"><input class="input" placeholder="搜索班次名称…" onkeydown="if(event.key==='Enter')toast('检索：'+this.value.trim()+'（原型占位）')">
     <span style="margin-left:auto;font-size:12px;color:var(--text-3)">共 ${CLS_PERM.length} 个在办/待结班次</span></div>
    <table class="data-table"><thead><tr><th>培训班次</th><th>学员数</th><th>带班老师</th><th>班次管理员</th><th>操作</th></tr></thead><tbody>
@@ -743,7 +743,7 @@ function dataClass(){
 }
 function dataArchive(){
   return `<div class="card"><div class="card-body">
-   <div class="alert danger">🔐 干部敏感档案实行分级分类授权访问，访问行为全程留痕审计；档案授权由「安全保密管理员」操作，「安全审计员」可回溯全部访问记录。</div>
+   <div class="alert danger">🔐 敏感档案按授权访问并全程留痕，由安全保密管理员授权、安全审计员审计。</div>
    <table class="data-table"><thead><tr><th>密级</th><th>涵盖档案</th><th>授权对象</th><th>授权规则</th><th>操作</th></tr></thead><tbody>
     ${SECRET_LEVELS.map((s,i)=>`<tr><td><span class="tag ${s.cls}">${s.lv}</span></td>
      <td style="max-width:260px">${s.desc}</td>
@@ -812,9 +812,9 @@ function threeRoster(){
      <div class="rc-users">${users.length?users.map(u=>`<span class="pill"><span class="avatar-sm">${u.name.slice(0,1)}</span>${u.name}</span>`).join(''):'<span class="tag tag-orange">未配置，存在安全风险</span>'}</div>
      <div style="margin-top:10px"><button class="btn btn-ghost btn-sm" onclick="openGrant('${t.rid}')">配置人员</button></div>
     </div>`}).join('')}</div>`;
-  const alert=`<div class="alert warn">⚖ 三员分立：系统管理职能拆分为系统管理员、安全保密管理员、安全审计员三类互斥角色，形成“建而不予、予而不建、审而不改”的制约机制。三员账户互斥：同一自然人不得兼任两员，授权时系统强制校验。</div>`;
+  const alert=`<div class="alert warn">⚖ 系统管理员、安全保密管理员、安全审计员三员互斥，同一人不可兼任。</div>`;
   const matrix=`<div class="card" style="margin-bottom:16px"><div class="card-body">
-   <div class="sec-title">职责与制约矩阵（PRD 6.3.2）</div>
+   <div class="sec-title">三员职责矩阵</div>
    <table class="matrix"><thead><tr><th style="min-width:240px">能力</th><th>系统管理员</th><th>安全保密管理员</th><th>安全审计员</th></tr></thead><tbody>
     ${MATRIX.map(m=>`<tr><td>${m.cap}</td>
      <td class="${m.sys?'yes':'no'}">${m.sys?'√':'×'}</td>
@@ -838,7 +838,7 @@ function threeRoster(){
 function threeReview(){
   const typeCls={'权限授权':'tag-blue','账户创建':'tag-cyan','日志导出':'tag-purple','告警处置':'tag-red'};
   return `<div class="card"><div class="card-body">
-   <div class="alert">📜 关键操作（权限授权、账户创建、日志清理/导出）强制留痕，并由安全审计员事后复核或双人复核。以下为复核记录（可由安全审计员导出归档）。</div>
+   <div class="alert">📜 权限授权、账户创建、日志导出等关键操作留痕，由安全审计员复核归档。</div>
    <div class="filter-bar"><select class="sel" onchange="toast('按类型筛选复核记录（原型占位）')"><option>全部类型</option><option>权限授权</option><option>账户创建</option><option>日志导出</option><option>告警处置</option></select>
     <button class="btn btn-ghost" onclick="toast('导出复核记录（仅安全审计员可操作，导出行为双人复核）')">导出复核记录</button>
     <span style="margin-left:auto;font-size:12px;color:var(--text-3)">共 ${REVIEW_LOGS.length} 条复核记录</span></div>

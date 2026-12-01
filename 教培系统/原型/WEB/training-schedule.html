@@ -398,7 +398,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
   <div class="tb-right">
     <span class="tb-ver">V1.0 原型</span>
     <div class="tb-icon" onclick="location.href='notice.html'" title="通知与待办中心">🔔<span class="tb-badge">5</span></div>
-    <div class="tb-icon" onclick="toast('帮助文档请参阅《教务系统详细需求文档PRD V1.0》', 'info')" title="帮助中心">❓</div>
+    <div class="tb-icon" onclick="toast('帮助中心：可按左侧导航查看各业务模块操作说明', 'info')" title="帮助中心">❓</div>
     <div class="tb-user" id="tbUser"><div class="tb-avatar">张</div><span>张三</span><span style="font-size:10px">▼</span></div>
   </div>
 </header>
@@ -487,7 +487,7 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
       <div class="panel">
         <div class="panel-head">排课申请单（4.3-P05）<span style="font-size:12px;color:var(--text-3);font-weight:400" id="appCnt"></span></div>
         <div class="app-wrap"><table class="app-table"><thead><tr><th>单号</th><th>课时</th><th>状态</th><th>操作</th></tr></thead><tbody id="appBody"></tbody></table></div>
-        <div class="mini-note" style="padding:0 12px 12px">审核中→通过=已排课(正式锁定)；驳回/撤回/作废自动释放资源；作废单据留存可溯源。</div>
+        <div class="mini-note" style="padding:0 12px 12px">提交审批即预锁定资源，通过后正式锁表，驳回或作废自动释放。</div>
       </div>
     </div>
   </div>
@@ -1222,7 +1222,7 @@ function setBotFace(mode){
   }else{
     ant.setAttribute('fill','#34d399');eL.setAttribute('fill','#D9B675');eR.setAttribute('fill','#D9B675');
     fab.classList.remove('alert-pulse');
-    if(sub)sub.innerHTML='<span class="ai-bot-status-dot"></span>四重防冲突护航中';
+    if(sub)sub.innerHTML='<span class="ai-bot-status-dot"></span>冲突校验运行中';
   }
 }
 function showAiBotAlert({mode='alert',title,msg,detail,actions=[]}){
@@ -1246,7 +1246,7 @@ function hideAiBot(){
 function showAiBotStandby(){
   showAiBotAlert({
     mode:'normal',
-    title:'排课智能小助手 · 实时护航中',
+    title:'排课助手',
     msg:'您好！我正在实时监测全院<b>教室、时段、教师、学员分组</b>四重硬冲突。拖拽排课如发生资源打架，我会第一时间红框拦截并为您推荐空闲替代方案。',
     actions:[
       {label:'⚡ 演示冲突拦截效果',fn:'demoBotConflict()'},
@@ -1974,7 +1974,7 @@ function openTableSignPrintModal() {
             <div style="font-size:12px;color:var(--text-3);margin-top:4px">排序依据：严格遵照《外事干部教育培训礼宾规范》依职务与职级权重排布 · 当前就绪共 <b style="color:var(--primary)">${studentList.length}</b> 张</div>
           </div>
           <div style="display:flex;gap:8px">
-            <button class="btn btn-ghost" onclick="toast('正在导出高清打印 PDF (PRD 4.3)...')">📥 导出PDF</button>
+            <button class="btn btn-ghost" onclick="toast('正在导出打印 PDF...')">📥 导出PDF</button>
             <button class="btn btn-primary" onclick="window.print()">🖨️ 批量打印 (${studentList.length}张)</button>
           </div>
         </div>
@@ -2126,7 +2126,7 @@ function applySmartComboToWeek(){
     <div class="ai-bot-hd">
       <div style="display:flex;align-items:center;gap:7px">
         <span id="aiBotBadgeIcon">🤖</span>
-        <span id="aiBotTitle">排课智能小助手 · 四重防冲突护航</span>
+        <span id="aiBotTitle">排课助手</span>
       </div>
       <span style="cursor:pointer;opacity:.85;font-size:14px" onclick="hideAiBot()">✕</span>
     </div>
@@ -2146,7 +2146,7 @@ function applySmartComboToWeek(){
     </svg>
     <div style="line-height:1.25">
       <div style="font-size:12.5px;font-weight:800">排课智能助手</div>
-      <div style="font-size:10.5px;opacity:.88" id="aiBotFabSub"><span class="ai-bot-status-dot"></span>四重防冲突护航中</div>
+      <div style="font-size:10.5px;opacity:.88" id="aiBotFabSub"><span class="ai-bot-status-dot"></span>冲突校验运行中</div>
     </div>
   </div>
 </div>
