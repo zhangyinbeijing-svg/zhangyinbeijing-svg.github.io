@@ -546,7 +546,7 @@ function vSecurityPolicy(){
 
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;">
     <div class="card"><div class="card-body">
-      <div class="sec-title">🔐 密码规则限制（等保三级基线）</div>
+      <div class="sec-title">🔐 密码规则限制（等保二级基线）</div>
       <div class="f-2col">
         <div class="f-row">
           <label>最小密码长度（等保三建议 ≥ 8/10 位）</label>
@@ -690,14 +690,14 @@ function saveSecPolicy(){
   };
   window.TREA_STORE.saveSecurityPolicy(patch);
   render();
-  toast('安全与等保三级策略已保存并实时生效（登录页与个人安全中心已同步）');
+  toast('安全与等保二级策略已保存并实时生效（登录页与个人安全中心已同步）');
 }
 
 function resetSecPolicy(){
   if(!window.TREA_STORE) return;
   window.TREA_STORE.resetSecurityPolicy();
   render();
-  toast('已恢复等保三级默认基线策略（密码≥10位、OTP 全员强制开启）');
+  toast('已恢复等保二级默认基线策略（密码≥10位、OTP 全员强制开启）');
 }
 
 /* ============ 路由渲染 ============ */

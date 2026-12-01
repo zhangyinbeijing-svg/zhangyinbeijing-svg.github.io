@@ -383,7 +383,7 @@
         <input class="input" id="globalSearchInput" placeholder="全局精准检索：班次 / 课程 / 师资 / 学员 / 申请单…">
       </div>
       <div class="tb-right">
-        <span class="tb-tag-sec">${SVG_ICO('<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/>', 'ico ico-sm')} 等保三级内网运行中</span>
+        <span class="tb-tag-sec">${SVG_ICO('<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/>', 'ico ico-sm')} 等保二级内网运行中</span>
         <div class="tb-icon" onclick="location.href='notice.html'" title="全局消息通知与待办中心">
           ${SVG_ICO('<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>')}
           <span class="tb-badge" id="topbarPendingBadge">${pendingCount}</span>
