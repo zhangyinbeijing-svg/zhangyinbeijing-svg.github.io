@@ -284,6 +284,9 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
 .atl-title{font-size:13px;font-weight:700;color:var(--text)}
 .atl-note{font-size:12px;color:var(--text-2);background:#f7f9fa;padding:6px 10px;border-radius:4px;margin-top:4px}
 
+.dx-help{position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd;font-size:12px;font-weight:800;cursor:help;margin-left:8px;vertical-align:middle}
+.dx-help-pop{display:none;position:absolute;top:28px;left:0;width:460px;max-width:82vw;background:#fff;border:1px solid #bfdbfe;border-radius:8px;padding:12px 14px;box-shadow:0 10px 28px rgba(15,23,42,.18);font-size:12.5px;font-weight:400;color:#1e3a8a;line-height:1.65;z-index:120;text-align:left;white-space:normal}
+.dx-help:hover .dx-help-pop,.dx-help:focus .dx-help-pop{display:block}
 </style>
 </head>
 <body>
@@ -616,7 +619,11 @@ function showView(id){
   const isSched=(curView==='edu-plan'&&planTab==='allsched');
   const title=isSched?'全院大课表':VIEW_NAME[curView];
   $('crumb').textContent='首页 / 教务组织 / '+title;
-  $('pageTitle').textContent=title;
+  if(curView==='edu-export'){
+    $('pageTitle').innerHTML=title+`<span class="dx-help" tabindex="0" aria-label="离网与在线双模说明">?<div class="dx-help-pop"><b>🔄 离网 + 在线双模柔性数据交换中枢</b><br>既支持无网环境下的表格柔性映射与国密离线摆渡包安全互传，也兼容第三方在线接口对接；两类通道共用同一套字段映射与差异留痕引擎，有效解决上级系统信息变动后的同步滞后问题。</div></span>`;
+  }else{
+    $('pageTitle').textContent=title;
+  }
   $('pageOps').innerHTML=(VIEW_OPS[curView]||[]).map((o,i)=>`<button class="btn ${i===0?'btn-primary':'btn-ghost'}" onclick="opClick('${o}')">${o}</button>`).join('');
   render();
 }
@@ -2902,20 +2909,7 @@ function openDxDiffPreview(id){
 }
 
 function vExport(){
-  const offCnt=DX_CHANNELS.filter(x=>x.mode==='offline').length;
-  const onCnt=DX_CHANNELS.filter(x=>x.mode==='online').length;
   return `
-  <div style="background:linear-gradient(120deg,#eff6ff,#f0fdf4);border:1px solid #bfdbfe;border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:#1e3a8a;line-height:1.65">
-    🔄 <b>离网 + 在线双模柔性数据交换中枢：</b>既支持无网环境下的表格柔性映射与国密离线摆渡包安全互传，也兼容第三方在线接口对接；两类通道共用同一套字段映射与差异留痕引擎，有效解决上级系统信息变动后的同步滞后问题。
-  </div>
-
-  <div class="stat-cards">
-    <div class="stat"><div class="n">${offCnt} 条</div><div class="l">离网文件/摆渡包通道</div></div>
-    <div class="stat"><div class="n g">${onCnt} 条</div><div class="l">在线接口直连通道</div></div>
-    <div class="stat"><div class="n">${EXPORTS.length} 批</div><div class="l">近期双向交换批次</div></div>
-    <div class="stat"><div class="n g">100%</div><div class="l">SM3 完整性验签通过率</div></div>
-  </div>
-
   <div class="card" style="margin-bottom:16px"><div class="card-body">
     <div class="sec-title" style="margin-top:0">🏛️ 上游领导单位与用户单位双模交换通道配置<span style="font-size:12px;font-weight:400;color:var(--text-3);margin-left:8px">点击「切换模式」可演示离网摆渡 ↔ 在线接口平滑演进</span></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px">
