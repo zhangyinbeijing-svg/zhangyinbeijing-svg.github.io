@@ -180,7 +180,7 @@ window.tdInitChrome = function(activeKey) {
                 <div class="footer-contact-item"><span class="footer-contact-label">社址：</span><span>北京市西城区右安门西街8号（邮编：100054）</span></div>
                 <div class="footer-contact-item"><span class="footer-contact-label">热线：</span><span>010-51873124（工作日 08:30–17:00）</span></div>
                 <div class="footer-contact-item"><span class="footer-contact-label">投稿：</span><span>tougao@tdpress.com</span></div>
-                <div class="footer-contact-item"><span class="footer-contact-label">运维：</span><span>中国铁路数据中心集中部署 · 互联网/铁路专网双网服务</span></div>
+                <div class="footer-contact-item"><span class="footer-contact-label">运维：</span><span>中国铁路数据中心集中部署</span></div>
               </div>
             </div>
             <div class="footer-col">
