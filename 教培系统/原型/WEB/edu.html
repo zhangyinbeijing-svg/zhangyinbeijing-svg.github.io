@@ -1318,20 +1318,35 @@ async function openNewNeedsModal(){
   toast('已录入调研结果「' + res.name.trim() + '」', 'success');
 }
 
-function openNeedsDetail(idx){
+async function openEditNeedsModal(idx){
   const n = NEEDS[idx]; if (!n) return;
-  const sum = n.summary || `围绕「${n.cls}」开展线下需求征集，重点聚焦涉外实务案例、多边外交演练及政策解读专题，已作为教学方案编制与课程优化输入依据。`;
-  $('dwTitle').textContent = '调研结果详情';
-  $('dwBody').innerHTML = `
-    <div class="d-grid">
-      <span class="k">调研名称</span><span><b>${n.name}</b></span>
-      <span class="k">面向班次</span><span>${n.cls}</span>
-      <span class="k">调研日期</span><span>${n.deadline}</span>
-    </div>
-    <div class="d-sec">调研结果摘要</div>
-    <div style="background:#FAF8FB;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;line-height:1.75;color:var(--text-2)">${sum}</div>`;
-  $('dwFoot').innerHTML = `<button class="btn btn-primary" onclick="closeDrawer()">关闭</button>`;
-  $('drawerMask').classList.remove('hidden'); $('drawer').classList.remove('hidden');
+  const defaultSummaries = [
+    '建议增加中美欧多边关系前沿研判与高层案例研讨比重，适当压缩纯理论讲授学时。',
+    '青年干部普遍希望强化外交礼宾实操、涉外舆情模拟演练与驻外经验分享环节。',
+    '集中反映海外利益保护与国际仲裁实务案例需求突出，建议邀请一线仲裁专家授课。',
+    '各司局上报 2027 年度重点班次建议 18 项，重点聚焦涉外法治、国际传播与周边外交专题。'
+  ];
+  const curSum = n.summary || defaultSummaries[idx % defaultSummaries.length];
+  const res = await zhFormModal({
+    title: '编辑培训需求调研记录',
+    width: 500,
+    okText: '保存修改',
+    fields: [
+      { name: 'name', label: '调研名称', type: 'text', value: n.name || '', placeholder: '请输入调研名称' },
+      { name: 'cls', label: '面向班次 / 范围', type: 'text', value: n.cls || '', placeholder: '请输入面向班次或范围' },
+      { name: 'deadline', label: '调研日期', type: 'date', value: n.deadline || new Date().toISOString().slice(0,10) },
+      { name: 'summary', label: '调研结果摘要 / 课程需求要点', type: 'textarea', value: curSum, placeholder: '请输入调研汇总要点…' }
+    ]
+  });
+  if (!res || !res.name || !res.name.trim()) return;
+  Object.assign(n, {
+    name: res.name.trim(),
+    cls: (res.cls || '').trim() || '全院计划编制',
+    deadline: res.deadline || n.deadline,
+    summary: (res.summary || '').trim() || curSum
+  });
+  render();
+  toast('已更新调研记录「' + n.name + '」', 'success');
 }
 
 async function deleteNeedsItem(idx){
@@ -1360,10 +1375,10 @@ function vNeeds(){
     <table class="data-table"><thead><tr><th style="width:24%">调研名称</th><th style="width:18%">面向班次 / 范围</th><th>调研结果摘要</th><th style="width:115px">调研日期</th><th style="width:110px">操作</th></tr></thead><tbody>
     ${NEEDS.map((n,idx)=>{
       const sum = n.summary || defaultSummaries[idx % defaultSummaries.length];
-      return `<tr><td class="c-name" onclick="openNeedsDetail(${idx})">${n.name}</td><td>${n.cls}</td>
+      return `<tr><td class="c-name" onclick="openEditNeedsModal(${idx})">${n.name}</td><td>${n.cls}</td>
        <td style="color:var(--text-2);font-size:12.5px;line-height:1.55">${sum}</td>
        <td style="font-family:Consolas;font-size:12.5px">${n.deadline}</td>
-       <td style="white-space:nowrap"><button class="btn-text" onclick="openNeedsDetail(${idx})">详情</button><button class="btn-text danger" onclick="deleteNeedsItem(${idx})">删除</button></td></tr>`;
+       <td style="white-space:nowrap"><button class="btn-text" onclick="openEditNeedsModal(${idx})">编辑</button><button class="btn-text danger" onclick="deleteNeedsItem(${idx})">删除</button></td></tr>`;
     }).join('')}
     </tbody></table>
     <p class="mini-note">将线下培训需求调研结果录入留存，作为教学方案编制与课程优化的参考依据。</p></div></div>`;
