@@ -1036,8 +1036,9 @@ const groupApvCnt = (g.id === 'approve') ? getApprovalPendingCount() : 0;
     // 登录页与大屏可视化页面不渲染管理后台的全局顶部和侧边栏
     const isLogin = location.pathname.endsWith('login.html');
     const isScreen = location.pathname.endsWith('screen.html') || location.href.includes('screen.html');
+    const isSchedule = location.pathname.endsWith('training-schedule.html') || location.href.includes('training-schedule.html');
     if (!isLogin && !isScreen) {
-      if (localStorage.getItem('sidenav_collapsed') === '1') {
+      if (isSchedule || localStorage.getItem('sidenav_collapsed') === '1') {
         document.body.classList.add('nav-collapsed');
       }
       try {
