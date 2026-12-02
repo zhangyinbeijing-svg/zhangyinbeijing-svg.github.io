@@ -597,7 +597,7 @@ $('tbUser').onclick=()=>toast('个人信息 / 修改密码见 workbench.html 账
 $('tbSearch').onkeydown=e=>{if(e.key==='Enter')toast('全局搜索（原型占位）：'+e.target.value.trim())};
 
 /* ============ 视图定义 ============ */
-const VIEW_NAME={'edu-plan':'教学计划管理','edu-allsched':'全院大课表','edu-data':'教务数据管理','edu-report':'报告与报表库','edu-export':'数据交互','edu-settle':'报告与报表库','fin-budget':'培训预算','fin-settle':'培训结算'};
+const VIEW_NAME={'edu-plan':'教学计划','edu-allsched':'全院大课表','edu-data':'教务数据','edu-report':'模板管理','edu-export':'数据交互','edu-settle':'模板管理','fin-budget':'培训预算','fin-settle':'培训结算'};
 const VIEW_OPS={
  'edu-plan':['＋ 教学方案编制','集体备课申请','合班授课调配','现场教学点调配'],
  'edu-allsched':['＋ 教学方案编制','集体备课申请','合班授课调配','现场教学点调配'],
@@ -3013,7 +3013,7 @@ function vReport(){
   if (reportTab === 'tpl') {
     return tabs + vSettle();
   }
-  return tabs + `<div class="res-grid" style="margin-bottom:16px">${REPORTS.map(r=>`
+  return tabs + `<div class="res-grid">${REPORTS.map(r=>`
    <div class="res-card"><span class="corner tag tag-blue">${r.n} 张报表</span>
     <div class="rc-icon">${r.icon}</div><div class="rc-title">${r.name}</div>
     <div class="rc-meta">${r.items.map(i=>'· '+i).join('<br>')}</div>
@@ -3021,18 +3021,7 @@ function vReport(){
       <button class="btn-text" onclick="openTplPreviewDrawer('${r.name}','教务多维度统计汇总','${r.items.join('、')}',['Excel','PDF'])">预览</button>
       <button class="btn-text" onclick="toast('已按标准报表模板导出「${r.name}」')">导出</button>
     </div>
-   </div>`).join('')}</div>
-  <div class="card"><div class="card-body">
-   <div class="sec-title">📋 培训班次实施情况汇总表（月）
-    <select class="sel" style="margin-left:auto;width:130px;height:28px" onchange="toast('已切换统计月份')"><option>2026-09</option><option>2026-08</option><option>2026-07</option></select>
-    <button class="btn btn-primary" style="height:28px;font-size:13px" onclick="toast('已导出月度实施情况汇总表 Excel')">导出</button></div>
-   <table class="data-table"><thead><tr><th>班次名称</th><th>主办单位</th><th>举办时间</th><th>规模（人）</th><th>总课时</th><th>结业率</th><th>满意度</th><th>结算状态</th></tr></thead><tbody>
-   ${SUMMARY.map(s=>`<tr><td class="c-name" onclick="location.href='training.html?page=train-report'">${s.cls}</td><td>${s.host}</td><td>${s.time}</td><td>${s.size}</td><td>${s.hours}</td>
-    <td>${s.finish==='—'?'<span style="color:var(--text-3)">在办</span>':'<span class="'+(s.finish>=98?'score-high':'')+'">'+s.finish+'%</span>'}</td>
-    <td>${s.sat==='—'?'<span style="color:var(--text-3)">—</span>':'<span class="'+(s.sat>=90?'score-high':s.sat<88?'score-low':'')+'">'+s.sat+'</span>'}</td>
-    <td><span class="tag ${ST_CLS[s.settle]||'tag-gray'}">${s.settle}</span></td></tr>`).join('')}
-   </tbody></table>
-   <p class="mini-note">报表由系统按内置标准模板自动生成，支持按月份筛选与导出预览。</p></div></div>`;
+   </div>`).join('')}</div>`;
 }
 
 /* ============ 4.5-P04 离网 + 在线双模柔性数据交换中枢（数据管理 · 数据交互） ============ */
