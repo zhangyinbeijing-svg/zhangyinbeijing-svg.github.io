@@ -960,8 +960,8 @@ function saveSectionEdit() {
 }
 
 // 恢复当前章节默认数据
-function resetCurrentSectionDefault() {
-  if (confirm(`确认将【${REPORT_SECTIONS[curEditingSecId].name}】恢复为系统自动生成的原始初稿数据？`)) {
+async function resetCurrentSectionDefault() {
+  if (await zhConfirm(`确认将【${REPORT_SECTIONS[curEditingSecId].name}】恢复为系统自动生成的原始初稿数据？`, { title: '恢复章节初稿', okText: '确认恢复' })) {
     REPORT_SECTIONS[curEditingSecId] = JSON.parse(JSON.stringify(INITIAL_REPORT_SECTIONS[curEditingSecId]));
     persistReportSections();
     renderAllSections();

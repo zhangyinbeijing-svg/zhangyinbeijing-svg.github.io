@@ -1241,7 +1241,7 @@ function invSave(send){
 function sendInv(i){INVITES[i].status='待确认';render();toast('邀请函已发送（站内信+短信导出）')}
 function simInv(i,ok){INVITES[i].status=ok?'已确认':'已婉拒';render();toast(ok?'教师已确认，可进入拖拽排课':'教师婉拒：档期冲突，建议改邀同领域教师')}
 function cancelInv(i){INVITES[i].status='已取消';render();toast('已撤回邀请')}
-function delInv(i){if(confirm('确认删除该待发送邀请函？')){INVITES.splice(i,1);render();toast('已删除')}}
+async function delInv(i){if(await zhConfirm('确认删除该待发送邀请函？',{title:'删除邀请函',okText:'确认删除',danger:true})){INVITES.splice(i,1);render();toast('已删除')}}
 
 /* ============ 4.6-P05 综合评价报告 ============ */
 function vReport(){
@@ -2002,15 +2002,23 @@ function vPortraitDetail(tid){
   </div></div>`;
 }
 
-function openVisitModal(tid){
+async function openVisitModal(tid){
   const t=findT(tid);if(!t)return;
-  const note=prompt(`为【${t.name}】录入教务督导巡课评语（将实时计入教师画像）：`,'课堂政治把握准确，案例鲜活，学员反响热烈');
-  if(!note)return;
-  const scRaw=prompt('请输入督导巡课评分（0-100）：','95');
-  const sc=Math.max(60,Math.min(100,parseFloat(scRaw)||95));
-  VISITS.unshift({date:new Date().toISOString().slice(0,10),t:tid,course:(t.courseList&&t.courseList[0])||'专题课程',cls:'2026秋季主体班',by:'教务处督导巡课',score:sc,note:note.trim()});
+  const res=await zhFormModal({
+    title:`录入教务督导巡课记录 · ${t.name}`,
+    width:480,
+    okText:'提交巡课记录',
+    fields:[
+      {name:'course',label:'巡课课程',type:'text',value:(t.courseList&&t.courseList[0])||'专题课程',placeholder:'请输入巡课课程名称'},
+      {name:'score',label:'督导巡课评分（0-100）',type:'number',min:0,max:100,value:'95',placeholder:'请输入 0-100 评分'},
+      {name:'note',label:'教务督导巡课评语（实时计入教师画像）',type:'textarea',value:'课堂政治把握准确，案例鲜活，学员反响热烈',placeholder:'请输入巡课听课评价意见'}
+    ]
+  });
+  if(!res||!res.note||!res.note.trim())return;
+  const sc=Math.max(60,Math.min(100,parseFloat(res.score)||95));
+  VISITS.unshift({date:new Date().toISOString().slice(0,10),t:tid,course:(res.course||'').trim()||(t.courseList&&t.courseList[0])||'专题课程',cls:'2026秋季主体班',by:'教务处督导巡课',score:sc,note:res.note.trim()});
   render();
-  toast(`✅ 已录入【${t.name}】督导巡课记录（${sc} 分），教师画像与领域排名已实时更新`);
+  toast(`已录入【${t.name}】督导巡课记录（${sc} 分），教师画像与领域排名已实时更新`,'success');
 }
 
 /* ============ 初始化 ============ */

@@ -1478,14 +1478,14 @@ function closeDrawer(){
   $('drawer').classList.add('hidden');
 }
 
-function doWithdraw(id){
+async function doWithdraw(id){
   const b=findB(id);
   if(!b) return;
   if(!canWithdrawBill(b)){
     toast('该审批单已有审核节点完成签批，无法撤销！若需调整请联系审批人驳回或沟通', 'warning');
     return;
   }
-  if(!confirm('确认撤销「'+b.id+'」？\n\n撤销后审批流转将立即终止，关联预锁定的场地、教室及师资等资源将解除锁定并释放。')) return;
+  if(!(await zhConfirm('确认撤销「'+b.id+'」？\n\n撤销后审批流转将立即终止，关联预锁定的场地、教室及师资等资源将解除锁定并释放。', { title: '撤销审批单', okText: '确认撤销', danger: true }))) return;
   const timeStr = new Date().toLocaleString('zh-CN', {hour12: false});
   b.status='已撤销';
   b.lock='已释放';
@@ -1536,9 +1536,9 @@ function doWithdraw(id){
   render();
 }
 
-function doVoid(id){
+async function doVoid(id){
   const b=findB(id);
-  if(!confirm('确认作废「'+b.id+'」？'))return;
+  if(!(await zhConfirm('确认作废「'+b.id+'」？', { title: '作废审批单', okText: '确认作废', danger: true })))return;
   b.status='已作废';b.lock='已释放';b.cur='—';
   b.chain.push({n:'作废',u:ME,s:'done',t:new Date().toLocaleString(),op:'单据作废，释放全部资源'});
   toast('单据已作废');

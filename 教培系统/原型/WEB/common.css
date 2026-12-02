@@ -1338,3 +1338,162 @@ select.zh-sel-native {
 .zh-sel-portal.zh-sel-dark .zh-sel-opt:hover { background: rgba(217, 182, 117, 0.14); color: #FFF8EC; }
 .zh-sel-portal.zh-sel-dark .zh-sel-opt.selected { background: rgba(158, 31, 36, 0.42); color: #F5DCAA; }
 .zh-sel-portal.zh-sel-dark .zh-sel-opt .zh-chk { color: #F5DCAA; }
+
+/* ==========================================================================
+   朱砂云境 · 统一模态对话框（替代浏览器原生 prompt / confirm / alert）
+   ========================================================================== */
+.zh-dlg-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  background: rgba(31, 26, 23, 0.46);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity .16s ease;
+}
+.zh-dlg-mask.open { opacity: 1; }
+.zh-dlg {
+  width: 460px;
+  max-width: 94vw;
+  background: #FFFFFF;
+  border: 1px solid #E7E2EA;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(31, 26, 23, 0.24), 0 4px 14px rgba(158, 31, 36, 0.08);
+  overflow: hidden;
+  position: relative;
+  transform: translateY(10px) scale(0.98);
+  transition: transform .18s cubic-bezier(.2, .8, .2, 1);
+}
+.zh-dlg-mask.open .zh-dlg { transform: translateY(0) scale(1); }
+.zh-dlg::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #7F171B 0%, #9E1F24 45%, #C9A15B 85%, #E5C88A 100%);
+}
+.zh-dlg-hd {
+  padding: 16px 20px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #F1ECF3;
+}
+.zh-dlg-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1F1A17;
+}
+.zh-dlg-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: #FDF2F2;
+  color: #9E1F24;
+  border: 1px solid #F3D1D2;
+}
+.zh-dlg-ico.gold {
+  background: #FBF6EC;
+  color: #B88A3E;
+  border-color: #EDD9B4;
+}
+.zh-dlg-close {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: #8C827A;
+  border-radius: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: background .14s, color .14s;
+}
+.zh-dlg-close:hover { background: #EFEAF2; color: #9E1F24; }
+.zh-dlg-bd {
+  padding: 16px 20px;
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: #574E48;
+  max-height: 68vh;
+  overflow-y: auto;
+}
+.zh-dlg-msg { white-space: pre-line; }
+.zh-dlg-field { margin-top: 12px; }
+.zh-dlg-field:first-child { margin-top: 0; }
+.zh-dlg-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #574E48;
+  margin-bottom: 6px;
+}
+.zh-dlg-input, .zh-dlg-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 9px;
+  border: 1px solid #D8D0DD;
+  background: #FAF8FB;
+  color: #1F1A17;
+  font-size: 13px;
+  font-family: inherit;
+  padding: 8px 12px;
+  outline: none;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.zh-dlg-input { height: 36px; }
+.zh-dlg-textarea { min-height: 82px; resize: vertical; line-height: 1.6; }
+.zh-dlg-input:focus, .zh-dlg-textarea:focus {
+  background: #FFFFFF;
+  border-color: #B88A3E;
+  box-shadow: 0 0 0 3px rgba(184, 138, 62, 0.15);
+}
+.zh-dlg-ft {
+  padding: 12px 20px;
+  background: #FAF8FB;
+  border-top: 1px solid #E7E2EA;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.zh-dlg-btn {
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all .15s;
+  border: 1px solid transparent;
+}
+.zh-dlg-btn.cancel {
+  background: #FFFFFF;
+  border-color: #D8D0DD;
+  color: #574E48;
+}
+.zh-dlg-btn.cancel:hover {
+  border-color: #9E1F24;
+  color: #9E1F24;
+  background: #FDF2F2;
+}
+.zh-dlg-btn.ok {
+  background: linear-gradient(135deg, #9E1F24, #B82A30);
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(158, 31, 36, 0.22);
+}
+.zh-dlg-btn.ok:hover { background: linear-gradient(135deg, #86181C, #9E1F24); }

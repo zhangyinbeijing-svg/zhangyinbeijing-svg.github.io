@@ -1591,8 +1591,8 @@ function simApprove(id,ok){
   else{c.status='审批驳回';renderAll();toast('已驳回（原因：班次冲突/师资不合适），预锁定资源已自动释放，教师与教室恢复空闲')}
 }
 function resubmit(id){snap();const c=CARDS.find(x=>x.id===id);c.status='草稿';c.no=null;renderAll();toast('已转为草稿，修改后重新提交将再次预锁资源')}
-function cancelCard(id){
-  if(!confirm('确认作废/停课？对应教师与教室资源将解除锁定。'))return;
+async function cancelCard(id){
+  if(!(await zhConfirm('确认作废/停课？对应教师与教室资源将解除锁定。', { title: '作废 / 停课确认', okText: '确认作废', danger: true })))return;
   snap();const c=CARDS.find(x=>x.id===id);c.status='已作废';renderAll();toast('单据已作废，锁定资源已全额释放');
 }
 function delCard(id){snap();CARDS=CARDS.filter(x=>x.id!==id);selId=null;renderAll();toast('草稿卡片已删除')}
@@ -2019,10 +2019,10 @@ function openTableSignPrintModal() {
 }
 
 // 调课与停课实装
-function doReschedule() {
+async function doReschedule() {
   const c = curCard();
   if (!c) { toast('请先选中需要调整的课时'); return; }
-  if (confirm(`确认对「${c.course}」发起调课？\n系统将立即作废当前排课单并释放【${c.room}】与【${c.teacher}】的预定，随后可重新选择时间排课。`)) {
+  if (await zhConfirm(`确认对「${c.course}」发起调课？\n系统将立即作废当前排课单并释放【${c.room}】与【${c.teacher}】的预定，随后可重新选择时间排课。`, { title: '发起调课确认', okText: '确认调课', danger: true })) {
     c.status = '已作废';
     renderAll();
     toast('已作废原排课单，教室与教师资源已全额释放！请在空闲日历格中重新编排课时。', 'info');

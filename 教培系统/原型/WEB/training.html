@@ -2706,8 +2706,8 @@ function insertDocCallout() {
   execEditorCmd('insertHTML', calloutHtml);
 }
 
-function insertDocLink() {
-  const url = prompt('请输入公文跳转超链接地址：', 'https://');
+async function insertDocLink() {
+  const url = await zhPrompt('请输入公文跳转超链接地址：', 'https://', { title: '插入公文超链接', label: '链接地址', okText: '插入链接' });
   if (url && url !== 'https://') {
     execEditorCmd('createLink', url);
   }
@@ -2912,10 +2912,10 @@ function saveNoticeFromModal(isPub){
   renderDetailTab();
 }
 
-function deleteNotice(id){
+async function deleteNotice(id){
   const n = CLASS_NOTICES.find(x=>x.id===id);
   if(!n) return;
-  if(confirm('确定要删除通知「' + n.title + '」吗？')){
+  if(await zhConfirm('确定要删除通知「' + n.title + '」吗？', { title: '删除通知', okText: '确认删除', danger: true })){
     CLASS_NOTICES = CLASS_NOTICES.filter(x=>x.id!==id);
     renderDetailTab();
     toast('已删除通知记录');
@@ -3229,8 +3229,8 @@ function autoGenClassInvFromSched(){
   renderDetailTab();
 }
 
-function deleteClassInv(no){
-  if(confirm('确定删除该授课邀请函吗？')){
+async function deleteClassInv(no){
+  if(await zhConfirm('确定删除该授课邀请函吗？', { title: '删除邀请函', okText: '确认删除', danger: true })){
     CLASS_INVITES = CLASS_INVITES.filter(x=>x.no!==no);
     renderDetailTab();
     toast('已删除邀请函');
@@ -5012,10 +5012,10 @@ function setExamStatus(examId, newStatus) {
 }
 
 // 删除考试
-function deleteExam(examId) {
+async function deleteExam(examId) {
   const idx = CLASS_EXAMS.findIndex(x => x.id === examId);
   if (idx >= 0) {
-    if (confirm(`确认删除考试【${CLASS_EXAMS[idx].name}】？删除后关联的参考考生及成绩记录将一并清除。`)) {
+    if (await zhConfirm(`确认删除考试【${CLASS_EXAMS[idx].name}】？删除后关联的参考考生及成绩记录将一并清除。`, { title: '删除考试安排', okText: '确认删除', danger: true })) {
       CLASS_EXAMS.splice(idx, 1);
       toast('考试安排已删除', 'info');
       $('dtBody').innerHTML = tabExam();
@@ -6457,9 +6457,9 @@ function openBudgetDocPreview(mode) {
   modal.classList.remove('hidden');
 }
 
-function submitBudgetPlanAction(total, hasSpecial) {
+async function submitBudgetPlanAction(total, hasSpecial) {
   if (hasSpecial || total > 50000) {
-    const reason = prompt('【特批流程触发提示】\n预算总额超出5万元或存在需特批科目。\n请按财务制度输入超标理由或比价情况说明（将随单据报送院领导）：', '根据涉外干部培训实际需要，按学院规定履行一级审批程序。');
+    const reason = await zhPrompt('预算总额超出 5 万元或存在需特批科目，请按财务制度填写超标理由或比价说明（将随单据报送院领导）：', '根据涉外干部培训实际需要，按学院规定履行一级审批程序。', { title: '特批流程说明', label: '超标理由 / 比价情况说明', multiline: true, width: 500, okText: '确认并提交特批' });
     if (!reason) { toast('已取消提交特批申请', 'info'); return; }
     const bg = window.TREA_STORE.getBudget(curClass);
     const apv = window.TREA_STORE.submitBudgetPlan(curClass, bg.items, total, reason);
@@ -7141,8 +7141,8 @@ function submitStayArrangement() {
 }
 
 // 移除住宿安排
-function removeStayArrangement(idx) {
-  if (confirm(`确认移除学员【${STAY_ARRANGEMENTS[idx].name}】的住宿安排？移除后对应房费额度将立即返还至预算池。`)) {
+async function removeStayArrangement(idx) {
+  if (await zhConfirm(`确认移除学员【${STAY_ARRANGEMENTS[idx].name}】的住宿安排？移除后对应房费额度将立即返还至预算池。`, { title: '移除住宿安排', okText: '确认移除', danger: true })) {
     STAY_ARRANGEMENTS.splice(idx, 1);
     toast('已移除住宿安排，预算额度已实时更新！', 'info');
     $('dtBody').innerHTML = tabStay();
@@ -7675,9 +7675,9 @@ function saveReportSectionEdit() {
 }
 
 // 单章恢复初稿
-function resetSingleSectionDefault(secId) {
+async function resetSingleSectionDefault(secId) {
   const sections = getReportSections();
-  if (confirm(`确认将章节【${sections[secId].name}】恢复为系统自动归集的原始初稿？`)) {
+  if (await zhConfirm(`确认将章节【${sections[secId].name}】恢复为系统自动归集的原始初稿？`, { title: '恢复章节初稿', okText: '确认恢复' })) {
     sections[secId] = JSON.parse(JSON.stringify(INITIAL_REPORT_SECTIONS[secId]));
     persistReportSectionsCache();
     toast(`已恢复【${sections[secId].name}】初稿！`, 'info');
@@ -7686,9 +7686,9 @@ function resetSingleSectionDefault(secId) {
 }
 
 // 弹窗内恢复当前章节初稿
-function resetRsemCurrentSectionDefault() {
+async function resetRsemCurrentSectionDefault() {
   const sections = getReportSections();
-  if (confirm(`确认恢复【${sections[curRsemSecId].name}】系统原始初稿？`)) {
+  if (await zhConfirm(`确认恢复【${sections[curRsemSecId].name}】系统原始初稿？`, { title: '恢复章节初稿', okText: '确认恢复' })) {
     sections[curRsemSecId] = JSON.parse(JSON.stringify(INITIAL_REPORT_SECTIONS[curRsemSecId]));
     persistReportSectionsCache();
     closeReportSectionEditModal();
@@ -7698,8 +7698,8 @@ function resetRsemCurrentSectionDefault() {
 }
 
 // 恢复全部章节初稿
-function resetAllReportSectionsDefault() {
-  if (confirm('确认将全班全部章节重置恢复为系统初始初稿？人工修改的内容将被重置。')) {
+async function resetAllReportSectionsDefault() {
+  if (await zhConfirm('确认将全班全部章节重置恢复为系统初始初稿？人工修改的内容将被重置。', { title: '重置全部章节', okText: '确认重置', danger: true })) {
     REPORT_SECTIONS_CACHE = JSON.parse(JSON.stringify(INITIAL_REPORT_SECTIONS));
     persistReportSectionsCache();
     toast('已恢复全部章节初始初稿！', 'info');
@@ -8884,7 +8884,7 @@ function submitSchemeRequest() {
 
 
 
-function withdrawSchemeApproval(classId) {
+async function withdrawSchemeApproval(classId) {
   const apv = getSchemeApproval(classId);
   if (!apv) return;
   if (apv.status === '已通过') {
@@ -8895,7 +8895,7 @@ function withdrawSchemeApproval(classId) {
     toast('该教学方案请示已处于撤销状态', 'info');
     return;
   }
-  if (!confirm(`确认撤销班级「${apv.className || classId}」的教学方案请示公文（单号：${apv.id}）？\n\n撤销后审批流转将立即终止，关联预锁定的场地与资源将解除锁定，方案恢复为可重新编辑状态。`) ) {
+  if (!(await zhConfirm(`确认撤销班级「${apv.className || classId}」的教学方案请示公文（单号：${apv.id}）？\n\n撤销后审批流转将立即终止，关联预锁定的场地与资源将解除锁定，方案恢复为可重新编辑状态。`, { title: '撤销方案请示', okText: '确认撤销', danger: true }))) {
     return;
   }
 

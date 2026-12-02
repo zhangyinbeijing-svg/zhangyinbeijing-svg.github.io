@@ -894,8 +894,8 @@ const groupApvCnt = (g.id === 'approve') ? getApprovalPendingCount() : 0;
     }
   };
 
-  global.resetStoreData = function() {
-    if (confirm('确认重置演示种子数据为初始状态？')) {
+  global.resetStoreData = async function() {
+    if (await zhConfirm('确认重置演示种子数据为初始状态？', { title: '重置演示数据', okText: '确认重置', danger: true })) {
       if (global.TREA_STORE) global.TREA_STORE.reset();
       toast('演示数据已重置为初始状态！', 'success');
       setTimeout(() => location.reload(), 400);
@@ -1384,9 +1384,124 @@ const groupApvCnt = (g.id === 'approve') ? getApprovalPendingCount() : 0;
     initFrame();
   }
 
+  // 朱砂云境统一模态对话框（彻底替代浏览器原生 confirm / prompt / alert）
+  function openZhDialog(opts) {
+    return new Promise(resolve => {
+      const cfg = opts || {};
+      const mode = cfg.mode || 'confirm'; // 'confirm' | 'prompt' | 'form'
+      const escHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const icoSvg = mode === 'confirm'
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
+
+      let bodyHtml = '';
+      if (cfg.message) {
+        bodyHtml += `<div class="zh-dlg-msg">${escHtml(cfg.message)}</div>`;
+      }
+      if (mode === 'prompt') {
+        const tag = cfg.multiline
+          ? `<textarea class="zh-dlg-textarea" id="zhDlgInp" placeholder="${escHtml(cfg.placeholder || '')}">${escHtml(cfg.value || '')}</textarea>`
+          : `<input class="zh-dlg-input" id="zhDlgInp" type="${escHtml(cfg.type || 'text')}" value="${escHtml(cfg.value || '')}" placeholder="${escHtml(cfg.placeholder || '')}">`;
+        bodyHtml += `<div class="zh-dlg-field">${cfg.label ? `<label class="zh-dlg-label">${escHtml(cfg.label)}</label>` : ''}${tag}</div>`;
+      } else if (mode === 'form' && Array.isArray(cfg.fields)) {
+        bodyHtml += cfg.fields.map((f, idx) => {
+          const id = 'zhDlgF_' + idx;
+          const ctl = f.type === 'textarea'
+            ? `<textarea class="zh-dlg-textarea" id="${id}" placeholder="${escHtml(f.placeholder || '')}">${escHtml(f.value || '')}</textarea>`
+            : `<input class="zh-dlg-input" id="${id}" type="${escHtml(f.type || 'text')}" value="${escHtml(f.value || '')}" placeholder="${escHtml(f.placeholder || '')}" ${f.min != null ? `min="${f.min}"` : ''} ${f.max != null ? `max="${f.max}"` : ''}>`;
+          return `<div class="zh-dlg-field"><label class="zh-dlg-label" for="${id}">${escHtml(f.label || '')}</label>${ctl}</div>`;
+        }).join('');
+      }
+
+      const mask = document.createElement('div');
+      mask.className = 'zh-dlg-mask';
+      mask.innerHTML = `
+        <div class="zh-dlg" role="dialog" aria-modal="true" style="${cfg.width ? 'width:' + cfg.width + 'px' : ''}">
+          <div class="zh-dlg-hd">
+            <div class="zh-dlg-title">
+              <span class="zh-dlg-ico ${cfg.danger ? '' : 'gold'}">${icoSvg}</span>
+              <span>${escHtml(cfg.title || (mode === 'confirm' ? '操作确认' : '信息录入'))}</span>
+            </div>
+            <button type="button" class="zh-dlg-close" aria-label="关闭">✕</button>
+          </div>
+          <div class="zh-dlg-bd">${bodyHtml}</div>
+          <div class="zh-dlg-ft">
+            ${cfg.hideCancel ? '' : `<button type="button" class="zh-dlg-btn cancel">${escHtml(cfg.cancelText || '取消')}</button>`}
+            <button type="button" class="zh-dlg-btn ok">${escHtml(cfg.okText || '确定')}</button>
+          </div>
+        </div>`;
+
+      document.body.appendChild(mask);
+      requestAnimationFrame(() => mask.classList.add('open'));
+
+      let closed = false;
+      function close(val) {
+        if (closed) return;
+        closed = true;
+        document.removeEventListener('keydown', onKey);
+        mask.classList.remove('open');
+        setTimeout(() => mask.remove(), 160);
+        resolve(val);
+      }
+
+      function submit() {
+        if (mode === 'confirm') {
+          close(true);
+        } else if (mode === 'prompt') {
+          const inp = mask.querySelector('#zhDlgInp');
+          close(inp ? inp.value : '');
+        } else if (mode === 'form') {
+          const out = {};
+          (cfg.fields || []).forEach((f, idx) => {
+            const el = mask.querySelector('#zhDlgF_' + idx);
+            out[f.name] = el ? el.value : '';
+          });
+          close(out);
+        }
+      }
+
+      function onKey(e) {
+        if (e.key === 'Escape') close(mode === 'confirm' ? false : null);
+        else if (e.key === 'Enter' && mode !== 'confirm') {
+          if (e.target && e.target.tagName === 'TEXTAREA' && !e.ctrlKey) return;
+          e.preventDefault();
+          submit();
+        }
+      }
+
+      mask.querySelector('.zh-dlg-close').addEventListener('click', () => close(mode === 'confirm' ? false : null));
+      const cancelBtn = mask.querySelector('.zh-dlg-btn.cancel');
+      if (cancelBtn) cancelBtn.addEventListener('click', () => close(mode === 'confirm' ? false : null));
+      mask.querySelector('.zh-dlg-btn.ok').addEventListener('click', submit);
+      mask.addEventListener('click', e => { if (e.target === mask) close(mode === 'confirm' ? false : null); });
+      document.addEventListener('keydown', onKey);
+
+      setTimeout(() => {
+        const focusEl = mask.querySelector('#zhDlgInp, #zhDlgF_0, .zh-dlg-btn.ok');
+        if (focusEl) {
+          focusEl.focus();
+          if (focusEl.select) focusEl.select();
+        }
+      }, 40);
+    });
+  }
+
+  function zhConfirm(message, opts) {
+    return openZhDialog(Object.assign({ mode: 'confirm', title: '操作确认', message }, opts));
+  }
+  function zhPrompt(message, defaultVal, opts) {
+    return openZhDialog(Object.assign({ mode: 'prompt', title: '信息录入', message, value: defaultVal || '' }, opts));
+  }
+  function zhFormModal(opts) {
+    return openZhDialog(Object.assign({ mode: 'form' }, opts));
+  }
+
   global.toast = toast;
   global.$ = $;
   global.SYSTEM_NAVS = SYSTEM_NAVS;
   global.ensureTableResponsive = ensureTableResponsive;
+  global.zhConfirm = zhConfirm;
+  global.zhPrompt = zhPrompt;
+  global.zhFormModal = zhFormModal;
 })(window);
 

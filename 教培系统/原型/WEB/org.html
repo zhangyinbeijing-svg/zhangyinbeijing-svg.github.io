@@ -529,11 +529,11 @@ function deptSave(){
   $('deptModal').classList.add('hidden');render();
 }
 function deptToggle(id){const d=DEPTS.find(x=>x.id===id);d.status=d.status==='停用'?'启用':'停用';render();toast('「'+d.name+'」已'+d.status)}
-function deptDel(id){
+async function deptDel(id){
   const d=DEPTS.find(x=>x.id===id);
   if(childrenOf(id).length){toast('该部门存在下级部门，不可删除，请先处理下级');return}
   if(ACCTS.some(a=>a.dept===id)){toast('该部门下存在账户，不可删除，仅可停用');return}
-  if(!confirm('确认删除部门「'+d.name+'」？'))return;
+  if(!(await zhConfirm('确认删除部门「'+d.name+'」？', { title: '删除部门', okText: '确认删除', danger: true })))return;
   DEPTS=DEPTS.filter(x=>x.id!==id);curDept=d.parent||ROOT;render();toast('部门「'+d.name+'」已删除');
 }
 

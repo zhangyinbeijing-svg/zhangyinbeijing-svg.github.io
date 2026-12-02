@@ -791,7 +791,7 @@ function copyLoginBindPayload() {
       if (errEl) { errEl.style.color = '#1E7E5A'; errEl.textContent = '已复制离线绑定码，可粘贴到手机令牌 APP 扫码导入'; }
     });
   } else {
-    prompt('请复制以下离线绑定码：', loginBindPayload);
+    const ta = document.createElement('textarea'); ta.value = loginBindPayload; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(e) {} ta.remove(); if (errEl) { errEl.style.color = '#1E7E5A'; errEl.textContent = '已复制离线绑定码，可粘贴到手机令牌 APP 扫码导入'; }
   }
 }
 

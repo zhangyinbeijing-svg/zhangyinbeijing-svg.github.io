@@ -884,10 +884,10 @@ function batchStatus(st){
   ids.forEach(id=>{const c=COURSES.find(x=>x.id===id);if(c)c.status=st});
   renderCourseTable();toast('已批量'+st+' '+ids.length+' 门课程');
 }
-function toggleStatus(id){
+async function toggleStatus(id){
   const c=COURSES.find(x=>x.id===id);if(!c)return;
   const to=c.status==='停用'?'启用':'停用';
-  if(to==='停用'&&!confirm('课程被排课或培训班引用后不可删除，仅可停用。确认停用「'+c.name+'」？'))return;
+  if(to==='停用'&&!(await zhConfirm('课程被排课或培训班引用后不可删除，仅可停用。确认停用「'+c.name+'」？', { title: '停用课程', okText: '确认停用', danger: true })))return;
   c.status=to;renderCourseTable();renderSysDetail();toast('「'+c.name+'」已'+to);
 }
 

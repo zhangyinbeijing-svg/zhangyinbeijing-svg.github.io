@@ -1394,11 +1394,11 @@ function saveClassFromModal(){
   render();
 }
 
-function deleteClassFromPlan(id){
+async function deleteClassFromPlan(id){
   const curPlan = ANNUAL_PLANS.find(p=>p.y===planYear) || ANNUAL_PLANS[0];
   const c = curPlan.classes.find(x=>x.id===id);
   if(!c) return;
-  if(confirm('确定要删除重点班次「' + c.name + '」吗？删除后年度指标将自动重新测算。')){
+  if(await zhConfirm('确定要删除重点班次「' + c.name + '」吗？删除后年度指标将自动重新测算。', { title: '删除重点班次', okText: '确认删除', danger: true })){
     curPlan.classes = curPlan.classes.filter(x=>x.id!==id);
     curPlan.logs.push({
       time: formatNowStr(),

@@ -1689,8 +1689,8 @@ function submitCreateBank(){
   $('createBankModal').classList.add('hidden');
   renderView();
   toast('题库「' + name + '」创建成功！');
-  setTimeout(()=>{
-    if(confirm('题库创建成功！是否立即前往录入/维护题目？')){
+  setTimeout(async ()=>{
+    if(await zhConfirm('题库创建成功！是否立即前往录入/维护题目？', { title: '前往维护题目', okText: '立即前往' })){
       openQuestionManageModal(newId);
     }
   }, 300);
@@ -1821,8 +1821,8 @@ function toggleAnalysis(id){
   }
 }
 
-function deleteQuestion(id){
-  if(confirm('确定从题库中移除该题目吗？移除后组卷将不再抽取此题。')){
+async function deleteQuestion(id){
+  if(await zhConfirm('确定从题库中移除该题目吗？移除后组卷将不再抽取此题。', { title: '移除题目', okText: '确认移除', danger: true })){
     QUESTION_DB = QUESTION_DB.filter(x=>x.id!==id);
     renderQuestionList();
     toast('题目已成功移除！');
@@ -2343,11 +2343,11 @@ function movePaperQuestionToTop(paperId, qId){
   toast(`✓ 已将题目移至同类题型首位！`);
 }
 
-function movePaperQuestionToPos(paperId, qId){
+async function movePaperQuestionToPos(paperId, qId){
   const list = getPaperQuestions(paperId);
   const idx = list.findIndex(x=>x.id===qId);
   if(idx === -1) return;
-  const res = prompt(`当前题目为第 ${idx + 1} 题，请输入目标调整题号（1 - ${list.length}）：`, String(idx + 1));
+  const res = await zhPrompt(`当前题目为第 ${idx + 1} 题，请输入目标调整题号（1 - ${list.length}）：`, String(idx + 1), { title: '调整题号顺序', label: `目标题号（1 - ${list.length}）`, type: 'number', okText: '确认调整' });
   if(!res) return;
   const target = parseInt(res);
   if(isNaN(target) || target < 1 || target > list.length){
@@ -2380,10 +2380,10 @@ function swapPaperQuestionWithBank(paperId, qId){
   toast(`✓ 已从题库随机替换题目：考点【${picked.point||'综合'}】！`);
 }
 
-function removePaperQuestion(paperId, qId){
+async function removePaperQuestion(paperId, qId){
   const list = getPaperQuestions(paperId);
   if(list.length <= 1){ toast('试卷至少保留一道题目！'); return; }
-  if(confirm('确定将该题从试卷中移除吗？')){
+  if(await zhConfirm('确定将该题从试卷中移除吗？', { title: '移除试卷题目', okText: '确认移除', danger: true })){
     const idx = list.findIndex(x=>x.id===qId);
     if(idx !== -1) list.splice(idx, 1);
     const p = DATA.bank.find(x=>x.id===paperId) || DATA.bank[0];
@@ -4586,9 +4586,9 @@ function renderDiffView() {
 }
 
 // 回退至左侧历史版本
-function rollbackToLeftVersion() {
+async function rollbackToLeftVersion() {
   const lv = $('diffVerLeft').value;
-  if (!confirm(`确定要将当前编辑草稿回退至历史版本【${lv}】吗？\n回退后当前草稿内容将被覆盖，并在版本留痕审计日志中留存回退记录。`)) {
+  if (!(await zhConfirm(`确定要将当前编辑草稿回退至历史版本【${lv}】吗？\n回退后当前草稿内容将被覆盖，并在版本留痕审计日志中留存回退记录。`, { title: '回退历史版本', okText: '确认回退', danger: true }))) {
     return;
   }
   const lData = PLAN_DIFF_DATA[lv];

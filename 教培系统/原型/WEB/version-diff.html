@@ -507,9 +507,9 @@ function renderDiff() {
   `;
 }
 
-function rollbackVersion() {
+async function rollbackVersion() {
   const lv = $('verSelLeft').value;
-  if (confirm(`确定要采纳并回退至历史版本【${lv}】吗？\n回退后将生成版本归档日志，并以该版本为基准继续编辑。`)) {
+  if (await zhConfirm(`确定要采纳并回退至历史版本【${lv}】吗？\n回退后将生成版本归档日志，并以该版本为基准继续编辑。`, { title: '回退历史版本', okText: '确认回退', danger: true })) {
     toast(`已成功回退至【${lv}】版本，正在跳转回教案库…`, 'success');
     setTimeout(() => {
       location.href = 'resource.html?page=res-plan';

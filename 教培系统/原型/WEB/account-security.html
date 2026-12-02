@@ -362,7 +362,7 @@ function copyPayload() {
       window.toast && window.toast('已复制离线绑定码，可粘贴到手机令牌 APP 模拟扫码', 'success');
     });
   } else {
-    prompt('请复制以下离线绑定码：', pendingPayload);
+    zhPrompt('请复制以下离线绑定码并粘贴到手机动态令牌 APP：', pendingPayload, { title: '离线绑定码', okText: '关闭', hideCancel: true });
   }
 }
 
