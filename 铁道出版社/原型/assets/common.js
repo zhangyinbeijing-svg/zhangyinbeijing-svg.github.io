@@ -141,9 +141,10 @@ window.tdInitChrome = function(activeKey) {
               </div>
             </div>
             <div class="nav-item">
-              <a href="about.html#contact" class="nav-trigger ${activeKey === 'about' ? 'active' : ''}">关于我们 ▾</a>
+              <a href="about.html#location" class="nav-trigger ${activeKey === 'about' ? 'active' : ''}">关于我们 ▾</a>
               <div class="nav-dropdown">
-                <a href="about.html#contact">公司位置与联系</a>
+                <a href="about.html#location">公司位置</a>
+                <a href="about.html#contact">联系方式</a>
                 <a href="about.html#feedback">意见反馈</a>
                 <a href="about.html#jobs">招贤纳士</a>
                 <a href="about.html#submit">图书投稿</a>
