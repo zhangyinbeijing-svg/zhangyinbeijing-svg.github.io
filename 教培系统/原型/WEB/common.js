@@ -171,7 +171,7 @@
       children: [
         { id: 'org-structure', name: '组织架构', url: 'org.html?page=org-structure', pg: '4.10-P01' },
         { id: 'org-account', name: '账户管理', url: 'org.html?page=org-account', pg: '4.10-P02' },
-        { id: 'org-user', name: '用户与角色', url: 'org.html?page=org-user', pg: '4.10-P03' },
+        { id: 'org-user', name: '角色管理', url: 'org.html?page=org-user', pg: '4.10-P03' },
         { id: 'org-data', name: '数据权限', url: 'org.html?page=org-data', pg: '4.10-P04' },
         { id: 'org-three', name: '三员分立', url: 'org.html?page=org-three', pg: '4.10-P05' },
         { id: 'base-log', name: '操作日志', url: 'base.html?page=base-log', pg: '4.11-P03' },
