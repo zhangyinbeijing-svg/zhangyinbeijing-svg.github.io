@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>公司介绍 — 公司概况 — 中国铁道出版社有限公司</title>
+  <link rel="stylesheet" href="assets/common.css" />
+  <style>
+    .comp-banner {
+      background-image:
+        linear-gradient(95deg, rgba(8, 26, 48, 0.92) 0%, rgba(15, 43, 76, 0.78) 55%, rgba(15, 43, 76, 0.3) 100%),
+        url("assets/news-exhibition.jpg");
+    }
+    .comp-layout {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 24px;
+      margin-top: 24px;
+      align-items: start;
+    }
+    .comp-sidebar {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .comp-side-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 12px 10px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 8px;
+    }
+    .comp-side-link {
+      display: block;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    .comp-side-link:hover { background: var(--brand-tint); color: var(--brand-primary); }
+    .comp-side-link.active { background: var(--brand-primary); color: #ffffff; font-weight: 600; }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 20px 0 24px;
+    }
+    .stat-tile {
+      background: var(--brand-tint);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--brand-primary);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-num { font-size: 24px; font-weight: 800; color: var(--brand-primary); }
+    .stat-lbl { font-size: 12.5px; color: var(--text-secondary); margin-top: 4px; }
+
+    .timeline {
+      margin-top: 22px;
+      border-left: 3px solid var(--brand-secondary);
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .tl-item { position: relative; }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -27px; top: 5px;
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 2px var(--brand-secondary);
+    }
+    .tl-year { font-size: 14px; font-weight: 700; color: var(--brand-accent); }
+    .tl-desc { margin: 4px 0 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.7; }
+
+    @media (max-width: 900px) {
+      .comp-layout { grid-template-columns: 1fr; }
+      .stat-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body id="top">
+  <div id="siteHeaderMount"></div>
+
+  <section class="subpage-banner comp-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a><span>/</span><span>公司概况</span><span>/</span><span>公司介绍</span>
+      </nav>
+      <h1>公司介绍</h1>
+      <p>始建于1951年8月，中国国家铁路集团有限公司直属中央级科技出版社，七十五载专注铁路出版事业。</p>
+    </div>
+  </section>
+
+  <main class="container comp-layout">
+    <aside class="comp-sidebar" aria-label="公司概况子栏目">
+      <div class="comp-side-title">公司概况</div>
+      <a href="company-intro.html" class="comp-side-link active">公司介绍</a>
+      <a href="company-org.html" class="comp-side-link">组织结构</a>
+      <a href="company-qual.html" class="comp-side-link">企业资质</a>
+      <a href="company-awards.html" class="comp-side-link">获奖情况</a>
+      <a href="company-events.html" class="comp-side-link">出版社活动</a>
+    </aside>
+
+    <article class="section-card">
+      <h2 class="section-title">中国铁道出版社有限公司简介</h2>
+
+      <div class="stat-row">
+        <div class="stat-tile"><div class="stat-num">1951年</div><div class="stat-lbl">始建于1951年8月</div></div>
+        <div class="stat-tile"><div class="stat-num">40,000+</div><div class="stat-lbl">累计出版各类出版物</div></div>
+        <div class="stat-tile"><div class="stat-num">3,000种</div><div class="stat-lbl">年均出版物规模</div></div>
+        <div class="stat-tile"><div class="stat-num">500+ 项</div><div class="stat-lbl">国家级及省部级奖项</div></div>
+      </div>
+
+      <p style="font-size:14.5px;line-height:1.9;color:var(--text-secondary);text-indent:2em;">
+        中国铁道出版社有限公司（曾用名：人民铁道出版社、中国铁道出版社）始建于1951年8月，是新中国成立最早的中央级科技出版社之一，也是中国铁路行业唯一的中央级专业出版机构。公司现隶属于中国国家铁路集团有限公司，由财政部代表国务院履行出资人职责，属于大型国有独资中央文化企业。
+      </p>
+      <p style="font-size:14.5px;line-height:1.9;color:var(--text-secondary);text-indent:2em;">
+        作为中国铁路规章、规范、标准及职业培训教材的权威出版机构，公司出版业务全面覆盖铁路运营与工程建设科技、城市轨道交通、大中专与职业教育学历教材、铁路历史文化、经济管理、计算机应用、音像电子及融合数字出版等领域。近年来，公司紧扣国家信创战略与交通强国部署，建成铁道教育、建设标准、技术标准及融合出版综合服务平台，全面推进传统出版与数字知识服务的深度融合。
+      </p>
+
+      <h3 style="margin:26px 0 8px;font-size:17px;color:var(--brand-primary);">发展历程</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">1951年8月 · 人民铁道出版社成立</div>
+          <p class="tl-desc">伴随新中国铁路建设大潮应运而生，成为我国最早设立的中央级科技专业出版机构之一。</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2010年7月 · 整体转制为中央文化企业</div>
+          <p class="tl-desc">由事业单位整体转制为企业，持续深化现代出版企业治理与专业化出版中心改革。</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2018年12月 · 更名为中国铁道出版社有限公司</div>
+          <p class="tl-desc">建立规范的现代公司治理体系，打造集出版、印刷、传媒与数字知识服务于一体的多元经营格局。</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2026年 · 建社75周年与全面信创化升级</div>
+          <p class="tl-desc">推出建社75周年系列精品成果，全面推进生产运营类系统信创替代与AI知识检索融合升级。</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/common.js"></script>
+  <script>tdInitChrome("company");</script>
+</body>
+</html>

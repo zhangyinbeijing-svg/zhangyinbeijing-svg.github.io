@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企业资质 — 公司概况 — 中国铁道出版社有限公司</title>
+  <link rel="stylesheet" href="assets/common.css" />
+  <style>
+    .comp-banner {
+      background-image:
+        linear-gradient(95deg, rgba(8, 26, 48, 0.92) 0%, rgba(15, 43, 76, 0.78) 55%, rgba(15, 43, 76, 0.3) 100%),
+        url("assets/news-publish.jpg");
+    }
+    .comp-layout {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 24px;
+      margin-top: 24px;
+      align-items: start;
+    }
+    .comp-sidebar {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .comp-side-title {
+      font-size: 13px; font-weight: 700; color: var(--text-muted);
+      padding: 6px 12px 10px; border-bottom: 1px solid var(--border-light); margin-bottom: 8px;
+    }
+    .comp-side-link {
+      display: block; padding: 10px 14px; border-radius: var(--radius-sm);
+      font-size: 14px; font-weight: 500; color: var(--text-secondary); margin-bottom: 4px;
+    }
+    .comp-side-link:hover { background: var(--brand-tint); color: var(--brand-primary); }
+    .comp-side-link.active { background: var(--brand-primary); color: #ffffff; font-weight: 600; }
+
+    .license-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .license-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .license-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .license-card h3 { margin: 0; font-size: 15.5px; color: var(--brand-primary); }
+    .license-card p { margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+
+    .demo-banner {
+      margin-top: 24px;
+      padding: 22px 24px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--footer-bg-start), var(--brand-secondary));
+      color: #ffffff;
+    }
+    .demo-banner h3 { margin: 0 0 8px; font-size: 17px; color: #f6d38b; }
+    .demo-banner p { margin: 0; font-size: 13.5px; color: rgba(255, 255, 255, 0.88); line-height: 1.75; }
+
+    @media (max-width: 960px) {
+      .comp-layout { grid-template-columns: 1fr; }
+      .license-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div id="siteHeaderMount"></div>
+
+  <section class="subpage-banner comp-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a><span>/</span><span>公司概况</span><span>/</span><span>企业资质</span>
+      </nav>
+      <h1>企业资质</h1>
+      <p>拥有全媒体出版牌照与国家级数字出版转型示范资质，是中国铁路行业权威出版机构。</p>
+    </div>
+  </section>
+
+  <main class="container comp-layout">
+    <aside class="comp-sidebar" aria-label="公司概况子栏目">
+      <div class="comp-side-title">公司概况</div>
+      <a href="company-intro.html" class="comp-side-link">公司介绍</a>
+      <a href="company-org.html" class="comp-side-link">组织结构</a>
+      <a href="company-qual.html" class="comp-side-link active">企业资质</a>
+      <a href="company-awards.html" class="comp-side-link">获奖情况</a>
+      <a href="company-events.html" class="comp-side-link">出版社活动</a>
+    </aside>
+
+    <section class="section-card">
+      <h2 class="section-title">全媒体出版牌照与行业资质</h2>
+      <div class="license-grid">
+        <div class="license-card">
+          <span class="license-badge">核心出版资质</span>
+          <h3>中央级图书出版许可证</h3>
+          <p>具备铁路科技、规章规范、行业标准、学历与职业教育教材、大众科普等全品种图书出版资质（ISBN 978-7-113）。</p>
+        </div>
+        <div class="license-card">
+          <span class="license-badge">数字与网络</span>
+          <h3>网络出版与电子出版物资质</h3>
+          <p>拥有互联网出版服务许可证与电子出版物出版资质，支持在线知识库、数字教材与移动端内容分发。</p>
+        </div>
+        <div class="license-card">
+          <span class="license-badge">专业细分资质</span>
+          <h3>音像制品与铁路专题地图资质</h3>
+          <p>具备音像制品制作发行及全国铁路专题地图、列车运行图等专业出版物编绘出版资质。</p>
+        </div>
+        <div class="license-card">
+          <span class="license-badge">行业权威地位</span>
+          <h3>铁路规章与行业标准核心出版单位</h3>
+          <p>承担国铁集团铁路工程建设标准、铁道行业技术标准（TB）及岗位标准化作业指导书权威出版发行。</p>
+        </div>
+        <div class="license-card">
+          <span class="license-badge">信息安全合规</span>
+          <h3>网络安全等级保护二级认证</h3>
+          <p>官网与核心数字服务平台通过国家网络安全等级保护二级评测，集中部署于中国铁路数据中心并推进全栈信创适配。</p>
+        </div>
+        <div class="license-card">
+          <span class="license-badge">发行与印制</span>
+          <h3>全国书刊发行与印制保障资质</h3>
+          <p>拥有全国总发行资质及现代化社属印刷厂，保障全国铁路局集团公司及院校教材高效精准配送。</p>
+        </div>
+      </div>
+
+      <div class="demo-banner">
+        <h3>国家级数字出版转型示范单位 · 知识服务试点单位</h3>
+        <p>
+          中国铁道出版社有限公司先后获评“中央级数字出版转型示范单位”、“国家新闻出版广电总局专业资源知识服务模式试点单位”及“国家级数字出版转型示范单位”，持续以高质量数字化能力赋能铁路行业知识传播。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/common.js"></script>
+  <script>tdInitChrome("company");</script>
+</body>
+</html>

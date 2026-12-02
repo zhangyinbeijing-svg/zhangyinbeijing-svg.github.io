@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>获奖情况 — 公司概况 — 中国铁道出版社有限公司</title>
+  <link rel="stylesheet" href="assets/common.css" />
+  <style>
+    .comp-banner {
+      background-image:
+        linear-gradient(95deg, rgba(115, 17, 22, 0.90) 0%, rgba(138, 22, 28, 0.74) 55%, rgba(15, 43, 76, 0.35) 100%),
+        url("assets/hero-75th.jpg");
+    }
+    .comp-layout {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 24px;
+      margin-top: 24px;
+      align-items: start;
+    }
+    .comp-sidebar {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .comp-side-title {
+      font-size: 13px; font-weight: 700; color: var(--text-muted);
+      padding: 6px 12px 10px; border-bottom: 1px solid var(--border-light); margin-bottom: 8px;
+    }
+    .comp-side-link {
+      display: block; padding: 10px 14px; border-radius: var(--radius-sm);
+      font-size: 14px; font-weight: 500; color: var(--text-secondary); margin-bottom: 4px;
+    }
+    .comp-side-link:hover { background: var(--brand-tint); color: var(--brand-primary); }
+    .comp-side-link.active { background: var(--brand-primary); color: #ffffff; font-weight: 600; }
+
+    .award-highlight {
+      background: linear-gradient(135deg, #fdf6e9, #ffffff);
+      border: 1.5px solid var(--brand-gold);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin: 18px 0 22px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .award-medal {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--brand-gold);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+    .award-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .award-row {
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--brand-accent);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .award-row h4 { margin: 0 0 4px; font-size: 15px; color: var(--brand-primary); }
+    .award-row p { margin: 0; font-size: 12.5px; color: var(--text-secondary); }
+    .award-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 14px;
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+      white-space: nowrap;
+    }
+    @media (max-width: 900px) { .comp-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body id="top">
+  <div id="siteHeaderMount"></div>
+
+  <section class="subpage-banner comp-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a><span>/</span><span>公司概况</span><span>/</span><span>获奖情况</span>
+      </nav>
+      <h1>获奖情况</h1>
+      <p>建社以来累计 500 余种出版物荣获中国出版政府奖、中华优秀出版物奖、“五个一”工程奖等国家级与省部级荣誉。</p>
+    </div>
+  </section>
+
+  <main class="container comp-layout">
+    <aside class="comp-sidebar" aria-label="公司概况子栏目">
+      <div class="comp-side-title">公司概况</div>
+      <a href="company-intro.html" class="comp-side-link">公司介绍</a>
+      <a href="company-org.html" class="comp-side-link">组织结构</a>
+      <a href="company-qual.html" class="comp-side-link">企业资质</a>
+      <a href="company-awards.html" class="comp-side-link active">获奖情况</a>
+      <a href="company-events.html" class="comp-side-link">出版社活动</a>
+    </aside>
+
+    <section class="section-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <h2 class="section-title">国家级重点奖项与单位荣誉</h2>
+        <div class="pill-tabs" role="tablist">
+          <button type="button" class="pill-tab active" data-acat="all">全部奖项</button>
+          <button type="button" class="pill-tab" data-acat="gov">中国出版政府奖</button>
+          <button type="button" class="pill-tab" data-acat="excellent">中华优秀出版物奖</button>
+          <button type="button" class="pill-tab" data-acat="unit">单位综合荣誉</button>
+        </div>
+      </div>
+
+      <div class="award-highlight">
+        <div class="award-medal" aria-hidden="true">★</div>
+        <div style="flex:1;">
+          <div style="font-size:12px;font-weight:700;color:var(--brand-gold);">国家新闻出版领域最高奖 · 代表性标志成果</div>
+          <h3 style="margin:4px 0 6px;font-size:18px;color:var(--brand-primary);">《中国高铁技术自主创新实践》荣获第六届中国出版政府奖图书奖</h3>
+          <p style="margin:0;font-size:13px;color:var(--text-secondary);">由中国国家铁路集团有限公司、中国工程院联合编写，中国铁道出版社有限公司出版，全面系统总结我国高铁全产业链自主创新辉煌实践。</p>
+        </div>
+      </div>
+
+      <div class="award-list" id="awardList"></div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/common.js"></script>
+  <script>
+    tdInitChrome("company");
+
+    const AWARDS = [
+      { cat: "gov", tag: "中国出版政府奖", title: "《中国高铁技术自主创新实践》", desc: "荣获第六届中国出版政府奖图书奖（国家新闻出版最高奖项）。" },
+      { cat: "gov", tag: "中国出版政府奖", title: "《青藏铁路工程》系列科技巨著", desc: "系统总结高原多年冻土铁路建设世界级难题攻关成果，荣获国家级图书奖与国家出版基金资助。" },
+      { cat: "excellent", tag: "中华优秀出版物奖", title: "《京沪高速铁路工程建造技术》丛书", desc: "全面反映中国高速铁路勘察设计、施工建造与联调联试成套核心技术，获中华优秀出版物图书奖。" },
+      { cat: "excellent", tag: "中华优秀出版物奖", title: "《大秦铁路重载运输成套技术创新与应用》", desc: "聚焦世界领先的2万吨重载组合列车运输技术体系，荣获行业及国家级优秀出版物表彰。" },
+      { cat: "excellent", tag: "“五个一”工程奖", title: "铁路主题主旋律重点出版物与音像电子工程", desc: "多部反映新时代铁路奋斗精神与科技自立自强的主题图书与融媒体作品屡获中宣部“五个一”工程奖。" },
+      { cat: "unit", tag: "单位最高荣誉", title: "全国百佳图书出版单位", desc: "在国家新闻出版署全国经营性图书出版单位等级评估中荣膺“全国百佳图书出版单位”称号。" },
+      { cat: "unit", tag: "数字化示范荣誉", title: "国家级数字出版转型示范单位", desc: "先后获评中央级数字出版转型示范单位、专业资源知识服务模式试点单位。" }
+    ];
+
+    function renderAwards(cat) {
+      const list = cat === "all" ? AWARDS : AWARDS.filter(a => a.cat === cat);
+      document.getElementById("awardList").innerHTML = list.map(a => `
+        <div class="award-row">
+          <div>
+            <h4>${a.title}</h4>
+            <p>${a.desc}</p>
+          </div>
+          <span class="award-tag">${a.tag}</span>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll("[data-acat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-acat]").forEach(b => b.classList.toggle("active", b === btn));
+        renderAwards(btn.dataset.acat);
+      });
+    });
+    renderAwards("all");
+  </script>
+</body>
+</html>
