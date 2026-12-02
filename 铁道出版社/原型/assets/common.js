@@ -71,7 +71,7 @@ window.tdInitChrome = function(activeKey) {
         <div class="container top-bar-inner">
           <div class="top-bar-left">
             <span class="badge-75">建社75周年 · 1951–2026</span>
-            <span>中国国家铁路集团有限公司直属中央级科技出版社 · 互联网 / 铁路专网双网服务</span>
+            <span>中国国家铁路集团有限公司直属中央级科技出版社</span>
           </div>
           <div class="top-bar-right">
             <a class="top-link" href="about.html#submit">图书投稿</a>
