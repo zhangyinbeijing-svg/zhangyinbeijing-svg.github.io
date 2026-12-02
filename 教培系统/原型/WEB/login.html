@@ -263,18 +263,56 @@
   flex-wrap: wrap;
 }
 .unbound-box {
-  background: #fffbeb;
-  border: 1px solid #fcd34d;
+  background: #FBF6EC;
+  border: 1px solid #EDD9B4;
   border-radius: 8px;
-  padding: 14px;
-  margin-bottom: 14px;
-  font-size: 12.5px;
-  color: #92400e;
-  line-height: 1.6;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: #7A5416;
+  line-height: 1.55;
+}
+.prebind-stage {
+  display: grid;
+  grid-template-columns: 164px 1fr;
+  gap: 14px;
+  align-items: start;
+  background: #FAF8FB;
+  border: 1px solid #E7E2EA;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.prebind-qr {
+  background: #fff;
+  border: 1px solid #E7E2EA;
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+}
+.prebind-qr svg { display: block; margin: 0 auto; }
+.prebind-key {
+  margin-top: 6px;
+  font-family: Consolas, monospace;
+  font-size: 10.5px;
+  color: #574E48;
+  background: #F4F1F5;
+  border-radius: 4px;
+  padding: 2px 4px;
+  letter-spacing: 0.5px;
+  word-break: break-all;
+}
+.prebind-steps {
+  margin: 0 0 10px 16px;
+  padding: 0;
+  font-size: 12px;
+  color: #574E48;
+  line-height: 1.65;
 }
 @media (max-width: 820px) {
   .login-card { grid-template-columns: 1fr; }
   .login-banner { padding: 28px 24px; }
+  .prebind-stage { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -367,10 +405,10 @@
       <div class="sec-tip" id="secTipBox"></div>
     </div>
 
-    <!-- Step 2: 6位 OTP 动态验证码二次登录 -->
+    <!-- Step 2: 6位 OTP 动态验证码二次登录 / 初次绑定 -->
     <div id="step2Pane" class="hidden">
-      <div class="form-title">🔑 手机动态令牌（OTP）二次验证</div>
-      <div class="form-desc">请打开手机离线动态令牌 APP，输入当前显示的 6 位动态数字验证码</div>
+      <div class="form-title" id="step2Title">🔑 手机动态令牌（OTP）二次验证</div>
+      <div class="form-desc" id="step2Desc">请打开手机离线动态令牌 APP，输入当前显示的 6 位动态数字验证码</div>
 
       <div class="otp-user-card" id="otpUserCard"></div>
 
@@ -406,12 +444,31 @@
         </div>
       </div>
 
-      <!-- 未绑定 OTP 视图 -->
+      <!-- 未绑定 OTP 视图（登录前现场扫码绑定，严禁未绑定直接进入系统） -->
       <div id="otpUnboundPane" class="hidden">
         <div class="unbound-box" id="unboundMsgBox"></div>
+        <div class="prebind-stage">
+          <div class="prebind-qr">
+            <div id="prebindQrBox"></div>
+            <div class="prebind-key" id="prebindKeyText"></div>
+            <button type="button" class="btn btn-text" style="font-size:11.5px;margin-top:4px;" onclick="prepareLoginBindQr(true)">刷新二维码</button>
+          </div>
+          <div>
+            <ol class="prebind-steps">
+              <li>打开手机离线「动态令牌 APP」，扫描左侧二维码读取账号密钥。</li>
+              <li>输入手机生成的 <b>6 位动态验证码</b>，完成绑定后进入系统。</li>
+            </ol>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="openPhoneToBind()">打开手机 APP 扫码</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="copyLoginBindPayload()">复制绑定码</button>
+            </div>
+            <input class="input" id="bindOtpInput" maxlength="6" inputmode="numeric" placeholder="输入 6 位动态验证码完成绑定" style="width:100%;height:36px;font-family:Consolas,monospace;letter-spacing:3px;font-weight:700;" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyFirstBindAndLogin();}">
+            <div class="otp-err-msg" id="bindOtpErr" style="margin-top:6px;margin-bottom:0;"></div>
+          </div>
+        </div>
         <div style="display:flex;gap:10px;">
           <button type="button" class="btn btn-ghost" style="height:40px;flex:0 0 105px;justify-content:center;" onclick="backToStep1()">← 返回</button>
-          <button type="button" class="btn btn-primary" id="goBindBtn" style="height:40px;flex:1;font-size:13.5px;justify-content:center;" onclick="goBindSecurity()">进入账户安全中心扫码绑定 ›</button>
+          <button type="button" class="btn btn-primary" id="goBindBtn" style="height:40px;flex:1;font-size:13.5px;justify-content:center;" onclick="verifyFirstBindAndLogin()">验证并完成绑定登录 ›</button>
         </div>
       </div>
     </div>
@@ -425,6 +482,8 @@ let currentUid = 'U101';
 let failCount = 0;
 let lockUntil = 0;
 let otpTimer = null;
+let loginBindSecret = '';
+let loginBindPayload = '';
 
 function getPol() {
   return window.TREA_STORE ? window.TREA_STORE.getSecurityPolicy() : {
@@ -439,7 +498,7 @@ function renderPolicyBadges() {
   const otpNeed = window.TREA_STORE ? window.TREA_STORE.isOtpRequiredForRole(currentRole) : pol.otpEnabled;
 
   document.getElementById('policyStrip').innerHTML = `
-    <span class="pol-chip">🛡️ 等保三：密码≥${pol.minLen}位</span>
+    <span class="pol-chip">🛡️ 等保二级：密码≥${pol.minLen}位</span>
     <span class="pol-chip">🔒 失败${pol.maxFailCount}次锁${pol.lockMinutes}分</span>
     <span class="pol-chip ${pol.otpEnabled ? 'otp-on' : 'otp-off'}">🔑 OTP二次校验：${pol.otpEnabled ? '已开启(' + (scopeMap[pol.otpScope] || '全员') + ')' : '已关闭'}</span>
   `;
@@ -561,6 +620,9 @@ function enterStep2() {
   `;
 
   if (sec.otpBound && sec.otpSecret) {
+    document.getElementById('step2Pill').textContent = '② OTP 6位动态码核验';
+    document.getElementById('step2Title').textContent = '🔑 手机动态令牌（OTP）二次验证';
+    document.getElementById('step2Desc').textContent = '请打开手机离线动态令牌 APP，输入当前显示的 6 位动态数字验证码';
     document.getElementById('otpBoundPane').classList.remove('hidden');
     document.getElementById('otpUnboundPane').classList.add('hidden');
     document.getElementById('otpPeriodLbl').textContent = pol.otpPeriod || 20;
@@ -572,28 +634,30 @@ function enterStep2() {
       if (first) first.focus();
     }, 50);
   } else {
+    document.getElementById('step2Pill').textContent = '② 初次绑定 OTP 令牌';
+    document.getElementById('step2Title').textContent = '📱 登录前初次绑定手机动态令牌（OTP）';
+    document.getElementById('step2Desc').textContent = '未绑定令牌不可直接进入系统，请先扫码绑定并核验 6 位动态码';
     document.getElementById('otpBoundPane').classList.add('hidden');
     document.getElementById('otpUnboundPane').classList.remove('hidden');
-    const goBtn = document.getElementById('goBindBtn');
-    if (pol.otpUnboundMode === 'block') {
-      document.getElementById('unboundMsgBox').innerHTML =
-        `<b>⛔ 等保强制拦截：</b>当前系统策略设为「未绑定 OTP 禁止登录」，账号 <b>${meta.name} (${meta.account})</b> 尚未绑定手机离线动态令牌。请联系安全保密管理员现场协助重置并扫码绑定，或切换已绑定账号（如办训教务 / 系统管理员）体验。`;
-      goBtn.textContent = '演示快捷：前往账户安全中心绑定 ›';
-    } else {
-      document.getElementById('unboundMsgBox').innerHTML =
-        `<b>⚠️ 尚未绑定离线动态令牌：</b>当前系统已开启 OTP 二次校验，账号 <b>${meta.name} (${meta.account})</b> 还未绑定手机动态令牌。依据当前策略，您可进入「个人账户安全设置」生成离线二维码，使用手机令牌 APP 离线扫码完成绑定。`;
-      goBtn.textContent = '进入账户安全中心扫码绑定 ›';
-    }
+    document.getElementById('unboundMsgBox').innerHTML =
+      `<b>初次绑定提示：</b>账号 <b>${meta.name} (${meta.account})</b> 尚未绑定动态令牌，请在登录前完成扫码绑定并通过动态码核验后进入系统。`;
+    prepareLoginBindQr(false);
+    const inp = document.getElementById('bindOtpInput');
+    if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 60); }
+    document.getElementById('bindOtpErr').textContent = '';
   }
 }
 
 function backToStep1() {
   stopOtpCountdown();
+  loginBindSecret = '';
+  loginBindPayload = '';
   document.getElementById('step2Pane').classList.add('hidden');
   document.getElementById('step1Pane').classList.remove('hidden');
   document.getElementById('step1Pill').className = 'step-pill active';
   document.getElementById('step1Pill').textContent = '① 账号密码认证';
   document.getElementById('step2Pill').className = 'step-pill';
+  document.getElementById('step2Pill').textContent = '② OTP 6位动态码核验';
   renderPolicyBadges();
 }
 
@@ -682,12 +746,80 @@ function completeLogin(method) {
   }
 }
 
-function goBindSecurity() {
-  stopOtpCountdown();
-  if (window.TREA_STORE) {
-    window.TREA_STORE.switchUser(currentRole);
+function prepareLoginBindQr(forceNew) {
+  const meta = window.TREA_STORE.getAccountMetaByRole(currentRole);
+  const pol = getPol();
+  if (forceNew || !loginBindSecret) {
+    loginBindSecret = window.TREA_STORE.generateBase32Secret(16);
   }
-  location.href = 'account-security.html';
+  loginBindPayload = window.TREA_STORE.buildOtpPayload(meta, loginBindSecret, pol.otpPeriod || 20);
+  try {
+    localStorage.setItem('TREA_OTP_PENDING_QR_V1', JSON.stringify({
+      uid: meta.id, account: meta.account, name: meta.name, dept: meta.dept, role: meta.role,
+      secret: loginBindSecret, period: pol.otpPeriod || 20, payload: loginBindPayload,
+      createdAt: new Date().toLocaleString('zh-CN', { hour12: false })
+    }));
+  } catch (e) {}
+  const qrBox = document.getElementById('prebindQrBox');
+  if (qrBox) qrBox.innerHTML = window.TREA_STORE.renderQrSvg(loginBindPayload, 144);
+  const keyEl = document.getElementById('prebindKeyText');
+  if (keyEl) keyEl.textContent = loginBindSecret.match(/.{1,4}/g).join(' ');
+  if (forceNew) {
+    const errEl = document.getElementById('bindOtpErr');
+    if (errEl) { errEl.style.color = '#1E7E5A'; errEl.textContent = '已刷新离线绑定二维码，请使用手机令牌重新扫码'; }
+  }
+}
+
+function openPhoneToBind() {
+  if (!loginBindSecret) prepareLoginBindQr(false);
+  window.open('../phone/otp-token.html?mode=scan', 'TreaPhoneOtp', 'width=440,height=840,noopener');
+}
+
+function copyLoginBindPayload() {
+  if (!loginBindPayload) prepareLoginBindQr(false);
+  const errEl = document.getElementById('bindOtpErr');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(loginBindPayload).then(() => {
+      if (errEl) { errEl.style.color = '#1E7E5A'; errEl.textContent = '已复制离线绑定码，可粘贴到手机令牌 APP 扫码导入'; }
+    });
+  } else {
+    prompt('请复制以下离线绑定码：', loginBindPayload);
+  }
+}
+
+function verifyFirstBindAndLogin() {
+  const errEl = document.getElementById('bindOtpErr');
+  errEl.style.color = '#dc2626';
+  errEl.textContent = '';
+  if (checkLocked(errEl)) return;
+
+  const inp = document.getElementById('bindOtpInput');
+  const code = (inp ? inp.value : '').replace(/\s+/g, '');
+  if (!/^\d{6}$/.test(code)) {
+    errEl.textContent = '请输入手机令牌显示的 6 位纯数字动态验证码';
+    if (inp) inp.focus();
+    return;
+  }
+
+  const pol = getPol();
+  const ok = window.TREA_STORE.verifyTotp(loginBindSecret, code, pol.otpPeriod || 20, 1);
+  if (!ok) {
+    const meta = window.TREA_STORE.getAccountMetaByRole(currentRole);
+    window.TREA_STORE.appendLoginLog(meta.id, '账号密码 + 登录前初次绑定OTP', '绑定校验失败');
+    recordFail(errEl, '动态验证码不匹配或已过期，请确认手机已扫描左侧最新二维码');
+    return;
+  }
+
+  const meta = window.TREA_STORE.getAccountMetaByRole(currentRole);
+  window.TREA_STORE.saveUserSecurity(meta.id, {
+    otpBound: true,
+    otpSecret: loginBindSecret,
+    otpBoundAt: new Date().toLocaleString('zh-CN', { hour12: false }),
+    otpDevice: '手机动态令牌 APP（登录前初次绑定）'
+  });
+  loginBindSecret = '';
+  loginBindPayload = '';
+  completeLogin('账号密码 + 登录前初次绑定OTP并核验');
 }
 
 function openPhoneApp() {
