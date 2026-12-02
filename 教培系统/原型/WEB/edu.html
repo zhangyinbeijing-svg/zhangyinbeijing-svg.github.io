@@ -606,8 +606,8 @@ const VIEW_OPS={
  'edu-report':[],
  'edu-export':['＋ 新建导出任务','对接配置'],
  'edu-settle':[],
- 'fin-budget':['📤 导出预算总账','📑 报告与报表库'],
- 'fin-settle':['📤 导出结算总账','📑 报告与报表库']};
+ 'fin-budget':['📤 导出预算总账','📑 模板管理'],
+ 'fin-settle':['📤 导出结算总账','📑 模板管理']};
 let curView='edu-plan',planTab='annual',dataTab='duty',reportTab='report',planYear='2026';
 let schedViewMode='week',schedCurDate='2026-09-23',schedCurMonth='2026-09',schedCurWeek=39;
 let schedFilterCls='all',schedFilterRoom='all',schedFilterType='all';
@@ -637,7 +637,7 @@ function showView(id){
 function opClick(o){
   if(o.indexOf('新建调研')>=0){openNewNeedsModal();return}
   if(o==='集体备课申请'){$('bpModal').classList.remove('hidden');return}
-  if(o.indexOf('报告与报表库')>=0||o.indexOf('报告模板中心')>=0){reportTab='tpl';showView('edu-report');return}
+  if(o.indexOf('模板管理')>=0||o.indexOf('报告与报表库')>=0||o.indexOf('报告模板中心')>=0){reportTab='tpl';showView('edu-report');return}
   if(o.indexOf('导出')>=0){toast('已按标准财务/台账规范生成导出文件');return}
   if(o.indexOf('生成')>=0){toast('报表生成中，完成后可导出 Word/PDF/Excel（原型占位）');return}
   toast('「'+o+'」（原型占位）');
@@ -3309,7 +3309,10 @@ const urlParams = new URLSearchParams(location.search);
 const q = urlParams.get('page');
 const tabParam = urlParams.get('tab');
 const viewParam = urlParams.get('view');
-if(tabParam) planTab = tabParam;
+if(tabParam){
+  if(q==='edu-report'||q==='edu-settle') reportTab = tabParam;
+  else planTab = tabParam;
+}
 if(viewParam && ['month','week','day'].includes(viewParam)) schedViewMode = viewParam;
 const init = (q === 'edu-allsched') ? 'edu-plan' : (q && VIEW_NAME[q] ? q : 'edu-plan');
 if(q === 'edu-allsched') planTab = 'allsched';

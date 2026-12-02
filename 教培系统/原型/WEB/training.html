@@ -5695,7 +5695,7 @@ function tabBudget() {
       <button class="btn ${curBudgetSubTab === 'plan' ? 'btn-primary' : 'btn-ghost'}" onclick="setBudgetSubTab('plan')">📋 预算编制与自动测算</button>
       <button class="btn ${curBudgetSubTab === 'settle' ? 'btn-primary' : 'btn-ghost'}" onclick="setBudgetSubTab('settle')">⚖️ 报销核销与三对照 (${(bg.bills||[]).length}笔)</button>
       <button class="btn ${curBudgetSubTab === 'report' ? 'btn-primary' : 'btn-ghost'}" onclick="setBudgetSubTab('report')">📑 结算分析报告与审计</button>
-      <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="location.href='edu.html?page=edu-data'">🏛️ 前往全院财务台账 →</button>
+      <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="location.href=(budgetSubTab==='plan'?'edu.html?page=fin-budget':'edu.html?page=fin-settle')">🏛️ 前往全院财务台账 →</button>
     </div>
 
     ${curBudgetSubTab === 'plan'
@@ -5987,11 +5987,11 @@ function renderBudgetReportView(items, totalBudget, totalSpent, bg) {
             <div style="color:var(--text-2);line-height:1.6">
               ${bg.auditStatus === '已出具意见'
                 ? `审计意见：<b>${bg.auditOpinion}</b><br><span style="color:var(--text-3)">审计人：${bg.auditBy || '财务处'} ｜ 时间：${bg.auditTime || '2026-09-28'}</span>`
-                : '本班次预算总额 ≥ 10 万元，结班后须报送财务处复核并出具审计意见。财务人员亦可在「教务数据管理 → 培训预算与结算台账」直接签署。'}
+                : '本班次预算总额 ≥ 10 万元，结班后须报送财务处复核并出具审计意见。财务人员亦可在「财务管理 → 培训结算」直接签署。'}
             </div>
             ${bg.auditStatus !== '已出具意见' ? `<div style="margin-top:8px;display:flex;gap:8px">
               <button class="btn btn-secondary btn-sm" onclick="submitFinanceAudit()">📤 提交财务处审计</button>
-              <button class="btn btn-ghost btn-sm" onclick="location.href='edu.html?page=edu-data'">前往财务台账签署 →</button>
+              <button class="btn btn-ghost btn-sm" onclick="location.href='edu.html?page=fin-settle'">前往培训结算签署 →</button>
             </div>` : ''}
           ` : '<div style="color:var(--text-3)">本班次预算总额未满 10 万元，完成三对照核销即可归档结算报告。</div>'}
         </div>
@@ -6005,7 +6005,7 @@ function renderBudgetReportView(items, totalBudget, totalSpent, bg) {
             </div>`).join('')}
         </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
-          <button class="btn btn-ghost btn-sm" onclick="location.href='edu.html?page=edu-settle'">⚙️ 管理报告模板</button>
+          <button class="btn btn-ghost btn-sm" onclick="location.href='edu.html?page=edu-report&tab=tpl'">📑 查看报告模板</button>
           <button class="btn btn-primary btn-sm" onclick="openBudgetDocPreview('settle')">📑 预览/套打《结班经费结算报告》</button>
         </div>
       </div></div>
@@ -6419,7 +6419,7 @@ function submitFinanceAudit() {
   const bg = window.TREA_STORE.getBudget(curClass);
   bg.auditStatus = '待审计';
   window.TREA_STORE.save();
-  toast('📤 已推送至财务处审计队列，财务人员可在「教务数据管理 → 培训预算与结算台账」签署意见', 'success');
+  toast('📤 已推送至财务处审计队列，财务人员可在「财务管理 → 培训结算」签署意见', 'success');
   $('dtBody').innerHTML = tabBudget();
 }
 
