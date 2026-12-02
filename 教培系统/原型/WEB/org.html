@@ -181,7 +181,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
 
 <main class="content">
   <div class="page-head">
-    <div><div class="breadcrumb" id="crumb">首页 / 组织管理 / 组织架构</div><h2 class="page-title" id="pageTitle">组织架构管理</h2></div>
+    <div><div class="breadcrumb" id="crumb">首页 / 系统设置 / 组织架构</div><h2 class="page-title" id="pageTitle">组织架构管理</h2></div>
     <div class="page-ops" id="pageOps"></div>
   </div>
   <div id="viewBody"></div>
@@ -315,7 +315,7 @@ const VIEW_OPS={
 };
 function showView(id){
   curView=id;
-  $('crumb').textContent='首页 / 组织管理 / '+VIEW_NAME[id].replace('管理','');
+  $('crumb').textContent='首页 / 系统设置 / '+VIEW_NAME[id].replace('管理','');
   $('pageTitle').textContent=VIEW_NAME[id];
   $('pageOps').innerHTML=(VIEW_OPS[id]||[]).map(o=>{
     const primary=(o.indexOf('＋')===0||o==='导出授权清单');

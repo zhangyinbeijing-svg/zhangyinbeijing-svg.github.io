@@ -160,16 +160,6 @@
       ]
     },
     {
-      id: 'org', icon: NAV_SVG.org, name: '组织管理',
-      children: [
-        { id: 'org-structure', name: '组织架构', url: 'org.html?page=org-structure', pg: '4.10-P01' },
-        { id: 'org-account', name: '账户管理', url: 'org.html?page=org-account', pg: '4.10-P02' },
-        { id: 'org-user', name: '用户与角色', url: 'org.html?page=org-user', pg: '4.10-P03' },
-        { id: 'org-data', name: '数据权限', url: 'org.html?page=org-data', pg: '4.10-P04' },
-        { id: 'org-three', name: '三员分立管理', url: 'org.html?page=org-three', pg: '4.10-P05' }
-      ]
-    },
-    {
       id: 'data', icon: NAV_SVG.data, name: '数据管理',
       children: [
         { id: 'data-exchange', name: '数据交互', url: 'edu.html?page=edu-export', pg: '4.5-P04' },
@@ -177,8 +167,13 @@
       ]
     },
     {
-      id: 'base', icon: NAV_SVG.base, name: '基础设置',
+      id: 'base', icon: NAV_SVG.base, name: '系统设置',
       children: [
+        { id: 'org-structure', name: '组织架构', url: 'org.html?page=org-structure', pg: '4.10-P01' },
+        { id: 'org-account', name: '账户管理', url: 'org.html?page=org-account', pg: '4.10-P02' },
+        { id: 'org-user', name: '用户与角色', url: 'org.html?page=org-user', pg: '4.10-P03' },
+        { id: 'org-data', name: '数据权限', url: 'org.html?page=org-data', pg: '4.10-P04' },
+        { id: 'org-three', name: '三员分立管理', url: 'org.html?page=org-three', pg: '4.10-P05' },
         { id: 'base-log', name: '系统操作日志', url: 'base.html?page=base-log', pg: '4.11-P03' },
         { id: 'base-rule', name: 'FY经费规则库', url: 'base.html?page=base-rule', pg: '4.11-P04' },
         { id: 'base-security', name: '安全与等保策略', url: 'base.html?page=base-security', pg: '4.11-P05' }

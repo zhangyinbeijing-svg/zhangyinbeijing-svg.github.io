@@ -535,7 +535,7 @@ function renderPolicyBadges() {
   if (pol.reqDigit) reqParts.push('数字');
   if (pol.reqSpecial) reqParts.push('特殊字符');
   document.getElementById('secTipBox').innerHTML =
-    `<b>等保二级安全策略：</b>密码长度不少于 <b>${pol.minLen} 位</b>（须含${reqParts.join('、') || '混合字符'}），有效期 <b>${pol.expireDays || 90} 天</b>；连续失败 <b>${pol.maxFailCount} 次</b>锁定 <b>${pol.lockMinutes} 分钟</b>，空闲 <b>${pol.sessionTimeout} 分钟</b>自动退出。可在「基础设置 → 安全与等保策略」调整。`;
+    `<b>等保二级安全策略：</b>密码长度不少于 <b>${pol.minLen} 位</b>（须含${reqParts.join('、') || '混合字符'}），有效期 <b>${pol.expireDays || 90} 天</b>；连续失败 <b>${pol.maxFailCount} 次</b>锁定 <b>${pol.lockMinutes} 分钟</b>，空闲 <b>${pol.sessionTimeout} 分钟</b>自动退出。可在「系统设置 → 安全与等保策略」调整。`;
 }
 
 function selectRoleTab(el) {
