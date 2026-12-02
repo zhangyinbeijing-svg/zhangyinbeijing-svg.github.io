@@ -3317,96 +3317,133 @@ function tabInfo(){
       `;
     } else if(apv.status === '已撤销'){
       apvBanner = `
-        <div style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 1px 4px rgba(0,0,0,.04)">
-          <div>
-            <div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--text-2)">
-              <span>↩ 教学方案请示已撤销</span>
-              <span class="tag tag-gray">已撤销</span>
-              <span class="tag tag-blue">方案审批</span>
-              <span style="font-family:Consolas;font-size:12px;color:var(--text-3)">单号：${apv.id}</span>
-            </div>
-            <div style="font-size:12.5px;color:var(--text-2);margin-top:6px;line-height:1.6">
-              <b>状态说明：</b>该方案请示已由提请人主动撤销，审批流转已终止，关联预锁定资源已全部解除释放。您可完善培养目标与课程后重新发起呈报。
-            </div>
+        <div style="background:#FAF8FB;border:1px solid #E7E2EA;border-left:3.5px solid #8C827A;border-radius:10px;padding:11px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px">
+            <span class="tag tag-gray">已撤销</span>
+            <b>方案请示已撤销</b>
+            <span style="font-family:Consolas;font-size:12px;color:var(--text-3)">${apv.id}</span>
+            <span style="font-size:12px;color:var(--text-3)">· 预锁定资源已释放，可修改后重新呈报</span>
           </div>
           <div style="display:flex;gap:8px;align-items:center">
-            <button class="btn btn-primary" style="height:28px;padding:0 12px;font-size:12px" onclick="openSchemeModal('${c.id}')">📝 重新发起方案请示呈报</button>
-            <button class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px" onclick="location.href='approve.html?page=apv-scheme&id=${apv.id}'">📑 查看原公文单</button>
+            <button class="btn btn-primary btn-sm" onclick="openSchemeModal('${c.id}')">重新呈报</button>
+            <button class="btn btn-ghost btn-sm" onclick="location.href='approve.html?page=apv-scheme&id=${apv.id}'">原公文单</button>
           </div>
         </div>
       `;
     } else {
       const leaderDesc = apv.mainLeader
         ? (apv.mainLeader.split(' ')[0] + (apv.jointLeaders && apv.jointLeaders.length ? ' · 会签：' + apv.jointLeaders.map(x=>x.split(' ')[0]).join('、') : ''))
-        : (apv.approver || '李处长 (二级审批员)');
+        : (apv.approver || '李处长');
       apvBanner = `
-        <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 1px 4px rgba(245,127,23,.08)">
+        <div style="background:#FBF6EC;border:1px solid #EDD9B4;border-left:3.5px solid #B88A3E;border-radius:10px;padding:11px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
           <div>
-            <div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#92400e">
-              <span>📋 教学方案请示公文审核中</span>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px">
               <span class="tag tag-orange">审核中</span>
-              <span class="tag tag-blue">方案审批</span>
-              <span style="font-family:Consolas;font-size:12px;color:var(--text-3)">单号：${apv.id}</span>
+              <b style="color:#6B4B14">方案请示审批中</b>
+              <span style="font-family:Consolas;font-size:12px;color:#8C827A">${apv.id}</span>
             </div>
-            <div style="font-size:12.5px;color:#78350f;margin-top:6px;line-height:1.6">
-              <b>审批流转：</b>提请人：${apv.applicant || '张三(带班教务)'} ➔ <b style="color:var(--primary)">处领导审核【${leaderDesc} · 审核中】</b> ➔ <span style="color:var(--text-3);background:#f1f5f9;padding:1px 6px;border-radius:3px">⏳ 3级教务处领导【待处领导审核通过后自动抄送】</span> ｜ 提交时间：${apv.applyTime || apv.submitTime || '2026-09-25 09:30'}
+            <div style="font-size:12px;color:#7A5416;margin-top:4px">
+              ${apv.applicant || '张三'} → <b style="color:var(--primary)">${leaderDesc}审核中</b> → 抄送教务处 ｜ ${apv.applyTime || apv.submitTime || '2026-09-02 09:30'}
             </div>
           </div>
-          <div style="display:flex;gap:8px;align-items:center">
-            <button class="btn btn-primary" style="height:28px;padding:0 12px;font-size:12px" onclick="location.href='approve.html?page=apv-scheme&id=${apv.id}'">👉 前往审批管理审签</button>
-            <button class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px" onclick="openSchemeModal('${c.id}')">✏️ 重新编辑请示</button>
-            <button class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px;color:var(--danger);border-color:rgba(198,40,40,.35)" onclick="withdrawSchemeApproval('${c.id}')">↩ 撤销请示</button>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" onclick="location.href='approve.html?page=apv-scheme&id=${apv.id}'">前往审签</button>
+            <button class="btn btn-ghost btn-sm" onclick="openSchemeModal('${c.id}')">编辑请示</button>
+            <button class="btn-text danger" style="font-size:12px" onclick="withdrawSchemeApproval('${c.id}')">撤销</button>
           </div>
         </div>
       `;
     }
   } else {
     apvBanner = `
-      <div style="background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;padding:10px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-        <div style="font-size:12.5px;color:var(--text-2)">
-          💡 <b>方案请示提示：</b>当前班次教学方案尚未正式发起呈报审批。请完善培养目标、核心课程及初步场地后，点击右侧按钮发起方案公文请示（由处领导审核并抄送教务部领导）。
-        </div>
-        <button class="btn btn-primary" style="height:26px;padding:0 10px;font-size:12px" onclick="openSchemeModal('${c.id}')">📝 发起方案请示呈报</button>
+      <div style="background:#FAF8FB;border:1px dashed #D8D0DD;border-radius:10px;padding:11px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div style="font-size:12.5px;color:var(--text-2)">当前班次教学方案尚未发起呈报审批，完善信息后可提交处领导审核。</div>
+        <button class="btn btn-primary btn-sm" onclick="openSchemeModal('${c.id}')">提交方案请示</button>
       </div>
     `;
   }
 
+  const coreCourses = [
+    { name: '习近平外交思想概论', hours: 16, tag: '必修' },
+    { name: '涉外法治与海外利益安全', hours: 8, tag: '必修' },
+    { name: '宏观经济形势分析', hours: 6, tag: '专题' }
+  ];
+  const totalCourseH = coreCourses.reduce((s, x) => s + x.hours, 0);
+
   return `
- <div class="t-ops">
-   <b style="font-size:16px">教学方案</b>
-   <span class="right" style="display:flex;align-items:center;gap:10px">
-     <button class="btn btn-primary" style="height:28px;padding:0 12px;font-size:12.5px" onclick="openSchemeModal('${c.id}')">📝 教学方案请示呈报</button>
-   </span>
- </div>
- ${apvBanner}
- <div class="wz-sum" style="line-height:2.1">
-  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--line)">
-    <div style="flex:1.2;min-width:320px">
-      <b>班次编号：</b><span style="font-family:Consolas;font-weight:700">${c.id}</span> ｜ <b>培训类别：</b><span class="tag tag-blue" style="vertical-align:middle">${c.cat}</span> ｜ <b>培训对象：</b>${c.target}<br>
-      <b>主办单位：</b>${c.host} ｜ <b>承办部门：</b>${c.dept} ｜ <b>培训时长：</b>${c.days}天（${c.start} 至 ${c.end}）<br>
-      <b>带班老师：</b><span id="dtHeadTeacherShow" style="color:var(--primary);font-weight:700;font-size:14px">👨‍🏫 ${c.headTeacher || c.admin || '张三'}</span> <button class="btn btn-ghost" style="height:22px;padding:0 8px;font-size:12px;margin-left:6px" onclick="openEditTeacherModal('${c.id}')">✏️ 修改带班老师</button> ｜ <b>创建人员：</b>${c.admin || '张三'} ｜ <b>批复预算：</b>¥${(c.budgetTotal || 150000).toLocaleString()} ｜ <b>学员规模：</b>${c.stu || 45} 人
+  ${apvBanner}
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px">
+    <div style="background:#FAF8FB;border:1px solid #E7E2EA;border-radius:12px;padding:13px 16px">
+      <div style="font-size:12px;color:var(--text-3)">培训周期</div>
+      <div style="font-size:20px;font-weight:700;color:var(--text);margin-top:4px;font-family:Consolas,monospace">${c.days} <span style="font-size:12px;font-weight:500;color:var(--text-3)">天</span></div>
+      <div style="font-size:11.5px;color:var(--text-3);margin-top:2px;font-family:Consolas,monospace">${c.start} ~ ${c.end}</div>
     </div>
-    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:10px 14px;min-width:300px;flex:1">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <span style="font-size:13px;font-weight:700;color:#166534;display:flex;align-items:center;gap:6px">
-          🏫 分配场地（初步场地安排）
-        </span>
-        <button class="btn btn-primary" style="height:24px;padding:0 10px;font-size:12px;line-height:24px" onclick="openEditRoomModal('${c.id}')">✏️ 分配/调整场地</button>
-      </div>
-      <div style="font-size:15px;font-weight:800;color:var(--primary);margin-bottom:4px">
-        <span id="dtRoomShow">📍 ${c.room || '教学大楼 301报告厅'}</span>
-      </div>
-      <div style="font-size:11.5px;color:#15803d">
-        💡 用于输入初步场地的安排（如：教学大楼 301报告厅），便于开班筹备与后续排课联动。
-      </div>
+    <div style="background:#FAF8FB;border:1px solid #E7E2EA;border-radius:12px;padding:13px 16px">
+      <div style="font-size:12px;color:var(--text-3)">学员规模</div>
+      <div style="font-size:20px;font-weight:700;color:var(--text);margin-top:4px;font-family:Consolas,monospace">${c.stu || 45} <span style="font-size:12px;font-weight:500;color:var(--text-3)">人</span></div>
+      <div style="font-size:11.5px;color:var(--text-3);margin-top:2px">${c.target || '处级干部'}</div>
+    </div>
+    <div style="background:#FAF8FB;border:1px solid #E7E2EA;border-radius:12px;padding:13px 16px">
+      <div style="font-size:12px;color:var(--text-3)">核心课程</div>
+      <div style="font-size:20px;font-weight:700;color:var(--text);margin-top:4px;font-family:Consolas,monospace">${totalCourseH} <span style="font-size:12px;font-weight:500;color:var(--text-3)">课时</span></div>
+      <div style="font-size:11.5px;color:var(--text-3);margin-top:2px">共 ${coreCourses.length} 门核心课</div>
+    </div>
+    <div style="background:#FAF8FB;border:1px solid #E7E2EA;border-radius:12px;padding:13px 16px;cursor:pointer" onclick="switchTab('budget')" title="点击进入预算与结算">
+      <div style="font-size:12px;color:var(--text-3)">批复预算</div>
+      <div style="font-size:20px;font-weight:700;color:var(--primary);margin-top:4px;font-family:Consolas,monospace">¥${(c.budgetTotal || 150000).toLocaleString()}</div>
+      <div style="font-size:11.5px;color:var(--primary);margin-top:2px">查看预算明细 ›</div>
     </div>
   </div>
-  <div>
-    <b>核心课程：</b>习近平外交思想概论(16课时) / 宏观经济形势分析(6课时) / 涉外法治与海外利益安全(8课时) ｜ <b>课时总量：</b>30 课时<br>
-    <b>教学方案说明：</b>采取脱产集训、专家讲授与结构化研讨相结合方式，开班前由带班团队输入初步场地安排并锁定基础教学资源，结班前组织教学成果综合汇报。
-  </div>
- </div>
- <p class="mini-note">方案联动排课、考勤、师资与预算结算，结班后统一归档。</p>`;
+
+  <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start">
+    <div style="background:#fff;border:1px solid #E7E2EA;border-radius:12px;padding:16px 18px">
+      <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between">
+        <span>基础信息</span>
+        ${c.planId ? `<span class="tag" style="background:#FBF6EC;color:#8A601C;border:1px solid #EDD9B4">关联教学计划 ${c.planId}</span>` : ''}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;font-size:13px;padding-bottom:14px;border-bottom:1px solid #F1ECF3">
+        <div><span style="color:var(--text-3);display:inline-block;width:72px">班次编号</span><span style="font-family:Consolas;font-weight:700">${c.id}</span></div>
+        <div><span style="color:var(--text-3);display:inline-block;width:72px">培训类别</span><span class="tag tag-blue">${c.cat}</span></div>
+        <div><span style="color:var(--text-3);display:inline-block;width:72px">主办单位</span><span>${c.host}</span></div>
+        <div><span style="color:var(--text-3);display:inline-block;width:72px">承办部门</span><span>${c.dept}</span></div>
+        <div style="display:flex;align-items:center">
+          <span style="color:var(--text-3);display:inline-block;width:72px;flex:none">带班老师</span>
+          <span id="dtHeadTeacherShow" style="color:var(--primary);font-weight:700">${c.headTeacher || c.admin || '张三'}</span>
+          <button class="btn-text" style="margin-left:8px;font-size:12px" onclick="openEditTeacherModal('${c.id}')">修改</button>
+        </div>
+        <div><span style="color:var(--text-3);display:inline-block;width:72px">创建人员</span><span>${c.admin || '张三'}</span></div>
+      </div>
+
+      <div style="font-size:14px;font-weight:700;color:var(--text);margin:14px 0 10px">核心课程（${totalCourseH} 课时）</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+        ${coreCourses.map(co => `
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:8px;background:#FAF8FB;border:1px solid #EFEAF2;font-size:13px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="tag ${co.tag==='必修'?'tag-blue':'tag-gray'}">${co.tag}</span>
+              <b style="color:var(--text)">${co.name}</b>
+            </div>
+            <span style="font-family:Consolas;font-weight:700;color:var(--primary)">${co.hours} 课时</span>
+          </div>
+        `).join('')}
+      </div>
+
+      <div style="font-size:12.5px;color:var(--text-2);background:#FAF8FB;border-radius:8px;padding:10px 12px;line-height:1.65">
+        <b style="color:var(--text)">培养方式：</b>脱产集训，专家讲授与结构化研讨相结合，结班前组织成果汇报。
+      </div>
+    </div>
+
+    <div style="background:#FAF8FB;border:1px solid #E7E2EA;border-radius:12px;padding:16px 18px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <span style="font-size:14px;font-weight:700;color:var(--text)">初步场地安排</span>
+        <span class="tag tag-green">已锁定</span>
+      </div>
+      <div style="background:#fff;border:1px solid #EDD9B4;border-radius:10px;padding:14px 16px;margin-bottom:12px">
+        <div style="font-size:11.5px;color:var(--text-3);margin-bottom:4px">基准授课场地</div>
+        <div id="dtRoomShow" style="font-size:16px;font-weight:700;color:var(--primary)">📍 ${c.room || '教学大楼 301报告厅'}</div>
+      </div>
+      <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="openEditRoomModal('${c.id}')">调整场地</button>
+    </div>
+  </div>`;
 }
 /* ============ 培训考生列表数据与结业审核交互 ============ */
 // 本培训班标准课程体系定义（共7门课程，合计 56 课时 / 4.0 学分）
