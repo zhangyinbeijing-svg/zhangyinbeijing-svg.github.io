@@ -180,7 +180,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
 
 <main class="content">
   <div class="page-head">
-    <div><div class="breadcrumb" id="crumb">首页 / 教室设备 / 教学点管理</div><h2 class="page-title" id="pageTitle">教学点管理</h2></div>
+    <div><div class="breadcrumb" id="crumb">首页 / 教务组织 / 教学点管理</div><h2 class="page-title" id="pageTitle">教学点管理</h2></div>
     <div class="page-ops" id="pageOps"></div>
   </div>
   <div id="viewBody"></div>
@@ -334,7 +334,7 @@ const VIEW_OPS={'room-point':['＋ 新增教学点','导出'],'room-room':['占�
 
 function showView(id){
   curView=id;
-  $('crumb').textContent='首页 / 教室设备 / '+VIEW_NAME[id];
+  $('crumb').textContent='首页 / 教务组织 / '+VIEW_NAME[id];
   $('pageTitle').textContent=VIEW_NAME[id];
   $('pageOps').innerHTML=(VIEW_OPS[id]||[]).map((o,i)=>`<button class="btn ${(o==='＋ 新增教学点'||o==='下发底库')?'btn-primary':'btn-ghost'}" onclick="opClick('${o}')">${o}</button>`).join('');
   render();
