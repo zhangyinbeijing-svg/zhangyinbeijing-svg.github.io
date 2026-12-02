@@ -164,25 +164,60 @@
       transition: color var(--transition);
     }
     .top-link:hover { color: #ffffff; text-decoration: underline; }
+    /* Unified Modern Rounded Select Dropdowns */
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background-color: #ffffff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.25L6 7.75L9.5 4.25' stroke='%234a5568' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 12px 12px;
+      padding-right: 30px !important;
+      cursor: pointer;
+      transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+    }
+    select:hover {
+      border-color: var(--brand-secondary);
+    }
+    select:focus {
+      outline: none;
+      border-color: var(--brand-secondary);
+      box-shadow: 0 0 0 3px rgba(30, 77, 130, 0.14);
+    }
+
     .proto-controls {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       background: rgba(255, 255, 255, 0.12);
-      padding: 2px 10px;
-      border-radius: 4px;
+      padding: 3px 12px;
+      border-radius: 999px;
     }
     .proto-controls label {
       font-size: 11px;
       color: rgba(255, 255, 255, 0.85);
     }
     .proto-controls select {
-      background: rgba(0, 0, 0, 0.28);
+      background-color: rgba(0, 0, 0, 0.28);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.25L6 7.75L9.5 4.25' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-position: right 8px center;
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 3px;
-      padding: 2px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 3px 26px 3px 10px !important;
       font-size: 11px;
+    }
+    .proto-controls select:hover {
+      border-color: rgba(255, 255, 255, 0.65);
+      background-color: rgba(0, 0, 0, 0.38);
+    }
+    .proto-controls select:focus {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22);
     }
     .proto-controls select option {
       background: #1a202c;
@@ -568,14 +603,14 @@
       position: relative;
     }
     .search-field-select {
-      width: 112px;
+      width: 120px;
       flex-shrink: 0;
       border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 0 10px;
+      border-radius: 8px;
+      padding: 0 30px 0 12px;
       font-size: 14px;
       color: var(--text-primary);
-      background: var(--bg-subtle);
+      background-color: var(--bg-subtle);
     }
     .search-input-box {
       flex: 1;
@@ -824,10 +859,10 @@
       height: 36px;
       padding: 0 10px;
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
+      border-radius: 8px;
       font-size: 13px;
       color: var(--text-primary);
-      background: #ffffff;
+      background-color: #ffffff;
     }
     .adv-field .field-err {
       font-size: 11px;
@@ -1213,11 +1248,11 @@
     }
     .state-sim-select {
       font-size: 12px;
-      padding: 4px 8px;
+      padding: 5px 28px 5px 12px;
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
+      border-radius: 999px;
       color: var(--text-secondary);
-      background: #ffffff;
+      background-color: #ffffff;
     }
 
     .book-grid {
@@ -2043,7 +2078,7 @@
       width: 100%;
       padding: 9px 12px;
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
+      border-radius: 8px;
       font-size: 14px;
     }
     .btn-submit-primary {
