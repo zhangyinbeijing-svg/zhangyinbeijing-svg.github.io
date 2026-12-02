@@ -173,10 +173,10 @@
         { id: 'org-account', name: '账户管理', url: 'org.html?page=org-account', pg: '4.10-P02' },
         { id: 'org-user', name: '用户与角色', url: 'org.html?page=org-user', pg: '4.10-P03' },
         { id: 'org-data', name: '数据权限', url: 'org.html?page=org-data', pg: '4.10-P04' },
-        { id: 'org-three', name: '三员分立管理', url: 'org.html?page=org-three', pg: '4.10-P05' },
-        { id: 'base-log', name: '系统操作日志', url: 'base.html?page=base-log', pg: '4.11-P03' },
-        { id: 'base-rule', name: '经费规则库', url: 'base.html?page=base-rule', pg: '4.11-P04' },
-        { id: 'base-security', name: '安全与等保策略', url: 'base.html?page=base-security', pg: '4.11-P05' }
+        { id: 'org-three', name: '三员分立', url: 'org.html?page=org-three', pg: '4.10-P05' },
+        { id: 'base-log', name: '操作日志', url: 'base.html?page=base-log', pg: '4.11-P03' },
+        { id: 'base-rule', name: '经费规则', url: 'base.html?page=base-rule', pg: '4.11-P04' },
+        { id: 'base-security', name: '安全策略', url: 'base.html?page=base-security', pg: '4.11-P05' }
       ]
     },
     {
