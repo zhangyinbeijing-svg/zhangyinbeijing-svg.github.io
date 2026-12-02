@@ -1788,45 +1788,63 @@ function buildRadarSvg(dims, avgDims){
 }
 
 function buildTrendSvg(trend){
-  const W=520,H=195,padL=38,padR=38,padT=20,padB=28;
+  const W=920,H=220,padL=48,padR=48,padT=28,padB=32;
   const iw=W-padL-padR,ih=H-padT-padB;
-  const maxH=Math.max(60,...trend.map(x=>x.h))*1.15;
+  const maxH=Math.max(80,Math.ceil(Math.max(...trend.map(x=>x.h))*1.2/20)*20);
   const minS=78,maxS=100;
   const n=trend.length||1;
   const step=iw/n;
+
+  // 水平参考网格与左右双坐标轴刻度
+  let grid='';
+  [0,0.25,0.5,0.75,1].forEach(r=>{
+    const y=padT+ih*(1-r);
+    const hVal=Math.round(maxH*r);
+    const sVal=Math.round(minS+(maxS-minS)*r);
+    grid+=`<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="${r===0?'#D8D0DD':'#F0EBF2'}" stroke-dasharray="${r===0?'':'4,4'}"/>`;
+    if(r===0||r===0.5||r===1){
+      grid+=`<text x="${padL-8}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="11" fill="#8C827A" font-family="Consolas,monospace">${hVal}h</text>`;
+      grid+=`<text x="${W-padR+8}" y="${(y+4).toFixed(1)}" text-anchor="start" font-size="11" fill="#8C827A" font-family="Consolas,monospace">${sVal}</text>`;
+    }
+  });
+
   let bars='',stuPts=[],supPts=[],xLbls='';
   trend.forEach((d,i)=>{
     const cx=padL+step*(i+0.5);
-    const bh=(d.h/maxH)*ih;
+    const bh=Math.max(18,(d.h/maxH)*ih);
     const by=padT+ih-bh;
-    bars+=`<rect x="${(cx-15).toFixed(1)}" y="${by.toFixed(1)}" width="30" height="${bh.toFixed(1)}" rx="5" fill="url(#tpBarGrad)" stroke="#D9B675" stroke-width="1"/>`;
-    bars+=`<text x="${cx.toFixed(1)}" y="${(by-5).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#0369a1" font-weight="700" font-family="Consolas,monospace">${d.h}h</text>`;
+    bars+=`<rect x="${(cx-22).toFixed(1)}" y="${by.toFixed(1)}" width="44" height="${bh.toFixed(1)}" rx="6" fill="url(#tpBarGrad)" stroke="#D9B675" stroke-width="1"/>`;
+    // 课时数值置于柱体底部居中，彻底避免与上方折线分数重叠
+    bars+=`<text x="${cx.toFixed(1)}" y="${(padT+ih-8).toFixed(1)}" text-anchor="middle" font-size="11.5" fill="#8A601C" font-weight="700" font-family="Consolas,monospace">${d.h}h</text>`;
     const sy=padT+ih-((Math.max(minS,Math.min(maxS,d.stu))-minS)/(maxS-minS))*ih;
     const py=padT+ih-((Math.max(minS,Math.min(maxS,d.sup))-minS)/(maxS-minS))*ih;
-    stuPts.push([cx,sy,d.stu]);
+    stuPts.push([cx,sy,d.stu,py]);
     supPts.push([cx,py,d.sup]);
-    xLbls+=`<text x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#64748b">${d.p}</text>`;
+    xLbls+=`<text x="${cx.toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="12" fill="#574E48" font-weight="600">${d.p}</text>`;
   });
+
   const poly=pts=>pts.map(p=>`${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
   const areaPts=stuPts.length?`${stuPts[0][0].toFixed(1)},${padT+ih} ${poly(stuPts)} ${stuPts[stuPts.length-1][0].toFixed(1)},${padT+ih}`:'';
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-height:220px;display:block;margin:4px auto 0">
     <defs>
       <linearGradient id="tpBarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#D9B675" stop-opacity="0.42"/>
-        <stop offset="100%" stop-color="#9E1F24" stop-opacity="0.1"/>
+        <stop offset="0%" stop-color="#E6C98B" stop-opacity="0.46"/>
+        <stop offset="100%" stop-color="#9E1F24" stop-opacity="0.08"/>
       </linearGradient>
       <linearGradient id="tpLineArea" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
-        <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+        <stop offset="0%" stop-color="#1E7E5A" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#1E7E5A" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <line x1="${padL}" y1="${padT+ih}" x2="${W-padR}" y2="${padT+ih}" stroke="#cbd5e1"/>
-    <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+ih}" stroke="#e2e8f0"/>
+    ${grid}
     ${bars}
     ${areaPts?`<polygon points="${areaPts}" fill="url(#tpLineArea)"/>`:''}
-    <polyline points="${poly(supPts)}" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3"/>
-    <polyline points="${poly(stuPts)}" fill="none" stroke="#10b981" stroke-width="2.6"/>
-    ${stuPts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6.5" fill="rgba(16,185,129,0.2)"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#10b981" stroke="#fff" stroke-width="1.5"/><text x="${p[0].toFixed(1)}" y="${(p[1]-9).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#047857" font-weight="700" font-family="Consolas,monospace">${p[2]}</text>`).join('')}
+    <polyline points="${poly(supPts)}" fill="none" stroke="#B88A3E" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <polyline points="${poly(stuPts)}" fill="none" stroke="#1E7E5A" stroke-width="2.4"/>
+    ${stuPts.map(p=>{
+      const lblY = (p[3] < p[1] && (p[1] - p[3]) < 22) ? (p[1] + 18) : (p[1] - 11);
+      return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6" fill="rgba(30,126,90,0.16)"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" fill="#1E7E5A" stroke="#fff" stroke-width="1.5"/><text x="${p[0].toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" font-size="11.5" fill="#1E7E5A" font-weight="700" font-family="Consolas,monospace">${p[2]}</text>`;
+    }).join('')}
     ${xLbls}
   </svg>`;
 }
