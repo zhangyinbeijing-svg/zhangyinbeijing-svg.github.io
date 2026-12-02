@@ -597,17 +597,17 @@ $('tbUser').onclick=()=>toast('个人信息 / 修改密码见 workbench.html 账
 $('tbSearch').onkeydown=e=>{if(e.key==='Enter')toast('全局搜索（原型占位）：'+e.target.value.trim())};
 
 /* ============ 视图定义 ============ */
-const VIEW_NAME={'edu-plan':'教学计划管理','edu-allsched':'全院大课表','edu-data':'教务数据管理','edu-report':'多维度报表','edu-export':'数据交互','edu-settle':'报告模板','fin-budget':'培训预算','fin-settle':'培训结算'};
+const VIEW_NAME={'edu-plan':'教学计划管理','edu-allsched':'全院大课表','edu-data':'教务数据管理','edu-report':'报告与报表库','edu-export':'数据交互','edu-settle':'报告与报表库','fin-budget':'培训预算','fin-settle':'培训结算'};
 const VIEW_OPS={
  'edu-plan':['＋ 教学方案编制','集体备课申请','合班授课调配','现场教学点调配'],
  'edu-allsched':['＋ 教学方案编制','集体备课申请','合班授课调配','现场教学点调配'],
  'edu-data':['导出培训台账','带班情况统计'],
- 'edu-report':['🔄 生成报表','导出汇总表（月）'],
+ 'edu-report':[],
  'edu-export':['＋ 新建导出任务','对接配置'],
- 'edu-settle':['＋ 新建模板'],
- 'fin-budget':['📤 导出预算总账','📑 报告模板中心'],
- 'fin-settle':['📤 导出结算总账','📑 报告模板中心']};
-let curView='edu-plan',planTab='annual',dataTab='duty',planYear='2026';
+ 'edu-settle':[],
+ 'fin-budget':['📤 导出预算总账','📑 报告与报表库'],
+ 'fin-settle':['📤 导出结算总账','📑 报告与报表库']};
+let curView='edu-plan',planTab='annual',dataTab='duty',reportTab='report',planYear='2026';
 let schedViewMode='week',schedCurDate='2026-09-23',schedCurMonth='2026-09',schedCurWeek=39;
 let schedFilterCls='all',schedFilterRoom='all',schedFilterType='all';
 
@@ -615,6 +615,9 @@ function showView(id){
   if(id==='edu-allsched'){
     curView='edu-plan';
     planTab='allsched';
+  }else if(id==='edu-settle'){
+    curView='edu-report';
+    reportTab='tpl';
   }else{
     curView=id;
   }
@@ -632,7 +635,7 @@ function showView(id){
 }
 function opClick(o){
   if(o==='集体备课申请'){$('bpModal').classList.remove('hidden');return}
-  if(o.indexOf('报告模板中心')>=0){showView('edu-settle');return}
+  if(o.indexOf('报告与报表库')>=0||o.indexOf('报告模板中心')>=0){reportTab='tpl';showView('edu-report');return}
   if(o.indexOf('导出')>=0){toast('已按标准财务/台账规范生成导出文件');return}
   if(o.indexOf('生成')>=0){toast('报表生成中，完成后可导出 Word/PDF/Excel（原型占位）');return}
   toast('「'+o+'」（原型占位）');
@@ -2986,24 +2989,50 @@ const SUMMARY=[
  {cls:'外事骨干班（第3期）',host:'培训二部',time:'2026-05',size:38,hours:120,finish:97.4,sat:86.4,settle:'结算中'},
  {cls:'涉外法治专题班',host:'培训一部',time:'2026-07',size:32,hours:90,finish:100,sat:90.8,settle:'已结算'},
  {cls:'党校班（第25期）',host:'院教务部',time:'2026-03',size:58,hours:240,finish:98.3,sat:92.1,settle:'已结算'}];
+function switchReportTab(t){reportTab=t;render()}
+function openTplPreviewDrawer(title, scene, fields, fmts){
+  $('dwTitle').textContent = '模板预览 · ' + title;
+  $('dwBody').innerHTML = `
+    <div class="d-sec" style="margin-top:0">模板基本信息</div>
+    <div class="d-grid">
+      <span class="k">模板名称</span><span><b>${title}</b></span>
+      <span class="k">适用场景</span><span>${scene}</span>
+      <span class="k">支持格式</span><span>${(fmts||['Word','PDF']).map(f=>`<span class="tag tag-blue">${f}</span>`).join(' ')}</span>
+    </div>
+    <div class="d-sec">自动填充字段与版式预览</div>
+    <div style="border:1px solid var(--line);border-radius:10px;padding:16px;background:#FAF8FB;font-size:12.5px;line-height:1.8;color:var(--text-2)">
+      <div style="text-align:center;font-weight:700;font-size:15px;color:var(--primary);border-bottom:2px solid var(--primary);padding-bottom:8px;margin-bottom:10px">**学院 · ${title}</div>
+      <div><b>系统自动套打内容：</b>${fields}</div>
+      <div style="margin-top:8px;color:var(--text-3);font-size:12px">注：本模板为院级标准内置样板，仅提供在线预览与套用导出，不支持前端新建或修改模板结构。</div>
+    </div>`;
+  $('dwFoot').innerHTML = `<button class="btn btn-ghost" onclick="closeDrawer()">关闭</button><button class="btn btn-primary" onclick="closeDrawer();toast('已按标准模板导出「${title}」')">套用导出</button>`;
+  $('drawerMask').classList.remove('hidden'); $('drawer').classList.remove('hidden');
+}
 function vReport(){
-  return `<div class="res-grid" style="margin-bottom:16px">${REPORTS.map(r=>`
+  const tabs = subTabs([['report','多维度统计报表'],['tpl','预算与结算报告模板']], reportTab, 'switchReportTab');
+  if (reportTab === 'tpl') {
+    return tabs + vSettle();
+  }
+  return tabs + `<div class="res-grid" style="margin-bottom:16px">${REPORTS.map(r=>`
    <div class="res-card"><span class="corner tag tag-blue">${r.n} 张报表</span>
     <div class="rc-icon">${r.icon}</div><div class="rc-title">${r.name}</div>
     <div class="rc-meta">${r.items.map(i=>'· '+i).join('<br>')}</div>
-    <div class="rc-ops"><button class="btn-text" onclick="toast('自动生成${r.name}（原型占位）')">自动生成</button><button class="btn-text" onclick="toast('导出 Word/PDF/Excel（原型占位）')">导出</button></div>
+    <div class="rc-ops">
+      <button class="btn-text" onclick="openTplPreviewDrawer('${r.name}','教务多维度统计汇总','${r.items.join('、')}',['Excel','PDF'])">预览</button>
+      <button class="btn-text" onclick="toast('已按标准报表模板导出「${r.name}」')">导出</button>
+    </div>
    </div>`).join('')}</div>
   <div class="card"><div class="card-body">
    <div class="sec-title">📋 培训班次实施情况汇总表（月）
-    <select class="sel" style="margin-left:auto;width:130px;height:28px" onchange="toast('切换月份（原型演示固定展示）')"><option>2026-09</option><option>2026-08</option><option>2026-07</option></select>
-    <button class="btn btn-primary" style="height:28px;font-size:13px" onclick="toast('导出汇总表 Excel（原型占位）')">导出</button></div>
+    <select class="sel" style="margin-left:auto;width:130px;height:28px" onchange="toast('已切换统计月份')"><option>2026-09</option><option>2026-08</option><option>2026-07</option></select>
+    <button class="btn btn-primary" style="height:28px;font-size:13px" onclick="toast('已导出月度实施情况汇总表 Excel')">导出</button></div>
    <table class="data-table"><thead><tr><th>班次名称</th><th>主办单位</th><th>举办时间</th><th>规模（人）</th><th>总课时</th><th>结业率</th><th>满意度</th><th>结算状态</th></tr></thead><tbody>
    ${SUMMARY.map(s=>`<tr><td class="c-name" onclick="location.href='training.html?page=train-report'">${s.cls}</td><td>${s.host}</td><td>${s.time}</td><td>${s.size}</td><td>${s.hours}</td>
     <td>${s.finish==='—'?'<span style="color:var(--text-3)">在办</span>':'<span class="'+(s.finish>=98?'score-high':'')+'">'+s.finish+'%</span>'}</td>
     <td>${s.sat==='—'?'<span style="color:var(--text-3)">—</span>':'<span class="'+(s.sat>=90?'score-high':s.sat<88?'score-low':'')+'">'+s.sat+'</span>'}</td>
     <td><span class="tag ${ST_CLS[s.settle]||'tag-gray'}">${s.settle}</span></td></tr>`).join('')}
    </tbody></table>
-   <p class="mini-note">报表由系统自动生成，支持按月份、班次类型筛选；分数高亮规则全局统一（高分标绿 / 低分标红）。</p></div></div>`;
+   <p class="mini-note">报表由系统按内置标准模板自动生成，支持按月份筛选与导出预览。</p></div></div>`;
 }
 
 /* ============ 4.5-P04 离网 + 在线双模柔性数据交换中枢（数据管理 · 数据交互） ============ */
@@ -3186,10 +3215,8 @@ function vSettle(){
     <div class="rc-meta">适用场景：${t.scene}<br>自动填充：${t.placeholders}<br>版本：${t.ver} · 更新：${t.time}</div>
     <div style="display:flex;gap:4px;margin-top:8px">${t.fmts.map(f=>'<span class="tag tag-blue">'+f+'</span>').join('')}</div>
     <div class="rc-ops">
-     <button class="btn-text" onclick="toast('模板预览：「${t.name}」包含自动占位符：${t.placeholders}')">预览</button>
-     <button class="btn-text" onclick="toast('模板编辑：维护固定格式与字段占位符（原型占位）')">编辑</button>
+     <button class="btn-text" onclick="openTplPreviewDrawer('${t.name}','${t.scene}','${t.placeholders}',${JSON.stringify(t.fmts).replace(/"/g,"'")})">预览</button>
      <button class="btn-text" onclick="toast('已选择 2503期处级干部进修班 套用「${t.name}」生成导出文件')">套用导出</button>
-     ${t.def?'':`<button class="btn-text" onclick="setDefaultTpl(${t._idx})">设为默认</button>`}
     </div></div>`).join('')}</div>
   <div class="card" style="margin-top:16px"><div class="card-body">
    <div class="sec-title">报告模板说明</div>

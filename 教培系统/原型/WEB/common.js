@@ -126,9 +126,8 @@
       children: [
         { id: 'edu-plan', name: '教学计划管理', url: 'edu.html?page=edu-plan', pg: '4.5-P01' },
         { id: 'edu-data', name: '教务数据管理', url: 'edu.html?page=edu-data', pg: '4.5-P02' },
-        { id: 'edu-report', name: '多维度报表', url: 'edu.html?page=edu-report', pg: '4.5-P03' },
-        { id: 'edu-settle', name: '报告模板', url: 'edu.html?page=edu-settle', pg: '4.5-P05' },
-        { id: 'room-point', name: '现场教学点', url: 'room.html?page=room-point', pg: '4.8-P01' },
+        { id: 'edu-report', name: '报告与报表库', url: 'edu.html?page=edu-report', pg: '4.5-P03' },
+        { id: 'room-point', name: '教学地点管理', url: 'room.html?page=room-point', pg: '4.8-P01' },
         { id: 'room-room', name: '教室规格管理', url: 'room.html?page=room-room', pg: '4.8-P02' },
         { id: 'room-device', name: '人脸考勤设备', url: 'room.html?page=room-device', pg: '4.8-P03' }
       ]
