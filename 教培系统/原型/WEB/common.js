@@ -20,6 +20,7 @@
     room: SVG_ICO('<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>'),
     approve: SVG_ICO('<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'),
     org: SVG_ICO('<path d="M12 2L2 7h20L12 2z"/><path d="M4 10v8M9 10v8M15 10v8M20 10v8"/><path d="M2 21h20"/>'),
+    finance: SVG_ICO('<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'),
     data: SVG_ICO('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>'),
     base: SVG_ICO('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'),
     screen: SVG_ICO('<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>')
@@ -152,6 +153,13 @@
       children: [
         { id: 'apv-my', name: '我的审批', url: 'approve.html?page=apv-my', pg: '4.9-P01' },
         { id: 'apv-record', name: '审批记录', url: 'approve.html?page=apv-record', pg: '4.9-P03' }
+      ]
+    },
+    {
+      id: 'finance', icon: NAV_SVG.finance, name: '财务管理',
+      children: [
+        { id: 'fin-budget', name: '培训预算', url: 'edu.html?page=fin-budget', pg: '4.5-F01' },
+        { id: 'fin-settle', name: '培训结算', url: 'edu.html?page=fin-settle', pg: '4.5-F02' }
       ]
     },
     {
