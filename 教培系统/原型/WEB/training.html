@@ -1500,6 +1500,22 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
       <div class="step" data-n="3">学员信息</div><div class="step" data-n="4">确认提交</div>
     </div>
     <div id="wzS1">
+      <!-- 创建方式选择：全新新建 vs 从教学计划中选择 -->
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#FAF8FB;border:1px solid #E7E2EA;border-radius:10px;padding:10px 14px;margin-bottom:14px">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">创建方式</div>
+        <div style="display:inline-flex;background:#EFEAF2;padding:3px;border-radius:9px;gap:4px">
+          <button type="button" class="btn btn-sm btn-primary" id="wzModeNew" onclick="wzSetCreateMode('new')" style="height:28px;border-radius:7px">全新新建培训班</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="wzModePlan" onclick="wzSetCreateMode('plan')" style="height:28px;border-radius:7px;border-color:transparent;background:transparent">从教学计划中选择</button>
+        </div>
+      </div>
+      <!-- 从教学计划中选择面板 -->
+      <div id="wzPlanBox" class="hidden" style="background:#FBF6EC;border:1px solid #EDD9B4;border-radius:10px;padding:12px 14px;margin-bottom:14px">
+        <div class="f-row" style="margin-bottom:8px">
+          <label style="color:#8A601C"><span class="req">*</span>选择年度教学计划中的班次</label>
+          <select class="sel" id="wzPlanSelect" style="width:100%" onchange="wzSelectPlanItem(this.value)"></select>
+        </div>
+        <div id="wzPlanMeta" style="font-size:12px;color:#6B4B14;line-height:1.65">请选择一个教学计划班次，系统将自动带出班次名称、起止日期、带班老师、场地与规模，并绑定至该教学计划用于后续计划/实际数据分析对比。</div>
+      </div>
       <div class="form-grid">
         <div class="f-row full"><label><span class="req">*</span>班次名称（≤60字）</label><input class="input" id="wName" placeholder="如：2507期处级干部进修班"></div>
         <div class="f-row"><label><span class="req">*</span>培训类别</label><select class="sel" id="wCat"><option>党校班</option><option>政能班</option><option>专题研讨班</option><option>任职培训班</option></select></div>
@@ -2146,7 +2162,7 @@ function renderList(targetPage) {
   $('listBody').innerHTML = pagedList.map(c => `<tr>
     <td class="c-name" onclick="openDetail('${c.id}')">
       <div style="font-weight:700;color:var(--primary);font-size:13px">${c.name}</div>
-      <div style="font-size:11px;color:var(--text-3);font-family:Consolas">${c.id} · 🏫 ${c.room || '教学大楼 301报告厅'}</div>
+      <div style="font-size:11px;color:var(--text-3);font-family:Consolas;display:flex;align-items:center;gap:6px;flex-wrap:wrap">${c.id} · 🏫 ${c.room || '教学大楼 301报告厅'}${c.planId ? `<span class="tag" style="background:#FBF6EC;color:#8A601C;border:1px solid #EDD9B4;font-size:10.5px;padding:1px 6px">绑定教学计划 ${c.planId}</span>` : ''}</div>
     </td>
     <td>
       <div style="display:inline-flex;align-items:center;gap:6px">
@@ -8250,11 +8266,120 @@ const WZ_COURSES = [
 let wzStep = 1;
 let wzCurSys = 'ALL';
 let wzSelectedCourseIds = new Set();
+let wzCreateMode = 'new'; // 'new' | 'plan'
+let wzBoundPlan = null;
+
+// 读取「教务组织 → 教学计划」中的年度班次清单（优先读 localStorage 同步数据，兜底内置 2026 年度计划）
+function getWzPlanCatalog() {
+  const fallback = [
+    { id: 'KC-2026-01', planYear: '2026', planName: '2026年度学院重点班次培训计划', name: '第26期省部级主要领导干部进修班', type: '党校班', target: '省部级领导干部', timeRange: '2026-03-05 至 2026-04-02', students: 50, hours: 160, budget: '68.0', headTeacher: '王立新', dept: '培训部', room: '教学大楼 301报告厅', coreModules: '习近平新时代中国特色社会主义思想 · 领导现代化建设能力 · 政治纪律与党性锤炼' },
+    { id: 'KC-2026-02', planYear: '2026', planName: '2026年度学院重点班次培训计划', name: '2026年第1期中青年干部培训一班（青干班）', type: '政能班', target: '中青年骨干干部', timeRange: '2026-03-15 至 2026-06-30', students: 65, hours: 320, budget: '98.5', headTeacher: '李敏', dept: '教务管理办', room: '综合楼 201阶梯教室', coreModules: '政治理论深化 · 宏观经济与科技前沿 · 基层调研实战 · 结构化研讨与辩论' },
+    { id: 'KC-2026-03', planYear: '2026', planName: '2026年度学院重点班次培训计划', name: '2026年涉外法治与海外利益保护专题研讨班', type: '专题研讨班', target: '涉外业务骨干', timeRange: '2026-05-11 至 2026-05-22', students: 45, hours: 72, budget: '42.0', headTeacher: '赵六', dept: '科研部', room: '教学大楼 601研讨教室', coreModules: '涉外法治体系 · 国际仲裁与合规风控 · 海外利益保护实战案例推演' },
+    { id: 'KC-2026-04', planYear: '2026', planName: '2026年度学院重点班次培训计划', name: '2026年新任处级干部任职培训班', type: '任职培训班', target: '新任处级干部', timeRange: '2026-09-07 至 2026-09-25', students: 55, hours: 108, budget: '54.0', headTeacher: '李四', dept: '培训部', room: '教学大楼 501报告厅', coreModules: '党的创新理论 · 机关公文与政务协调 · 外交礼仪与涉外实务' }
+  ];
+  try {
+    const raw = localStorage.getItem('TREA_ANNUAL_PLANS');
+    if (raw) {
+      const plans = JSON.parse(raw);
+      const out = [];
+      (plans || []).forEach(p => {
+        (p.classes || []).forEach(c => {
+          out.push({
+            id: c.id,
+            planYear: p.y || '2026',
+            planName: p.name || '年度教学计划',
+            name: c.name,
+            type: c.type || '专题研讨班',
+            target: c.target || (c.name.includes('省部级') ? '省部级领导干部' : c.name.includes('青干') ? '中青年骨干干部' : '处级干部'),
+            timeRange: c.timeRange || '2026-10-12 至 2026-10-30',
+            students: c.students || 50,
+            hours: c.hours || 60,
+            budget: c.budget || '45.0',
+            headTeacher: (c.headTeacher || '张三').split(' ')[0],
+            dept: c.dept || '教务管理办',
+            room: c.room || '教学大楼 301报告厅',
+            coreModules: c.coreModules || ''
+          });
+        });
+      });
+      if (out.length) return out;
+    }
+  } catch (e) {}
+  return fallback;
+}
+
+function wzSetCreateMode(mode) {
+  wzCreateMode = mode;
+  const isPlan = mode === 'plan';
+  if ($('wzModeNew')) {
+    $('wzModeNew').className = 'btn btn-sm ' + (isPlan ? 'btn-ghost' : 'btn-primary');
+    $('wzModeNew').style.background = isPlan ? 'transparent' : '';
+    $('wzModeNew').style.borderColor = isPlan ? 'transparent' : '';
+  }
+  if ($('wzModePlan')) {
+    $('wzModePlan').className = 'btn btn-sm ' + (isPlan ? 'btn-primary' : 'btn-ghost');
+    $('wzModePlan').style.background = isPlan ? '' : 'transparent';
+    $('wzModePlan').style.borderColor = isPlan ? '' : 'transparent';
+  }
+  if ($('wzPlanBox')) $('wzPlanBox').classList.toggle('hidden', !isPlan);
+  if (isPlan) {
+    const list = getWzPlanCatalog();
+    const sel = $('wzPlanSelect');
+    if (sel) {
+      sel.innerHTML = '<option value="">请选择要关联的教学计划班次…</option>' + list.map(p =>
+        `<option value="${p.id}">[${p.id}] ${p.name}（${p.students}人 · ${p.hours}课时 · 预算¥${p.budget}万）</option>`
+      ).join('');
+      sel.value = wzBoundPlan ? wzBoundPlan.id : '';
+      sel.dispatchEvent(new Event('change'));
+    }
+  } else {
+    wzBoundPlan = null;
+    if ($('wzPlanSelect')) { $('wzPlanSelect').value = ''; $('wzPlanSelect').dispatchEvent(new Event('change')); }
+  }
+}
+
+function wzSelectPlanItem(planId) {
+  const metaEl = $('wzPlanMeta');
+  if (!planId) {
+    wzBoundPlan = null;
+    if (metaEl) metaEl.innerHTML = '请选择一个教学计划班次，系统将自动带出班次名称、起止日期、带班老师、场地与规模，并绑定至该教学计划用于后续计划/实际数据分析对比。';
+    return;
+  }
+  const item = getWzPlanCatalog().find(x => x.id === planId);
+  if (!item) return;
+  wzBoundPlan = item;
+
+  // 自动带出教学计划中的班次基础信息
+  if ($('wName')) $('wName').value = item.name;
+  if ($('wTarget')) $('wTarget').value = item.target || '处级干部';
+  if ($('wCat')) {
+    const mapCat = item.type.includes('党校') || item.type.includes('主体') ? '党校班'
+      : item.type.includes('政能') || item.type.includes('青干') ? '政能班'
+      : item.type.includes('任职') ? '任职培训班' : '专题研讨班';
+    $('wCat').value = mapCat;
+    $('wCat').dispatchEvent(new Event('change'));
+  }
+  const dm = String(item.timeRange || '').match(/(\d{4}-\d{2}-\d{2})\s*[至~-]\s*(\d{4}-\d{2}-\d{2})/);
+  if (dm) {
+    if ($('wStart')) $('wStart').value = dm[1];
+    if ($('wEnd')) $('wEnd').value = dm[2];
+  }
+  if ($('wHeadTeacher')) $('wHeadTeacher').value = item.headTeacher || '张三';
+  if ($('wRoom')) $('wRoom').value = item.room || '教学大楼 301报告厅';
+  if ($('wContent')) $('wContent').value = item.coreModules || '';
+  if ($('wStuNum')) $('wStuNum').value = item.students || 50;
+
+  if (metaEl) {
+    metaEl.innerHTML = `<b>已绑定教学计划：</b>${item.planName} / <code>${item.id}</code><br>计划基线：规模 <b>${item.students} 人</b> ｜ 课时 <b>${item.hours} 课时</b> ｜ 预算 <b>¥${item.budget} 万</b>（创建后自动关联，支持后续计划与实际办班数据对比分析）`;
+  }
+  toast('已带出教学计划「' + item.name + '」的班次信息并建立绑定', 'success');
+}
 
 // 打开新建向导
 function openWizard() {
   wzStep = 1;
   wzCurSys = 'ALL';
+  wzBoundPlan = null;
   wzSelectedCourseIds.clear();
   if ($('wzCourseKw')) $('wzCourseKw').value = '';
   if ($('wName')) $('wName').value = '';
@@ -8262,6 +8387,7 @@ function openWizard() {
   if ($('wContent')) $('wContent').value = '';
   if ($('wCreator')) $('wCreator').value = '张三';
   if ($('wHeadTeacher')) $('wHeadTeacher').value = '张三';
+  wzSetCreateMode('new');
   wzRender();
   wzRenderSysPills();
   wzRenderCourseList();
@@ -8433,6 +8559,7 @@ function wzSum() {
 function wzGo(d) {
   if (d > 0) {
     if (wzStep === 1) {
+      if (wzCreateMode === 'plan' && !wzBoundPlan) { toast('请先在上方选择一个要关联的教学计划班次'); return; }
       if (!$('wName').value.trim()) { toast('班次名称不能为空'); return; }
       if ($('wEnd').value < $('wStart').value) { toast('结束日期不得早于开始日期'); return; }
     }
@@ -8446,7 +8573,11 @@ function wzGo(d) {
       const curTeacher = $('wHeadTeacher') ? $('wHeadTeacher').value.trim() : '张三';
       const curCreator = $('wCreator') ? $('wCreator').value.trim() : '张三';
       const curRoom = $('wRoom') ? $('wRoom').value.trim() : '教学大楼 301报告厅';
+      const planLine = wzBoundPlan
+        ? `<div style="background:#FBF6EC;border:1px solid #EDD9B4;border-radius:6px;padding:6px 10px;margin-bottom:8px;color:#8A601C">📌 <b>绑定教学计划：</b>${wzBoundPlan.planName} · <code>${wzBoundPlan.id}</code>（计划基线：${wzBoundPlan.students} 人 / ${wzBoundPlan.hours} 课时 / 预算 ¥${wzBoundPlan.budget} 万，后续用于计划与实际数据对比）</div>`
+        : '';
       $('wzSum').innerHTML = `
+        ${planLine}
         班次名称：<b>${$('wName').value.trim()}</b> ｜ 类别：${$('wCat').value} ｜ 对象：${$('wTarget').value || '—'}<br>
         主办：${$('wHost').value} ｜ 承办：${$('wDept').value} ｜ 起止：${$('wStart').value} 至 ${$('wEnd').value}<br>
         👨‍🏫 <b>带班老师：</b><span style="color:var(--primary);font-weight:700">${curTeacher}</span> ｜ <b>分配场地：</b><span style="color:var(--primary);font-weight:700">🏫 ${curRoom}</span> ｜ 创建人员：${curCreator}<br>
@@ -8474,11 +8605,18 @@ function wzGo(d) {
       admin: $('wCreator') ? $('wCreator').value.trim() : '张三',
       headTeacher: $('wHeadTeacher') ? $('wHeadTeacher').value.trim() : ($('wCreator') ? $('wCreator').value.trim() : '张三'),
       room: $('wRoom') ? $('wRoom').value.trim() : '教学大楼 301报告厅',
-      budgetTotal: 150000
+      budgetTotal: wzBoundPlan ? Math.round((parseFloat(wzBoundPlan.budget) || 15) * 10000) : 150000,
+      planId: wzBoundPlan ? wzBoundPlan.id : '',
+      planName: wzBoundPlan ? wzBoundPlan.planName : '',
+      planStudents: wzBoundPlan ? wzBoundPlan.students : null,
+      planHours: wzBoundPlan ? wzBoundPlan.hours : null,
+      planBudget: wzBoundPlan ? wzBoundPlan.budget : null
     });
     $('wzModal').classList.add('hidden');
     renderList();
-    toast(`班次创建成功，进入「筹备」状态；已组合 ${selList.length} 门课程，课时总量 ${totalHours}`);
+    toast(wzBoundPlan
+      ? `班次创建成功并已绑定教学计划「${wzBoundPlan.id}」，后续支持计划与实际数据对比`
+      : `班次创建成功，进入「筹备」状态；已组合 ${selList.length} 门课程，课时总量 ${totalHours}`);
     return;
   }
   wzStep = Math.min(4, Math.max(1, wzStep + d));
