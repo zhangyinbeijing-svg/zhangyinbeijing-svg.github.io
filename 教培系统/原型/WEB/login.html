@@ -64,6 +64,8 @@
   flex-direction: column;
   justify-content: center;
   position: relative;
+  min-width: 0;
+  overflow: hidden;
 }
 .step-bar {
   display: flex;
@@ -198,14 +200,19 @@
 }
 .otp-inputs {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px;
+  width: 100%;
   margin: 14px 0 12px;
 }
 .otp-digit {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  box-sizing: border-box;
   height: 52px;
-  border: 2px solid #cbd5e1;
-  border-radius: 8px;
+  border: 1.5px solid #D8D0DD;
+  border-radius: 10px;
   text-align: center;
   font-family: Consolas, Monaco, monospace;
   font-size: 24px;
@@ -213,11 +220,12 @@
   color: var(--primary);
   outline: none;
   transition: all 0.15s;
-  background: #fff;
+  background: #FAF8FB;
 }
 .otp-digit:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(158, 31, 36, 0.14);
+  background: #fff;
+  border-color: #B88A3E;
+  box-shadow: 0 0 0 3px rgba(184, 138, 62, 0.16);
 }
 .otp-digit.error {
   border-color: #dc2626;
