@@ -388,6 +388,11 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
 .ai-bot-svg{width:38px;height:38px;flex:none;animation:botFloat 2.8s ease-in-out infinite}
 .ai-bot-status-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;display:inline-block;margin-right:4px}
 .ai-bot-fab.alert-pulse .ai-bot-status-dot{background:#fde047;box-shadow:0 0 10px #fde047}
+.help-tip{position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;color:#8C827A;cursor:help;vertical-align:middle;margin-left:6px;transition:color .16s,background .16s}
+.help-tip:hover,.help-tip:focus-within{color:#9E1F24;background:#FDF2F2}
+.help-tip-pop{position:absolute;top:calc(100% + 10px);left:-12px;width:360px;max-width:78vw;padding:12px 14px;border-radius:10px;background:#FFFFFF;border:1px solid #EDD9B4;box-shadow:0 12px 30px rgba(31,26,23,.14),0 2px 8px rgba(158,31,36,.06);font-size:12.5px;font-weight:400;line-height:1.65;color:#574E48;text-align:left;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .16s ease,transform .18s ease;z-index:300}
+.help-tip-pop::before{content:"";position:absolute;top:-5px;left:18px;width:9px;height:9px;background:#FFFFFF;border-top:1px solid #EDD9B4;border-left:1px solid #EDD9B4;transform:rotate(45deg)}
+.help-tip:hover .help-tip-pop,.help-tip:focus-within .help-tip-pop{opacity:1;transform:translateY(0);pointer-events:auto}
 </style>
 </head>
 <body class="nav-collapsed">
@@ -511,14 +516,20 @@ body.nav-collapsed .content{margin-left:var(--nav-w-c)}
 
 <!-- ✨ 基于历史相似课程与师资表现智能组合新课表向导弹层 -->
 <div class="mask hidden" id="smartSchedModal" style="z-index:268"><div class="modal" style="width:820px;max-width:94vw;max-height:86vh">
-  <div class="modal-head">
-    <span>✨ 智能组合推荐课表（参考 3–4 个历史相似班次 + 评教打分 + 名师表现）</span>
+  <div class="modal-head" style="position:relative;z-index:20">
+    <span style="display:inline-flex;align-items:center">
+      ✨ 智能组合推荐课表
+      <span class="help-tip" tabindex="0" aria-label="组课算法说明">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span class="help-tip-pop">
+          <b style="color:#9E1F24;display:block;margin-bottom:4px">组课算法说明</b>
+          勾选 <b>3–4 个相似历史参考班次</b>，系统将综合「历史学员评教均分（60%）」与「领域名师画像排名（40%）」，自动优选高分课程并避开当前周资源冲突，一键组合生成一套新课表草案。
+        </span>
+      </span>
+    </span>
     <span class="btn-text" onclick="$('smartSchedModal').classList.add('hidden')">✕ 关闭</span>
   </div>
   <div class="modal-body" style="overflow-y:auto;max-height:calc(86vh - 118px)">
-    <div style="background:#FDF2F2;border:1px solid #EDD9B4;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#1e3a8a;margin-bottom:14px;line-height:1.6">
-      🤖 <b>纯内网自研组课算法：</b>勾选 <b>3–4 个相似历史参考班次</b>，系统将综合「历史学员评教均分（60%）」与「领域名师画像排名（40%）」，自动优选高分课程并避开当前周资源冲突，一键组合生成一套新课表草案。
-    </div>
     <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
       <span>第一步：勾选参考历史班次（建议 3–4 个）</span>
       <button class="btn btn-primary btn-sm" onclick="generateSmartCombo()">⚡ 重新智能组合课表</button>
