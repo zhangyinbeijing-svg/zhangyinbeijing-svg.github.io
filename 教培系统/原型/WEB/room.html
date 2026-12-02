@@ -216,6 +216,8 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
 <div class="mask hidden" id="rmModal"><div class="modal">
   <div class="modal-head"><span id="rmModalTitle">教室规格设置</span><span class="btn-text js-close">✕</span></div>
   <div class="modal-body">
+    <div class="f-row"><label><span class="req">*</span>教室名称</label><input class="input" id="rfName" placeholder="如：701多功能教室"></div>
+    <div class="f-row"><label><span class="req">*</span>所属教学点</label><select class="sel" id="rfPoint"></select></div>
     <div class="f-2col">
      <div class="f-row"><label><span class="req">*</span>排数（行）</label><input class="input" id="rfRows" type="number" min="1" max="30" oninput="rfPreview()"></div>
      <div class="f-row"><label><span class="req">*</span>每排座位数（列）</label><input class="input" id="rfCols" type="number" min="1" max="30" oninput="rfPreview()"></div>
@@ -223,7 +225,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
     <div class="f-row"><label>容量 = 行 × 列 = <b id="rfCap" style="color:var(--primary)">—</b></label></div>
     <div class="f-row"><label>设备配置（多选）</label><div id="rfDevs"></div></div>
     <div class="f-row"><label>绑定人脸考勤/门禁设备</label><select class="sel" id="rfDev"></select>
-     <p class="mini-note">绑定后实现刷脸自动开门 + 自动考勤联动（专项六）。</p></div>
+     <p class="mini-note">绑定后实现刷脸自动开门 + 自动考勤联动。</p></div>
   </div>
   <div class="modal-foot"><button class="btn btn-ghost js-close">取消</button><button class="btn btn-primary" onclick="rmSave()">保存</button></div>
 </div></div>
@@ -287,19 +289,19 @@ let POINTS=[
  {id:'P05',name:'涉外法治实践基地',type:'共建基地',addr:'朝阳区某仲裁中心',cap:50,contact:'基地办 陈秘书',phone:'010-5555**05',status:'维护中',courses:4,intro:'涉外法治观摩教学：仲裁庭审旁听、模拟谈判。场地维护中（9月底前恢复）。'},
  {id:'P06',name:'学院多媒体教室A',type:'院内场地',addr:'学院主楼5层508',cap:80,contact:'行政处 刘工',phone:'010-8888**06',status:'启用',courses:22,intro:'标准多媒体教室，适用于理论授课与专题讲授。'}];
 let ROOMS=[
- {id:'R501',name:'501教室',floor:'5层',rows:8,cols:10,devs:['投影仪','电子白板'],status:'占用中',bind:'EQ-01',use:75,
+ {id:'R501',name:'501教室',pointId:'P06',floor:'5层',rows:8,cols:10,devs:['投影仪','电子白板'],status:'占用中',bind:'EQ-01',use:75,
   sched:[{t:'09:00-12:00',cls:'党校班（第26期）',c:'党性修养与理想信念教育'},{t:'14:00-17:00',cls:'党校班（第26期）',c:'国际战略专题'}]},
- {id:'R502',name:'502教室',floor:'5层',rows:6,cols:8,devs:['投影仪','视频会议'],status:'空闲',bind:'EQ-02',use:20,
+ {id:'R502',name:'502教室',pointId:'P06',floor:'5层',rows:6,cols:8,devs:['投影仪','视频会议'],status:'空闲',bind:'EQ-02',use:20,
   sched:[{t:'14:00-17:00',cls:'外事骨干班（第4期）',c:'外交礼仪与礼宾实务'}]},
- {id:'R601',name:'601研讨教室',floor:'6层',rows:4,cols:10,devs:['研讨桌','投影仪','录播系统'],status:'占用中',bind:'EQ-03',use:90,
+ {id:'R601',name:'601研讨教室',pointId:'P02',floor:'6层',rows:4,cols:10,devs:['研讨桌','投影仪','录播系统'],status:'占用中',bind:'EQ-03',use:90,
   sched:[{t:'09:00-12:00',cls:'党校班（第26期）',c:'分组研讨（第一组）'},{t:'14:00-17:00',cls:'政能班（第9期）',c:'案例教学：多边外交实务'},{t:'18:30-20:30',cls:'驻外干部轮训班',c:'专题研讨'}]},
- {id:'R602',name:'602教室',floor:'6层',rows:6,cols:9,devs:['投影仪','电子白板'],status:'空闲',bind:'',use:0,sched:[]},
- {id:'R603',name:'603教室',floor:'6层',rows:5,cols:8,devs:['投影仪','视频会议'],status:'维护中',bind:'EQ-04',use:0,sched:[]},
- {id:'R604',name:'604研讨教室',floor:'6层',rows:4,cols:8,devs:['研讨桌','投影仪'],status:'空闲',bind:'',use:10,
+ {id:'R602',name:'602教室',pointId:'P02',floor:'6层',rows:6,cols:9,devs:['投影仪','电子白板'],status:'空闲',bind:'',use:0,sched:[]},
+ {id:'R603',name:'603教室',pointId:'P02',floor:'6层',rows:5,cols:8,devs:['投影仪','视频会议'],status:'维护中',bind:'EQ-04',use:0,sched:[]},
+ {id:'R604',name:'604研讨教室',pointId:'P02',floor:'6层',rows:4,cols:8,devs:['研讨桌','投影仪'],status:'空闲',bind:'',use:10,
   sched:[{t:'09:00-12:00',cls:'涉外法治专题班',c:'模拟仲裁演练'}]},
- {id:'R508',name:'508多媒体教室',floor:'5层',rows:10,cols:8,devs:['投影仪','录播系统','电子白板'],status:'占用中',bind:'EQ-05',use:60,
+ {id:'R508',name:'508多媒体教室',pointId:'P06',floor:'5层',rows:10,cols:8,devs:['投影仪','录播系统','电子白板'],status:'占用中',bind:'EQ-05',use:60,
   sched:[{t:'09:00-12:00',cls:'政能班（第9期）',c:'宏观经济形势分析'}]},
- {id:'RHALL',name:'学术报告厅',floor:'5层',rows:16,cols:20,devs:['投影仪','录播系统','视频会议','电子白板'],status:'空闲',bind:'EQ-06',use:30,
+ {id:'RHALL',name:'学术报告厅',pointId:'P01',floor:'5层',rows:16,cols:20,devs:['投影仪','录播系统','视频会议','电子白板'],status:'空闲',bind:'EQ-06',use:30,
   sched:[{t:'14:00-16:00',cls:'全院',c:'全院大课：形势政策报告'}]}];
 let DEVICES=[
  {id:'EQ-01',loc:'501教室门禁点',model:'FaceRec F5',online:true,ver:'v2026.09.20',room:'R501'},
@@ -430,8 +432,10 @@ function vRoom(){
   const cards=`<div class="rm-grid">${ROOMS.map(r=>{
     const cap=r.rows*r.cols;
     const useCls=r.use>=80?'r':r.use>=40?'o':'g';
+    const pt=POINTS.find(p=>p.id===r.pointId);
+    const ptLabel=pt?pt.name:(r.floor||'—');
     return `<div class="rm-card" onclick="openRoom('${r.id}')">
-     <div class="rh"><div><div class="rm-name">${r.name}</div><div class="rm-sub">${r.floor} · 规格 ${r.rows}行×${r.cols}列 · 容量 ${cap} 人</div></div>
+     <div class="rh"><div><div class="rm-name">${r.name}</div><div class="rm-sub">${ptLabel} · 规格 ${r.rows}行×${r.cols}列 · 容量 ${cap} 人</div></div>
       <span class="tag ${ST_CLS[r.status]}">${stDot(r.status)}${r.status}</span></div>
      <div class="rm-devs">${r.devs.map(d=>`<span class="tag tag-gray">${d}</span>`).join('')}
       ${r.bind?`<span class="tag tag-cyan">📷 ${r.bind}</span>`:'<span class="tag tag-orange">未绑定考勤设备</span>'}</div>
@@ -475,10 +479,11 @@ function openRoom(id){
   const r=rmFind(id);if(!r)return;
   const cap=r.rows*r.cols;
   const dev=DEVICES.find(d=>d.id===r.bind);
+  const pt=POINTS.find(p=>p.id===r.pointId);
   $('dwTitle').textContent=r.name+' · 教室详情';
   $('dwBody').innerHTML=`
    <div class="d-grid">
-    <span class="k">位置</span><span>${r.floor}</span>
+    <span class="k">所属教学点</span><span>${pt?`${pt.name}（${pt.addr}）`:r.floor}</span>
     <span class="k">规格（行×列）</span><span>${r.rows} 行 × ${r.cols} 列 · 容量 <b>${cap}</b> 人</span>
     <span class="k">设备</span><span>${r.devs.map(d=>`<span class="tag tag-gray">${d}</span>`).join(' ')||'—'}</span>
     <span class="k">考勤/门禁设备</span><span>${dev?`${dev.id} · ${dev.model} · <span class="tag ${dev.online?'tag-green':'tag-red'}">${dev.online?'在线':'离线'}</span> · 底库 ${dev.ver}`:'<span class="tag tag-orange">未绑定</span>'}</span>
@@ -496,9 +501,13 @@ function openRmModal(id){
   editRid=id;
   const r=id?rmFind(id):null;
   $('rmModalTitle').textContent=r?r.name+' · 规格设置':'新增教室';
+  $('rfName').value=r?r.name:'';
+  $('rfPoint').innerHTML='<option value="">请选择所属教学点</option>'+POINTS.filter(p=>p.status!=='停用').map(p=>`<option value="${p.id}" ${r&&r.pointId===p.id?'selected':''}>${p.name}（${p.type} · ${p.addr}）</option>`).join('');
+  $('rfPoint').dispatchEvent(new Event('change'));
   $('rfRows').value=r?r.rows:6;$('rfCols').value=r?r.cols:8;
   $('rfDevs').innerHTML=DEV_ALL.map(d=>`<label class="chk"><input type="checkbox" value="${d}" ${r&&r.devs.includes(d)?'checked':''}>${d}</label>`).join('');
   $('rfDev').innerHTML='<option value="">不绑定</option>'+DEVICES.map(d=>`<option value="${d.id}" ${r&&r.bind===d.id?'selected':''}>${d.id}（${d.loc}）</option>`).join('');
+  $('rfDev').dispatchEvent(new Event('change'));
   rfPreview();
   $('rmModal').classList.remove('hidden');
 }
@@ -507,13 +516,25 @@ function rfPreview(){
   $('rfCap').textContent=(rows>0&&cols>0)?rows*cols+' 人':'—';
 }
 function rmSave(){
+  const name=$('rfName').value.trim();
+  if(!name){toast('请输入教室名称');$('rfName').focus();return}
+  const pointId=$('rfPoint').value;
+  if(!pointId){toast('请选择所属教学点');return}
+  const pt=POINTS.find(p=>p.id===pointId);
   const rows=parseInt($('rfRows').value),cols=parseInt($('rfCols').value);
   if(!rows||!cols||rows<1||cols<1){toast('行列数须为正整数');return}
   if(rows>30||cols>30){toast('单维不超过30，报告厅请选用大厅模板');return}
   const devs=[...document.querySelectorAll('#rfDevs input:checked')].map(i=>i.value);
   const bind=$('rfDev').value;
-  if(editRid){const r=rmFind(editRid);Object.assign(r,{rows,cols,devs,bind});toast(r.name+' 规格已更新，容量 '+(rows*cols)+' 人');}
-  else{const id='R'+Date.now()%1000;ROOMS.push({id,name:'新教室'+id.slice(1),floor:'待完善',rows,cols,devs,status:'空闲',bind,use:0,sched:[]});toast('教室已新增，可前往拖拽排课选用');}
+  if(editRid){
+    const r=rmFind(editRid);
+    Object.assign(r,{name,pointId,floor:pt?pt.addr:r.floor,rows,cols,devs,bind});
+    toast(r.name+' 规格已更新，容量 '+(rows*cols)+' 人');
+  } else {
+    const id='R'+Date.now()%1000;
+    ROOMS.push({id,name,pointId,floor:pt?pt.addr:'院内场地',rows,cols,devs,status:'空闲',bind,use:0,sched:[]});
+    toast('教室「'+name+'」已新增，可前往拖拽排课选用');
+  }
   $('rmModal').classList.add('hidden');render();
 }
 
