@@ -3,18 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>客户意见反馈与方案原型对照表</title>
+<title>客户意见反馈与方案原型对照表 · 朱砂云境</title>
 <style>
 :root {
-  --navy: #0F2942;
-  --navy-2: #1F4E79;
-  --blue: #2563EB;
-  --bg: #F1F5F9;
-  --card: #FFFFFF;
-  --text: #0F172A;
-  --muted: #475569;
-  --light: #64748B;
-  --line: #E2E8F0;
+  --bg: #F4F1F5;
+  --surface: #FFFFFF;
+  --surface-soft: #FAF8FB;
+  --surface-hover: #EFEAF2;
+  --border: #E7E2EA;
+  --border-strong: #D8D0DD;
+  --crimson: #9E1F24;
+  --crimson-dark: #5A1116;
+  --crimson-hover: #7F171B;
+  --crimson-soft: #FDF2F2;
+  --crimson-border: #F3D1D2;
+  --gold: #B88A3E;
+  --gold-light: #E6C98B;
+  --gold-soft: #FBF6EC;
+  --gold-border: #EDD9B4;
+  --ok: #1E7E5A;
+  --ok-soft: #EDF8F3;
+  --ok-border: #C6E7D8;
+  --text: #1F1A17;
+  --text-2: #574E48;
+  --text-3: #8C827A;
+  --radius: 14px;
+  --shadow-sm: 0 1px 3px rgba(31, 26, 23, 0.04), 0 4px 12px rgba(31, 26, 23, 0.03);
+  --shadow-md: 0 10px 28px rgba(92, 17, 21, 0.16);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -22,46 +37,117 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.65;
-  padding: 24px 20px 48px;
+  padding: 24px 20px 52px;
+  -webkit-font-smoothing: antialiased;
 }
-.container { max-width: 1320px; margin: 0 auto; }
+.container { max-width: 1340px; margin: 0 auto; }
 
+/* 顶部朱砂云境红金横幅 */
 .hero {
-  background: linear-gradient(130deg, #0F2942 0%, #1F4E79 65%, #2E75B6 100%);
-  color: #fff;
-  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(122deg, #5A1116 0%, #8E1B21 48%, #6B1419 100%);
+  border: 1px solid rgba(217, 182, 117, 0.3);
+  color: #FFFDF9;
+  border-radius: 16px;
   padding: 26px 30px;
   margin-bottom: 18px;
-  box-shadow: 0 10px 26px rgba(15, 41, 66, 0.18);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 244, 224, 0.14);
 }
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 42%; height: 2.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(217, 182, 117, 0.75) 28%, #FFF3D1 52%, rgba(217, 182, 117, 0.75) 76%, transparent 100%);
+  box-shadow: 0 0 12px rgba(242, 217, 160, 0.65);
+  animation: heroShimmer 5.2s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+@keyframes heroShimmer {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(350%); }
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 46% 110% at 64% 16%, rgba(217, 182, 117, 0.16) 0%, transparent 70%),
+              radial-gradient(circle at 12% 95%, rgba(217, 182, 117, 0.1) 0%, transparent 52%);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.hero-inner { position: relative; z-index: 2; }
 .hero-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 16px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
-.hero h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
-.hero p { font-size: 13.5px; opacity: 0.9; max-width: 780px; }
+.hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 6px;
+}
+.hero-bar {
+  width: 4px; height: 24px; border-radius: 3px;
+  background: linear-gradient(180deg, #F2D9A0, #B88A3E);
+  box-shadow: 0 0 10px rgba(242, 217, 160, 0.45);
+  flex: none;
+}
+.hero h1 { font-size: 23px; font-weight: 700; letter-spacing: 0.4px; color: #FFFDF9; }
+.hero p { font-size: 13.5px; color: rgba(255, 244, 228, 0.84); max-width: 780px; padding-left: 15px; }
+.hero-meta {
+  text-align: right;
+  font-size: 12px;
+  color: rgba(255, 244, 228, 0.84);
+  background: rgba(255, 248, 236, 0.09);
+  border: 1px solid rgba(217, 182, 117, 0.3);
+  border-radius: 10px;
+  padding: 8px 14px;
+  backdrop-filter: blur(6px);
+}
 .hero-kpis {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
 }
 .kpi-box {
-  background: rgba(255, 255, 255, 0.11);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 10px;
-  padding: 12px 16px;
+  background: linear-gradient(180deg, rgba(255, 250, 242, 0.11) 0%, rgba(255, 250, 242, 0.05) 100%);
+  border: 1px solid rgba(217, 182, 117, 0.26);
+  border-radius: 12px;
+  padding: 13px 16px;
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.18s ease, border-color 0.18s ease;
 }
-.kpi-val { font-size: 24px; font-weight: 700; font-family: Consolas, monospace; color: #6EE7B7; line-height: 1.15; }
-.kpi-lbl { font-size: 12px; opacity: 0.88; margin-top: 4px; }
+.kpi-box:hover { transform: translateY(-2px); border-color: rgba(242, 217, 160, 0.58); }
+.kpi-val {
+  font-size: 24px;
+  font-weight: 700;
+  font-family: "Segoe UI", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  background: linear-gradient(180deg, #FFFFFF 22%, #F3D9A4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.kpi-lbl { font-size: 12px; color: rgba(255, 244, 228, 0.82); margin-top: 4px; }
 
+/* 筛选工具栏 */
 .toolbar {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   padding: 12px 16px;
   margin-bottom: 16px;
   display: flex;
@@ -69,166 +155,247 @@ body {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
+  box-shadow: var(--shadow-sm);
 }
 .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
 .pill {
-  padding: 5px 14px;
+  padding: 5px 15px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
-  border: 1px solid var(--line);
-  background: #F8FAFC;
-  color: var(--muted);
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text-2);
   cursor: pointer;
+  transition: all 0.16s ease;
 }
-.pill:hover { border-color: var(--blue); color: var(--blue); }
-.pill.active { background: var(--navy-2); color: #fff; border-color: var(--navy-2); }
+.pill:hover { border-color: var(--crimson-border); color: var(--crimson); background: var(--crimson-soft); }
+.pill.active {
+  background: linear-gradient(135deg, #9E1F24, #B82A30);
+  color: #fff;
+  border-color: var(--crimson);
+  box-shadow: 0 3px 10px rgba(158, 31, 36, 0.2);
+}
+.search-wrap { position: relative; width: 270px; }
+.search-wrap svg {
+  position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+  width: 15px; height: 15px; color: var(--text-3); pointer-events: none;
+  stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+}
 .search-inp {
-  width: 260px;
+  width: 100%;
   height: 34px;
-  padding: 0 12px;
-  border: 1px solid #CBD5E1;
-  border-radius: 6px;
+  padding: 0 12px 0 33px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-soft);
+  border-radius: 9px;
   font-size: 13px;
+  color: var(--text);
   outline: none;
+  transition: all 0.15s ease;
 }
-.search-inp:focus { border-color: var(--blue); }
+.search-inp:focus {
+  background: #fff;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184, 138, 62, 0.14);
+}
 
+/* 主表格卡片 */
 .card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
   margin-bottom: 18px;
 }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 thead th {
-  background: #1F4E79;
-  color: #fff;
-  padding: 12px 14px;
+  background: var(--surface-soft);
+  color: var(--text-2);
+  padding: 13px 14px;
   text-align: left;
   font-weight: 700;
+  font-size: 12.5px;
   white-space: nowrap;
+  border-bottom: 2px solid var(--crimson-border);
 }
 tbody td {
-  padding: 14px;
-  border-bottom: 1px solid #EDF2F7;
+  padding: 15px 14px;
+  border-bottom: 1px solid #F1ECF3;
   vertical-align: top;
 }
-tbody tr:nth-child(even) { background: #FAFBFD; }
-tbody tr:hover { background: #F0F7FF; }
+tbody tr:nth-child(even) { background: #FCFAFD; }
+tbody tr:hover { background: #FAF5F8; }
+tbody tr:last-child td { border-bottom: none; }
 
 .idx-num {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px; height: 26px;
-  border-radius: 6px;
-  background: #EFF6FF;
-  color: var(--navy-2);
-  font-family: Consolas, monospace;
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: var(--crimson-soft);
+  border: 1px solid var(--crimson-border);
+  color: var(--crimson);
+  font-family: "Segoe UI", Consolas, monospace;
   font-weight: 700;
   font-size: 13px;
 }
 .cat-tag {
   display: inline-block;
-  margin-top: 6px;
+  margin-top: 7px;
   font-size: 11px;
-  padding: 2px 7px;
-  border-radius: 4px;
-  background: #F1F5F9;
-  color: var(--muted);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-hover);
+  color: var(--text-2);
   font-weight: 600;
+  white-space: nowrap;
 }
 .quote-box {
-  background: #FFFBEB;
-  border-left: 3px solid #F59E0B;
-  border-radius: 4px;
-  padding: 8px 10px;
+  background: var(--gold-soft);
+  border-left: 3px solid var(--gold);
+  border-radius: 6px;
+  padding: 8px 11px;
   font-size: 12.5px;
-  color: #78350F;
-  margin-top: 6px;
+  color: #6B4B14;
+  margin-top: 7px;
   line-height: 1.6;
 }
-.sol-title { font-weight: 700; color: var(--navy); font-size: 13.5px; margin-bottom: 5px; }
-.sol-list { padding-left: 16px; color: #334155; font-size: 12.5px; line-height: 1.7; }
-.sol-list li { margin-bottom: 3px; }
+.sol-title { font-weight: 700; color: var(--text); font-size: 13.5px; margin-bottom: 6px; }
+.sol-list { padding-left: 16px; color: var(--text-2); font-size: 12.5px; line-height: 1.72; }
+.sol-list li { margin-bottom: 4px; }
+.sol-list li::marker { color: var(--gold); }
 
 .link-stack { display: flex; flex-direction: column; gap: 6px; }
 .proto-link {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: #EFF6FF;
-  border: 1px solid #BFDBFE;
-  color: #1D4ED8;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--crimson-soft);
+  border: 1px solid var(--crimson-border);
+  color: var(--crimson);
   text-decoration: none;
   font-size: 12px;
   font-weight: 600;
+  transition: all 0.16s ease;
+  width: fit-content;
 }
-.proto-link:hover { background: #1D4ED8; color: #fff; }
-.proto-link.online {
-  background: #ECFDF5;
-  border-color: #A7F3D0;
-  color: #047857;
+.proto-link:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(158, 31, 36, 0.2);
 }
-.proto-link.online:hover { background: #047857; color: #fff; }
-.proto-path { font-family: Consolas, monospace; font-size: 11px; color: var(--light); }
+.proto-link.gold {
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+  color: #8A601C;
+}
+.proto-link.gold:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+}
+.proto-path { font-family: Consolas, monospace; font-size: 11px; color: var(--text-3); margin-top: 2px; }
 
 .status-ok {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   padding: 3px 10px;
   border-radius: 999px;
-  background: #DCFCE7;
-  color: #166534;
+  background: var(--ok-soft);
+  border: 1px solid var(--ok-border);
+  color: var(--ok);
   font-weight: 700;
   font-size: 12px;
   white-space: nowrap;
 }
+.status-ok::before {
+  content: "";
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--ok);
+}
 
+/* 底部两栏 */
 .bottom-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
 .panel {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
 }
-.panel h2 { font-size: 15.5px; color: var(--navy); margin-bottom: 12px; }
-.flow-steps { display: flex; flex-direction: column; gap: 9px; }
+.panel h2 {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.panel h2::before {
+  content: "";
+  width: 3.5px; height: 16px; border-radius: 3px;
+  background: linear-gradient(180deg, var(--crimson), var(--gold));
+}
+.flow-steps { display: flex; flex-direction: column; gap: 10px; }
 .flow-step {
   display: flex;
-  gap: 10px;
+  gap: 11px;
   align-items: flex-start;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  border-radius: 8px;
-  padding: 9px 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 13px;
   font-size: 12.5px;
+  color: var(--text-2);
+}
+.flow-step strong { color: var(--text); }
+.flow-step code {
+  font-family: Consolas, monospace;
+  font-size: 11.5px;
+  background: var(--crimson-soft);
+  color: var(--crimson);
+  padding: 1px 5px;
+  border-radius: 4px;
 }
 .flow-num {
   width: 22px; height: 22px; border-radius: 50%;
-  background: var(--navy-2); color: #fff;
+  background: linear-gradient(135deg, var(--crimson), var(--gold));
+  color: #fff;
   font-weight: 700; font-size: 12px; flex: none;
   display: flex; align-items: center; justify-content: center;
+  margin-top: 1px;
 }
 .doc-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  border-radius: 8px;
+  gap: 12px;
+  padding: 11px 13px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
   margin-bottom: 10px;
   font-size: 12.5px;
+  transition: border-color 0.16s ease, background 0.16s ease;
 }
+.doc-item:hover { border-color: var(--gold-border); background: #fff; }
 .doc-item:last-child { margin-bottom: 0; }
-.footer-note { text-align: center; font-size: 12px; color: var(--light); margin-top: 20px; }
+.doc-desc { font-size: 11.5px; color: var(--text-3); margin-top: 3px; }
+.footer-note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 22px;
+}
 
 @media (max-width: 960px) {
   .hero-kpis { grid-template-columns: repeat(2, 1fr); }
@@ -243,21 +410,49 @@ tbody tr:hover { background: #F0F7FF; }
 <body>
 <div class="container">
   <header class="hero">
-    <div class="hero-top">
-      <div>
-        <h1>客户意见反馈与方案原型对照表</h1>
-        <p>逐条对应客户 3 页《意见反馈》中的 9 项意见，列明我们的具体做法、原型页面位置和配套说明文档，便于汇报和核对。</p>
-      </div>
-      <div style="text-align:right;font-size:12px;opacity:0.88;">
-        <div>版本：V1.1（同步最新导航与原型）</div>
-        <div>更新日期：2026 年 12 月 01 日</div>
-      </div>
+    <div class="hero-deco" aria-hidden="true">
+      <svg width="100%" height="100%" viewBox="0 0 1320 210" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F4DCAA" stop-opacity="0.32"/>
+            <stop offset="55%" stop-color="#D9B675" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#D9B675" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(880,96)" fill="none" stroke="url(#hGold)">
+          <circle r="130" stroke-width="0.9" stroke-dasharray="3 4"/>
+          <circle r="100" stroke-width="1"/>
+          <ellipse rx="60" ry="100" stroke-width="0.85"/>
+          <ellipse rx="28" ry="100" stroke-width="0.75"/>
+          <ellipse rx="100" ry="38" stroke-width="0.85"/>
+          <line x1="-120" y1="0" x2="120" y2="0" stroke-width="0.75"/>
+          <circle cx="-58" cy="-34" r="2.8" fill="#F2D9A0" fill-opacity="0.6" stroke="none"/>
+          <circle cx="52" cy="-42" r="2.4" fill="#F2D9A0" fill-opacity="0.45" stroke="none"/>
+          <circle cx="72" cy="26" r="3" fill="#E6C98B" fill-opacity="0.5" stroke="none"/>
+        </g>
+        <path d="M 380 210 C 540 154, 680 184, 860 136 C 1020 92, 1160 162, 1320 112" fill="none" stroke="url(#hGold)" stroke-width="1.2"/>
+      </svg>
     </div>
-    <div class="hero-kpis">
-      <div class="kpi-box"><div class="kpi-val">9 / 9</div><div class="kpi-lbl">客户意见全部对应落实</div></div>
-      <div class="kpi-box"><div class="kpi-val">10 项</div><div class="kpi-lbl">纯内网自研辅助算法</div></div>
-      <div class="kpi-box"><div class="kpi-val">3 份</div><div class="kpi-lbl">配套专项 Word 文档</div></div>
-      <div class="kpi-box"><div class="kpi-val">已同步</div><div class="kpi-lbl">原型已发布在线演示地址</div></div>
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div>
+          <div class="hero-title-row">
+            <span class="hero-bar"></span>
+            <h1>客户意见反馈与方案原型对照表</h1>
+          </div>
+          <p>逐条对应客户 3 页《意见反馈》中的 9 项意见，列明具体方案、最新朱砂云境原型页面位置及配套专项说明文档，便于汇报与逐项核验。</p>
+        </div>
+        <div class="hero-meta">
+          <div>版本：V1.2（同步朱砂云境视觉与最新原型）</div>
+          <div>更新日期：2026 年 12 月 02 日</div>
+        </div>
+      </div>
+      <div class="hero-kpis">
+        <div class="kpi-box"><div class="kpi-val">9 / 9</div><div class="kpi-lbl">客户意见全部对应落实</div></div>
+        <div class="kpi-box"><div class="kpi-val">10 项</div><div class="kpi-lbl">纯内网自研辅助算法</div></div>
+        <div class="kpi-box"><div class="kpi-val">4 份</div><div class="kpi-lbl">配套专项 Word 设计方案</div></div>
+        <div class="kpi-box"><div class="kpi-val">已同步</div><div class="kpi-lbl">全站朱砂云境风格已上线</div></div>
+      </div>
     </div>
   </header>
 
@@ -268,7 +463,10 @@ tbody tr:hover { background: #F0F7FF; }
       <button class="pill" data-cat="mis" onclick="setCat('mis', this)">二、巡检与界面风格 (2)</button>
       <button class="pill" data-cat="hl" onclick="setCat('hl', this)">三、三大功能亮点 (3)</button>
     </div>
-    <input class="search-inp" id="searchInp" placeholder="搜索意见关键词、模块或页面…" oninput="applyFilter()">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="search-inp" id="searchInp" placeholder="搜索意见关键词、模块或页面…" oninput="applyFilter()">
+    </div>
   </div>
 
   <div class="card">
@@ -276,11 +474,11 @@ tbody tr:hover { background: #F0F7FF; }
       <table>
         <thead>
           <tr>
-            <th style="width:76px;">序号</th>
-            <th style="width:27%;">客户意见摘要与原话</th>
-            <th style="width:36%;">我方对应方案</th>
+            <th style="width:80px;">序号</th>
+            <th style="width:26%;">客户意见摘要与原话</th>
+            <th style="width:37%;">我方对应方案</th>
             <th style="width:22%;">原型页面位置</th>
-            <th style="width:92px;">状态</th>
+            <th style="width:94px;">状态</th>
           </tr>
         </thead>
         <tbody id="tbody">
@@ -294,13 +492,13 @@ tbody tr:hover { background: #F0F7FF; }
             <td>
               <div class="sol-title">历史参考班次自动组课 + 跨体系按标签荐课</div>
               <ul class="sol-list">
-                <li><strong>智能组合推荐课表</strong>：在排课页勾选 3–4 个相似历史班次，系统按往期学员评教分和教师历史表现自动挑出高分课、避开冲突时段并匹配空闲教室，一键导入本周草稿课表；</li>
+                <li><strong>智能组合推荐课表</strong>：在排课页勾选 3–4 个相似历史班次，系统按往期学员评教分和教师历史表现自动挑出高分课、避开冲突时段并匹配空闲教室，一键导入本周草稿课表；进入排课页默认收起左侧导航，保证三栏排课操作区宽敞；</li>
                 <li><strong>跨体系按标签荐课</strong>：新建或维护课程体系时，可按资源标签自动推荐其他体系里的已有课程并拉入共用，课程管理列表支持一门课属于多个体系的展示与编辑。</li>
               </ul>
             </td>
             <td>
               <div class="link-stack">
-                <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/training-schedule.html" target="_blank">拖拽排课 · 智能组合课表 ↗</a>
+                <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/training-schedule.html?class=2503" target="_blank">拖拽排课 · 智能组合课表 ↗</a>
                 <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/teaching.html?page=teach-system" target="_blank">教学管理 · 课程体系 ↗</a>
                 <span class="proto-path">WEB/training-schedule.html<br>WEB/teaching.html</span>
               </div>
@@ -319,7 +517,7 @@ tbody tr:hover { background: #F0F7FF; }
               <div class="sol-title">合并重构「教师画像」模块（领域排名列表 + 详情画像）</div>
               <ul class="sol-list">
                 <li><strong>领域名师排名列表</strong>：支持搜索教师、按教学领域切换排名，展示前 3 名卡片和完整榜单；综合分按教学质量 55%、工作量 25%、稳定性与履约 10%、教研荣誉 10% 计算，并对仅讲 1–2 次课的新教师做了防虚高校准，规则说明用大白话悬浮展示；</li>
-                <li><strong>教师画像详情</strong>：集中展示 6 项核心 KPI、能力雷达图（叠加同领域均值对比）、评价标签词云、历年课时与评教走势图、巡课与工作量明细，并保留导出正式 PDF 评价报告功能。</li>
+                <li><strong>教师画像详情</strong>：集中展示 6 项核心 KPI、环形仪表与能力雷达图（叠加同领域均值对比）、评价标签词云、历年课时与评教走势图、巡课与工作量明细，并保留导出正式 PDF 评价报告功能。</li>
               </ul>
             </td>
             <td>
@@ -339,11 +537,11 @@ tbody tr:hover { background: #F0F7FF; }
               <div class="quote-box">“学员基数非常大，所在的司局或使领馆、职务、级别会经常变化……支持非直连数据交换与部里双向同步，同时还要能对学员的学习情况进行画像总结。”</div>
             </td>
             <td>
-              <div class="sol-title">学员参训画像 + 司局/职级变更日志 + 礼宾顺序管理</div>
+              <div class="sol-title">学员参训画像 + 司局/职级变更日志 + 礼宾拖拽排序</div>
               <ul class="sol-list">
                 <li><strong>任职变更留痕</strong>：记录学员跨年司局、使领馆及职级变动（如 2023 年 A 司局处长 → 2025 年 B 司局副司长），更新当前身份的同时保留往期参训时的历史身份快照；</li>
                 <li><strong>学习画像总结</strong>：展示学时学分、出勤、成绩、证书 KPI，配五维学习雷达图和文字总结，并附部人事离线数据交换记录；</li>
-                <li><strong>礼宾顺序维护</strong>：学员库下新增「礼宾顺序」，按「职级优先、同职级比部门」维护顺位，直接用于教室排座与礼宾预览。</li>
+                <li><strong>礼宾顺序拖拽维护</strong>：学员库下新增「礼宾顺序」，按「职级优先、同职级按部门」支持行拖拽实时调整顺位，直接应用于教室排座与桌签打印。</li>
               </ul>
             </td>
             <td>
@@ -367,14 +565,14 @@ tbody tr:hover { background: #F0F7FF; }
               <div class="sol-title">硬件预锁定防冲突 + 教学资源留存检索 + 智能组卷</div>
               <ul class="sol-list">
                 <li><strong>硬件防打架与预订</strong>：提交排课审批即预锁定教室、时段和设备，重叠时实时拦截并提示冲突班次，支持查看同时段全院教室占用和合班建议；</li>
-                <li><strong>软件留存与检索</strong>：教案、教材、案例、自他资源、题库试卷统一分类留存，支持教案段落级版本对比回滚、权限控制和跨库标签检索；</li>
+                <li><strong>软件留存与检索</strong>：教案、教材、案例、自他资源、题库试卷统一分类留存，支持教案段落级版本对比回滚、组合权限控制和跨库标签检索；</li>
                 <li><strong>组卷与排版</strong>：支持按教学要点/难度抽题或参考历史试卷快速组卷，并提供带水印的 A4 印刷版试卷预览。</li>
               </ul>
             </td>
             <td>
               <div class="link-stack">
                 <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/room.html" target="_blank">教室设备台账 ↗</a>
-                <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/resource.html" target="_blank">资源管理与组卷 ↗</a>
+                <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/resource.html?page=res-plan" target="_blank">资源管理与组卷 ↗</a>
                 <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/exam-paper.html" target="_blank">试卷排版预览 ↗</a>
                 <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/version-diff.html" target="_blank">教案版本对比 ↗</a>
                 <span class="proto-path">WEB/room.html · resource.html · exam-paper.html</span>
@@ -393,8 +591,8 @@ tbody tr:hover { background: #F0F7FF; }
             <td>
               <div class="sol-title">工作台首页新增「教务智能巡检机器人」看板</div>
               <ul class="sol-list">
-                <li><strong>一键巡检</strong>：在工作台顶部点击「立即全院巡检」，自动交叉检查全院在办课程、教室负荷、名师档期和学员报课情况；</li>
-                <li><strong>三类清晰提示</strong>：分三栏展示「当前课程与门禁运行正常」「未来 14 天报告厅预订偏紧与热门名师课时饱和预警」「他班教师档期冲突与学员报课重叠提醒」，每条可直接点去处理。</li>
+                <li><strong>一键巡检</strong>：在工作台顶部点击「立即全院巡检」，比对全院班次运行、教室负荷、名师档期与学员报课，实时输出运行健康度评分；</li>
+                <li><strong>三类清晰提示</strong>：分三栏展示「当前课程运行监测」「未来 14 天资源紧张预警」「跨维度自动纠错报警」，每条可直接点去处理。</li>
               </ul>
             </td>
             <td>
@@ -414,16 +612,18 @@ tbody tr:hover { background: #F0F7FF; }
               <div class="quote-box">“整体感觉目前的 UI 是中规中矩的风格，我提不出太多的意见，只是觉得没给人前卫的感觉。”</div>
             </td>
             <td>
-              <div class="sol-title">保留政务稳重基调，重点页面引入现代可视化与智能交互</div>
+              <div class="sol-title">全站升级「朱砂云境 · 红金极简风」视觉体系与组件规范</div>
               <ul class="sol-list">
-                <li>在工作台加入巡检机器人面板，在排课页加入对话式冲突拦截机器人，增强直观的智能化体验；</li>
-                <li>在教师画像、学员画像中引入能力雷达图、走势组合图、词云和领域排名卡片，并配套总览/学情/资源 3 屏可视大屏。</li>
+                <li><strong>统一红金极简视觉</strong>：完成全站 24 个页面换肤，采用浅云灰底（<code>#F4F1F5</code>）配朱砂红与香槟金点缀，首页横幅融入外交经纬线球、流动金线扫光与玻璃拟态指标卡；</li>
+                <li><strong>细节与交互打磨</strong>：全站图标统一为 1.7px 极简线性 SVG，全站下拉框替换为 12px 圆角红金浮层选择器，全面精简页面冗余说明文字；</li>
+                <li><strong>可视化与大屏升级</strong>：教师/学员画像引入雷达图与环形指标仪，总览/学情/资源 3 屏大屏重构为暗色红金指挥风格。</li>
               </ul>
             </td>
             <td>
               <div class="link-stack">
-                <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/screen.html?scr=overview" target="_blank">三屏数据可视大屏 ↗</a>
-                <span class="proto-path">WEB/screen.html · workbench.html</span>
+                <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/workbench.html" target="_blank">朱砂云境 · 首页工作台 ↗</a>
+                <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/screen.html?scr=overview" target="_blank">暗色红金 · 三屏可视大屏 ↗</a>
+                <span class="proto-path">WEB/workbench.html · WEB/screen.html</span>
               </div>
             </td>
             <td><span class="status-ok">已实现</span></td>
@@ -439,15 +639,16 @@ tbody tr:hover { background: #F0F7FF; }
             <td>
               <div class="sol-title">内置 10 项纯内网自研算法（无需外网和额外算力）</div>
               <ul class="sol-list">
-                <li>在排课防冲突纠偏、跨班合班建议、外交礼宾排座、领域名师排名、跨体系标签荐课、师生画像总结、经费 5+2 超标拦截、智能组卷、教案差异比对、归档预检 10 个高频环节用确定性算法主动帮忙；</li>
-                <li>已单独整理成 Word 方案文档，方便评审查看每项算法规则。</li>
+                <li>覆盖排课防冲突纠偏、跨班合班建议、外交礼宾排座、领域名师排名、跨体系标签荐课、师生画像总结、经费 9 项明细（<code>FY-001~009</code>）自动测算与禁支拦截、智能组卷、教案差异比对、归档预检 10 个高频环节；</li>
+                <li>预算与结算模块已同步升级为「自动测算预算 / 票据报销与三对照 / 结算报告与 ≥10 万元必审」全流程，并配套独立 Word 方案文档。</li>
               </ul>
             </td>
             <td>
               <div class="link-stack">
-                <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/需求/教培系统纯内网自研智能算法全景方案V1.0.docx" target="_blank">10 项自研算法方案.docx ↗</a>
+                <a class="proto-link gold" href="https://zhangyinbeijing-svg.github.io/教培系统/需求/教培系统纯内网自研智能算法全景方案V1.0.docx" target="_blank">10 项自研算法方案.docx ↗</a>
+                <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/training.html" target="_blank">培训班 · 预算与结算 ↗</a>
                 <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/home.html" target="_blank">项目交付门户首页 ↗</a>
-                <span class="proto-path">需求/教培系统纯内网自研智能算法全景方案V1.0.docx</span>
+                <span class="proto-path">WEB/training.html · home.html</span>
               </div>
             </td>
             <td><span class="status-ok">已实现</span></td>
@@ -463,13 +664,13 @@ tbody tr:hover { background: #F0F7FF; }
             <td>
               <div class="sol-title">排课实时拦截一键改排 + 工作台跨模块冲突提醒</div>
               <ul class="sol-list">
-                <li><strong>排课页实时纠错</strong>：拖拽排课触发教室、时段、教师、分组或容量冲突时，卡片红框拦截，右下角机器人变色弹出说明冲突班次，并给出「一键改排空闲教室 / 空闲教师」按钮；</li>
+                <li><strong>排课页实时纠错</strong>：拖拽排课触发教室、时段、教师、分组或容量冲突时，卡片红框拦截，右下角排课助手弹出说明冲突班次，并给出「一键改排空闲教室 / 空闲教师」按钮；</li>
                 <li><strong>工作台主动预警</strong>：巡检面板自动提示跨班教师档期冲突与学员报课时间重叠，点一下即可跳转处理。</li>
               </ul>
             </td>
             <td>
               <div class="link-stack">
-                <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/training-schedule.html" target="_blank">拖拽排课 · 机器人纠错 ↗</a>
+                <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/原型/WEB/training-schedule.html?class=2503" target="_blank">拖拽排课 · 冲突自动纠错 ↗</a>
                 <span class="proto-path">WEB/training-schedule.html · workbench.html</span>
               </div>
             </td>
@@ -509,32 +710,36 @@ tbody tr:hover { background: #F0F7FF; }
     <section class="panel">
       <h2>建议汇报演示顺序（5 步）</h2>
       <div class="flow-steps">
-        <div class="flow-step"><span class="flow-num">1</span><div><strong>工作台与大屏开场</strong>：先看 <code>screen.html</code> 三屏态势，再进 <code>workbench.html</code> 点击「立即全院巡检」，展示当前运行监控、未来资源紧张预警和冲突提醒。</div></div>
-        <div class="flow-step"><span class="flow-num">2</span><div><strong>智能组课与排课纠错</strong>：进 <code>training-schedule.html</code>，演示「智能组合推荐课表（选 3–4 个历史班次）」「排课机器人冲突拦截一键改排」「教室礼宾排座与礼宾顺序预览」。</div></div>
-        <div class="flow-step"><span class="flow-num">3</span><div><strong>教师与学员画像</strong>：依次打开 <code>teacher-lib.html?page=tea-portrait</code>（领域排名 + 雷达图）和 <code>student-lib.html?page=stu-archive</code>（学习画像 + 司局职级变更记录）。</div></div>
-        <div class="flow-step"><span class="flow-num">4</span><div><strong>数据管理（交互与归档）</strong>：打开左侧「数据管理 → 数据交互」，分别点开部人事、OA、党校 3 个系统的「导入差异预览」和「切换模式」，再看「数据归档」3 个 Tab。</div></div>
-        <div class="flow-step"><span class="flow-num">5</span><div><strong>安全等保与离线令牌</strong>：展示 <code>login.html</code>（6 位 OTP 二次登录）配合 <code>phone/otp-token.html</code>（纯离线 20 秒动态令牌），呼应涉密内网安全要求。</div></div>
+        <div class="flow-step"><span class="flow-num">1</span><div><strong>工作台与大屏开场</strong>：先看 <code>screen.html</code> 暗色红金三屏态势，再进 <code>workbench.html</code> 展示朱砂云境首页与「教务智能巡检机器人」一键全院巡检。</div></div>
+        <div class="flow-step"><span class="flow-num">2</span><div><strong>智能组课与排课纠错</strong>：进 <code>training-schedule.html</code>（默认收起侧边栏），演示「智能组合推荐课表」「冲突拦截一键改排」与「礼宾排座预览」。</div></div>
+        <div class="flow-step"><span class="flow-num">3</span><div><strong>教师与学员画像</strong>：依次打开 <code>teacher-lib.html?page=tea-portrait</code>（领域排名 + 雷达图）和 <code>student-lib.html?page=stu-archive</code>（学习画像 + 司局职级变更 + 礼宾拖拽排序）。</div></div>
+        <div class="flow-step"><span class="flow-num">4</span><div><strong>预算结算与数据管理</strong>：在 <code>training.html</code> 展示「预算与结算」9 项自动测算与三对照，再进「数据管理 → 数据交互」演示部人事、OA、党校 3 个系统的离线/在线双模切换。</div></div>
+        <div class="flow-step"><span class="flow-num">5</span><div><strong>等保二级与离线令牌</strong>：展示 <code>login.html</code>（6 位 OTP 二次登录）配合 <code>phone/otp-token.html</code>（纯离线 20 秒动态令牌），呼应等保二级内网安全要求。</div></div>
       </div>
     </section>
 
     <section class="panel">
       <h2>配套专项 Word 文档（需求目录）</h2>
       <div class="doc-item">
-        <div><strong>1. 师资库教师画像模块重构设计方案 V1.0</strong><div style="font-size:11.5px;color:var(--light);margin-top:2px">包含领域排名公式推导及 10 位教师实际算例验算</div></div>
-        <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/需求/师资库教师画像模块重构设计方案V1.0.docx" target="_blank">下载 .docx ↗</a>
+        <div><strong>1. 师资库教师画像模块重构设计方案 V1.0</strong><div class="doc-desc">包含领域排名公式推导及 10 位教师实际算例验算</div></div>
+        <a class="proto-link gold" href="https://zhangyinbeijing-svg.github.io/教培系统/需求/师资库教师画像模块重构设计方案V1.0.docx" target="_blank">下载 .docx ↗</a>
       </div>
       <div class="doc-item">
-        <div><strong>2. 教培系统纯内网自研智能算法全景方案 V1.0</strong><div style="font-size:11.5px;color:var(--light);margin-top:2px">整理了系统内置的 10 项自研算法规则和对应页面</div></div>
-        <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/需求/教培系统纯内网自研智能算法全景方案V1.0.docx" target="_blank">下载 .docx ↗</a>
+        <div><strong>2. 教培系统纯内网自研智能算法全景方案 V1.0</strong><div class="doc-desc">整理了系统内置的 10 项自研算法规则和对应页面</div></div>
+        <a class="proto-link gold" href="https://zhangyinbeijing-svg.github.io/教培系统/需求/教培系统纯内网自研智能算法全景方案V1.0.docx" target="_blank">下载 .docx ↗</a>
       </div>
       <div class="doc-item">
-        <div><strong>3. 教培系统离网与在线双模柔性数据交换方案 V1.0</strong><div style="font-size:11.5px;color:var(--light);margin-top:2px">说明无网文件摆渡、在线接口对接及安全审计方式</div></div>
-        <a class="proto-link" href="https://zhangyinbeijing-svg.github.io/教培系统/需求/教培系统离网与在线双模柔性数据交换方案V1.0.docx" target="_blank">下载 .docx ↗</a>
+        <div><strong>3. 教培系统离网与在线双模柔性数据交换方案 V1.0</strong><div class="doc-desc">说明无网文件摆渡、在线接口对接及安全审计方式</div></div>
+        <a class="proto-link gold" href="https://zhangyinbeijing-svg.github.io/教培系统/需求/教培系统离网与在线双模柔性数据交换方案V1.0.docx" target="_blank">下载 .docx ↗</a>
+      </div>
+      <div class="doc-item">
+        <div><strong>4. 培训班预算与结算管理模块改造方案 V1.1</strong><div class="doc-desc">涵盖 9 项明细自动测算、禁支拦截、三对照与 ≥10 万元必审</div></div>
+        <a class="proto-link gold" href="https://zhangyinbeijing-svg.github.io/教培系统/需求/培训班预算与结算管理模块改造方案V1.1.docx" target="_blank">下载 .docx ↗</a>
       </div>
     </section>
   </div>
 
-  <div class="footer-note">干部**学院教培管理系统 · 客户意见反馈与方案原型对照表</div>
+  <div class="footer-note">干部**学院教培管理系统 · 客户意见反馈与方案原型对照表 · 朱砂云境</div>
 </div>
 
 <script>
