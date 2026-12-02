@@ -1273,7 +1273,7 @@
         singleSession: true,
         otpEnabled: true,
         otpScope: 'all', // 'all' | 'privileged' | 'optional'
-        otpPeriod: 20,
+        otpPeriod: 60,
         otpUnboundMode: 'guide', // 'guide' | 'block'
         updatedAt: '2026-10-15 09:30:00',
         updatedBy: '陈保密 (安全保密管理员)'
@@ -1283,6 +1283,10 @@
     getSecurityPolicy() {
       if (!this.data.securityPolicy) {
         this.data.securityPolicy = this._defaultSecurityPolicy();
+        this.save();
+      } else if (this.data.securityPolicy.otpPeriod === 20) {
+        // 自动平滑迁移旧版 20s 缓存至 60s
+        this.data.securityPolicy.otpPeriod = 60;
         this.save();
       }
       return Object.assign(this._defaultSecurityPolicy(), this.data.securityPolicy);
@@ -1512,7 +1516,7 @@
       return this._sha1(oPad.concat(this._sha1(iPad.concat(msgBytes))));
     }
 
-    generateTotp(secret, period = 20, timeMs = Date.now()) {
+    generateTotp(secret, period = 60, timeMs = Date.now()) {
       const key = this._base32ToBytes(secret);
       const counter = Math.floor(timeMs / 1000 / period);
       const msg = [0, 0, 0, 0, (counter >>> 24) & 0xff, (counter >>> 16) & 0xff, (counter >>> 8) & 0xff, counter & 0xff];
@@ -1522,7 +1526,7 @@
       return String(bin % 1000000).padStart(6, '0');
     }
 
-    verifyTotp(secret, inputCode, period = 20, windowSteps = 1) {
+    verifyTotp(secret, inputCode, period = 60, windowSteps = 1) {
       const code = String(inputCode || '').replace(/\s+/g, '');
       if (!/^\d{6}$/.test(code) || !secret) return false;
       const now = Date.now();
@@ -1532,7 +1536,7 @@
       return false;
     }
 
-    buildOtpPayload(meta, secret, period = 20) {
+    buildOtpPayload(meta, secret, period = 60) {
       return `otpauth://totp/${encodeURIComponent('学院教培系统:' + meta.account)}?secret=${secret}&issuer=${encodeURIComponent('干部学院教培系统')}&name=${encodeURIComponent(meta.name)}&dept=${encodeURIComponent(meta.dept)}&role=${encodeURIComponent(meta.role)}&uid=${encodeURIComponent(meta.id)}&period=${period}&digits=6`;
     }
 

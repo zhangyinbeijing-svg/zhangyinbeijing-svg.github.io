@@ -423,8 +423,8 @@
       <!-- 已绑定 OTP 视图 -->
       <div id="otpBoundPane">
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-2);">
-          <span>请输入 6 位动态验证码（每 <b id="otpPeriodLbl">20</b> 秒刷新）：</span>
-          <span style="font-family:Consolas,monospace;font-weight:700;color:var(--primary);" id="otpCountdownText">剩余 20s</span>
+          <span>请输入 6 位动态验证码（每 <b id="otpPeriodLbl">60</b> 秒刷新）：</span>
+          <span style="font-family:Consolas,monospace;font-weight:700;color:var(--primary);" id="otpCountdownText">剩余 60s</span>
         </div>
 
         <div class="otp-inputs" id="otpInputs">
@@ -496,7 +496,7 @@ let loginBindPayload = '';
 function getPol() {
   return window.TREA_STORE ? window.TREA_STORE.getSecurityPolicy() : {
     minLen: 10, reqUpper: true, reqLower: true, reqDigit: true, reqSpecial: true,
-    maxFailCount: 5, lockMinutes: 30, sessionTimeout: 30, otpEnabled: true, otpScope: 'all', otpPeriod: 20, otpUnboundMode: 'guide'
+    maxFailCount: 5, lockMinutes: 30, sessionTimeout: 30, otpEnabled: true, otpScope: 'all', otpPeriod: 60, otpUnboundMode: 'guide'
   };
 }
 
@@ -633,7 +633,7 @@ function enterStep2() {
     document.getElementById('step2Desc').textContent = '请打开手机离线动态令牌 APP，输入当前显示的 6 位动态数字验证码';
     document.getElementById('otpBoundPane').classList.remove('hidden');
     document.getElementById('otpUnboundPane').classList.add('hidden');
-    document.getElementById('otpPeriodLbl').textContent = pol.otpPeriod || 20;
+    document.getElementById('otpPeriodLbl').textContent = pol.otpPeriod || 60;
     document.getElementById('otpErrMsg').textContent = '';
     clearOtpInputs();
     startOtpCountdown();
@@ -671,7 +671,7 @@ function backToStep1() {
 
 function startOtpCountdown() {
   stopOtpCountdown();
-  const period = getPol().otpPeriod || 20;
+  const period = getPol().otpPeriod || 60;
   const tick = () => {
     const nowSec = Math.floor(Date.now() / 1000);
     const remain = period - (nowSec % period);
@@ -720,7 +720,7 @@ function verifyOtpAndLogin() {
   const pol = getPol();
   const meta = window.TREA_STORE.getAccountMetaByRole(currentRole);
   const sec = window.TREA_STORE.getUserSecurity(meta.id);
-  const ok = window.TREA_STORE.verifyTotp(sec.otpSecret, code, pol.otpPeriod || 20, 1);
+  const ok = window.TREA_STORE.verifyTotp(sec.otpSecret, code, pol.otpPeriod || 60, 1);
 
   if (!ok) {
     document.querySelectorAll('#otpInputs .otp-digit').forEach(i => {
@@ -760,11 +760,11 @@ function prepareLoginBindQr(forceNew) {
   if (forceNew || !loginBindSecret) {
     loginBindSecret = window.TREA_STORE.generateBase32Secret(16);
   }
-  loginBindPayload = window.TREA_STORE.buildOtpPayload(meta, loginBindSecret, pol.otpPeriod || 20);
+  loginBindPayload = window.TREA_STORE.buildOtpPayload(meta, loginBindSecret, pol.otpPeriod || 60);
   try {
     localStorage.setItem('TREA_OTP_PENDING_QR_V1', JSON.stringify({
       uid: meta.id, account: meta.account, name: meta.name, dept: meta.dept, role: meta.role,
-      secret: loginBindSecret, period: pol.otpPeriod || 20, payload: loginBindPayload,
+      secret: loginBindSecret, period: pol.otpPeriod || 60, payload: loginBindPayload,
       createdAt: new Date().toLocaleString('zh-CN', { hour12: false })
     }));
   } catch (e) {}
@@ -810,7 +810,7 @@ function verifyFirstBindAndLogin() {
   }
 
   const pol = getPol();
-  const ok = window.TREA_STORE.verifyTotp(loginBindSecret, code, pol.otpPeriod || 20, 1);
+  const ok = window.TREA_STORE.verifyTotp(loginBindSecret, code, pol.otpPeriod || 60, 1);
   if (!ok) {
     const meta = window.TREA_STORE.getAccountMetaByRole(currentRole);
     window.TREA_STORE.appendLoginLog(meta.id, '账号密码 + 登录前初次绑定OTP', '绑定校验失败');
@@ -831,17 +831,19 @@ function verifyFirstBindAndLogin() {
 }
 
 function openPhoneApp() {
+  const pol = getPol();
   const meta = window.TREA_STORE.getAccountMetaByRole(currentRole);
   const sec = window.TREA_STORE.getUserSecurity(meta.id);
   if (sec && sec.otpBound && sec.otpSecret) {
-    // 方便演示：若手机端尚未绑定，把当前角色密钥放入预设提示
     try {
       localStorage.setItem('TREA_OTP_LOGIN_HINT_V1', JSON.stringify({
-        uid: meta.id, account: meta.account, name: meta.name, dept: meta.dept, role: meta.role, secret: sec.otpSecret
+        uid: meta.id, account: meta.account, name: meta.name, dept: meta.dept, role: meta.role,
+        secret: sec.otpSecret, period: pol.otpPeriod || 60,
+        boundAt: sec.otpBoundAt || new Date().toLocaleString('zh-CN', { hour12: false })
       }));
     } catch (e) {}
   }
-  window.open('../phone/otp-token.html', 'TreaPhoneOtp', 'width=440,height=840,noopener');
+  window.open('../phone/otp-token.html?mode=login', 'TreaPhoneOtp', 'width=440,height=840,noopener');
 }
 
 // 绑定 6 格 OTP 输入自动跳格、退格与整串粘贴

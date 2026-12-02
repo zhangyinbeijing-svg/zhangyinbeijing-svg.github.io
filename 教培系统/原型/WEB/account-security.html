@@ -137,7 +137,7 @@
       <div class="card-body">
         <div class="sec-title" style="margin-top:0;">📱 手机动态令牌（OTP）绑定</div>
         <div class="alert" style="margin-bottom:10px;">
-          🛡️ 打开手机「动态令牌 APP」扫描下方二维码完成绑定，每 <b>20 秒</b>刷新一次 6 位验证码。
+          🛡️ 打开手机「动态令牌 APP」扫描下方二维码完成绑定，每 <b>60 秒</b>刷新一次 6 位验证码。
         </div>
 
         <div id="otpSectionBody"></div>
@@ -258,7 +258,7 @@ function renderOtpSection(meta, sec, pol) {
             绑定终端：${sec.otpDevice || '手机动态令牌 APP (离线版)'} ｜ 绑定时间：${sec.otpBoundAt || '—'}
           </div>
           <div style="font-size:12px;color:#047857;margin-top:2px;">
-            种子密钥指纹：<code style="background:#d1fae5;padding:1px 6px;border-radius:4px;">${masked}</code> ｜ 刷新步长：<b>20 秒 / 6 位</b>
+            种子密钥指纹：<code style="background:#d1fae5;padding:1px 6px;border-radius:4px;">${masked}</code> ｜ 刷新步长：<b>60 秒 / 6 位</b>
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -315,7 +315,7 @@ function generateNewQr(rerender) {
   const meta = getMeta();
   const pol = window.TREA_STORE.getSecurityPolicy();
   pendingSecret = window.TREA_STORE.generateBase32Secret(16);
-  pendingPayload = window.TREA_STORE.buildOtpPayload(meta, pendingSecret, pol.otpPeriod || 20);
+  pendingPayload = window.TREA_STORE.buildOtpPayload(meta, pendingSecret, pol.otpPeriod || 60);
   try {
     localStorage.setItem('TREA_OTP_PENDING_QR_V1', JSON.stringify({
       uid: meta.id,
@@ -324,7 +324,7 @@ function generateNewQr(rerender) {
       dept: meta.dept,
       role: meta.role,
       secret: pendingSecret,
-      period: pol.otpPeriod || 20,
+      period: pol.otpPeriod || 60,
       payload: pendingPayload,
       createdAt: new Date().toLocaleString('zh-CN', { hour12: false })
     }));
@@ -347,8 +347,8 @@ function openPhoneWithBound() {
   try {
     localStorage.setItem('TREA_OTP_PENDING_QR_V1', JSON.stringify({
       uid: meta.id, account: meta.account, name: meta.name, dept: meta.dept, role: meta.role,
-      secret: sec.otpSecret, period: pol.otpPeriod || 20,
-      payload: window.TREA_STORE.buildOtpPayload(meta, sec.otpSecret, pol.otpPeriod || 20),
+      secret: sec.otpSecret, period: pol.otpPeriod || 60,
+      payload: window.TREA_STORE.buildOtpPayload(meta, sec.otpSecret, pol.otpPeriod || 60),
       createdAt: new Date().toLocaleString('zh-CN', { hour12: false })
     }));
   } catch (e) {}
@@ -376,10 +376,10 @@ function activateOtpBinding() {
     return;
   }
   const pol = window.TREA_STORE.getSecurityPolicy();
-  const ok = window.TREA_STORE.verifyTotp(pendingSecret, code, pol.otpPeriod || 20, 1);
+  const ok = window.TREA_STORE.verifyTotp(pendingSecret, code, pol.otpPeriod || 60, 1);
   if (!ok) {
     msg.style.color = '#dc2626';
-    msg.textContent = '❌ 验证码不匹配，请确认手机端已扫描上方最新二维码并核对当前 20s 动态码';
+    msg.textContent = '❌ 验证码不匹配，请确认手机端已扫描上方最新二维码并核对当前 60s 动态码';
     return;
   }
   const meta = getMeta();
@@ -406,13 +406,13 @@ function testBoundOtp() {
     res.textContent = '请输入 6 位数字';
     return;
   }
-  const ok = window.TREA_STORE.verifyTotp(sec.otpSecret, code, pol.otpPeriod || 20, 1);
+  const ok = window.TREA_STORE.verifyTotp(sec.otpSecret, code, pol.otpPeriod || 60, 1);
   if (ok) {
     res.style.color = '#15803d';
     res.textContent = '✅ 动态码校验通过，手机时钟与后台完全同步！';
   } else {
     res.style.color = '#dc2626';
-    res.textContent = '❌ 校验未通过，请核对手机端绑定账号与当前 20s 验证码';
+    res.textContent = '❌ 校验未通过，请核对手机端绑定账号与当前 60s 验证码';
   }
 }
 

@@ -486,7 +486,7 @@ body {
           </div>
           <div style="text-align:left;font-size:11.5px;opacity:0.88;line-height:1.55;">
             <div id="ringStatusText">安全有效 · 本地时钟同步</div>
-            <div style="opacity:0.75;">算法：RFC 6238 TOTP (20s)</div>
+            <div style="opacity:0.75;">算法：RFC 6238 TOTP (60s)</div>
           </div>
         </div>
 
@@ -538,22 +538,22 @@ body {
 <!-- 桌面端右侧交互联动说明卡 -->
 <aside class="side-guide">
   <h3>📱 离线令牌联动演示指南</h3>
-  <p>本页面与 WEB 后台共享同一套 <b>RFC 6238 20 秒 TOTP 算法</b>（纯前端离线运算，无需服务器）：</p>
+  <p>本页面与 WEB 后台共享同一套 <b>RFC 6238 60 秒 TOTP 算法</b>（纯前端离线运算，无需服务器）：</p>
   <p style="margin-top:8px;">
-    1. 在 WEB 后台「<b>个人账户安全设置</b>」生成离线二维码；<br>
-    2. 在左侧手机点击「<b>扫一扫</b>」即可直接识别后台二维码并获取用户信息；<br>
-    3. 绑定后手机每 <b>20 秒</b>刷新 6 位动态码，可直接填入后台激活或用于 <b>WEB 登录页</b>二次验证；<br>
+    1. 在 WEB 登录页（初次绑定）或后台「<b>个人账户安全设置</b>」生成离线二维码；<br>
+    2. 在左侧手机点击「<b>扫一扫</b>」即可直接识别二维码并获取用户信息；<br>
+    3. 绑定后手机每 <b>60 秒</b>刷新 6 位动态码，可直接填入后台激活或用于 <b>WEB 登录页</b>二次验证；<br>
     4. 支持随时<b>解绑</b>后重新扫码绑定。
   </p>
   <a href="../WEB/login.html" target="_blank">🔑 打开 WEB 登录页（测试二次登录）</a>
   <a href="../WEB/account-security.html" target="_blank">🔐 打开后台个人账户安全设置</a>
-  <a href="../WEB/base.html?page=base-security" target="_blank">⚙️ 打开后台等保三与 OTP 开关</a>
+  <a href="../WEB/base.html?page=base-security" target="_blank">⚙️ 打开后台等保二级与 OTP 开关</a>
   <a href="../home.html">🏠 返回项目交付门户</a>
 </aside>
 
 <script>
 const BIND_KEY = 'TREA_PHONE_OTP_BINDING_V1';
-const PERIOD = 20;
+const PERIOD = 60;
 const CIRCUMFERENCE = 2 * Math.PI * 24; // 150.796
 let currentBinding = null;
 let candidateBind = null;
@@ -756,7 +756,7 @@ function getDetectedBackendQr() {
     dept: '教务管理办',
     role: '三级管理员',
     secret: 'JBSWY3DPEHPK3PXP',
-    period: 20,
+    period: 60,
     isDefaultDemo: true
   };
 }
@@ -807,7 +807,7 @@ function parseManualPayload() {
       dept: u.searchParams.get('dept') || '学院教务',
       role: u.searchParams.get('role') || '管理员',
       secret: secret.toUpperCase(),
-      period: parseInt(u.searchParams.get('period') || '20', 10) || 20
+      period: parseInt(u.searchParams.get('period') || '60', 10) || 60
     });
   } catch (e) {
     showToast('绑定码格式无法解析，请重新从后台复制');
@@ -820,7 +820,7 @@ function openConfirmBind(info) {
     <div><b>绑定系统：</b>干部**学院教培管理系统（内网）</div>
     <div><b>用户姓名：</b>${info.name}（${info.account}）</div>
     <div><b>所属部门：</b>${info.dept} · ${info.role}</div>
-    <div><b>刷新策略：</b>6 位数字 / 每 ${info.period || 20} 秒离线刷新</div>
+    <div><b>刷新策略：</b>6 位数字 / 每 ${info.period || 60} 秒离线刷新</div>
     <div><b>密钥摘要：</b><code style="font-family:Consolas,monospace;">${info.secret.slice(0,4)} •••• ${info.secret.slice(-4)}</code></div>
   `;
   document.getElementById('confirmBindMask').classList.remove('hidden');
@@ -838,7 +838,7 @@ function confirmBindNow() {
   }));
   closeConfirmBind();
   renderView();
-  showToast(`🎉 已绑定 ${currentBinding.name} (${currentBinding.account})，每 20s 刷新动态码`);
+  showToast(`🎉 已绑定 ${currentBinding.name} (${currentBinding.account})，每 60s 刷新动态码`);
 }
 
 function openUnbindSheet() {
@@ -856,16 +856,46 @@ function confirmUnbindNow() {
   showToast('已解绑动态令牌，可重新扫码绑定');
 }
 
+function syncFromLoginHint() {
+  try {
+    const raw = localStorage.getItem('TREA_OTP_LOGIN_HINT_V1');
+    if (!raw) return false;
+    const hint = JSON.parse(raw);
+    if (hint && hint.secret) {
+      saveBinding(Object.assign({}, hint, {
+        period: PERIOD,
+        boundAt: hint.boundAt || new Date().toLocaleString('zh-CN', { hour12: false })
+      }));
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
 // 初始化
 updateClock();
 setInterval(updateClock, 15000);
 loadBinding();
+if (currentBinding && currentBinding.period === 20) {
+  currentBinding.period = PERIOD;
+  saveBinding(currentBinding);
+}
 const mode = new URLSearchParams(location.search).get('mode');
 if (mode === 'scan') {
   openScanner();
+} else if (mode === 'login') {
+  syncFromLoginHint();
+  renderView();
 } else {
   renderView();
 }
+
+// 当 WEB 登录页切换角色点击「打开手机令牌 APP」或刷新二维码时，实时同步手机模拟器视图
+window.addEventListener('storage', e => {
+  if (e.key === 'TREA_OTP_LOGIN_HINT_V1' && e.newValue) {
+    if (syncFromLoginHint()) renderView();
+  }
+});
 </script>
 </body>
 </html>

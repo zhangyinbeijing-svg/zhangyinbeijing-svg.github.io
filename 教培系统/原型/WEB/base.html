@@ -622,7 +622,7 @@ function vSecurityPolicy(){
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line);">
       <div>
         <div class="sec-title" style="margin:0;">🔑 手机动态令牌（OTP）总控开关</div>
-        <div style="font-size:12px;color:var(--text-3);margin-top:3px;">采用 RFC 6238 TOTP 离线算法，手机端无需连接外网，扫码同步密钥后每 20 秒本地生成 6 位动态验证码。</div>
+        <div style="font-size:12px;color:var(--text-3);margin-top:3px;">采用 RFC 6238 TOTP 离线算法，手机端无需连接外网，扫码同步密钥后每 60 秒本地生成 6 位动态验证码。</div>
       </div>
       <label style="display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13.5px;background:${p.otpEnabled?'#ecfdf5':'#f1f5f9'};color:${p.otpEnabled?'#047857':'#475569'};border:1px solid ${p.otpEnabled?'#6ee7b7':'#cbd5e1'};">
         <input type="checkbox" id="spOtpEnabled" ${p.otpEnabled?'checked':''} onchange="toggleOtpPreview(this.checked)" style="width:16px;height:16px;accent-color:#059669;">
@@ -651,7 +651,7 @@ function vSecurityPolicy(){
     <div class="f-2col">
       <div class="f-row" style="margin-bottom:0;">
         <label>动态验证码长度与刷新周期</label>
-        <input class="input" value="6 位纯数字 · 每 20 秒自动刷新（允许 ±1 窗口时间漂移容错）" disabled style="background:#f8fafc;color:var(--text-2);">
+        <input class="input" value="6 位纯数字 · 每 60 秒自动刷新（允许 ±1 窗口时间漂移容错）" disabled style="background:#f8fafc;color:var(--text-2);">
       </div>
       <div class="f-row" style="margin-bottom:0;display:flex;align-items:flex-end;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
         <button class="btn btn-ghost" onclick="location.href='account-security.html'">🔐 个人账户安全设置（绑定二维码）</button>
