@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>公司信息与关于我们 — 中国铁道出版社有限公司</title>
+  <link rel="stylesheet" href="assets/common.css" />
+  <style>
+    .about-banner {
+      background-image:
+        linear-gradient(95deg, rgba(8, 26, 48, 0.92) 0%, rgba(15, 43, 76, 0.78) 55%, rgba(15, 43, 76, 0.3) 100%),
+        url("assets/news-exhibition.jpg");
+    }
+    .about-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      margin-top: 24px;
+      align-items: start;
+    }
+    .about-sidebar {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      position: sticky;
+      top: 96px;
+      box-shadow: var(--shadow-sm);
+    }
+    .about-side-link {
+      display: block;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    .about-side-link:hover, .about-side-link.active {
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+      font-weight: 700;
+    }
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .qual-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .qual-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .qual-card strong { display: block; color: var(--brand-primary); margin-bottom: 6px; font-size: 14.5px; }
+    .qual-card p { margin: 0; font-size: 12.5px; color: var(--text-secondary); }
+    .org-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .org-node {
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--brand-primary);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      background: #ffffff;
+      text-align: center;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--brand-primary);
+    }
+    .fb-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .fb-field label { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 5px; }
+    .fb-field input, .fb-field select, .fb-field textarea {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 13.5px;
+    }
+    .job-item {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    @media (max-width: 900px) {
+      .about-layout { grid-template-columns: 1fr; }
+      .about-sidebar { position: static; display: flex; flex-wrap: wrap; gap: 6px; }
+      .qual-grid, .org-grid, .fb-form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div id="siteHeaderMount"></div>
+
+  <section class="subpage-banner about-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a><span>/</span><span>公司信息与关于我们</span>
+      </nav>
+      <h1>公司信息与客户服务</h1>
+      <p>中国铁道出版社有限公司（1951–2026）企业概况、组织架构、荣誉资质、意见反馈、招贤纳士与图书投稿通道。</p>
+    </div>
+  </section>
+
+  <main class="container about-layout">
+    <aside class="about-sidebar" aria-label="栏目锚点导航">
+      <a href="#intro" class="about-side-link active">公司介绍</a>
+      <a href="#org" class="about-side-link">组织结构</a>
+      <a href="#qual" class="about-side-link">企业资质与获奖</a>
+      <a href="#contact" class="about-side-link">公司位置与联系</a>
+      <a href="#feedback" class="about-side-link">意见反馈（客户服务）</a>
+      <a href="#jobs" class="about-side-link">招贤纳士</a>
+      <a href="#submit" class="about-side-link">图书投稿指南</a>
+    </aside>
+
+    <div class="about-content">
+      <!-- 3.1.2.1 公司介绍 -->
+      <section id="intro" class="section-card">
+        <h2 class="section-title">公司介绍</h2>
+        <p style="margin:14px 0 10px;color:var(--text-secondary);line-height:1.85;">
+          中国铁道出版社有限公司成立于1951年（前身为人民铁道出版社），现隶属于中国国家铁路集团有限公司，是新中国最早成立的中央级科技出版社之一，也是中国铁路行业唯一的中央级专业出版机构。
+        </p>
+        <p style="margin:0;color:var(--text-secondary);line-height:1.85;">
+          七十五年来，我社始终坚持服务铁路改革发展与科技自立自强，出版范围涵盖铁路工程建设、高速铁路核心技术、机车车辆、工务电务、行业建设与技术标准、轨道交通学历与职教教材以及大众铁路文化精品，连续获评全国百佳图书出版单位。
+        </p>
+      </section>
+
+      <!-- 3.1.2.2 组织结构 -->
+      <section id="org" class="section-card">
+        <h2 class="section-title">组织结构</h2>
+        <div class="org-grid">
+          <div class="org-node">总编室 / 选题策划中心</div>
+          <div class="org-node">铁路科技出版中心</div>
+          <div class="org-node">标准规范出版中心</div>
+          <div class="org-node">教材与职教出版中心</div>
+          <div class="org-node">大众与文化出版中心</div>
+          <div class="org-node">数字出版与融合发展部</div>
+          <div class="org-node">发行营销与电商中心</div>
+          <div class="org-node">信息技术与信创运维部</div>
+        </div>
+      </section>
+
+      <!-- 3.1.2.3 & 3.1.2.4 企业资质与获奖情况 -->
+      <section id="qual" class="section-card">
+        <h2 class="section-title" id="awards">企业资质与获奖情况</h2>
+        <div class="qual-grid">
+          <div class="qual-card">
+            <strong>全国百佳图书出版单位</strong>
+            <p>国家新闻出版署评定的一级中央级科技出版机构，具备图书、电子出版物与网络出版全牌照资质。</p>
+          </div>
+          <div class="qual-card">
+            <strong>中国出版政府奖 & 国家出版基金</strong>
+            <p>《中国高速铁路技术》《青藏铁路工程》等百余项重点出版工程屡获国家级出版最高荣誉。</p>
+          </div>
+          <div class="qual-card">
+            <strong>国家新闻出版署融合发展示范单位</strong>
+            <p>建成铁道教育、建设标准、技术标准及融合出版综合服务平台，全面推进生产系统信创化升级。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.1.6.1 & 3.1.6.2 公司位置与联系方式 -->
+      <section id="contact" class="section-card">
+        <h2 class="section-title">公司位置与联系方式</h2>
+        <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-top:16px;align-items:center;">
+          <div style="line-height:2;color:var(--text-secondary);font-size:14px;">
+            <div><strong>总部地址：</strong>北京市西城区右安门西街8号（邮编：100054）</div>
+            <div><strong>周边交通：</strong>菜户营桥 / 大观园站（公交 56、59、49、122、423 路可达）</div>
+            <div><strong>读者服务热线：</strong>010-51873124（工作日 08:30–17:00）</div>
+            <div><strong>发行与团购咨询：</strong>010-51873188</div>
+            <div><strong>官方投稿邮箱：</strong>tougao@tdpress.com</div>
+          </div>
+          <div style="background:var(--brand-tint);border:1px solid var(--border-strong);border-radius:var(--radius-md);padding:24px;text-align:center;">
+            <div style="font-size:28px;margin-bottom:6px;">📍</div>
+            <div style="font-weight:700;color:var(--brand-primary);">北京市西城区右安门西街8号</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">中国铁道出版社有限公司大楼</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.1.6.3 意见反馈（客户服务） -->
+      <section id="feedback" class="section-card">
+        <h2 class="section-title">意见反馈（客户服务）</h2>
+        <p style="margin:8px 0 0;font-size:13px;color:var(--text-muted);">
+          请按问题类别提交您的宝贵意见，联系方式为选填项；后台支持管理员按分类查询与批量导出。
+        </p>
+        <form id="pageFeedbackForm">
+          <div class="fb-form-grid">
+            <div class="fb-field">
+              <label for="pfbCat">问题分类（必选）</label>
+              <select id="pfbCat" required>
+                <option value="图书问题">图书问题</option>
+                <option value="数字产品问题">数字产品问题</option>
+                <option value="网站问题">网站问题</option>
+                <option value="投稿问题">投稿问题</option>
+                <option value="合作事项">合作事项</option>
+                <option value="意见建议">意见建议</option>
+                <option value="其他问题">其他问题</option>
+              </select>
+            </div>
+            <div class="fb-field">
+              <label for="pfbContact">您的联系方式（选填，便于回复）</label>
+              <input id="pfbContact" type="text" placeholder="手机号码或电子邮箱（可留空）" />
+            </div>
+            <div class="fb-field" style="grid-column:1/-1;">
+              <label for="pfbMsg">详细反馈内容（必填）</label>
+              <textarea id="pfbMsg" rows="4" required placeholder="请详细描述您遇到的问题或合作意向..."></textarea>
+            </div>
+          </div>
+          <div style="margin-top:16px;">
+            <button type="submit" class="btn-primary">提交意见反馈</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 3.1.6.4 招贤纳士 -->
+      <section id="jobs" class="section-card">
+        <h2 class="section-title">招贤纳士</h2>
+        <div class="job-item">
+          <div>
+            <strong style="font-size:15px;color:var(--brand-primary);">铁路工程与装备策划编辑（2名）</strong>
+            <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">工作地点：北京西城区 · 硕士及以上 · 铁道工程/机车车辆/交通信息相关专业</div>
+          </div>
+          <button class="btn-outline" onclick="tdShowToast('请发送简历至 hr@tdpress.com（注明应聘岗位）')">投递简历</button>
+        </div>
+        <div class="job-item">
+          <div>
+            <strong style="font-size:15px;color:var(--brand-primary);">数字出版产品经理 / 信创Java研发工程师（2名）</strong>
+            <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">工作地点：北京西城区 · 熟悉 Spring Boot / 达梦数据库 / 知识服务平台建设</div>
+          </div>
+          <button class="btn-outline" onclick="tdShowToast('请发送简历至 hr@tdpress.com（注明应聘岗位）')">投递简历</button>
+        </div>
+      </section>
+
+      <!-- 3.1.6.5 图书投稿 -->
+      <section id="submit" class="section-card">
+        <h2 class="section-title">图书投稿指南</h2>
+        <p style="margin:12px 0 8px;color:var(--text-secondary);line-height:1.8;">
+          诚挚欢迎铁路科研院所专家、工程建设一线技术骨干及高等院校教师向我社投稿。投稿请将<strong>《图书选题申报表》、详细目录、1–2章样章及作者简介</strong>发送至官方投稿邮箱：<strong>tougao@tdpress.com</strong>。
+        </p>
+        <p style="margin:0;color:var(--text-muted);font-size:13px;">
+          编辑部将在收到稿件后 15 个工作日内完成初审并主动与您联系。
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/common.js"></script>
+  <script>
+    tdInitChrome("company");
+    document.getElementById("pageFeedbackForm").addEventListener("submit", e => {
+      e.preventDefault();
+      e.target.reset();
+      tdShowToast("意见反馈提交成功！工作人员将及时分类跟进。");
+    });
+  </script>
+</body>
+</html>

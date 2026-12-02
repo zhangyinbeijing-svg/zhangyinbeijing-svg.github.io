@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>图书商城与高级检索 — 中国铁道出版社有限公司</title>
+  <link rel="stylesheet" href="assets/common.css" />
+  <style>
+    .books-banner {
+      background-image:
+        linear-gradient(95deg, rgba(8, 26, 48, 0.92) 0%, rgba(15, 43, 76, 0.78) 55%, rgba(15, 43, 76, 0.28) 100%),
+        url("assets/hero-hsr.jpg");
+    }
+    .sub-nav-strip {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 0;
+    }
+    .sub-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .mall-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+      margin-top: 24px;
+      align-items: start;
+    }
+    /* Left Facets (3.1.4.1 & 3.2.6.4) */
+    .facet-sidebar {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .facet-group {
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .facet-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .facet-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--brand-primary);
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .facet-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .facet-option:hover { background: var(--brand-tint); color: var(--brand-primary); }
+    .facet-option.active { background: var(--brand-primary); color: #ffffff; font-weight: 600; }
+    .facet-count { font-size: 11.5px; opacity: 0.78; }
+
+    /* Unified Search & Advanced Panel */
+    .mall-search-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mall-search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mall-search-input {
+      flex: 1;
+      min-width: 220px;
+      height: 42px;
+      padding: 0 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+    }
+    .mall-adv-panel {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-strong);
+    }
+    .mall-adv-panel.open { display: block; }
+    .adv-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .adv-field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+    .adv-field input, .adv-field select {
+      width: 100%; height: 36px; padding: 0 10px;
+      border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 13px;
+    }
+
+    .mall-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .mall-book-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .catalog-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .catalog-table th, .catalog-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+    }
+    .catalog-table th { background: var(--bg-subtle); color: var(--brand-primary); font-weight: 700; }
+
+    @media (max-width: 1080px) {
+      .mall-layout { grid-template-columns: 1fr; }
+      .mall-book-grid { grid-template-columns: repeat(3, 1fr); }
+      .adv-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .mall-book-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .adv-grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div id="siteHeaderMount"></div>
+
+  <section class="subpage-banner books-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a><span>/</span><span>图书</span><span>/</span><span id="crumbCurrent">图书商城</span>
+      </nav>
+      <h1>图书商城与一体化高级检索</h1>
+      <p>与首页推荐区数据强一致，支持多级分面收窄、15字段渐进高级检索、ISBN自动识别及书目周期下载。</p>
+    </div>
+  </section>
+
+  <!-- 图书二级栏目切换条 (3.1.4.1 ~ 3.1.4.5) -->
+  <div class="sub-nav-strip">
+    <div class="container sub-nav-inner">
+      <div class="pill-tabs" role="tablist">
+        <button type="button" class="pill-tab active" data-sec="mall">图书商城</button>
+        <button type="button" class="pill-tab" data-sec="catalog">书目下载</button>
+        <button type="button" class="pill-tab" data-sec="reviews">书评书荐</button>
+        <button type="button" class="pill-tab" data-sec="monthly">月度好书</button>
+        <button type="button" class="pill-tab" data-sec="awards">国奖图书</button>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-muted);">
+        检索范围：当前标签页 ∩ 当前分面分类 · 支持生成独立分享链接
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- ========== 视图 1：图书商城（含左侧分面 + 一体化高级检索） ========== -->
+    <div id="view-mall" class="mall-layout">
+      <!-- 左侧分面筛选（3.2.6.4 分面配置） -->
+      <aside class="facet-sidebar" aria-label="左侧分面筛选">
+        <div class="facet-group">
+          <div class="facet-title">
+            <span>图书分类</span>
+            <button type="button" style="border:none;background:none;color:var(--brand-secondary);font-size:12px;" onclick="resetFacets()">清空筛选</button>
+          </div>
+          <div id="facetCat"></div>
+        </div>
+        <div class="facet-group">
+          <div class="facet-title"><span>价格区间</span></div>
+          <div id="facetPrice"></div>
+        </div>
+        <div class="facet-group">
+          <div class="facet-title"><span>出版年份</span></div>
+          <div id="facetYear"></div>
+        </div>
+        <div class="facet-group">
+          <div class="facet-title"><span>电子书 / 装帧</span></div>
+          <div id="facetEbook"></div>
+        </div>
+      </aside>
+
+      <!-- 右侧检索与列表区 -->
+      <div>
+        <div class="mall-search-card">
+          <div class="mall-search-row">
+            <input type="text" id="mallKeyword" class="mall-search-input" placeholder="输入书名、作者、10/13位ISBN或关键词（支持双引号精确匹配）..." />
+            <button type="button" class="btn-primary" id="mallSearchBtn">检索</button>
+            <button type="button" class="btn-outline" id="mallAdvToggle">高级检索 ▾</button>
+          </div>
+          <div class="mall-adv-panel" id="mallAdvPanel">
+            <div class="adv-grid-4">
+              <div class="adv-field"><label for="fTitle">书名</label><input id="fTitle" type="text" placeholder="如：复兴号" /></div>
+              <div class="adv-field"><label for="fAuthor">作者（空格分隔为且）</label><input id="fAuthor" type="text" placeholder="如：张波" /></div>
+              <div class="adv-field"><label for="fIsbn">ISBN</label><input id="fIsbn" type="text" placeholder="978-7-113-..." /></div>
+              <div class="adv-field"><label for="fBinding">装帧</label>
+                <select id="fBinding"><option value="">不限</option><option value="精装">精装</option><option value="平装">平装</option></select>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <span style="font-size:12.5px;color:var(--brand-primary);font-weight:600;" id="mallLiveCount">实时命中：12 种图书</span>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="btn-outline" onclick="copyShareUrl()">复制独立检索链接</button>
+                <button type="button" class="btn-outline" onclick="resetFacets()">重置条件</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="mall-toolbar">
+            <div class="pill-tabs" role="tablist">
+              <button type="button" class="pill-tab active" data-malltab="featured">精品图书</button>
+              <button type="button" class="pill-tab" data-malltab="new">新书速递</button>
+              <button type="button" class="pill-tab" data-malltab="all">全部图书</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="font-size:13px;color:var(--text-muted);" id="resultSummary">共找到 12 种图书</span>
+              <select id="mallSort" style="height:34px;border:1px solid var(--border-strong);border-radius:4px;padding:0 8px;font-size:12.5px;">
+                <option value="default">默认排序（权重→出版时间）</option>
+                <option value="date">最新出版优先</option>
+                <option value="priceAsc">定价从低到高</option>
+                <option value="priceDesc">定价从高到低</option>
+              </select>
+            </div>
+          </div>
+          <div class="mall-book-grid" id="mallBookGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== 视图 2：书目下载 (3.1.4.2) ========== -->
+    <section id="view-catalog" class="section-card" style="display:none;margin-top:24px;">
+      <h2 class="section-title" style="margin-bottom:18px;">周期可供书目下载</h2>
+      <table class="catalog-table">
+        <thead>
+          <tr><th>书目周期与名称</th><th>涵盖类别</th><th>更新日期</th><th>文件格式</th><th>操作</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2026年第四季度全品种可供书目总表</td><td>铁路专业 / 教材 / 标准 / 大众</td><td>2026-11-25</td><td>Excel (.xlsx) · 4.2 MB</td><td><button class="btn-outline" onclick="tdShowToast('正在下载：2026Q4全品种可供书目.xlsx')">↓ 下载附件</button></td></tr>
+          <tr><td>2026秋季全国高等职业教育轨道交通规划教材书目</td><td>高职 / 中职 / 本科教材</td><td>2026-10-18</td><td>Excel (.xlsx) · 1.8 MB</td><td><button class="btn-outline" onclick="tdShowToast('正在下载：2026秋季职教教材书目.xlsx')">↓ 下载附件</button></td></tr>
+          <tr><td>2026年度铁路工程建设标准与技术标准（TB）目录</td><td>建设标准 / 技术标准</td><td>2026-09-30</td><td>PDF (.pdf) · 3.1 MB</td><td><button class="btn-outline" onclick="tdShowToast('正在下载：2026铁路标准目录.pdf')">↓ 下载附件</button></td></tr>
+          <tr><td>建社75周年重点精品图书与获奖书目推荐清单</td><td>精品图书 / 国奖图书</td><td>2026-09-01</td><td>PDF (.pdf) · 5.6 MB</td><td><button class="btn-outline" onclick="tdShowToast('正在下载：75周年精品推荐书目.pdf')">↓ 下载附件</button></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ========== 视图 3：书评书荐 / 月度好书 / 国奖图书 ========== -->
+    <section id="view-special" class="section-card" style="display:none;margin-top:24px;">
+      <h2 class="section-title" id="specialTitle" style="margin-bottom:18px;">专题推荐</h2>
+      <div class="mall-book-grid" id="specialGrid"></div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/common.js"></script>
+  <script>
+    tdInitChrome("books");
+
+    const params = new URLSearchParams(location.search);
+    const mallState = {
+      section: params.get("section") || "mall",
+      tab: params.get("tab") || "all",
+      cat: "",
+      price: "",
+      year: "",
+      ebook: "",
+      q: params.get("q") || "",
+      sort: "default"
+    };
+
+    function switchSection(sec) {
+      mallState.section = sec;
+      const names = { mall: "图书商城", catalog: "书目下载", reviews: "书评书荐", monthly: "月度好书", awards: "国奖图书" };
+      document.getElementById("crumbCurrent").textContent = names[sec] || "图书商城";
+      document.querySelectorAll("[data-sec]").forEach(b => b.classList.toggle("active", b.dataset.sec === sec));
+      document.getElementById("view-mall").style.display = sec === "mall" ? "grid" : "none";
+      document.getElementById("view-catalog").style.display = sec === "catalog" ? "block" : "none";
+      document.getElementById("view-special").style.display = ["reviews", "monthly", "awards"].includes(sec) ? "block" : "none";
+
+      if (["reviews", "monthly", "awards"].includes(sec)) {
+        document.getElementById("specialTitle").textContent = names[sec];
+        const list = sec === "awards" ? TD_BOOKS.filter(b => b.award) :
+                     sec === "monthly" ? TD_BOOKS.slice(0, 8) : TD_BOOKS.filter(b => b.featured);
+        document.getElementById("specialGrid").innerHTML = list.map(tdRenderBookCard).join("");
+      }
+    }
+
+    function getFilteredBooks() {
+      const kw = (document.getElementById("mallKeyword").value || "").trim().toLowerCase();
+      const fTitle = (document.getElementById("fTitle").value || "").trim().toLowerCase();
+      const fAuthor = (document.getElementById("fAuthor").value || "").trim().toLowerCase();
+      const fIsbn = (document.getElementById("fIsbn").value || "").replace(/[-\s]/g, "").toLowerCase();
+      const fBinding = document.getElementById("fBinding").value;
+
+      let list = TD_BOOKS.filter(b => {
+        if (mallState.tab === "featured" && !b.featured) return false;
+        if (mallState.tab === "new" && !b.isNew) return false;
+        if (mallState.cat && b.cat !== mallState.cat) return false;
+        if (mallState.price === "0-50" && b.price > 50) return false;
+        if (mallState.price === "50-100" && (b.price <= 50 || b.price > 100)) return false;
+        if (mallState.price === "100+" && b.price <= 100) return false;
+        if (mallState.year && b.pubDate.slice(0, 4) !== mallState.year) return false;
+        if (mallState.ebook === "yes" && !b.ebook) return false;
+        if (fBinding && b.binding !== fBinding) return false;
+        if (fTitle && !b.title.toLowerCase().includes(fTitle)) return false;
+        if (fAuthor && !fAuthor.split(/\s+/).every(p => b.author.toLowerCase().includes(p))) return false;
+        if (fIsbn && !b.isbn.replace(/[-\s]/g, "").toLowerCase().includes(fIsbn)) return false;
+        if (kw) {
+          const hay = `${b.title} ${b.author} ${b.isbn} ${b.cat} ${b.series}`.toLowerCase();
+          if (!hay.includes(kw) && !b.isbn.replace(/[-\s]/g, "").includes(kw.replace(/[-\s]/g, ""))) return false;
+        }
+        return true;
+      });
+
+      if (mallState.sort === "date") list.sort((a, b) => b.pubDate.localeCompare(a.pubDate));
+      else if (mallState.sort === "priceAsc") list.sort((a, b) => a.price - b.price);
+      else if (mallState.sort === "priceDesc") list.sort((a, b) => b.price - a.price);
+      else list.sort((a, b) => (b.weight - a.weight) || b.pubDate.localeCompare(a.pubDate));
+      return list;
+    }
+
+    function renderFacets() {
+      const cats = ["铁路专业", "教材", "标准规范", "大众"];
+      document.getElementById("facetCat").innerHTML = cats.map(c => {
+        const cnt = TD_BOOKS.filter(b => b.cat === c).length;
+        return `<div class="facet-option ${mallState.cat === c ? 'active' : ''}" onclick="toggleFacet('cat','${c}')"><span>${c}</span><span class="facet-count">${cnt}</span></div>`;
+      }).join("");
+
+      const prices = [["0-50", "0–50元"], ["50-100", "50–100元"], ["100+", "100元以上"]];
+      document.getElementById("facetPrice").innerHTML = prices.map(([v, lbl]) => `
+        <div class="facet-option ${mallState.price === v ? 'active' : ''}" onclick="toggleFacet('price','${v}')"><span>${lbl}</span></div>
+      `).join("");
+
+      const years = ["2026", "2025"];
+      document.getElementById("facetYear").innerHTML = years.map(y => `
+        <div class="facet-option ${mallState.year === y ? 'active' : ''}" onclick="toggleFacet('year','${y}')"><span>${y}年出版</span></div>
+      `).join("");
+
+      document.getElementById("facetEbook").innerHTML = `
+        <div class="facet-option ${mallState.ebook === 'yes' ? 'active' : ''}" onclick="toggleFacet('ebook','yes')"><span>仅看含电子书</span></div>
+      `;
+    }
+
+    function renderMall() {
+      const list = getFilteredBooks();
+      document.getElementById("resultSummary").textContent = `共找到 ${list.length} 种图书`;
+      document.getElementById("mallLiveCount").textContent = `实时命中：${list.length} 种图书`;
+      const grid = document.getElementById("mallBookGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--text-muted);">未找到符合条件的图书，可放宽条件或前往 <a href="digital.html#ai" style="color:var(--brand-secondary);font-weight:600;text-decoration:underline;">知识服务平台</a> 检索更多书目。</div>`;
+      } else {
+        grid.innerHTML = list.map(tdRenderBookCard).join("");
+      }
+      renderFacets();
+    }
+
+    window.toggleFacet = function(key, val) {
+      mallState[key] = mallState[key] === val ? "" : val;
+      renderMall();
+    };
+    window.resetFacets = function() {
+      mallState.cat = mallState.price = mallState.year = mallState.ebook = "";
+      ["mallKeyword", "fTitle", "fAuthor", "fIsbn", "fBinding"].forEach(id => document.getElementById(id).value = "");
+      renderMall();
+      tdShowToast("已重置全部检索与分面条件");
+    };
+    window.copyShareUrl = function() {
+      tdShowToast("已生成并复制当前图书高级检索独立链接");
+    };
+
+    document.querySelectorAll("[data-sec]").forEach(b => b.addEventListener("click", () => switchSection(b.dataset.sec)));
+    document.querySelectorAll("[data-malltab]").forEach(b => b.addEventListener("click", () => {
+      mallState.tab = b.dataset.malltab;
+      document.querySelectorAll("[data-malltab]").forEach(x => x.classList.toggle("active", x === b));
+      renderMall();
+    }));
+    document.getElementById("mallAdvToggle").addEventListener("click", () => {
+      document.getElementById("mallAdvPanel").classList.toggle("open");
+    });
+    document.getElementById("mallSearchBtn").addEventListener("click", renderMall);
+    document.getElementById("mallSort").addEventListener("change", e => { mallState.sort = e.target.value; renderMall(); });
+    ["mallKeyword", "fTitle", "fAuthor", "fIsbn", "fBinding"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderMall);
+      document.getElementById(id).addEventListener("change", renderMall);
+    });
+
+    if (mallState.q) document.getElementById("mallKeyword").value = mallState.q;
+    document.querySelectorAll("[data-malltab]").forEach(x => x.classList.toggle("active", x.dataset.malltab === mallState.tab));
+    switchSection(mallState.section);
+    renderMall();
+  </script>
+</body>
+</html>

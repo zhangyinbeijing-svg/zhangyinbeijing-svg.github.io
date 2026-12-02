@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>资讯详情 — 中国铁道出版社有限公司</title>
+  <link rel="stylesheet" href="assets/common.css" />
+  <style>
+    .art-banner {
+      background-image:
+        linear-gradient(95deg, rgba(15, 43, 76, 0.92) 0%, rgba(30, 77, 130, 0.80) 60%, rgba(15, 43, 76, 0.35) 100%),
+        url("assets/news-exhibition.jpg");
+      padding: 24px 0;
+    }
+    .art-layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 24px;
+      margin-top: 24px;
+      align-items: start;
+    }
+    .art-header {
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .art-badges {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .art-title {
+      margin: 0 0 14px;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--brand-primary);
+    }
+    .art-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .art-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .font-btn {
+      padding: 3px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+    .font-btn.active {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #ffffff;
+    }
+    .art-cover-figure {
+      margin: 0 0 22px;
+    }
+    .art-cover-figure img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .art-cover-figure figcaption {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .art-lead {
+      background: var(--brand-tint);
+      border-left: 4px solid var(--brand-accent);
+      padding: 14px 18px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 20px;
+      font-size: 15px;
+      color: var(--brand-primary);
+      font-weight: 500;
+      line-height: 1.75;
+    }
+    .art-body {
+      font-size: 15.5px;
+      line-height: 1.95;
+      color: var(--text-primary);
+    }
+    .art-body p { margin: 0 0 16px; text-indent: 2em; }
+    .art-body h3 {
+      margin: 24px 0 12px;
+      font-size: 18px;
+      color: var(--brand-primary);
+      padding-left: 10px;
+      border-left: 3px solid var(--brand-secondary);
+    }
+    .art-prev-next {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .pn-link {
+      display: block;
+      padding: 12px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      transition: all var(--transition);
+    }
+    .pn-link:hover {
+      border-color: var(--brand-secondary);
+      background: var(--brand-tint);
+    }
+    .pn-label { font-size: 11.5px; color: var(--text-muted); margin-bottom: 4px; }
+    .pn-title { font-size: 13.5px; font-weight: 600; color: var(--brand-primary); }
+
+    /* Sidebar */
+    .side-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    .side-news-item {
+      display: flex;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-light);
+      align-items: center;
+    }
+    .side-news-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .side-news-item img {
+      width: 82px;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .side-news-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .side-news-item:hover .side-news-title { color: var(--brand-secondary); }
+    .side-news-date { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+    @media (max-width: 960px) {
+      .art-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .art-title { font-size: 20px; }
+      .art-prev-next { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div id="siteHeaderMount"></div>
+
+  <section class="subpage-banner art-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a><span>/</span>
+        <a href="news.html">动态资讯</a><span>/</span>
+        <a id="crumbCat" href="news.html">社内资讯</a><span>/</span>
+        <span>正文详情</span>
+      </nav>
+    </div>
+  </section>
+
+  <main class="container art-layout">
+    <article class="section-card" id="articleMain"></article>
+
+    <aside>
+      <div class="side-box">
+        <h3 class="section-title" style="font-size:16px;margin-bottom:10px;">相关资讯推荐</h3>
+        <div id="sideNewsList"></div>
+      </div>
+
+      <div class="side-box" style="background:linear-gradient(150deg,var(--footer-bg-start),var(--brand-secondary));color:#fff;">
+        <div style="font-size:11.5px;color:#f6d38b;font-weight:700;margin-bottom:6px;">1951 — 2026</div>
+        <h3 style="margin:0 0 8px;font-size:17px;">建社75周年专题与精品书城</h3>
+        <p style="margin:0 0 14px;font-size:12.5px;color:rgba(255,255,255,0.85);">
+          探索七十五载铁道出版典藏力作，一站式检索铁路科技、标准规范与职教教材。
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="news.html?cat=anniversary" class="btn-outline" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.45);">75周年专题</a>
+          <a href="books.html" class="btn-outline" style="background:#fff;color:var(--brand-primary);border-color:#fff;">进入图书商城</a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/common.js"></script>
+  <script>
+    tdInitChrome("news");
+
+    const id = Number(new URLSearchParams(location.search).get("id")) || 1;
+    const idx = TD_NEWS.findIndex(n => n.id === id);
+    const art = idx >= 0 ? TD_NEWS[idx] : TD_NEWS[0];
+    const prevArt = idx > 0 ? TD_NEWS[idx - 1] : null;
+    const nextArt = idx >= 0 && idx < TD_NEWS.length - 1 ? TD_NEWS[idx + 1] : null;
+
+    document.title = `${art.title} — 中国铁道出版社有限公司`;
+    const crumbCat = document.getElementById("crumbCat");
+    crumbCat.textContent = art.catName;
+    crumbCat.href = `news.html?cat=${art.cat}`;
+
+    document.getElementById("articleMain").innerHTML = `
+      <header class="art-header">
+        <div class="art-badges">
+          <span class="badge-pill badge-jp" style="background:var(--brand-primary);">${art.catName}</span>
+          ${art.top ? '<span class="badge-pill badge-top">置顶</span>' : ''}
+        </div>
+        <h1 class="art-title">${art.title}</h1>
+        <div class="art-meta-bar">
+          <div>
+            发布日期：<strong>${art.date}</strong> &nbsp;|&nbsp;
+            来源：中国铁道出版社有限公司 &nbsp;|&nbsp;
+            浏览量：1,286
+          </div>
+          <div class="art-tools">
+            <span>字号：</span>
+            <button type="button" class="font-btn" data-fs="14px">小</button>
+            <button type="button" class="font-btn active" data-fs="15.5px">中</button>
+            <button type="button" class="font-btn" data-fs="17.5px">大</button>
+            <button type="button" class="font-btn" onclick="tdShowToast('已复制文章链接，支持直接分享')">分享</button>
+          </div>
+        </div>
+      </header>
+
+      <figure class="art-cover-figure">
+        <img src="${art.img}" alt="${art.title}" />
+        <figcaption>${art.title}（配图）</figcaption>
+      </figure>
+
+      <div class="art-lead">
+        导读：${art.summary}
+      </div>
+
+      <div class="art-body" id="artBodyText">
+        <p>${art.summary} 此次工作紧扣中国国家铁路集团有限公司高质量发展部署与国家信创战略要求，充分展示了中国铁道出版社有限公司在专业出版、标准服务与数字化转型方面的扎实积淀。</p>
+        <h3>聚焦精品力作，服务铁路科技自立自强</h3>
+        <p>自1951年建社以来，中国铁道出版社始终与新中国铁路事业同频共振。面向建社75周年重要节点，全社系统梳理高速铁路、重载运输、高原铁路工程、智能装备及铁路5G-R通信等领域的最新科研成果，持续打造具有国际影响力的铁路科技精品丛书与权威行业标准体系。</p>
+        <h3>深化融合出版，推进全栈信创升级</h3>
+        <p>在数字化与国产化双轮驱动下，出版社加快推进官网门户、资源管理系统与融合出版综合服务平台的协同升级，全面适配银河麒麟操作系统、达梦数据库与国产中间件，面向互联网与铁路专网用户提供更加安全、高效的图书检索与AI知识服务体验。</p>
+        <p>下一步，出版社将继续围绕“我的铁路风景”等特色文化品牌及高校职业教育数字教材建设，不断丰富优质内容供给，以更高水平的出版成果服务交通强国、铁路先行战略目标。</p>
+      </div>
+
+      <div class="art-prev-next">
+        ${prevArt ? `
+          <a class="pn-link" href="news-detail.html?id=${prevArt.id}">
+            <div class="pn-label">← 上一篇</div>
+            <div class="pn-title">${prevArt.title}</div>
+          </a>
+        ` : `<div class="pn-link" style="opacity:0.55;"><div class="pn-label">← 上一篇</div><div class="pn-title">已是最新一篇</div></div>`}
+        ${nextArt ? `
+          <a class="pn-link" href="news-detail.html?id=${nextArt.id}" style="text-align:right;">
+            <div class="pn-label">下一篇 →</div>
+            <div class="pn-title">${nextArt.title}</div>
+          </a>
+        ` : `<div class="pn-link" style="opacity:0.55;text-align:right;"><div class="pn-label">下一篇 →</div><div class="pn-title">已是最后一篇</div></div>`}
+      </div>
+
+      <div style="margin-top:20px;text-align:center;">
+        <a href="news.html?cat=${art.cat}" class="btn-outline">返回${art.catName}列表</a>
+      </div>
+    `;
+
+    // Sidebar related news
+    const related = TD_NEWS.filter(n => n.id !== art.id).slice(0, 5);
+    document.getElementById("sideNewsList").innerHTML = related.map(n => `
+      <a class="side-news-item" href="news-detail.html?id=${n.id}">
+        <img src="${n.img}" alt="${n.title}" loading="lazy" />
+        <div>
+          <div class="side-news-title">${n.title}</div>
+          <div class="side-news-date">${n.catName} · ${n.date}</div>
+        </div>
+      </a>
+    `).join("");
+
+    // Font size switcher
+    document.querySelectorAll("[data-fs]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("artBodyText").style.fontSize = btn.dataset.fs;
+        document.querySelectorAll("[data-fs]").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+  </script>
+</body>
+</html>

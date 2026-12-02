@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>动态资讯与专题 — 中国铁道出版社有限公司</title>
+  <link rel="stylesheet" href="assets/common.css" />
+  <style>
+    .news-banner {
+      background-image:
+        linear-gradient(95deg, rgba(96, 14, 19, 0.90) 0%, rgba(138, 22, 28, 0.72) 55%, rgba(15, 43, 76, 0.35) 100%),
+        url("assets/hero-75th.jpg");
+    }
+    .news-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 24px 0 20px;
+    }
+    .news-search-box {
+      display: flex;
+      gap: 8px;
+    }
+    .news-search-box input {
+      width: 240px;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+    }
+    .news-list-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .special-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .special-card {
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      color: #ffffff;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+    }
+    .special-card h3 { margin: 0; font-size: 20px; }
+    .special-card p { margin: 0; font-size: 13.5px; color: rgba(255, 255, 255, 0.88); }
+    @media (max-width: 960px) {
+      .news-list-grid { grid-template-columns: repeat(2, 1fr); }
+      .special-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .news-list-grid { grid-template-columns: 1fr; }
+      .news-search-box input { width: 100%; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div id="siteHeaderMount"></div>
+
+  <section class="subpage-banner news-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a><span>/</span><span>动态资讯</span>
+      </nav>
+      <h1>动态资讯与重点专题</h1>
+      <p>发布社内资讯、铁路行业动态、出版前沿资讯，以及建社75周年、“我的铁路风景”等大型专题活动。</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- 两大重点专题入口 -->
+    <div class="special-strip">
+      <div class="special-card" style="background-image:linear-gradient(110deg,rgba(115,17,22,0.9),rgba(115,17,22,0.45)),url('assets/hero-75th.jpg');" onclick="filterNews('anniversary')">
+        <span style="font-size:11.5px;font-weight:700;letter-spacing:1px;color:#f6d38b;">1951 — 2026 SPECIAL</span>
+        <h3>建社75周年专题专栏</h3>
+        <p>七十五载铁道书香，集中展播建社75周年成果展、纪念图书首发与老中青出版人访谈。</p>
+      </div>
+      <div class="special-card" style="background-image:linear-gradient(110deg,rgba(15,43,76,0.9),rgba(15,43,76,0.42)),url('assets/news-scenery.jpg');" onclick="filterNews('scenery')">
+        <span style="font-size:11.5px;font-weight:700;letter-spacing:1px;color:#93c5fd;">THEME EXHIBITION</span>
+        <h3>“我的铁路风景”主题活动与优秀作品</h3>
+        <p>聚焦新时代万里铁道山河画卷，在线赏析全路职工与社会读者投稿的优秀摄影与征文佳作。</p>
+      </div>
+    </div>
+
+    <!-- 栏目筛选与栏目内检索 (3.1.1.3 & 3.1.3) -->
+    <div class="news-toolbar">
+      <div class="pill-tabs" role="tablist">
+        <button type="button" class="pill-tab active" data-ncat="all">全部资讯</button>
+        <button type="button" class="pill-tab" data-ncat="internal">社内资讯</button>
+        <button type="button" class="pill-tab" data-ncat="railway">铁路资讯</button>
+        <button type="button" class="pill-tab" data-ncat="publish">出版资讯</button>
+        <button type="button" class="pill-tab" data-ncat="anniversary">75周年</button>
+        <button type="button" class="pill-tab" data-ncat="scenery">我的铁路风景</button>
+      </div>
+      <div class="news-search-box">
+        <input type="text" id="newsKeyword" placeholder="在本栏目内检索标题或关键字..." />
+        <button type="button" class="btn-primary" onclick="renderNewsList()">搜索</button>
+      </div>
+    </div>
+
+    <div class="news-list-grid" id="newsListGrid"></div>
+  </main>
+
+  <!-- 资讯详情阅读弹窗 -->
+  <div class="modal-backdrop" id="articleModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 style="margin:0;color:var(--brand-primary);" id="artTitle">资讯详情</h3>
+        <button type="button" class="btn-close-modal" onclick="document.getElementById('articleModal').classList.remove('open')">×</button>
+      </div>
+      <div id="artBody"></div>
+    </div>
+  </div>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/common.js"></script>
+  <script>
+    tdInitChrome("news");
+
+    let activeCat = new URLSearchParams(location.search).get("cat") || "all";
+
+    function renderNewsList() {
+      const kw = (document.getElementById("newsKeyword").value || "").trim().toLowerCase();
+      const list = TD_NEWS.filter(n => {
+        if (activeCat !== "all" && n.cat !== activeCat) return false;
+        if (kw && !(n.title + n.summary).toLowerCase().includes(kw)) return false;
+        return true;
+      });
+      const grid = document.getElementById("newsListGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--text-muted);">当前筛选条件下暂无资讯内容</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(n => `
+        <a class="news-card" href="news-detail.html?id=${n.id}">
+          <div class="news-cover">
+            <img src="${n.img}" alt="${n.title}" class="news-cover-img" loading="lazy" />
+            ${n.top ? '<span class="news-top-flag">置顶</span>' : ''}
+            <span class="news-cover-label">${n.catName}</span>
+          </div>
+          <div class="news-body">
+            <h3 class="news-title">${n.title}</h3>
+            <p class="news-summary">${n.summary}</p>
+            <div class="news-date">${n.date} · 点击阅读全文 →</div>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    window.filterNews = function(cat) {
+      activeCat = cat;
+      document.querySelectorAll("[data-ncat]").forEach(b => b.classList.toggle("active", b.dataset.ncat === cat));
+      renderNewsList();
+    };
+
+    window.openArticle = function(id) {
+      const n = TD_NEWS.find(x => x.id === id);
+      if (!n) return;
+      document.getElementById("artTitle").textContent = n.title;
+      document.getElementById("artBody").innerHTML = `
+        <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:14px;">栏目：${n.catName} &nbsp;|&nbsp; 发布日期：${n.date} &nbsp;|&nbsp; 来源：中国铁道出版社有限公司</div>
+        <img src="${n.img}" alt="${n.title}" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:16px;" />
+        <p style="line-height:1.85;color:var(--text-secondary);">${n.summary}</p>
+        <p style="line-height:1.85;color:var(--text-secondary);">近年来，中国铁道出版社有限公司紧扣国家信创战略与铁路高质量发展要求，坚持精品出版与融合出版双轮驱动，不断推出服务铁路科技自立自强与行业标准化的重磅力作，以高质量文化供给迎接建社75周年。</p>
+      `;
+      document.getElementById("articleModal").classList.add("open");
+    };
+
+    document.querySelectorAll("[data-ncat]").forEach(b => b.addEventListener("click", () => filterNews(b.dataset.ncat)));
+    document.getElementById("newsKeyword").addEventListener("input", renderNewsList);
+    filterNews(activeCat);
+  </script>
+</body>
+</html>
