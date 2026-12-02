@@ -1294,51 +1294,79 @@ function vPlan(){
   return subTabs([['annual','年度重点班次计划'],['term','学年课表'],['month','月度教学调度'],['allsched','全院大课表']],planTab,'switchTabPlan')+body;
 }
 
-/* ============ 需求调研独立视图 ============ */
+/* ============ 需求调研独立视图（线下调研结果录入） ============ */
 async function openNewNeedsModal(){
   const res = await zhFormModal({
-    title: '新建培训需求调研',
-    width: 480,
-    okText: '发布调研',
+    title: '录入培训需求调研结果',
+    width: 500,
+    okText: '保存记录',
     fields: [
       { name: 'name', label: '调研名称', type: 'text', placeholder: '如：2027春季主体班训前需求调研' },
       { name: 'cls', label: '面向班次 / 范围', type: 'text', value: '全院计划编制', placeholder: '如：第27期省部级干部进修班' },
-      { name: 'target', label: '计划发放份数', type: 'number', min: 1, value: '60' },
-      { name: 'deadline', label: '截止日期', type: 'date', value: '2026-12-20' }
+      { name: 'deadline', label: '调研日期', type: 'date', value: new Date().toISOString().slice(0,10) },
+      { name: 'summary', label: '调研结果摘要 / 课程需求要点', type: 'textarea', placeholder: '录入调研汇总的核心培训需求、建议增设课程方向或优化意见…' }
     ]
   });
   if (!res || !res.name || !res.name.trim()) return;
   NEEDS.unshift({
     name: res.name.trim(),
     cls: (res.cls || '').trim() || '全院计划编制',
-    target: Math.max(1, parseInt(res.target) || 60),
-    got: 0,
-    deadline: res.deadline || '2026-12-20',
-    status: '进行中'
+    deadline: res.deadline || new Date().toISOString().slice(0,10),
+    summary: (res.summary || '').trim() || '已完成线下调研汇总，建议纳入下阶段教学方案编制。'
   });
   render();
-  toast('已发布调研「' + res.name.trim() + '」', 'success');
+  toast('已录入调研结果「' + res.name.trim() + '」', 'success');
+}
+
+function openNeedsDetail(idx){
+  const n = NEEDS[idx]; if (!n) return;
+  const sum = n.summary || `围绕「${n.cls}」开展线下需求征集，重点聚焦涉外实务案例、多边外交演练及政策解读专题，已作为教学方案编制与课程优化输入依据。`;
+  $('dwTitle').textContent = '调研结果详情';
+  $('dwBody').innerHTML = `
+    <div class="d-grid">
+      <span class="k">调研名称</span><span><b>${n.name}</b></span>
+      <span class="k">面向班次</span><span>${n.cls}</span>
+      <span class="k">调研日期</span><span>${n.deadline}</span>
+    </div>
+    <div class="d-sec">调研结果摘要</div>
+    <div style="background:#FAF8FB;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;line-height:1.75;color:var(--text-2)">${sum}</div>`;
+  $('dwFoot').innerHTML = `<button class="btn btn-primary" onclick="closeDrawer()">关闭</button>`;
+  $('drawerMask').classList.remove('hidden'); $('drawer').classList.remove('hidden');
+}
+
+async function deleteNeedsItem(idx){
+  const n = NEEDS[idx]; if (!n) return;
+  if (await zhConfirm(`确认删除调研记录「${n.name}」？`, { title: '删除调研记录', okText: '确认删除', danger: true })) {
+    NEEDS.splice(idx, 1);
+    render();
+    toast('已删除调研记录');
+  }
 }
 
 function vNeeds(){
-  const totalGot = NEEDS.reduce((s, n) => s + n.got, 0);
-  const totalTgt = NEEDS.reduce((s, n) => s + n.target, 0);
-  const avgRate = totalTgt > 0 ? Math.round((totalGot / totalTgt) * 100) : 0;
+  const defaultSummaries = [
+    '建议增加中美欧多边关系前沿研判与高层案例研讨比重，适当压缩纯理论讲授学时。',
+    '青年干部普遍希望强化外交礼宾实操、涉外舆情模拟演练与驻外经验分享环节。',
+    '集中反映海外利益保护与国际仲裁实务案例需求突出，建议邀请一线仲裁专家授课。',
+    '各司局上报 2027 年度重点班次建议 18 项，重点聚焦涉外法治、国际传播与周边外交专题。'
+  ];
   const stats = `<div class="stat-cards">
-    <div class="stat"><div class="n">${NEEDS.length}</div><div class="l">调研项目总数</div></div>
-    <div class="stat"><div class="n o">${NEEDS.filter(n=>n.status==='进行中').length}</div><div class="l">进行中</div></div>
-    <div class="stat"><div class="n g">${NEEDS.filter(n=>n.status==='已完成').length}</div><div class="l">已完成</div></div>
-    <div class="stat"><div class="n">${totalGot} / ${totalTgt}（${avgRate}%）</div><div class="l">累计回收问卷</div></div>
+    <div class="stat"><div class="n">${NEEDS.length}</div><div class="l">已录入调研记录</div></div>
+    <div class="stat"><div class="n g">${new Set(NEEDS.map(n=>n.cls)).size}</div><div class="l">覆盖班次 / 范围</div></div>
+    <div class="stat"><div class="n">${NEEDS[0]?NEEDS[0].deadline:'—'}</div><div class="l">最近录入日期</div></div>
   </div>`;
   return stats + `<div class="card"><div class="card-body">
-    <div class="sec-title">📋 训前需求调研<button class="btn btn-primary" style="margin-left:auto;height:28px;font-size:13px" onclick="openNewNeedsModal()">＋ 新建调研</button></div>
-    <table class="data-table"><thead><tr><th>调研名称</th><th>面向班次</th><th>发放/回收</th><th>回收率</th><th>截止日期</th><th>状态</th><th>操作</th></tr></thead><tbody>
-    ${NEEDS.map(n=>{const p=Math.round(n.got/n.target*100);return `<tr><td class="c-name" onclick="toast('调研结果分析（原型占位）')">${n.name}</td><td>${n.cls}</td><td>${n.got}/${n.target}</td>
-     <td><div class="bar-row"><div class="bar"><i class="${p>=80?'g':p>=40?'o':'r'}" style="width:${p}%"></i></div><span>${p}%</span></div></td>
-     <td>${n.deadline}</td><td><span class="tag ${ST_CLS[n.status]||'tag-gray'}">${n.status}</span></td>
-     <td><button class="btn-text" onclick="toast('已发送调研催办提醒')">催办</button><button class="btn-text" onclick="toast('调研结果分析（原型占位）')">分析</button></td></tr>`}).join('')}
+    <div class="sec-title">📋 培训需求调研记录<button class="btn btn-primary" style="margin-left:auto;height:28px;font-size:13px" onclick="openNewNeedsModal()">＋ 录入调研</button></div>
+    <table class="data-table"><thead><tr><th style="width:24%">调研名称</th><th style="width:18%">面向班次 / 范围</th><th>调研结果摘要</th><th style="width:115px">调研日期</th><th style="width:110px">操作</th></tr></thead><tbody>
+    ${NEEDS.map((n,idx)=>{
+      const sum = n.summary || defaultSummaries[idx % defaultSummaries.length];
+      return `<tr><td class="c-name" onclick="openNeedsDetail(${idx})">${n.name}</td><td>${n.cls}</td>
+       <td style="color:var(--text-2);font-size:12.5px;line-height:1.55">${sum}</td>
+       <td style="font-family:Consolas;font-size:12.5px">${n.deadline}</td>
+       <td style="white-space:nowrap"><button class="btn-text" onclick="openNeedsDetail(${idx})">详情</button><button class="btn-text danger" onclick="deleteNeedsItem(${idx})">删除</button></td></tr>`;
+    }).join('')}
     </tbody></table>
-    <p class="mini-note">调研结果作为教学方案编制与课程优化的输入依据。</p></div></div>`;
+    <p class="mini-note">将线下培训需求调研结果录入留存，作为教学方案编制与课程优化的参考依据。</p></div></div>`;
 }
 
 function switchTabPlan(t){
