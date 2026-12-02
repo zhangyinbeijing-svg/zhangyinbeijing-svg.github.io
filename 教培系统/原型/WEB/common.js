@@ -124,6 +124,7 @@
     {
       id: 'edu', icon: NAV_SVG.edu, name: '教务组织',
       children: [
+        { id: 'edu-needs', name: '需求调研', url: 'edu.html?page=edu-needs', pg: '4.5-P00' },
         { id: 'edu-plan', name: '教学计划', url: 'edu.html?page=edu-plan', pg: '4.5-P01' },
         { id: 'edu-data', name: '教务数据', url: 'edu.html?page=edu-data', pg: '4.5-P02' },
         { id: 'room-point', name: '教学地点', url: 'room.html?page=room-point', pg: '4.8-P01' },
