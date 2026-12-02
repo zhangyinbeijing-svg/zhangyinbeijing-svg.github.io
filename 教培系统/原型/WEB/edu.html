@@ -1371,13 +1371,14 @@ function vNeeds(){
     <div class="stat"><div class="n">${NEEDS[0]?NEEDS[0].deadline:'—'}</div><div class="l">最近录入日期</div></div>
   </div>`;
   return stats + `<div class="card"><div class="card-body">
-    <div class="sec-title">📋 培训需求调研记录<button class="btn btn-primary" style="margin-left:auto;height:28px;font-size:13px" onclick="openNewNeedsModal()">＋ 录入调研</button></div>
-    <table class="data-table"><thead><tr><th style="width:24%">调研名称</th><th style="width:18%">面向班次 / 范围</th><th>调研结果摘要</th><th style="width:115px">调研日期</th><th style="width:110px">操作</th></tr></thead><tbody>
+    <div class="sec-title">📋 培训需求调研记录</div>
+    <table class="data-table" style="table-layout:fixed;width:100%;min-width:0"><thead><tr><th style="width:23%">调研名称</th><th style="width:17%">面向班次 / 范围</th><th>调研结果摘要</th><th style="width:112px">调研日期</th><th style="width:104px">操作</th></tr></thead><tbody>
     ${NEEDS.map((n,idx)=>{
       const sum = n.summary || defaultSummaries[idx % defaultSummaries.length];
-      return `<tr><td class="c-name" onclick="openEditNeedsModal(${idx})">${n.name}</td><td>${n.cls}</td>
-       <td style="color:var(--text-2);font-size:12.5px;line-height:1.55">${sum}</td>
-       <td style="font-family:Consolas;font-size:12.5px">${n.deadline}</td>
+      return `<tr><td class="c-name" onclick="openEditNeedsModal(${idx})" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${n.name}">${n.name}</td>
+       <td style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${n.cls}">${n.cls}</td>
+       <td style="color:var(--text-2);font-size:12.5px"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer" onclick="openEditNeedsModal(${idx})" title="点击编辑查看完整内容">${sum}</div></td>
+       <td style="font-family:Consolas;font-size:12.5px;white-space:nowrap">${n.deadline}</td>
        <td style="white-space:nowrap"><button class="btn-text" onclick="openEditNeedsModal(${idx})">编辑</button><button class="btn-text danger" onclick="deleteNeedsItem(${idx})">删除</button></td></tr>`;
     }).join('')}
     </tbody></table>
