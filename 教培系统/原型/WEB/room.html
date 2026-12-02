@@ -202,7 +202,7 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
      <div class="f-row"><label><span class="req">*</span>教学点名称</label><input class="input" id="pfName" placeholder="如：学院报告厅"></div>
      <div class="f-row"><label><span class="req">*</span>类型</label><select class="sel" id="pfType"><option>现场教学点</option><option>院内场地</option><option>共建基地</option></select></div>
      <div class="f-row"><label><span class="req">*</span>地址</label><input class="input" id="pfAddr" placeholder="详细地址"></div>
-     <div class="f-row"><label>容纳人数</label><input class="input" id="pfCap" type="number" min="1" placeholder="如：120"></div>
+     <div class="f-row"><label>容纳人数（自动汇总）</label><input class="input" id="pfCap" readonly style="background:#F4F1F5;color:var(--text-3);cursor:not-allowed" placeholder="由关联教室容量自动汇总"></div>
      <div class="f-row"><label>联系人</label><input class="input" id="pfContact" placeholder="联系人姓名"></div>
      <div class="f-row"><label>联系电话</label><input class="input" id="pfPhone" placeholder="联系电话"></div>
     </div>
@@ -359,6 +359,8 @@ function rmFind(id){return ROOMS.find(r=>r.id===id)}
 function stDot(st){const c=st==='空闲'?'g':st==='占用中'?'r':st==='维护中'?'o':'gray';return `<span class="dot ${c}"></span>`}
 
 /* ============ 4.8-P01 教学点管理 ============ */
+function getPointRooms(pid){return ROOMS.filter(r=>r.pointId===pid)}
+function getPointCap(pid){return getPointRooms(pid).reduce((sum,r)=>sum+r.rows*r.cols,0)}
 function vPoint(){
   const stats=`<div class="stat-cards">
    <div class="stat"><div class="n">${POINTS.length}</div><div class="l">教学点总数</div></div>
@@ -366,30 +368,37 @@ function vPoint(){
    <div class="stat"><div class="n o">${POINTS.filter(p=>p.status==='维护中').length}</div><div class="l">维护中</div></div>
    <div class="stat"><div class="n">${POINTS.reduce((a,p)=>a+p.courses,0)}</div><div class="l">关联课程（累计）</div></div></div>`;
   const rows=`<div class="card"><div class="card-body">
-   <div class="alert">📍 维护现场教学点基础信息；已被引用的教学点仅可停用，不可删除。</div>
-   <table class="data-table"><thead><tr><th>教学点名称</th><th>类型</th><th>地址</th><th>容纳人数</th><th>联系人</th><th>关联课程</th><th>状态</th><th>操作</th></tr></thead><tbody>
-   ${POINTS.map(p=>`<tr><td class="c-name" onclick="openPoint('${p.id}')">${p.name}</td>
-    <td><span class="tag ${PT_CLS[p.type]}">${p.type}</span></td><td>${p.addr}</td><td>${p.cap}</td>
+   <div class="alert">📍 维护现场教学点基础信息；教学点容量由关联教室容量自动汇总，已被引用的教学点仅可停用。</div>
+   <table class="data-table"><thead><tr><th>教学点名称</th><th>类型</th><th>地址</th><th>容纳人数（关联教室汇总）</th><th>联系人</th><th>关联课程</th><th>状态</th><th>操作</th></tr></thead><tbody>
+   ${POINTS.map(p=>{
+     const rms=getPointRooms(p.id), cap=getPointCap(p.id);
+     return `<tr><td class="c-name" onclick="openPoint('${p.id}')">${p.name}</td>
+    <td><span class="tag ${PT_CLS[p.type]}">${p.type}</span></td><td>${p.addr}</td>
+    <td><b>${cap}</b> 人<br><span style="color:var(--text-3);font-size:11.5px">${rms.length?`关联 ${rms.length} 间教室`:'暂未关联教室'}</span></td>
     <td>${p.contact}<br><span style="color:var(--text-3);font-size:12px">${p.phone}</span></td>
     <td><b>${p.courses}</b> 门</td><td><span class="tag ${ST_CLS[p.status]}">${p.status}</span></td>
     <td><button class="btn-text" onclick="openPoint('${p.id}')">详情</button>
      <button class="btn-text" onclick="openPtModal('${p.id}')">编辑</button>
-     <button class="btn-text ${p.status==='停用'?'':'danger'}" onclick="ptToggle('${p.id}')">${p.status==='停用'?'启用':'停用'}</button></td></tr>`).join('')}
+     <button class="btn-text ${p.status==='停用'?'':'danger'}" onclick="ptToggle('${p.id}')">${p.status==='停用'?'启用':'停用'}</button></td></tr>`;}).join('')}
    </tbody></table></div></div>`;
   return stats+rows;
 }
 function openPoint(id){
   const p=POINTS.find(x=>x.id===id);if(!p)return;
+  const rms=getPointRooms(p.id), cap=getPointCap(p.id);
   $('dwTitle').textContent=p.name;
   $('dwBody').innerHTML=`
    <div class="d-grid">
     <span class="k">类型</span><span><span class="tag ${PT_CLS[p.type]}">${p.type}</span></span>
     <span class="k">地址</span><span>${p.addr}</span>
-    <span class="k">容纳人数</span><span>${p.cap} 人</span>
+    <span class="k">容纳人数</span><span><b>${cap}</b> 人 <span style="color:var(--text-3);font-size:12px">（由 ${rms.length} 间关联教室容量自动汇总）</span></span>
     <span class="k">联系人</span><span>${p.contact} · ${p.phone}</span>
     <span class="k">状态</span><span><span class="tag ${ST_CLS[p.status]}">${p.status}</span></span>
     <span class="k">关联课程</span><span>${p.courses} 门（现场教学课程引用）</span>
     <span class="k">简介</span><span>${p.intro}</span></div>
+   <div class="d-sec">关联教室明细（${rms.length} 间 · 合计 ${cap} 人）</div>
+   ${rms.length?`<table class="data-table"><thead><tr><th>教室名称</th><th>规格（行×列）</th><th>容量</th><th>状态</th></tr></thead><tbody>
+   ${rms.map(r=>`<tr><td>${r.name}</td><td>${r.rows}×${r.cols}</td><td><b>${r.rows*r.cols}</b> 人</td><td><span class="tag ${ST_CLS[r.status]}">${r.status}</span></td></tr>`).join('')}</tbody></table>`:'<p class="mini-note">暂未关联教室，可在「教室规格管理 → 新增教室」中选择本教学点。</p>'}
    <div class="d-sec">操作日志</div>
    <p class="mini-note">2026-09-10 14:22 行政处刘工 编辑教学点信息<br>2026-08-02 09:15 教务处 关联课程《涉外法治专题现场教学》<br>2026-03-01 10:00 系统管理员 创建教学点</p>`;
   $('dwFoot').innerHTML=`
@@ -401,18 +410,29 @@ let editPid=null;
 function openPtModal(id){
   editPid=id||null;
   $('ptModalTitle').textContent=id?'编辑教学点':'新增教学点';
-  if(id){const p=POINTS.find(x=>x.id===id);$('pfName').value=p.name;$('pfType').value=p.type;$('pfAddr').value=p.addr;$('pfCap').value=p.cap;$('pfContact').value=p.contact;$('pfPhone').value=p.phone;$('pfIntro').value=p.intro;}
-  else{['pfName','pfAddr','pfCap','pfContact','pfPhone','pfIntro'].forEach(i=>$(i).value='')}
+  if(id){
+    const p=POINTS.find(x=>x.id===id);
+    const rms=getPointRooms(p.id), cap=getPointCap(p.id);
+    $('pfName').value=p.name;$('pfType').value=p.type;$('pfAddr').value=p.addr;
+    $('pfCap').value=`${cap} 人（关联 ${rms.length} 间教室）`;
+    $('pfContact').value=p.contact;$('pfPhone').value=p.phone;$('pfIntro').value=p.intro;
+  } else {
+    ['pfName','pfAddr','pfContact','pfPhone','pfIntro'].forEach(i=>$(i).value='');
+    $('pfCap').value='0 人（关联教室后自动汇总）';
+  }
+  $('pfType').dispatchEvent(new Event('change'));
   $('ptModal').classList.remove('hidden');
 }
 function ptSave(){
   const name=$('pfName').value.trim();
   if(!name){toast('教学点名称不能为空');return}
-  const cap=parseInt($('pfCap').value)||0;
-  if(cap<1){toast('容纳人数须为正整数');return}
-  if(editPid){Object.assign(POINTS.find(x=>x.id===editPid),{name,type:$('pfType').value,addr:$('pfAddr').value,cap,contact:$('pfContact').value,phone:$('pfPhone').value,intro:$('pfIntro').value});}
-  else{POINTS.push({id:'P'+Date.now()%1000,name,type:$('pfType').value,addr:$('pfAddr').value,cap,contact:$('pfContact').value||'—',phone:$('pfPhone').value||'—',status:'启用',courses:0,intro:$('pfIntro').value||'—'});}
-  $('ptModal').classList.add('hidden');render();toast(editPid?'教学点已更新':'「'+name+'」已新增');
+  if(editPid){
+    const p=POINTS.find(x=>x.id===editPid);
+    Object.assign(p,{name,type:$('pfType').value,addr:$('pfAddr').value,cap:getPointCap(editPid),contact:$('pfContact').value,phone:$('pfPhone').value,intro:$('pfIntro').value});
+  } else {
+    POINTS.push({id:'P'+Date.now()%1000,name,type:$('pfType').value,addr:$('pfAddr').value,cap:0,contact:$('pfContact').value||'—',phone:$('pfPhone').value||'—',status:'启用',courses:0,intro:$('pfIntro').value||'—'});
+  }
+  $('ptModal').classList.add('hidden');render();toast(editPid?'教学点已更新':'「'+name+'」已新增，关联教室后自动汇总容量');
 }
 function ptToggle(id){
   const p=POINTS.find(x=>x.id===id);
