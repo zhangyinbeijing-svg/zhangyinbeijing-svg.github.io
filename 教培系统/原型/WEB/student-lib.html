@@ -184,6 +184,23 @@ textarea.input{height:auto;padding:8px 10px;resize:vertical}
 .sp-radar-panel .sec-title{color:#FBF6EC !important}
 .sp-radar-sweep{transform-origin:155px 128px;animation:spRadarSweep 8s linear infinite}
 .sp-summary-box{background:rgba(92,17,21,.62);border:1px solid rgba(217,182,117,.32);border-left:3px solid #D9B675;border-radius:8px;padding:12px 14px;font-size:12.5px;color:#e2e8f0;line-height:1.75;margin-top:12px}
+/* 全息学员数字孪生扫描动效 */
+.holo-scan-group { animation: holoScanY 3.4s ease-in-out infinite; }
+.holo-ring-cw { transform-origin: 270px 146px; animation: holoSpinCW 20s linear infinite; }
+.holo-ring-ccw { transform-origin: 270px 146px; animation: holoSpinCCW 13s linear infinite; }
+.holo-node-pulse { animation: holoPulse 2.4s ease-in-out infinite; }
+.holo-line-flow { stroke-dasharray: 4 3; animation: holoDash 1.8s linear infinite; }
+@keyframes holoScanY {
+  0% { transform: translateY(0px); opacity: 0.95; }
+  48% { transform: translateY(182px); opacity: 1; }
+  50% { transform: translateY(182px); opacity: 0.95; }
+  98% { transform: translateY(0px); opacity: 1; }
+  100% { transform: translateY(0px); opacity: 0.95; }
+}
+@keyframes holoSpinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes holoSpinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+@keyframes holoPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@keyframes holoDash { from { stroke-dashoffset: 14; } to { stroke-dashoffset: 0; } }
 
 .sp-chg-tl{border-left:2px solid;border-image:linear-gradient(180deg,#10b981,#D9B675,#cbd5e1) 1;margin-left:8px;padding-left:16px;display:flex;flex-direction:column;gap:12px}
 .sp-chg-item{position:relative;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:10px 13px;font-size:12.5px;transition:transform .18s,border-color .18s,box-shadow .18s}
@@ -592,50 +609,127 @@ function getStuChangeLogs(s){
   return s.changeLogs;
 }
 
-function buildStuRadarSvg(dims){
-  const labels=['政治理论','外事素养','出勤纪律','考核成绩','训后转化'];
-  const cx=155,cy=128,R=82,N=5;
-  const pt=(val,idx,scale=1)=>{
-    const ang=-Math.PI/2+idx*(2*Math.PI/N);
-    const r=(Math.max(0,Math.min(100,val))/100)*R*scale;
-    return [cx+r*Math.cos(ang),cy+r*Math.sin(ang)];
+function buildStuRadarSvg(dims, s){
+  const cx=270, cy=146;
+  const stuName = s ? s.name : '参训学员';
+  const stuRank = s ? s.rank : '涉外干部';
+  const isFemale = /[婉如晴桐雅文丽芳娜静敏燕红霞颖婷洁雪梅兰欣怡琳瑶]/.test(stuName);
+  const avatarHref = isFemale ? 'assets/student-3d-f.png' : 'assets/student-3d-m.png';
+  const bench = [88, 86, 92, 85, 84];
+  const leftItems=[
+    { name:'政治理论', val:dims[0], avg:bench[0], y:20,  ax:222, ay:74  },
+    { name:'出勤纪律', val:dims[2], avg:bench[2], y:112, ax:206, ay:146 },
+    { name:'训后转化', val:dims[4], avg:bench[4], y:204, ax:220, ay:216 }
+  ];
+  const rightItems=[
+    { name:'外事素养', val:dims[1], avg:bench[1], y:64,  ax:324, ay:102 },
+    { name:'考核成绩', val:dims[3], avg:bench[3], y:160, ax:324, ay:188 }
+  ];
+
+  const renderNode=(it, side)=>{
+    const isL = side==='L';
+    const x = isL ? 6 : 390;
+    const w = 144, h = 66;
+    const cyCard = it.y + h/2;
+    const val = Math.max(0, Math.min(100, Number(it.val)||0));
+    const diff = +(val - it.avg).toFixed(1);
+    const diffTxt = diff >= 0 ? `+${diff}` : `${diff}`;
+    const diffCol = diff >= 0 ? '#6ee7b7' : '#fca5a5';
+    const barW = 120;
+    const fillW = Math.max(4, Math.min(barW, (val/100)*barW));
+    const avgX = x + 12 + Math.max(4, Math.min(barW, (it.avg/100)*barW));
+    const sx = isL ? (x + w) : x;
+    const mx = isL ? (sx + 24) : (sx - 24);
+
+    return `
+      <!-- 鎏金数据流折线引线与发光锚点 -->
+      <polyline points="${sx},${cyCard} ${mx},${cyCard} ${it.ax},${it.ay}" fill="none" stroke="rgba(230,201,139,0.28)" stroke-width="1.4"/>
+      <polyline class="holo-line-flow" points="${sx},${cyCard} ${mx},${cyCard} ${it.ax},${it.ay}" fill="none" stroke="rgba(255,240,196,0.75)" stroke-width="1.1"/>
+      <circle cx="${it.ax}" cy="${it.ay}" r="6" fill="rgba(230,201,139,0.22)" class="holo-node-pulse"/>
+      <circle cx="${it.ax}" cy="${it.ay}" r="2.6" fill="#FFF3D1" stroke="#5A1116" stroke-width="0.9"/>
+      <!-- 维度解析卡片 -->
+      <g>
+        <rect x="${x}" y="${it.y}" width="${w}" height="${h}" rx="10" fill="rgba(255,248,236,0.08)" stroke="rgba(217,182,117,0.34)" stroke-width="1"/>
+        <text x="${x+12}" y="${it.y+22}" font-size="11.5" fill="rgba(251,243,228,0.88)" font-weight="600">${it.name}</text>
+        <text x="${x+w-12}" y="${it.y+23}" text-anchor="end" font-size="14.5" fill="#F7E2B3" font-weight="800" font-family="Consolas,monospace">${val}</text>
+        <!-- 进度条与班次均值刻度 -->
+        <rect x="${x+12}" y="${it.y+34}" width="${barW}" height="5" rx="2.5" fill="rgba(255,255,255,0.12)"/>
+        <rect x="${x+12}" y="${it.y+34}" width="${fillW.toFixed(1)}" height="5" rx="2.5" fill="url(#spMiniBar)"/>
+        <line x1="${avgX.toFixed(1)}" y1="${it.y+32}" x2="${avgX.toFixed(1)}" y2="${it.y+41}" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+        <text x="${x+12}" y="${it.y+56}" font-size="10" fill="rgba(237,217,180,0.72)">均值 ${it.avg}</text>
+        <text x="${x+w-12}" y="${it.y+56}" text-anchor="end" font-size="10.5" fill="${diffCol}" font-weight="700" font-family="Consolas,monospace">${diffTxt} 较均值</text>
+      </g>`;
   };
-  let grid='';
-  [0.25,0.5,0.75,1].forEach((sc,idx)=>{
-    const pts=Array.from({length:N},(_,i)=>pt(100,i,sc).map(v=>v.toFixed(1)).join(',')).join(' ');
-    grid+=`<polygon points="${pts}" fill="${idx===3?'rgba(217,182,117,0.04)':'none'}" stroke="rgba(237,217,180,${idx===3?0.36:0.18})" stroke-width="${idx===3?1.2:1}"/>`;
-  });
-  let axes='',lbls='';
-  for(let i=0;i<N;i++){
-    const [x,y]=pt(100,i,1);
-    axes+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(237,217,180,0.22)" stroke-width="1"/>`;
-    const [lx,ly]=pt(100,i,1.26);
-    lbls+=`<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" font-size="11.5" fill="#FBF6EC" font-weight="600">${labels[i]} <tspan fill="#EDD9B4" font-family="Consolas,monospace">${dims[i]}</tspan></text>`;
-  }
-  const myPts=dims.map((v,i)=>pt(v,i).map(n=>n.toFixed(1)).join(',')).join(' ');
-  const dots=dims.map((v,i)=>{
-    const [x,y]=pt(v,i);
-    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="rgba(217,182,117,0.25)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="#D9B675" stroke="#fff" stroke-width="1.4"/>`;
-  }).join('');
-  return `<svg viewBox="0 0 310 256" style="width:100%;max-width:335px;display:block;margin:0 auto">
+
+  return `<svg viewBox="0 0 540 296" style="width:100%;max-height:300px;display:block;margin:2px auto 0">
     <defs>
-      <radialGradient id="spRadarFill" cx="50%" cy="50%" r="55%">
-        <stop offset="0%" stop-color="#D9B675" stop-opacity="0.48"/>
-        <stop offset="100%" stop-color="#B88A3E" stop-opacity="0.16"/>
+      <radialGradient id="spHalo" cx="50%" cy="46%" r="50%">
+        <stop offset="0%" stop-color="#F2D9A0" stop-opacity="0.30"/>
+        <stop offset="55%" stop-color="#B88A3E" stop-opacity="0.10"/>
+        <stop offset="100%" stop-color="#5A1116" stop-opacity="0"/>
       </radialGradient>
-      <linearGradient id="spSweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#D9B675" stop-opacity="0.34"/>
-        <stop offset="100%" stop-color="#D9B675" stop-opacity="0"/>
+      <linearGradient id="spMiniBar" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#C9A15B"/>
+        <stop offset="100%" stop-color="#F7E2B3"/>
       </linearGradient>
+      <linearGradient id="spHoloBeam" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0"/>
+        <stop offset="82%" stop-color="#F4DCAA" stop-opacity="0.32"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      </linearGradient>
+      <linearGradient id="spPedestal" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#D9B675" stop-opacity="0.04"/>
+        <stop offset="50%" stop-color="#F4DCAA" stop-opacity="0.46"/>
+        <stop offset="100%" stop-color="#D9B675" stop-opacity="0.04"/>
+      </linearGradient>
+      <filter id="spHoloGlow" x="-25%" y="-25%" width="150%" height="150%">
+        <feGaussianBlur stdDeviation="2.4" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
     </defs>
-    <circle cx="${cx}" cy="${cy}" r="${R+6}" fill="none" stroke="rgba(217,182,117,0.16)" stroke-dasharray="3,4"/>
-    ${grid}${axes}
-    <g class="sp-radar-sweep">
-      <path d="M${cx},${cy} L${cx},${cy-R} A${R},${R} 0 0,1 ${(cx+R*0.64).toFixed(1)},${(cy-R*0.76).toFixed(1)} Z" fill="url(#spSweepGrad)"/>
-      <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-R}" stroke="rgba(237,217,180,0.75)" stroke-width="1.3"/>
+
+    <!-- 背景全息光环 + 双向旋转科技刻度轨 -->
+    <circle cx="${cx}" cy="${cy}" r="96" fill="url(#spHalo)"/>
+    <g class="holo-ring-cw">
+      <circle cx="${cx}" cy="${cy}" r="88" fill="none" stroke="rgba(230,201,139,0.26)" stroke-width="1" stroke-dasharray="6 6 2 6"/>
+      <circle cx="${cx}" cy="${cy-88}" r="2.2" fill="#F7E2B3"/>
+      <circle cx="${cx}" cy="${cy+88}" r="2.2" fill="#F7E2B3"/>
     </g>
-    <polygon points="${myPts}" fill="url(#spRadarFill)" stroke="#D9B675" stroke-width="2.2"/>
-    ${dots}${lbls}
+    <g class="holo-ring-ccw">
+      <circle cx="${cx}" cy="${cy}" r="73" fill="none" stroke="rgba(244,220,170,0.22)" stroke-width="1.2" stroke-dasharray="26 18 10 18"/>
+    </g>
+
+    <!-- 四角 HUD 光学扫描取景框 -->
+    <g stroke="rgba(244,220,170,0.58)" stroke-width="1.4" fill="none" stroke-linecap="round">
+      <path d="M204,48 L204,36 L216,36"/>
+      <path d="M336,48 L336,36 L324,36"/>
+      <path d="M204,226 L204,238 L216,238"/>
+      <path d="M336,226 L336,238 L324,238"/>
+    </g>
+
+    <!-- 全息投影光束底座 -->
+    <polygon points="216,242 324,242 308,228 232,228" fill="url(#spPedestal)" opacity="0.52"/>
+    <ellipse cx="${cx}" cy="242" rx="68" ry="12" fill="url(#spPedestal)" stroke="rgba(244,220,170,0.55)" stroke-width="1.1"/>
+    <ellipse cx="${cx}" cy="242" rx="46" ry="7" fill="none" stroke="rgba(255,244,214,0.45)" stroke-width="1" stroke-dasharray="4 3"/>
+
+    <!-- 3D 立体涉外干部学员数字孪生形象（按学员性别自动匹配） -->
+    <image href="${avatarHref}" x="218" y="38" width="104" height="202" preserveAspectRatio="xMidYMid meet" style="filter:drop-shadow(0 0 12px rgba(244,220,170,0.34))"/>
+
+    <!-- 实时上下往复激光扫描光幕 -->
+    <g class="holo-scan-group">
+      <rect x="206" y="24" width="128" height="24" fill="url(#spHoloBeam)"/>
+      <line x1="204" y1="48" x2="336" y2="48" stroke="#FFFDF5" stroke-width="1.8" filter="url(#spHoloGlow)"/>
+      <circle cx="204" cy="48" r="2.2" fill="#FFFDF5"/>
+      <circle cx="336" cy="48" r="2.2" fill="#FFFDF5"/>
+    </g>
+
+    <!-- 顶部状态微标 + 底部姓名与职级铭牌 -->
+    <text x="${cx}" y="26" text-anchor="middle" font-size="9.5" fill="rgba(244,220,170,0.78)" font-family="Consolas,monospace" letter-spacing="1.2">360° CADRE SCANNING</text>
+    <rect x="${cx-74}" y="257" width="148" height="24" rx="12" fill="rgba(255,248,236,0.12)" stroke="rgba(230,201,139,0.52)" stroke-width="1"/>
+    <text x="${cx}" y="273" text-anchor="middle" font-size="11.5" fill="#FFF8EC" font-weight="700">${stuName} · <tspan fill="#F4DCAA">${stuRank}</tspan></text>
+
+    ${leftItems.map(it=>renderNode(it,'L')).join('')}
+    ${rightItems.map(it=>renderNode(it,'R')).join('')}
   </svg>`;
 }
 
@@ -786,10 +880,10 @@ function vArchive(){
   <div class="grid-2" style="margin-bottom:16px">
     <div class="card sp-radar-panel"><div class="card-body">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-        <div class="sec-title" style="margin:0">🕸 涉外干部五维学习能力雷达扫描</div>
+        <div class="sec-title" style="margin:0">👤 涉外干部全息多维学习解析</div>
         <span class="sp-live-pill" style="font-size:11px;padding:2px 8px">纯内网算法研判</span>
       </div>
-      ${buildStuRadarSvg(dims)}
+      ${buildStuRadarSvg(dims, s)}
       <div class="sp-summary-box">${summaryText}</div>
     </div></div>
 
