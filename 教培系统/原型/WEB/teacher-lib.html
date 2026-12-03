@@ -1840,8 +1840,8 @@ function buildRadarSvg(dims, avgDims, t){
         <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
       <clipPath id="holoClip">
-        <!-- 完整科技人物轮廓裁剪区（头部+肩颈+正装上身） -->
-        <path d="M270,56 C285,56 294,68 294,84 C294,97 287,108 280,112 L280,120 C306,127 322,147 325,184 L327,226 L213,226 L215,184 C218,147 234,127 260,120 L260,112 C253,108 246,97 246,84 C246,68 255,56 270,56 Z"/>
+        <!-- 讲台授课名师轮廓裁剪区（儒雅发型头部 + 西装肩身 + 举教鞭右臂 + 讲台） -->
+        <path d="M270,54 C284,54 293,65 293,81 C293,94 286,105 279,109 L279,117 C301,123 314,137 321,158 L334,136 L341,141 L322,175 L317,175 L317,226 L223,226 L223,174 C224,144 238,125 261,117 L261,109 C254,105 247,94 247,81 C247,65 256,54 270,54 Z"/>
       </clipPath>
     </defs>
 
@@ -1854,6 +1854,14 @@ function buildRadarSvg(dims, avgDims, t){
     </g>
     <g class="holo-ring-ccw">
       <circle cx="${cx}" cy="${cy}" r="73" fill="none" stroke="rgba(244,220,170,0.22)" stroke-width="1.2" stroke-dasharray="26 18 10 18"/>
+    </g>
+
+    <!-- 悬浮全息授课板书光幕（背景右侧，强化教师授课场景） -->
+    <g opacity="0.58">
+      <rect x="298" y="66" width="52" height="36" rx="5" fill="rgba(244,220,170,0.08)" stroke="rgba(244,220,170,0.48)" stroke-width="1"/>
+      <line x1="305" y1="76" x2="342" y2="76" stroke="#F4DCAA" stroke-width="1.2"/>
+      <line x1="305" y1="84" x2="335" y2="84" stroke="rgba(244,220,170,0.7)" stroke-width="1"/>
+      <line x1="305" y1="92" x2="328" y2="92" stroke="rgba(244,220,170,0.55)" stroke-width="1"/>
     </g>
 
     <!-- 四角 HUD 光学扫描取景框 -->
@@ -1869,44 +1877,60 @@ function buildRadarSvg(dims, avgDims, t){
     <ellipse cx="${cx}" cy="238" rx="68" ry="12" fill="url(#tpPedestal)" stroke="rgba(244,220,170,0.55)" stroke-width="1.1"/>
     <ellipse cx="${cx}" cy="238" rx="46" ry="7" fill="none" stroke="rgba(255,244,214,0.45)" stroke-width="1" stroke-dasharray="4 3"/>
 
-    <!-- 全息数字孪生教师投影（发光轮廓 + 切片纹理 + 低多边形神经网络拓扑） -->
+    <!-- 全息数字孪生教师投影（授课名师轮廓 + 切片纹理） -->
     <g filter="url(#holoGlow)">
-      <path d="M270,56 C285,56 294,68 294,84 C294,97 287,108 280,112 L280,120 C306,127 322,147 325,184 L327,226 L213,226 L215,184 C218,147 234,127 260,120 L260,112 C253,108 246,97 246,84 C246,68 255,56 270,56 Z"
+      <path d="M270,54 C284,54 293,65 293,81 C293,94 286,105 279,109 L279,117 C301,123 314,137 321,158 L334,136 L341,141 L322,175 L317,175 L317,226 L223,226 L223,174 C224,144 238,125 261,117 L261,109 C254,105 247,94 247,81 C247,65 256,54 270,54 Z"
             fill="url(#holoFill)" stroke="#F4DCAA" stroke-width="1.4"/>
     </g>
     <!-- 全息水平光栅切片 -->
-    <rect x="210" y="54" width="120" height="174" fill="url(#holoSlices)" clip-path="url(#holoClip)"/>
+    <rect x="210" y="52" width="136" height="176" fill="url(#holoSlices)" clip-path="url(#holoClip)"/>
 
-    <!-- 人物内部三维神经网络多边形拓扑（体现AI多维解析科技感） -->
-    <g clip-path="url(#holoClip)" stroke="rgba(255,242,204,0.42)" stroke-width="0.85" fill="none">
-      <!-- 头部三维网格 -->
-      <polyline points="270,58 255,76 270,84 285,76 270,58"/>
-      <polyline points="255,76 258,98 270,108 282,98 285,76"/>
-      <line x1="270" y1="58" x2="270" y2="108"/>
-      <line x1="255" y1="76" x2="285" y2="76"/>
-      <line x1="258" y1="98" x2="282" y2="98"/>
-      <!-- 颈肩与西装驳领拓扑 -->
-      <polyline points="260,120 270,148 280,120"/>
-      <polyline points="260,120 236,142 252,168 270,148 288,168 304,142 280,120"/>
-      <polyline points="236,142 222,184 246,196 270,180 294,196 318,184 304,142"/>
-      <polyline points="222,184 220,224 252,224 270,180 288,224 320,224 318,184"/>
-      <line x1="270" y1="148" x2="270" y2="224"/>
-      <line x1="246" y1="196" x2="294" y2="196"/>
+    <!-- 教师鲜明科技线框特征：学者眼镜 + 发型线 + 西装领带 + 教鞭指向授课光幕 -->
+    <g stroke="#FFF4D6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 儒雅发型轮廓线 -->
+      <path d="M250,74 C252,61 261,56 271,56 C281,56 289,62 290,74 C284,67 277,64 270,64 C262,64 256,67 250,74 Z" fill="rgba(244,220,170,0.22)" stroke-width="0.9"/>
+      <!-- 教授细框眼镜（全息发光线框） -->
+      <rect x="255" y="77" width="12" height="7.5" rx="2.5" fill="rgba(255,248,225,0.2)" stroke="#FFF7DF" stroke-width="1.35"/>
+      <rect x="273" y="77" width="12" height="7.5" rx="2.5" fill="rgba(255,248,225,0.2)" stroke="#FFF7DF" stroke-width="1.35"/>
+      <line x1="267" y1="80.5" x2="273" y2="80.5" stroke="#FFF7DF" stroke-width="1.3"/>
+      <!-- 西装驳领与领带线框 -->
+      <polyline points="261,117 270,145 279,117" stroke-width="1.25"/>
+      <polyline points="261,117 251,134 261,140 270,145 279,140 289,134 279,117" stroke="rgba(244,220,170,0.75)" stroke-width="0.95"/>
+      <polygon points="268,124 272,124 273.5,160 270,166 266.5,160" fill="rgba(244,220,170,0.26)" stroke="#F4DCAA" stroke-width="0.95"/>
+      <!-- 教鞭（从右手斜指右上角授课光幕） -->
+      <line x1="336" y1="138" x2="316" y2="96" stroke="#FFF8DC" stroke-width="1.5" filter="url(#holoGlow)"/>
+      <circle cx="316" cy="96" r="2.2" fill="#FFFDF5" stroke="none"/>
     </g>
 
-    <!-- 内部神经特征发光节点 -->
+    <!-- 全息讲台 + 鹅颈话筒 + 摊开讲义（一眼辨识授课名师） -->
+    <g>
+      <!-- 讲台倾斜台面与台身 -->
+      <polygon points="224,174 316,174 310,183 230,183" fill="rgba(244,220,170,0.26)" stroke="#F4DCAA" stroke-width="1.25"/>
+      <polygon points="233,183 307,183 302,225 238,225" fill="rgba(90,17,22,0.52)" stroke="rgba(244,220,170,0.72)" stroke-width="1.2"/>
+      <!-- 讲台前徽标装饰线 -->
+      <line x1="246" y1="195" x2="294" y2="195" stroke="rgba(244,220,170,0.45)" stroke-width="1"/>
+      <circle cx="270" cy="208" r="6.5" fill="rgba(244,220,170,0.16)" stroke="#F4DCAA" stroke-width="1"/>
+      <circle cx="270" cy="208" r="2.2" fill="#FFF5D6"/>
+      <!-- 讲台鹅颈话筒 -->
+      <path d="M244,174 C244,162 252,155 260,152" fill="none" stroke="#FFF4D6" stroke-width="1.35" stroke-linecap="round"/>
+      <ellipse cx="261.5" cy="151.5" rx="3.2" ry="2" transform="rotate(-20 261.5 151.5)" fill="#FFF5D6"/>
+      <!-- 讲台摊开的授课讲义 -->
+      <path d="M254,174 Q262,169 270,173 Q278,169 286,174" fill="rgba(255,250,235,0.28)" stroke="#FFF4D6" stroke-width="1.15"/>
+      <line x1="270" y1="173" x2="270" y2="178" stroke="#F4DCAA" stroke-width="1"/>
+    </g>
+
+    <!-- 人物内部三维神经网络拓扑与呼吸节点 -->
+    <g clip-path="url(#holoClip)" stroke="rgba(255,242,204,0.34)" stroke-width="0.8" fill="none">
+      <line x1="270" y1="58" x2="270" y2="112"/>
+      <polyline points="261,117 238,142 254,164 270,145 286,164 302,142 279,117"/>
+    </g>
     <g fill="#FFF5D6" class="holo-node-pulse">
-      <circle cx="270" cy="84" r="2.2"/>
-      <circle cx="255" cy="76" r="1.7"/>
-      <circle cx="285" cy="76" r="1.7"/>
-      <circle cx="270" cy="148" r="2.6"/>
-      <circle cx="236" cy="142" r="1.9"/>
-      <circle cx="304" cy="142" r="1.9"/>
-      <circle cx="252" cy="168" r="1.8"/>
-      <circle cx="288" cy="168" r="1.8"/>
-      <circle cx="270" cy="180" r="2.2"/>
-      <circle cx="246" cy="196" r="1.7"/>
-      <circle cx="294" cy="196" r="1.7"/>
+      <circle cx="270" cy="64" r="1.8"/>
+      <circle cx="270" cy="145" r="2.4"/>
+      <circle cx="238" cy="142" r="1.8"/>
+      <circle cx="302" cy="142" r="1.8"/>
+      <circle cx="254" cy="164" r="1.6"/>
+      <circle cx="286" cy="164" r="1.6"/>
     </g>
 
     <!-- 实时上下往复激光扫描光幕（全息解析动效） -->
