@@ -1805,6 +1805,8 @@ function buildRadarSvg(dims, avgDims, t){
 
   const teacherName = t ? t.name : '主讲教师';
   const teacherRank = t ? `${t.field} · #${t.fieldRank}` : '核心师资';
+  const isFemale = /[丽娟晓芸颖淑兰婉如晴桐雅文芳娜静敏燕红霞婷洁雪梅欣怡琳瑶秀英慧珍]/.test(teacherName);
+  const teacherAvatarHref = isFemale ? 'assets/teacher-3d-f.png' : 'assets/teacher-3d.png';
 
   return `<svg viewBox="0 0 540 296" style="width:100%;max-height:300px;display:block;margin:2px auto 0">
     <defs>
@@ -1869,8 +1871,8 @@ function buildRadarSvg(dims, avgDims, t){
     <ellipse cx="${cx}" cy="242" rx="68" ry="12" fill="url(#tpPedestal)" stroke="rgba(244,220,170,0.55)" stroke-width="1.1"/>
     <ellipse cx="${cx}" cy="242" rx="46" ry="7" fill="none" stroke="rgba(255,244,214,0.45)" stroke-width="1" stroke-dasharray="4 3"/>
 
-    <!-- 3D 立体持书教师数字孪生形象（带全息光晕投影） -->
-    <image href="assets/teacher-3d.png" x="218" y="38" width="104" height="202" preserveAspectRatio="xMidYMid meet" style="filter:drop-shadow(0 0 12px rgba(244,220,170,0.34))"/>
+    <!-- 3D 立体持书教师数字孪生形象（按教师性别自动匹配男女形象） -->
+    <image href="${teacherAvatarHref}" x="214" y="38" width="112" height="202" preserveAspectRatio="xMidYMid meet" style="filter:drop-shadow(0 0 12px rgba(244,220,170,0.34))"/>
 
     <!-- 实时上下往复激光扫描光幕（全息解析动效，平滑扫过3D教师全身） -->
     <g class="holo-scan-group">
