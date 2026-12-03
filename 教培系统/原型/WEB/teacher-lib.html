@@ -1738,52 +1738,133 @@ function vPortraitList(){
   </div></div>`;
 }
 
-function buildRadarSvg(dims, avgDims){
-  const labels=['政治与态度','内容深度','方法互动','课堂实效','督导评价','工作量贡献'];
-  const cx=165,cy=138,R=92,N=6;
-  const pt=(val,idx,scale=1)=>{
-    const ang=-Math.PI/2+idx*(2*Math.PI/N);
-    const r=(Math.max(0,Math.min(100,val))/100)*R*scale;
-    return [cx+r*Math.cos(ang),cy+r*Math.sin(ang)];
+function buildRadarSvg(dims, avgDims, t){
+  // 教师全息人物多维解析图：中心教师矢量形象 + 左右6维折线引线解析卡片
+  const cx=270, cy=146;
+  const leftItems=[
+    { name:'政治与态度', val:dims[0], avg:avgDims[0], y:20,  ax:222, ay:74  },
+    { name:'工作量贡献', val:dims[5], avg:avgDims[5], y:112, ax:206, ay:146 },
+    { name:'督导评价',   val:dims[4], avg:avgDims[4], y:204, ax:220, ay:216 }
+  ];
+  const rightItems=[
+    { name:'内容深度',   val:dims[1], avg:avgDims[1], y:20,  ax:318, ay:74  },
+    { name:'方法互动',   val:dims[2], avg:avgDims[2], y:112, ax:334, ay:146 },
+    { name:'课堂实效',   val:dims[3], avg:avgDims[3], y:204, ax:320, ay:216 }
+  ];
+
+  const renderNode=(it, side)=>{
+    const isL = side==='L';
+    const x = isL ? 6 : 390;
+    const w = 144, h = 66;
+    const cyCard = it.y + h/2;
+    const diff = +(it.val - it.avg).toFixed(1);
+    const diffTxt = diff >= 0 ? `+${diff}` : `${diff}`;
+    const diffCol = diff >= 0 ? '#6ee7b7' : '#fca5a5';
+    const barW = 120;
+    const fillW = Math.max(4, Math.min(barW, (it.val/100)*barW));
+    const avgX = x + 12 + Math.max(4, Math.min(barW, (it.avg/100)*barW));
+    const sx = isL ? (x + w) : x;
+    const mx = isL ? (sx + 24) : (sx - 24);
+
+    return `
+      <!-- 鎏金折线引线与锚点 -->
+      <polyline points="${sx},${cyCard} ${mx},${cyCard} ${it.ax},${it.ay}" fill="none" stroke="rgba(230,201,139,0.52)" stroke-width="1.2"/>
+      <circle cx="${it.ax}" cy="${it.ay}" r="5.5" fill="rgba(230,201,139,0.22)"/>
+      <circle cx="${it.ax}" cy="${it.ay}" r="2.8" fill="#F4DCAA" stroke="#5A1116" stroke-width="1"/>
+      <!-- 维度解析卡片 -->
+      <g>
+        <rect x="${x}" y="${it.y}" width="${w}" height="${h}" rx="10" fill="rgba(255,248,236,0.08)" stroke="rgba(217,182,117,0.34)" stroke-width="1"/>
+        <text x="${x+12}" y="${it.y+22}" font-size="11.5" fill="rgba(251,243,228,0.88)" font-weight="600">${it.name}</text>
+        <text x="${x+w-12}" y="${it.y+23}" text-anchor="end" font-size="14.5" fill="#F7E2B3" font-weight="800" font-family="Consolas,monospace">${it.val}</text>
+        <!-- 进度条与领域均值刻度 -->
+        <rect x="${x+12}" y="${it.y+34}" width="${barW}" height="5" rx="2.5" fill="rgba(255,255,255,0.12)"/>
+        <rect x="${x+12}" y="${it.y+34}" width="${fillW.toFixed(1)}" height="5" rx="2.5" fill="url(#tpMiniBar)"/>
+        <line x1="${avgX.toFixed(1)}" y1="${it.y+32}" x2="${avgX.toFixed(1)}" y2="${it.y+41}" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+        <text x="${x+12}" y="${it.y+56}" font-size="10" fill="rgba(237,217,180,0.72)">均值 ${it.avg}</text>
+        <text x="${x+w-12}" y="${it.y+56}" text-anchor="end" font-size="10.5" fill="${diffCol}" font-weight="700" font-family="Consolas,monospace">${diffTxt} 较均值</text>
+      </g>`;
   };
-  let grid='';
-  [0.25,0.5,0.75,1].forEach((s,idx)=>{
-    const pts=Array.from({length:N},(_,i)=>pt(100,i,s).map(v=>v.toFixed(1)).join(',')).join(' ');
-    grid+=`<polygon points="${pts}" fill="${idx===3?'rgba(217,182,117,0.04)':'none'}" stroke="rgba(237,217,180,${idx===3?0.36:0.18})" stroke-width="${idx===3?1.2:1}"/>`;
-  });
-  let axes='',lbls='';
-  for(let i=0;i<N;i++){
-    const [x,y]=pt(100,i,1);
-    axes+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(237,217,180,0.22)" stroke-width="1"/>`;
-    const [lx,ly]=pt(100,i,1.25);
-    lbls+=`<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" font-size="11.5" fill="#FBF6EC" font-weight="600">${labels[i]} <tspan fill="#EDD9B4" font-family="Consolas,monospace">${dims[i]}</tspan></text>`;
-  }
-  const avgPts=avgDims.map((v,i)=>pt(v,i).map(n=>n.toFixed(1)).join(',')).join(' ');
-  const myPts=dims.map((v,i)=>pt(v,i).map(n=>n.toFixed(1)).join(',')).join(' ');
-  const dots=dims.map((v,i)=>{
-    const [x,y]=pt(v,i);
-    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="rgba(217,182,117,0.25)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="#D9B675" stroke="#fff" stroke-width="1.4"/>`;
-  }).join('');
-  return `<svg viewBox="0 0 330 276" style="width:100%;max-width:350px;display:block;margin:0 auto">
+
+  const teacherName = t ? t.name : '主讲教师';
+  const teacherRank = t ? `${t.field} · #${t.fieldRank}` : '核心师资';
+
+  return `<svg viewBox="0 0 540 296" style="width:100%;max-height:300px;display:block;margin:2px auto 0">
     <defs>
-      <radialGradient id="tpRadarFill" cx="50%" cy="50%" r="55%">
-        <stop offset="0%" stop-color="#D9B675" stop-opacity="0.48"/>
-        <stop offset="100%" stop-color="#B88A3E" stop-opacity="0.16"/>
+      <radialGradient id="tpHalo" cx="50%" cy="46%" r="50%">
+        <stop offset="0%" stop-color="#E6C98B" stop-opacity="0.30"/>
+        <stop offset="55%" stop-color="#B88A3E" stop-opacity="0.10"/>
+        <stop offset="100%" stop-color="#5A1116" stop-opacity="0"/>
       </radialGradient>
-      <linearGradient id="tpSweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#D9B675" stop-opacity="0.34"/>
-        <stop offset="100%" stop-color="#D9B675" stop-opacity="0"/>
+      <linearGradient id="tpMiniBar" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#C9A15B"/>
+        <stop offset="100%" stop-color="#F7E2B3"/>
+      </linearGradient>
+      <linearGradient id="tpSuit" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#3E1217"/>
+        <stop offset="100%" stop-color="#1E070A"/>
+      </linearGradient>
+      <linearGradient id="tpSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FBE8D0"/>
+        <stop offset="100%" stop-color="#E6C39E"/>
+      </linearGradient>
+      <linearGradient id="tpPedestal" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#D9B675" stop-opacity="0.06"/>
+        <stop offset="50%" stop-color="#F4DCAA" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#D9B675" stop-opacity="0.06"/>
       </linearGradient>
     </defs>
-    <circle cx="${cx}" cy="${cy}" r="${R+6}" fill="none" stroke="rgba(217,182,117,0.16)" stroke-dasharray="3,4"/>
-    ${grid}${axes}
-    <g class="tp-radar-sweep">
-      <path d="M${cx},${cy} L${cx},${cy-R} A${R},${R} 0 0,1 ${(cx+R*0.64).toFixed(1)},${(cy-R*0.76).toFixed(1)} Z" fill="url(#tpSweepGrad)"/>
-      <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-R}" stroke="rgba(237,217,180,0.75)" stroke-width="1.3"/>
+
+    <!-- 背景全息光环与旋转经纬轨 -->
+    <circle cx="${cx}" cy="${cy}" r="94" fill="url(#tpHalo)"/>
+    <circle cx="${cx}" cy="${cy}" r="84" fill="none" stroke="rgba(230,201,139,0.22)" stroke-width="1" stroke-dasharray="4 5"/>
+    <circle cx="${cx}" cy="${cy}" r="67" fill="none" stroke="rgba(230,201,139,0.16)" stroke-width="0.9"/>
+    <ellipse cx="${cx}" cy="242" rx="64" ry="12" fill="url(#tpPedestal)" stroke="rgba(244,220,170,0.45)" stroke-width="1"/>
+    <ellipse cx="${cx}" cy="242" rx="44" ry="7" fill="none" stroke="rgba(244,220,170,0.35)" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+    <!-- 中心教师形象（礼仪西装学者半身矢量插画） -->
+    <g transform="translate(${cx}, 46)">
+      <!-- 头部柔光轮廓 -->
+      <circle cx="0" cy="40" r="24" fill="url(#tpSkin)" stroke="#F4DCAA" stroke-width="1.2"/>
+      <!-- 儒雅发型 -->
+      <path d="M-24,38 C-25,18 -13,12 2,13 C17,13 25,21 24,38 C20,27 12,23 0,23 C-12,23 -19,28 -24,38 Z" fill="#2A1215"/>
+      <!-- 教授细框眼镜 -->
+      <rect x="-15" y="36" width="12" height="8" rx="3" fill="rgba(255,255,255,0.28)" stroke="#9E1F24" stroke-width="1.3"/>
+      <rect x="3" y="36" width="12" height="8" rx="3" fill="rgba(255,255,255,0.28)" stroke="#9E1F24" stroke-width="1.3"/>
+      <line x1="-3" y1="40" x2="3" y2="40" stroke="#9E1F24" stroke-width="1.3"/>
+      <!-- 温和微笑 -->
+      <path d="M-5,52 Q0,56 5,52" fill="none" stroke="#8C4A3B" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- 颈部与白衬衫领 -->
+      <rect x="-7" y="61" width="14" height="12" rx="4" fill="#E9C7A3"/>
+      <polygon points="-13,71 0,88 13,71" fill="#FFFDF9"/>
+      <!-- 朱砂红领带 -->
+      <polygon points="-3,73 3,73 4.5,112 0,120 -4.5,112" fill="#9E1F24"/>
+      <polygon points="-3,73 3,73 2,78 -2,78" fill="#D9B675"/>
+      <!-- 礼仪西装肩部与上身 -->
+      <path d="M-48,176 C-47,120 -40,86 -16,74 L0,96 L16,74 C40,86 47,120 48,176 Z" fill="url(#tpSuit)" stroke="#D9B675" stroke-width="1.3"/>
+      <!-- 西装鎏金驳领 -->
+      <path d="M-16,74 L-24,96 L-12,102 L0,96 Z" fill="#5A151B" stroke="#E6C98B" stroke-width="0.9"/>
+      <path d="M16,74 L24,96 L12,102 L0,96 Z" fill="#5A151B" stroke="#E6C98B" stroke-width="0.9"/>
+      <!-- 胸前教研徽章 -->
+      <circle cx="21" cy="112" r="4.5" fill="#D9B675"/>
+      <circle cx="21" cy="112" r="2" fill="#9E1F24"/>
+      <!-- 手持讲义/典籍 -->
+      <g transform="translate(-32, 134)">
+        <path d="M0,4 Q16,-2 32,4 L32,34 Q16,28 0,34 Z" fill="#FFFDF9" stroke="#D9B675" stroke-width="1.2"/>
+        <path d="M32,4 Q48,-2 64,4 L64,34 Q48,28 32,34 Z" fill="#FBF3E4" stroke="#D9B675" stroke-width="1.2"/>
+        <line x1="32" y1="4" x2="32" y2="34" stroke="#B88A3E" stroke-width="1.4"/>
+        <line x1="7" y1="12" x2="25" y2="12" stroke="#9E1F24" stroke-opacity="0.45" stroke-width="1.3"/>
+        <line x1="7" y1="19" x2="22" y2="19" stroke="#8C827A" stroke-opacity="0.45" stroke-width="1.2"/>
+        <line x1="39" y1="12" x2="57" y2="12" stroke="#9E1F24" stroke-opacity="0.45" stroke-width="1.3"/>
+        <line x1="39" y1="19" x2="54" y2="19" stroke="#8C827A" stroke-opacity="0.45" stroke-width="1.2"/>
+      </g>
     </g>
-    <polygon points="${avgPts}" fill="rgba(245,208,118,0.1)" stroke="#f5d076" stroke-width="1.6" stroke-dasharray="4,3"/>
-    <polygon points="${myPts}" fill="url(#tpRadarFill)" stroke="#D9B675" stroke-width="2.2"/>
-    ${dots}${lbls}
+
+    <!-- 底部姓名与领域铭牌 -->
+    <rect x="${cx-64}" y="254" width="128" height="24" rx="12" fill="rgba(255,248,236,0.12)" stroke="rgba(230,201,139,0.5)" stroke-width="1"/>
+    <text x="${cx}" y="270" text-anchor="middle" font-size="11.5" fill="#FFF8EC" font-weight="700">${teacherName} · <tspan fill="#F4DCAA">${teacherRank}</tspan></text>
+
+    ${leftItems.map(it=>renderNode(it,'L')).join('')}
+    ${rightItems.map(it=>renderNode(it,'R')).join('')}
   </svg>`;
 }
 
@@ -1934,10 +2015,10 @@ function vPortraitDetail(tid){
   <div class="grid-2" style="margin-bottom:16px">
     <div class="card tp-radar-panel"><div class="card-body">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <div class="sec-title" style="margin:0">🕸 六维能力雷达</div>
-        <span style="font-size:11.5px;color:#cbd5e1"><span style="color:#D9B675;font-weight:700">■ 本人</span>　<span style="color:#f5d076">┄ 领域均值</span></span>
+        <div class="sec-title" style="margin:0">👤 教师全息多维解析</div>
+        <span style="font-size:11.5px;color:#cbd5e1"><span style="color:#F4DCAA;font-weight:700">▬ 本人得分</span>　<span style="color:#fff">┃ 领域均值刻度</span></span>
       </div>
-      ${buildRadarSvg(t.dims,t.fieldAvgDims)}
+      ${buildRadarSvg(t.dims,t.fieldAvgDims,t)}
     </div></div>
 
     <div class="card"><div class="card-body">
