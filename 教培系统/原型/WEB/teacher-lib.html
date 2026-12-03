@@ -1856,84 +1856,23 @@ function buildRadarSvg(dims, avgDims, t){
       <circle cx="${cx}" cy="${cy}" r="73" fill="none" stroke="rgba(244,220,170,0.22)" stroke-width="1.2" stroke-dasharray="26 18 10 18"/>
     </g>
 
-    <!-- 悬浮全息授课板书光幕（背景右侧，强化教师授课场景） -->
-    <g opacity="0.58">
-      <rect x="298" y="66" width="52" height="36" rx="5" fill="rgba(244,220,170,0.08)" stroke="rgba(244,220,170,0.48)" stroke-width="1"/>
-      <line x1="305" y1="76" x2="342" y2="76" stroke="#F4DCAA" stroke-width="1.2"/>
-      <line x1="305" y1="84" x2="335" y2="84" stroke="rgba(244,220,170,0.7)" stroke-width="1"/>
-      <line x1="305" y1="92" x2="328" y2="92" stroke="rgba(244,220,170,0.55)" stroke-width="1"/>
-    </g>
-
     <!-- 四角 HUD 光学扫描取景框 -->
     <g stroke="rgba(244,220,170,0.58)" stroke-width="1.4" fill="none" stroke-linecap="round">
-      <path d="M204,54 L204,42 L216,42"/>
-      <path d="M336,54 L336,42 L324,42"/>
-      <path d="M204,220 L204,232 L216,232"/>
-      <path d="M336,220 L336,232 L324,232"/>
+      <path d="M204,48 L204,36 L216,36"/>
+      <path d="M336,48 L336,36 L324,36"/>
+      <path d="M204,226 L204,238 L216,238"/>
+      <path d="M336,226 L336,238 L324,238"/>
     </g>
 
     <!-- 全息投影光束底座 -->
-    <polygon points="216,238 324,238 308,224 232,224" fill="url(#tpPedestal)" opacity="0.5"/>
-    <ellipse cx="${cx}" cy="238" rx="68" ry="12" fill="url(#tpPedestal)" stroke="rgba(244,220,170,0.55)" stroke-width="1.1"/>
-    <ellipse cx="${cx}" cy="238" rx="46" ry="7" fill="none" stroke="rgba(255,244,214,0.45)" stroke-width="1" stroke-dasharray="4 3"/>
+    <polygon points="216,242 324,242 308,228 232,228" fill="url(#tpPedestal)" opacity="0.52"/>
+    <ellipse cx="${cx}" cy="242" rx="68" ry="12" fill="url(#tpPedestal)" stroke="rgba(244,220,170,0.55)" stroke-width="1.1"/>
+    <ellipse cx="${cx}" cy="242" rx="46" ry="7" fill="none" stroke="rgba(255,244,214,0.45)" stroke-width="1" stroke-dasharray="4 3"/>
 
-    <!-- 全息数字孪生教师投影（授课名师轮廓 + 切片纹理） -->
-    <g filter="url(#holoGlow)">
-      <path d="M270,54 C284,54 293,65 293,81 C293,94 286,105 279,109 L279,117 C301,123 314,137 321,158 L334,136 L341,141 L322,175 L317,175 L317,226 L223,226 L223,174 C224,144 238,125 261,117 L261,109 C254,105 247,94 247,81 C247,65 256,54 270,54 Z"
-            fill="url(#holoFill)" stroke="#F4DCAA" stroke-width="1.4"/>
-    </g>
-    <!-- 全息水平光栅切片 -->
-    <rect x="210" y="52" width="136" height="176" fill="url(#holoSlices)" clip-path="url(#holoClip)"/>
+    <!-- 3D 立体持书教师数字孪生形象（带全息光晕投影） -->
+    <image href="assets/teacher-3d.png" x="218" y="38" width="104" height="202" preserveAspectRatio="xMidYMid meet" style="filter:drop-shadow(0 0 12px rgba(244,220,170,0.34))"/>
 
-    <!-- 教师鲜明科技线框特征：学者眼镜 + 发型线 + 西装领带 + 教鞭指向授课光幕 -->
-    <g stroke="#FFF4D6" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <!-- 儒雅发型轮廓线 -->
-      <path d="M250,74 C252,61 261,56 271,56 C281,56 289,62 290,74 C284,67 277,64 270,64 C262,64 256,67 250,74 Z" fill="rgba(244,220,170,0.22)" stroke-width="0.9"/>
-      <!-- 教授细框眼镜（全息发光线框） -->
-      <rect x="255" y="77" width="12" height="7.5" rx="2.5" fill="rgba(255,248,225,0.2)" stroke="#FFF7DF" stroke-width="1.35"/>
-      <rect x="273" y="77" width="12" height="7.5" rx="2.5" fill="rgba(255,248,225,0.2)" stroke="#FFF7DF" stroke-width="1.35"/>
-      <line x1="267" y1="80.5" x2="273" y2="80.5" stroke="#FFF7DF" stroke-width="1.3"/>
-      <!-- 西装驳领与领带线框 -->
-      <polyline points="261,117 270,145 279,117" stroke-width="1.25"/>
-      <polyline points="261,117 251,134 261,140 270,145 279,140 289,134 279,117" stroke="rgba(244,220,170,0.75)" stroke-width="0.95"/>
-      <polygon points="268,124 272,124 273.5,160 270,166 266.5,160" fill="rgba(244,220,170,0.26)" stroke="#F4DCAA" stroke-width="0.95"/>
-      <!-- 教鞭（从右手斜指右上角授课光幕） -->
-      <line x1="336" y1="138" x2="316" y2="96" stroke="#FFF8DC" stroke-width="1.5" filter="url(#holoGlow)"/>
-      <circle cx="316" cy="96" r="2.2" fill="#FFFDF5" stroke="none"/>
-    </g>
-
-    <!-- 全息讲台 + 鹅颈话筒 + 摊开讲义（一眼辨识授课名师） -->
-    <g>
-      <!-- 讲台倾斜台面与台身 -->
-      <polygon points="224,174 316,174 310,183 230,183" fill="rgba(244,220,170,0.26)" stroke="#F4DCAA" stroke-width="1.25"/>
-      <polygon points="233,183 307,183 302,225 238,225" fill="rgba(90,17,22,0.52)" stroke="rgba(244,220,170,0.72)" stroke-width="1.2"/>
-      <!-- 讲台前徽标装饰线 -->
-      <line x1="246" y1="195" x2="294" y2="195" stroke="rgba(244,220,170,0.45)" stroke-width="1"/>
-      <circle cx="270" cy="208" r="6.5" fill="rgba(244,220,170,0.16)" stroke="#F4DCAA" stroke-width="1"/>
-      <circle cx="270" cy="208" r="2.2" fill="#FFF5D6"/>
-      <!-- 讲台鹅颈话筒 -->
-      <path d="M244,174 C244,162 252,155 260,152" fill="none" stroke="#FFF4D6" stroke-width="1.35" stroke-linecap="round"/>
-      <ellipse cx="261.5" cy="151.5" rx="3.2" ry="2" transform="rotate(-20 261.5 151.5)" fill="#FFF5D6"/>
-      <!-- 讲台摊开的授课讲义 -->
-      <path d="M254,174 Q262,169 270,173 Q278,169 286,174" fill="rgba(255,250,235,0.28)" stroke="#FFF4D6" stroke-width="1.15"/>
-      <line x1="270" y1="173" x2="270" y2="178" stroke="#F4DCAA" stroke-width="1"/>
-    </g>
-
-    <!-- 人物内部三维神经网络拓扑与呼吸节点 -->
-    <g clip-path="url(#holoClip)" stroke="rgba(255,242,204,0.34)" stroke-width="0.8" fill="none">
-      <line x1="270" y1="58" x2="270" y2="112"/>
-      <polyline points="261,117 238,142 254,164 270,145 286,164 302,142 279,117"/>
-    </g>
-    <g fill="#FFF5D6" class="holo-node-pulse">
-      <circle cx="270" cy="64" r="1.8"/>
-      <circle cx="270" cy="145" r="2.4"/>
-      <circle cx="238" cy="142" r="1.8"/>
-      <circle cx="302" cy="142" r="1.8"/>
-      <circle cx="254" cy="164" r="1.6"/>
-      <circle cx="286" cy="164" r="1.6"/>
-    </g>
-
-    <!-- 实时上下往复激光扫描光幕（全息解析动效） -->
+    <!-- 实时上下往复激光扫描光幕（全息解析动效，平滑扫过3D教师全身） -->
     <g class="holo-scan-group">
       <rect x="206" y="24" width="128" height="24" fill="url(#holoBeam)"/>
       <line x1="204" y1="48" x2="336" y2="48" stroke="#FFFDF5" stroke-width="1.8" filter="url(#holoGlow)"/>
@@ -1942,9 +1881,9 @@ function buildRadarSvg(dims, avgDims, t){
     </g>
 
     <!-- 顶部状态微标 + 底部姓名与领域铭牌 -->
-    <text x="${cx}" y="30" text-anchor="middle" font-size="9.5" fill="rgba(244,220,170,0.78)" font-family="Consolas,monospace" letter-spacing="1.2">360° PROFILE SCANNING</text>
-    <rect x="${cx-70}" y="255" width="140" height="24" rx="12" fill="rgba(255,248,236,0.12)" stroke="rgba(230,201,139,0.52)" stroke-width="1"/>
-    <text x="${cx}" y="271" text-anchor="middle" font-size="11.5" fill="#FFF8EC" font-weight="700">${teacherName} · <tspan fill="#F4DCAA">${teacherRank}</tspan></text>
+    <text x="${cx}" y="26" text-anchor="middle" font-size="9.5" fill="rgba(244,220,170,0.78)" font-family="Consolas,monospace" letter-spacing="1.2">360° PROFILE SCANNING</text>
+    <rect x="${cx-70}" y="257" width="140" height="24" rx="12" fill="rgba(255,248,236,0.12)" stroke="rgba(230,201,139,0.52)" stroke-width="1"/>
+    <text x="${cx}" y="273" text-anchor="middle" font-size="11.5" fill="#FFF8EC" font-weight="700">${teacherName} · <tspan fill="#F4DCAA">${teacherRank}</tspan></text>
 
     ${leftItems.map(it=>renderNode(it,'L')).join('')}
     ${rightItems.map(it=>renderNode(it,'R')).join('')}
