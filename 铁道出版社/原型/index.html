@@ -189,39 +189,86 @@
       box-shadow: 0 0 0 3px rgba(30, 77, 130, 0.14);
     }
 
-    .proto-controls {
-      display: inline-flex;
+    /* Prototype Floating Side Dock (Outside standard website layout) */
+    .proto-float-dock {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 185;
+      display: flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.12);
-      padding: 3px 12px;
-      border-radius: 999px;
     }
-    .proto-controls label {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.85);
-    }
-    .proto-controls select {
-      background-color: rgba(0, 0, 0, 0.28);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.25L6 7.75L9.5 4.25' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-position: right 8px center;
+    .proto-dock-tab {
+      writing-mode: vertical-rl;
+      letter-spacing: 2px;
+      padding: 12px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+      background: var(--brand-primary);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 999px;
-      padding: 3px 26px 3px 10px !important;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: -4px 4px 16px rgba(15, 43, 76, 0.22);
+      transition: background var(--transition);
+    }
+    .proto-dock-tab:hover {
+      background: var(--brand-secondary);
+    }
+    .proto-dock-panel {
+      display: none;
+      width: 248px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      border-right: none;
+      border-radius: 12px 0 0 12px;
+      box-shadow: -8px 8px 28px rgba(15, 43, 76, 0.18);
+      padding: 14px 16px;
+      color: var(--text-primary);
+    }
+    .proto-float-dock.open .proto-dock-panel {
+      display: block;
+    }
+    .proto-dock-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .proto-dock-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand-primary);
+    }
+    .proto-dock-note {
       font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.45;
     }
-    .proto-controls select:hover {
-      border-color: rgba(255, 255, 255, 0.65);
-      background-color: rgba(0, 0, 0, 0.38);
+    .proto-dock-group {
+      margin-bottom: 12px;
     }
-    .proto-controls select:focus {
-      border-color: #ffffff;
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22);
+    .proto-dock-group:last-child { margin-bottom: 0; }
+    .proto-dock-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
     }
-    .proto-controls select option {
-      background: #1a202c;
-      color: #ffffff;
+    .proto-dock-group select {
+      width: 100%;
+      height: 36px;
+      padding: 0 30px 0 10px;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      background-color: #ffffff;
     }
 
     /* =========================================================
@@ -2300,24 +2347,38 @@
         <button type="button" class="top-link" onclick="openInfoModal('投稿入口','中国铁道出版社图书投稿通道','请将选题申报表与样章发送至官方投稿邮箱：tougao@tdpress.com（示例），编辑部将在15个工作日内反馈审稿意见。')">图书投稿</button>
         <button type="button" class="top-link" onclick="openFeedbackModal()">意见反馈</button>
         <button type="button" class="top-link" onclick="openInfoModal('招贤纳士','2026年度人才招聘公告','现面向社会及高校招聘铁路工程策划编辑、数字出版产品经理、信创运维工程师等岗位，简历请投递至 hr@tdpress.com。')">招贤纳士</button>
-        <div class="proto-controls" aria-label="后台预制模板与节假日皮肤预览">
-          <label for="templateSelect">首页模板(3.3.4):</label>
-          <select id="templateSelect">
-            <option value="classic">模板1：经典门户版</option>
-            <option value="bookstore">模板2：书城聚焦版</option>
-            <option value="anniversary">模板3：75周年庆典版</option>
-          </select>
-          <label for="themeSelect">皮肤(3.3.3):</label>
-          <select id="themeSelect">
-            <option value="default">铁道蓝（默认）</option>
-            <option value="anniversary">庆典红（节假日）</option>
-            <option value="editorial">雅致金（书香）</option>
-            <option value="mourning">公祭置灰</option>
-          </select>
-        </div>
       </div>
     </div>
   </div>
+
+  <!-- ================= 原型演示侧边悬浮层（独立于标准网站内容） ================= -->
+  <aside class="proto-float-dock" id="protoFloatDock" aria-label="原型演示切换悬浮层">
+    <button type="button" class="proto-dock-tab" id="protoDockToggle" aria-expanded="false">⚙ 模板 / 皮肤</button>
+    <div class="proto-dock-panel">
+      <div class="proto-dock-head">
+        <span class="proto-dock-title">后台预制模板与皮肤演示</span>
+        <button type="button" class="btn-close-modal" style="width:24px;height:24px;font-size:14px;" onclick="document.getElementById('protoFloatDock').classList.remove('open')" aria-label="收起悬浮层">×</button>
+      </div>
+      <div class="proto-dock-note">原型评审辅助控件，非前台网站正文内容（实际由后台配置生效）。</div>
+      <div class="proto-dock-group">
+        <label for="templateSelect">首页模板（需求 3.3.4）</label>
+        <select id="templateSelect">
+          <option value="classic">模板1：经典门户版</option>
+          <option value="bookstore">模板2：书城聚焦版</option>
+          <option value="anniversary">模板3：75周年庆典版</option>
+        </select>
+      </div>
+      <div class="proto-dock-group">
+        <label for="themeSelect">界面皮肤（需求 3.3.3）</label>
+        <select id="themeSelect">
+          <option value="default">铁道蓝（默认）</option>
+          <option value="anniversary">庆典红（节假日）</option>
+          <option value="editorial">雅致金（书香）</option>
+          <option value="mourning">公祭置灰</option>
+        </select>
+      </div>
+    </div>
+  </aside>
 
   <!-- ================= 主导航栏 (3.1.1.1) ================= -->
   <header class="site-header">
@@ -3296,6 +3357,14 @@
       showToast("已切换界面风格：" + document.getElementById("themeSelect").selectedOptions[0].text);
     }
     document.getElementById("themeSelect").addEventListener("change", e => applyTheme(e.target.value));
+    const protoDock = document.getElementById("protoFloatDock");
+    const protoDockToggle = document.getElementById("protoDockToggle");
+    if (protoDock && protoDockToggle) {
+      protoDockToggle.addEventListener("click", () => {
+        const isOpen = protoDock.classList.toggle("open");
+        protoDockToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
     document.getElementById("templateSelect").addEventListener("change", e => {
       const tpl = e.target.value;
       document.documentElement.setAttribute("data-template", tpl);

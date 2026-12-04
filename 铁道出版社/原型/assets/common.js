@@ -77,18 +77,28 @@ window.tdInitChrome = function(activeKey) {
             <a class="top-link" href="about.html#submit">图书投稿</a>
             <a class="top-link" href="about.html#feedback">意见反馈</a>
             <a class="top-link" href="about.html#jobs">招贤纳士</a>
-            <div class="proto-controls">
-              <label for="tdThemeSelect">皮肤(3.3.3):</label>
-              <select id="tdThemeSelect">
-                <option value="default">铁道蓝（默认）</option>
-                <option value="anniversary">庆典红（节假日）</option>
-                <option value="editorial">雅致金（书香）</option>
-                <option value="mourning">公祭置灰</option>
-              </select>
-            </div>
           </div>
         </div>
       </div>
+      <aside class="proto-float-dock" id="tdProtoDock" aria-label="原型皮肤演示悬浮层">
+        <button type="button" class="proto-dock-tab" id="tdProtoDockToggle" aria-expanded="false">⚙ 皮肤演示</button>
+        <div class="proto-dock-panel">
+          <div class="proto-dock-head">
+            <span class="proto-dock-title">全站主题皮肤演示</span>
+            <button type="button" class="btn-close-modal" style="width:24px;height:24px;font-size:14px;" id="tdProtoDockClose" aria-label="收起悬浮层">×</button>
+          </div>
+          <div class="proto-dock-note">原型评审辅助控件，非前台网站正文内容（实际由后台配置生效）。</div>
+          <div class="proto-dock-group">
+            <label for="tdThemeSelect">界面皮肤（需求 3.3.3）</label>
+            <select id="tdThemeSelect">
+              <option value="default">铁道蓝（默认）</option>
+              <option value="anniversary">庆典红（节假日）</option>
+              <option value="editorial">雅致金（书香）</option>
+              <option value="mourning">公祭置灰</option>
+            </select>
+          </div>
+        </div>
+      </aside>
       <header class="site-header">
         <div class="container header-inner">
           <a href="index.html" class="brand-logo">
@@ -238,6 +248,11 @@ window.tdInitChrome = function(activeKey) {
       sel.value = savedTheme;
       sel.addEventListener("change", e => tdApplyTheme(e.target.value));
     }
+    const pDock = document.getElementById("tdProtoDock");
+    const pToggle = document.getElementById("tdProtoDockToggle");
+    const pClose = document.getElementById("tdProtoDockClose");
+    if (pDock && pToggle) pToggle.addEventListener("click", () => pDock.classList.toggle("open"));
+    if (pDock && pClose) pClose.addEventListener("click", () => pDock.classList.remove("open"));
   }
 
   const footerMount = document.getElementById("siteFooterMount");
