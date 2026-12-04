@@ -152,9 +152,87 @@ window.tdInitChrome = function(activeKey) {
             </div>
           </nav>
           <a href="index.html#searchHub" class="btn-ai-entry">✦ AI智能检索</a>
+          <button type="button" class="btn-mobile-menu" id="tdMobileMenuBtn" aria-label="打开菜单">☰ 菜单</button>
         </div>
       </header>
+      <div class="mobile-drawer-backdrop" id="tdMobileBackdrop"></div>
+      <div class="mobile-drawer" id="tdMobileDrawer" aria-label="移动端菜单">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border-light);">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <img src="assets/logo-emblem.png" alt="" style="width:26px;height:26px;object-fit:contain;" />
+            <strong style="color:var(--brand-primary);font-size:15.5px;">中国铁道出版社</strong>
+          </div>
+          <button type="button" class="btn-close-modal" id="tdCloseMobileBtn" aria-label="关闭菜单">×</button>
+        </div>
+        <nav class="m-nav-list" aria-label="移动端栏目导航">
+          <div class="m-nav-group">
+            <a href="index.html" class="m-nav-link ${activeKey === 'home' ? 'active' : ''}">首页</a>
+          </div>
+          <div class="m-nav-group ${activeKey === 'company' ? 'expanded' : ''}">
+            <button type="button" class="m-nav-link ${activeKey === 'company' ? 'active' : ''}" onclick="this.parentElement.classList.toggle('expanded')"><span>公司概况</span><span class="m-nav-arrow">▾</span></button>
+            <div class="m-sub-list">
+              <a href="company-intro.html">公司介绍</a>
+              <a href="company-org.html">组织结构</a>
+              <a href="company-qual.html">企业资质</a>
+              <a href="company-awards.html">获奖情况</a>
+              <a href="company-events.html">出版社活动</a>
+            </div>
+          </div>
+          <div class="m-nav-group ${activeKey === 'news' ? 'expanded' : ''}">
+            <button type="button" class="m-nav-link ${activeKey === 'news' ? 'active' : ''}" onclick="this.parentElement.classList.toggle('expanded')"><span>动态资讯</span><span class="m-nav-arrow">▾</span></button>
+            <div class="m-sub-list">
+              <a href="news.html?cat=internal">社内资讯</a>
+              <a href="news.html?cat=railway">铁路资讯</a>
+              <a href="news.html?cat=publish">出版资讯</a>
+              <a href="news.html?cat=anniversary">75周年专题</a>
+              <a href="news.html?cat=scenery">我的铁路风景</a>
+            </div>
+          </div>
+          <div class="m-nav-group ${activeKey === 'books' ? 'expanded' : ''}">
+            <button type="button" class="m-nav-link ${activeKey === 'books' ? 'active' : ''}" onclick="this.parentElement.classList.toggle('expanded')"><span>图书</span><span class="m-nav-arrow">▾</span></button>
+            <div class="m-sub-list">
+              <a href="books.html?tab=featured">图书商城</a>
+              <a href="books.html?section=catalog">书目下载</a>
+              <a href="books.html?section=reviews">书评书荐</a>
+              <a href="books.html?section=monthly">月度好书</a>
+              <a href="books.html?section=awards">国奖图书</a>
+            </div>
+          </div>
+          <div class="m-nav-group ${activeKey === 'digital' ? 'expanded' : ''}">
+            <button type="button" class="m-nav-link ${activeKey === 'digital' ? 'active' : ''}" onclick="this.parentElement.classList.toggle('expanded')"><span>数字出版</span><span class="m-nav-arrow">▾</span></button>
+            <div class="m-sub-list">
+              <a href="digital.html#products">数字产品</a>
+              <a href="digital.html#platforms">服务平台</a>
+              <a href="digital.html#portals">铁道教育 ↗</a>
+              <a href="digital.html#portals">建设标准 ↗</a>
+              <a href="digital.html#portals">技术标准 ↗</a>
+            </div>
+          </div>
+          <div class="m-nav-group ${activeKey === 'about' ? 'expanded' : ''}">
+            <button type="button" class="m-nav-link ${activeKey === 'about' ? 'active' : ''}" onclick="this.parentElement.classList.toggle('expanded')"><span>关于我们</span><span class="m-nav-arrow">▾</span></button>
+            <div class="m-sub-list">
+              <a href="about.html#location">公司位置</a>
+              <a href="about.html#contact">联系方式</a>
+              <a href="about.html#feedback">意见反馈</a>
+              <a href="about.html#jobs">招贤纳士</a>
+              <a href="about.html#submit">图书投稿</a>
+            </div>
+          </div>
+          <div style="padding-top:14px;">
+            <a href="index.html#searchHub" class="btn-ai-entry" style="width:100%;justify-content:center;">✦ AI智能检索</a>
+          </div>
+        </nav>
+      </div>
     `;
+    const mBtn = document.getElementById("tdMobileMenuBtn");
+    const mDrawer = document.getElementById("tdMobileDrawer");
+    const mBack = document.getElementById("tdMobileBackdrop");
+    const mClose = document.getElementById("tdCloseMobileBtn");
+    const closeM = () => { mDrawer.classList.remove("open"); mBack.classList.remove("open"); };
+    if (mBtn) mBtn.addEventListener("click", () => { mDrawer.classList.add("open"); mBack.classList.add("open"); });
+    if (mBack) mBack.addEventListener("click", closeM);
+    if (mClose) mClose.addEventListener("click", closeM);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeM(); });
     const sel = document.getElementById("tdThemeSelect");
     if (sel) {
       sel.value = savedTheme;

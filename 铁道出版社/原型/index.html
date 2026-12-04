@@ -2148,19 +2148,84 @@
     }
     .toast.show { display: block; }
 
-    /* Mobile Nav Drawer */
+    /* Mobile Nav Drawer (Accordion matching desktop 6-column nav 100%) */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 40, 0.48);
+      z-index: 205;
+      display: none;
+    }
+    .mobile-drawer-backdrop.open { display: block; }
     .mobile-drawer {
       position: fixed;
       top: 0; right: 0; bottom: 0;
-      width: 280px;
+      width: 300px;
+      max-width: 85vw;
       background: #ffffff;
-      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.2);
+      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.22);
       z-index: 210;
-      padding: 20px;
+      padding: 18px 18px 28px;
       overflow-y: auto;
       display: none;
     }
     .mobile-drawer.open { display: block; }
+    .m-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .m-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+    }
+    .m-nav-link:hover, .m-nav-link.active {
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+    }
+    .m-nav-group {
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 4px;
+    }
+    .m-nav-arrow {
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+    .m-nav-group.expanded .m-nav-arrow {
+      transform: rotate(180deg);
+    }
+    .m-sub-list {
+      display: none;
+      padding: 2px 0 8px 14px;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .m-nav-group.expanded .m-sub-list {
+      display: flex;
+    }
+    .m-sub-list a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .m-sub-list a:hover {
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+      font-weight: 500;
+    }
 
     /* =========================================================
        13. Responsive Breakpoints (3.3.1 & 3.1.4.1-13)
@@ -3037,20 +3102,91 @@
     </div>
   </div>
 
-  <!-- ================= 移动端导航抽屉 ================= -->
+  <!-- ================= 移动端导航抽屉（与PC端6大栏目及二级菜单100%一致） ================= -->
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" onclick="closeMobileNav()"></div>
   <div class="mobile-drawer" id="mobileDrawer" aria-label="移动端菜单">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border-light);">
-      <strong style="color:var(--brand-primary);font-size:16px;">中国铁道出版社</strong>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border-light);">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <img src="assets/logo-emblem.png" alt="" style="width:26px;height:26px;object-fit:contain;" />
+        <strong style="color:var(--brand-primary);font-size:15.5px;">中国铁道出版社</strong>
+      </div>
       <button type="button" class="btn-close-modal" id="closeMobileDrawer" aria-label="关闭菜单">×</button>
     </div>
-    <ul style="display:flex;flex-direction:column;gap:10px;font-size:15px;">
-      <li><a href="#top" onclick="closeMobileNav()">首页</a></li>
-      <li><a href="#sec-books" onclick="closeMobileNav()">图书商城</a></li>
-      <li><a href="#sec-digital" onclick="closeMobileNav()">数字出版（铁道教育 / 建设标准 / 技术标准）</a></li>
-      <li><a href="#sec-news" onclick="closeMobileNav()">动态资讯（75周年 / 我的铁路风景）</a></li>
-      <li><a href="#sec-services" onclick="closeMobileNav()">公司信息与关于我们</a></li>
-      <li><button type="button" class="btn-ai-entry" style="width:100%;justify-content:center;" onclick="closeMobileNav();activateSearchMode('ai')">✦ AI智能检索</button></li>
-    </ul>
+
+    <nav class="m-nav-list" aria-label="移动端栏目导航">
+      <div class="m-nav-group">
+        <a href="index.html" class="m-nav-link active" onclick="closeMobileNav()">首页</a>
+      </div>
+
+      <div class="m-nav-group">
+        <button type="button" class="m-nav-link" onclick="this.parentElement.classList.toggle('expanded')">
+          <span>公司概况</span><span class="m-nav-arrow">▾</span>
+        </button>
+        <div class="m-sub-list">
+          <a href="company-intro.html">公司介绍</a>
+          <a href="company-org.html">组织结构</a>
+          <a href="company-qual.html">企业资质</a>
+          <a href="company-awards.html">获奖情况</a>
+          <a href="company-events.html">出版社活动</a>
+        </div>
+      </div>
+
+      <div class="m-nav-group">
+        <button type="button" class="m-nav-link" onclick="this.parentElement.classList.toggle('expanded')">
+          <span>动态资讯</span><span class="m-nav-arrow">▾</span>
+        </button>
+        <div class="m-sub-list">
+          <a href="news.html?cat=internal">社内资讯</a>
+          <a href="news.html?cat=railway">铁路资讯</a>
+          <a href="news.html?cat=publish">出版资讯</a>
+          <a href="news.html?cat=anniversary">75周年专题</a>
+          <a href="news.html?cat=scenery">我的铁路风景</a>
+        </div>
+      </div>
+
+      <div class="m-nav-group">
+        <button type="button" class="m-nav-link" onclick="this.parentElement.classList.toggle('expanded')">
+          <span>图书</span><span class="m-nav-arrow">▾</span>
+        </button>
+        <div class="m-sub-list">
+          <a href="books.html?tab=featured">图书商城</a>
+          <a href="books.html?section=catalog">书目下载</a>
+          <a href="books.html?section=reviews">书评书荐</a>
+          <a href="books.html?section=monthly">月度好书</a>
+          <a href="books.html?section=awards">国奖图书</a>
+        </div>
+      </div>
+
+      <div class="m-nav-group">
+        <button type="button" class="m-nav-link" onclick="this.parentElement.classList.toggle('expanded')">
+          <span>数字出版</span><span class="m-nav-arrow">▾</span>
+        </button>
+        <div class="m-sub-list">
+          <a href="digital.html#products">数字产品</a>
+          <a href="digital.html#platforms">服务平台</a>
+          <a href="digital.html#portals">铁道教育 ↗</a>
+          <a href="digital.html#portals">建设标准 ↗</a>
+          <a href="digital.html#portals">技术标准 ↗</a>
+        </div>
+      </div>
+
+      <div class="m-nav-group">
+        <button type="button" class="m-nav-link" onclick="this.parentElement.classList.toggle('expanded')">
+          <span>关于我们</span><span class="m-nav-arrow">▾</span>
+        </button>
+        <div class="m-sub-list">
+          <a href="about.html#location">公司位置</a>
+          <a href="about.html#contact">联系方式</a>
+          <a href="about.html#feedback">意见反馈</a>
+          <a href="about.html#jobs">招贤纳士</a>
+          <a href="about.html#submit">图书投稿</a>
+        </div>
+      </div>
+
+      <div style="padding-top:14px;">
+        <button type="button" class="btn-ai-entry" style="width:100%;justify-content:center;" onclick="closeMobileNav();activateSearchMode('ai')">✦ AI智能检索</button>
+      </div>
+    </nav>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -4026,9 +4162,16 @@
 
     // Mobile drawer
     const mobileDrawer = document.getElementById("mobileDrawer");
-    document.getElementById("mobileMenuBtn").addEventListener("click", () => mobileDrawer.classList.add("open"));
+    const mobileBackdrop = document.getElementById("mobileDrawerBackdrop");
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      mobileDrawer.classList.add("open");
+      if (mobileBackdrop) mobileBackdrop.classList.add("open");
+    });
     document.getElementById("closeMobileDrawer").addEventListener("click", closeMobileNav);
-    function closeMobileNav() { mobileDrawer.classList.remove("open"); }
+    function closeMobileNav() {
+      mobileDrawer.classList.remove("open");
+      if (mobileBackdrop) mobileBackdrop.classList.remove("open");
+    }
 
     /* =========================================================
        Initial Render
