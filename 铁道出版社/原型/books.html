@@ -23,14 +23,410 @@
       gap: 12px;
       flex-wrap: wrap;
     }
+    .scope-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Unified Search Card (One Search Bar + In-place 15-Field Condition Panel) */
+    .mall-search-shell {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--brand-primary);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-top: 22px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      z-index: 25;
+    }
+    .search-bar-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      flex-wrap: wrap;
+    }
+    .search-field-sel {
+      width: 124px;
+      height: 44px;
+      padding: 0 30px 0 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--brand-primary);
+      background-color: var(--bg-subtle);
+    }
+    .search-input-wrap {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+    .mall-search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 38px 0 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text-primary);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .mall-search-input:focus {
+      outline: none;
+      border-color: var(--brand-secondary);
+      box-shadow: 0 0 0 3px rgba(30, 77, 130, 0.14);
+    }
+    .btn-clear-q {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 14px;
+      display: none;
+      place-items: center;
+    }
+    .btn-clear-q.visible { display: grid; }
+    .btn-search-main {
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 8px;
+    }
+    .btn-search-main:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+      opacity: 0.78;
+    }
+    .btn-adv-expand {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 8px;
+    }
+    .btn-adv-expand[aria-expanded="true"] {
+      background: var(--brand-primary);
+      color: #ffffff;
+    }
+    .btn-site-search {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-site-search:hover {
+      border-color: var(--brand-secondary);
+      color: var(--brand-primary);
+      background: var(--brand-tint);
+    }
+
+    /* Autocomplete + Local History + Hot Words Dropdown */
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      z-index: 80;
+      display: none;
+      max-height: 380px;
+      overflow-y: auto;
+      padding: 12px 14px;
+    }
+    .search-dropdown.open { display: block; }
+    .sd-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 8px 0 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .sd-head:first-child { margin-top: 0; }
+    .sd-group-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .sd-group-item:hover, .sd-group-item.kb-active {
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+    }
+    .sd-badge {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .sd-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .sd-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .sd-chip:hover {
+      background: var(--brand-tint);
+      border-color: var(--brand-secondary);
+      color: var(--brand-primary);
+    }
+    .sd-chip-del {
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 0;
+      line-height: 1;
+    }
+
+    /* Search Sub-bar: Quick Tags + Validation / Live Hit */
+    .search-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .quick-tags-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .quick-label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .quick-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 12px;
+      transition: all var(--transition);
+    }
+    .quick-tag:hover, .quick-tag.active {
+      background: var(--brand-tint);
+      border-color: var(--brand-secondary);
+      color: var(--brand-primary);
+      font-weight: 600;
+    }
+    .empty-guard-msg {
+      font-size: 12px;
+      color: var(--brand-accent);
+      font-weight: 600;
+    }
+    .isbn-detect-msg {
+      font-size: 12px;
+      color: #0f766e;
+      font-weight: 600;
+    }
+
+    /* Active Condition Chips (Unified State Display) */
+    .active-chips-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+    }
+    .active-chips-bar.has-items { display: flex; }
+    .cond-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--brand-tint);
+      border: 1px solid var(--brand-secondary);
+      color: var(--brand-primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .cond-chip button {
+      border: none;
+      background: none;
+      color: var(--brand-primary);
+      font-size: 13px;
+      padding: 0;
+      line-height: 1;
+    }
+
+    /* In-Place 15-Field Advanced Condition Panel (Desktop inline / Mobile Fullscreen Drawer) */
+    .adv-panel {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1.5px dashed var(--border-strong);
+    }
+    .adv-panel.open { display: block; }
+    .adv-drawer-head {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .adv-section-group {
+      margin-bottom: 14px;
+    }
+    .adv-group-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 6px 0;
+      border: none;
+      background: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand-primary);
+      margin-bottom: 8px;
+      text-align: left;
+    }
+    .adv-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px 14px;
+    }
+    .adv-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .adv-field.span-2 { grid-column: span 2; }
+    .adv-field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+    }
+    .adv-field input, .adv-field select, .adv-field textarea {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-primary);
+      background: #ffffff;
+    }
+    .adv-field textarea {
+      height: 58px;
+      padding: 7px 10px;
+      resize: vertical;
+    }
+    .adv-field input.invalid, .adv-field textarea.invalid {
+      border-color: var(--brand-accent);
+      background: #fff5f5;
+    }
+    .range-pair {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 6px;
+      align-items: center;
+    }
+    .field-err {
+      font-size: 11px;
+      color: var(--brand-accent);
+      min-height: 15px;
+      line-height: 1.3;
+    }
+    .adv-more-wrap {
+      display: none;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+    .adv-more-wrap.open { display: block; }
+    .adv-sticky-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      background: #ffffff;
+    }
+    .adv-footer-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-text-link {
+      border: none;
+      background: none;
+      color: var(--brand-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0;
+    }
+    .btn-text-link:hover { text-decoration: underline; }
+    .live-hit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Main Mall Grid (Left 6-Dimension Facets + Right Result Grid) */
     .mall-layout {
       display: grid;
-      grid-template-columns: 260px 1fr;
+      grid-template-columns: 268px 1fr;
       gap: 24px;
-      margin-top: 24px;
+      margin-top: 22px;
       align-items: start;
     }
-    /* Left Facets (3.1.4.1 & 3.2.6.4) */
     .facet-sidebar {
       background: #ffffff;
       border: 1px solid var(--border-light);
@@ -39,8 +435,8 @@
       box-shadow: var(--shadow-sm);
     }
     .facet-group {
-      padding-bottom: 14px;
-      margin-bottom: 14px;
+      padding-bottom: 13px;
+      margin-bottom: 13px;
       border-bottom: 1px solid var(--border-light);
     }
     .facet-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
@@ -48,7 +444,7 @@
       font-size: 13.5px;
       font-weight: 700;
       color: var(--brand-primary);
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -57,57 +453,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 5px 8px;
-      border-radius: var(--radius-sm);
+      padding: 5px 9px;
+      border-radius: 6px;
       font-size: 13px;
       color: var(--text-secondary);
       cursor: pointer;
+      transition: background var(--transition);
     }
-    .facet-option:hover { background: var(--brand-tint); color: var(--brand-primary); }
+    .facet-option:hover:not(.zero) { background: var(--brand-tint); color: var(--brand-primary); }
     .facet-option.active { background: var(--brand-primary); color: #ffffff; font-weight: 600; }
-    .facet-count { font-size: 11.5px; opacity: 0.78; }
-
-    /* Unified Search & Advanced Panel */
-    .mall-search-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-    .mall-search-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .mall-search-input {
-      flex: 1;
-      min-width: 220px;
-      height: 42px;
-      padding: 0 14px;
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      font-size: 14px;
-    }
-    .mall-adv-panel {
-      display: none;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--border-strong);
-    }
-    .mall-adv-panel.open { display: block; }
-    .adv-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .adv-field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
-    .adv-field input, .adv-field select {
-      width: 100%; height: 36px; padding: 0 10px;
-      border: 1px solid var(--border-strong); border-radius: 8px; font-size: 13px;
-    }
+    .facet-option.zero { color: #94a3b8; cursor: not-allowed; opacity: 0.65; }
+    .facet-count { font-size: 11.5px; opacity: 0.82; }
 
     .mall-toolbar {
       display: flex;
@@ -134,10 +490,11 @@
     }
     .catalog-table th { background: var(--bg-subtle); color: var(--brand-primary); font-weight: 700; }
 
+    /* 2K Wide Screen Adaptation */
     @media (min-width: 2100px) {
-      .mall-layout { grid-template-columns: 310px 1fr; gap: 32px; margin-top: 32px; }
+      .mall-layout { grid-template-columns: 310px 1fr; gap: 32px; margin-top: 28px; }
       .mall-book-grid { grid-template-columns: repeat(5, 1fr); gap: 22px; }
-      .mall-search-input { height: 48px; font-size: 15.5px; }
+      .mall-search-input, .search-field-sel, .btn-search-main, .btn-adv-expand, .btn-site-search { height: 50px; font-size: 15px; }
       .facet-sidebar { padding: 24px; }
       .facet-title { font-size: 15.5px; }
       .facet-option { font-size: 14.5px; padding: 7px 10px; }
@@ -147,9 +504,36 @@
       .mall-book-grid { grid-template-columns: repeat(3, 1fr); }
       .adv-grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 600px) {
+    /* Requirement 3.1.4.1(13): Mobile fullscreen drawer + >=16px inputs */
+    @media (max-width: 640px) {
       .mall-book-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .search-field-sel { width: 100%; font-size: 16px; }
+      .mall-search-input, .adv-field input, .adv-field select, .adv-field textarea { font-size: 16px; }
+      .btn-search-main, .btn-adv-expand, .btn-site-search { flex: 1; }
       .adv-grid-4 { grid-template-columns: 1fr; }
+      .adv-field.span-2 { grid-column: auto; }
+      .adv-panel.open {
+        position: fixed;
+        inset: 0;
+        margin: 0;
+        padding: 18px 18px 92px;
+        background: #ffffff;
+        z-index: 230;
+        overflow-y: auto;
+        border-top: none;
+      }
+      .adv-panel.open .adv-drawer-head { display: flex; }
+      .adv-panel.open .adv-more-wrap { display: block; }
+      .adv-panel.open .adv-sticky-footer {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: 0;
+        padding: 12px 16px;
+        box-shadow: 0 -6px 20px rgba(15, 43, 76, 0.12);
+        z-index: 235;
+      }
     }
   </style>
 </head>
@@ -176,85 +560,270 @@
         <button type="button" class="pill-tab" data-sec="monthly">月度好书</button>
         <button type="button" class="pill-tab" data-sec="awards">国奖图书</button>
       </div>
-      <div style="font-size:12.5px;color:var(--text-muted);">
-        检索范围：当前标签页 ∩ 当前分面分类 · 支持生成独立分享链接
+      <div class="scope-pill" id="scopeIndicator">
+        检索范围：全部图书 ∩ 全部分类
       </div>
     </div>
   </div>
 
   <main class="container">
-    <!-- ========== 视图 1：图书商城（含左侧分面 + 一体化高级检索） ========== -->
+    <!-- ========== 一体化图书检索模块（3.1.4.1-2：一个检索框 + 就地展开15字段条件面板） ========== -->
+    <section id="mallSearchShell" class="mall-search-shell" aria-label="一体化图书检索">
+      <div class="search-bar-row">
+        <select id="qField" class="search-field-sel" aria-label="检索字段">
+          <option value="all">全部字段</option>
+          <option value="title">书名</option>
+          <option value="author">作者</option>
+          <option value="isbn">ISBN</option>
+          <option value="series">丛书名</option>
+          <option value="keywords">关键字</option>
+        </select>
+
+        <div class="search-input-wrap">
+          <input
+            type="text"
+            id="mallKeyword"
+            class="mall-search-input"
+            placeholder="输入书名（双引号精确）、作者、关键字或10/13位ISBN自动精确检索..."
+            autocomplete="off"
+            aria-label="图书检索关键词"
+          />
+          <button type="button" class="btn-clear-q" id="btnClearQ" aria-label="清空输入">×</button>
+          <!-- 分组联想（≤10条）+ 本机最近10条历史 + 热门词 -->
+          <div class="search-dropdown" id="mallDropdown" role="listbox" aria-label="检索联想与历史"></div>
+        </div>
+
+        <button type="button" class="btn-primary btn-search-main" id="mallSearchBtn" disabled>检索</button>
+        <button type="button" class="btn-outline btn-adv-expand" id="mallAdvToggle" aria-expanded="false" aria-controls="mallAdvPanel">高级检索 ▾</button>
+        <button type="button" class="btn-site-search" id="btnSiteSearch" title="携带已填条件跳转全站搜索">全站搜索 ↗</button>
+      </div>
+
+      <!-- 快捷条件标签（3.1.4.1-10：一键预填，不锁定条件）+ 空条件/ISBN提示 -->
+      <div class="search-meta-row">
+        <div class="quick-tags-bar">
+          <span class="quick-label">快捷条件：</span>
+          <button type="button" class="quick-tag" data-quick="new1y">近一年新书</button>
+          <button type="button" class="quick-tag" data-quick="ebook">有电子书</button>
+          <button type="button" class="quick-tag" data-quick="under50">50元以下</button>
+          <button type="button" class="quick-tag" data-quick="award">获奖图书</button>
+          <button type="button" class="quick-tag" data-quick="railway">铁路专业</button>
+          <button type="button" class="quick-tag" data-quick="textbook">教材</button>
+        </div>
+        <div id="guardNotice" class="empty-guard-msg" aria-live="polite">请至少填写一个条件</div>
+      </div>
+
+      <!-- 当前已生效条件标签（单一状态同步呈现） -->
+      <div class="active-chips-bar" id="activeChipsBar" aria-label="当前已选检索条件"></div>
+
+      <!-- 15项字段条件面板（4项高频默认展开 + 11项收在“更多条件”且本地记忆） -->
+      <div class="adv-panel" id="mallAdvPanel" aria-label="图书高级检索条件面板">
+        <div class="adv-drawer-head">
+          <strong style="font-size:16px;color:var(--brand-primary);">图书高级检索（15项条件）</strong>
+          <button type="button" class="btn-close-modal" id="closeAdvDrawerBtn" aria-label="收起条件面板">×</button>
+        </div>
+
+        <!-- 组1：4项高频常用字段 -->
+        <div class="adv-section-group">
+          <button type="button" class="adv-group-toggle" onclick="toggleMobileGroup(this)">
+            <span>常用高频条件（4项 · 字段间“且”，同字段多值“或”）</span><span>▾</span>
+          </button>
+          <div class="adv-grid-4">
+            <div class="adv-field">
+              <label for="fTitle"><span>1. 书名</span><span style="font-weight:400;color:var(--text-muted);">双引号精确</span></label>
+              <input id="fTitle" type="text" placeholder='如：复兴号 或 "高速铁路"' />
+              <span class="field-err" id="errTitle"></span>
+            </div>
+            <div class="adv-field">
+              <label for="fAuthor"><span>2. 作者</span><span style="font-weight:400;color:var(--text-muted);">空格分隔为“且”</span></label>
+              <input id="fAuthor" type="text" placeholder="如：张波 王建国" />
+              <span class="field-err" id="errAuthor"></span>
+            </div>
+            <div class="adv-field">
+              <label for="fIsbn"><span>3. ISBN</span><span style="font-weight:400;color:var(--text-muted);">10/13位校验</span></label>
+              <input id="fIsbn" type="text" placeholder="978-7-113-30121-4" />
+              <span class="field-err" id="errIsbn"></span>
+            </div>
+            <div class="adv-field">
+              <label for="fCat"><span>4. 图书分类</span></label>
+              <select id="fCat">
+                <option value="">全部分类</option>
+                <option value="铁路专业">铁路专业</option>
+                <option value="教材">教材</option>
+                <option value="标准规范">标准规范</option>
+                <option value="大众">大众</option>
+              </select>
+              <span class="field-err"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 组2 & 组3：其余11项（出版信息 + 销售信息，PC默认收起并记忆，移动端分组折叠） -->
+        <div class="adv-more-wrap" id="advMoreWrap">
+          <div class="adv-section-group">
+            <button type="button" class="adv-group-toggle" onclick="toggleMobileGroup(this)">
+              <span>出版与内容信息（第 5–10 项）</span><span>▾</span>
+            </button>
+            <div class="adv-grid-4">
+              <div class="adv-field">
+                <label for="fSeries"><span>5. 丛书名</span></label>
+                <input id="fSeries" type="text" placeholder="如：中国高速铁路核心技术丛书" />
+                <span class="field-err"></span>
+              </div>
+              <div class="adv-field">
+                <label for="fKeywords"><span>6. 关键字</span><span style="font-weight:400;color:var(--text-muted);">支持同义词</span></label>
+                <input id="fKeywords" type="text" placeholder="如：高铁、动车、5G-R" />
+                <span class="field-err"></span>
+              </div>
+              <div class="adv-field">
+                <label for="fIntro"><span>7. 内容简介</span></label>
+                <input id="fIntro" type="text" placeholder="匹配简介正文内容" />
+                <span class="field-err"></span>
+              </div>
+              <div class="adv-field">
+                <label for="fTranslator"><span>8. 译者 / 编委会</span></label>
+                <input id="fTranslator" type="text" placeholder="如：国铁集团 / 编委会" />
+                <span class="field-err"></span>
+              </div>
+              <div class="adv-field span-2">
+                <label><span>9. 出版年份范围</span><span style="font-weight:400;color:var(--text-muted);">1951–2030</span></label>
+                <div class="range-pair">
+                  <input id="fYearFrom" type="number" min="1951" max="2030" placeholder="起始年份（如 2025）" />
+                  <span style="color:var(--text-muted);">至</span>
+                  <input id="fYearTo" type="number" min="1951" max="2030" placeholder="截止年份（如 2026）" />
+                </div>
+                <span class="field-err" id="errYear"></span>
+              </div>
+              <div class="adv-field">
+                <label for="fLang"><span>10. 正文语种</span></label>
+                <select id="fLang">
+                  <option value="">不限</option>
+                  <option value="中文">中文</option>
+                  <option value="英文">英文</option>
+                  <option value="中英双语">中英双语</option>
+                </select>
+                <span class="field-err"></span>
+              </div>
+              <div class="adv-field">
+                <label for="fEdition"><span>11. 版次 / 荣誉筛选</span></label>
+                <select id="fEdition">
+                  <option value="">不限</option>
+                  <option value="award">仅看获奖图书</option>
+                  <option value="v2">第2版及修订版</option>
+                </select>
+                <span class="field-err"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="adv-section-group">
+            <button type="button" class="adv-group-toggle" onclick="toggleMobileGroup(this)">
+              <span>销售信息与批量 ISBN（第 12–15 项）</span><span>▾</span>
+            </button>
+            <div class="adv-grid-4">
+              <div class="adv-field span-2">
+                <label><span>12. 定价区间（元）</span><span style="font-weight:400;color:var(--text-muted);">输入 0 表示 0 元，非不限</span></label>
+                <div class="range-pair">
+                  <input id="fPriceMin" type="number" min="0" step="0.01" placeholder="最低价（如 0）" />
+                  <span style="color:var(--text-muted);">至</span>
+                  <input id="fPriceMax" type="number" min="0" step="0.01" placeholder="最高价（如 100）" />
+                </div>
+                <span class="field-err" id="errPrice"></span>
+              </div>
+              <div class="adv-field">
+                <label for="fBinding"><span>13. 包装 / 装帧</span></label>
+                <select id="fBinding">
+                  <option value="">不限</option>
+                  <option value="精装">精装</option>
+                  <option value="平装">平装</option>
+                </select>
+                <span class="field-err"></span>
+              </div>
+              <div class="adv-field">
+                <label for="fEbook"><span>14. 是否有电子书</span></label>
+                <select id="fEbook">
+                  <option value="">不限</option>
+                  <option value="yes">有电子书</option>
+                  <option value="no">仅纸质书</option>
+                </select>
+                <span class="field-err"></span>
+              </div>
+              <div class="adv-field span-2">
+                <label for="fBatchIsbn"><span>15. 批量 ISBN 检索（“或”关系）</span><span style="font-weight:400;color:var(--text-muted);">换行/逗号分隔，上限20条</span></label>
+                <textarea id="fBatchIsbn" placeholder="每行或用逗号输入多个ISBN，如：&#10;978-7-113-30121-4, 978-7-113-30188-7"></textarea>
+                <span class="field-err" id="errBatch"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部固定操作栏（400ms防抖命中数 + 查看N条结果 + 复制独立链接） -->
+        <div class="adv-sticky-footer">
+          <div class="adv-footer-links">
+            <button type="button" class="btn-text-link" id="toggleMoreBtn">展开更多条件（其余11项）▾</button>
+            <button type="button" class="btn-text-link" id="resetAllBtn">重置全部条件</button>
+            <button type="button" class="btn-text-link" id="copyUrlBtn">复制独立检索链接</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="live-hit-pill" id="liveHitPill">命中 12 种</span>
+            <button type="button" class="btn-primary" id="advApplyBtn" disabled>查看结果</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图 1：图书商城（左侧6维分面 + 右侧结果列表） ========== -->
     <div id="view-mall" class="mall-layout">
-      <!-- 左侧分面筛选（3.2.6.4 分面配置） -->
+      <!-- 左侧6维分面筛选（3.2.6.4：分类、出版年份、价格、电子书、包装、正文语种） -->
       <aside class="facet-sidebar" aria-label="左侧分面筛选">
         <div class="facet-group">
           <div class="facet-title">
             <span>图书分类</span>
-            <button type="button" style="border:none;background:none;color:var(--brand-secondary);font-size:12px;" onclick="resetFacets()">清空筛选</button>
+            <button type="button" class="btn-text-link" style="font-size:12px;" onclick="resetAllConditions()">清空</button>
           </div>
           <div id="facetCat"></div>
-        </div>
-        <div class="facet-group">
-          <div class="facet-title"><span>价格区间</span></div>
-          <div id="facetPrice"></div>
         </div>
         <div class="facet-group">
           <div class="facet-title"><span>出版年份</span></div>
           <div id="facetYear"></div>
         </div>
         <div class="facet-group">
-          <div class="facet-title"><span>电子书 / 装帧</span></div>
+          <div class="facet-title"><span>价格区间</span></div>
+          <div id="facetPrice"></div>
+        </div>
+        <div class="facet-group">
+          <div class="facet-title"><span>是否有电子书</span></div>
           <div id="facetEbook"></div>
+        </div>
+        <div class="facet-group">
+          <div class="facet-title"><span>包装 / 装帧</span></div>
+          <div id="facetBinding"></div>
+        </div>
+        <div class="facet-group">
+          <div class="facet-title"><span>正文语种</span></div>
+          <div id="facetLang"></div>
         </div>
       </aside>
 
-      <!-- 右侧检索与列表区 -->
-      <div>
-        <div class="mall-search-card">
-          <div class="mall-search-row">
-            <input type="text" id="mallKeyword" class="mall-search-input" placeholder="输入书名、作者、10/13位ISBN或关键词（支持双引号精确匹配）..." />
-            <button type="button" class="btn-primary" id="mallSearchBtn">检索</button>
-            <button type="button" class="btn-outline" id="mallAdvToggle">高级检索 ▾</button>
+      <!-- 右侧结果区 -->
+      <section class="section-card">
+        <div class="mall-toolbar">
+          <div class="pill-tabs" role="tablist" aria-label="图书标签页">
+            <button type="button" class="pill-tab" data-malltab="featured">精品图书</button>
+            <button type="button" class="pill-tab" data-malltab="new">新书速递</button>
+            <button type="button" class="pill-tab active" data-malltab="all">全部图书</button>
           </div>
-          <div class="mall-adv-panel" id="mallAdvPanel">
-            <div class="adv-grid-4">
-              <div class="adv-field"><label for="fTitle">书名</label><input id="fTitle" type="text" placeholder="如：复兴号" /></div>
-              <div class="adv-field"><label for="fAuthor">作者（空格分隔为且）</label><input id="fAuthor" type="text" placeholder="如：张波" /></div>
-              <div class="adv-field"><label for="fIsbn">ISBN</label><input id="fIsbn" type="text" placeholder="978-7-113-..." /></div>
-              <div class="adv-field"><label for="fBinding">装帧</label>
-                <select id="fBinding"><option value="">不限</option><option value="精装">精装</option><option value="平装">平装</option></select>
-              </div>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-              <span style="font-size:12.5px;color:var(--brand-primary);font-weight:600;" id="mallLiveCount">实时命中：12 种图书</span>
-              <div style="display:flex;gap:8px;">
-                <button type="button" class="btn-outline" onclick="copyShareUrl()">复制独立检索链接</button>
-                <button type="button" class="btn-outline" onclick="resetFacets()">重置条件</button>
-              </div>
-            </div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span style="font-size:13px;color:var(--text-muted);" id="resultSummary">共找到 12 种图书</span>
+            <select id="mallSort" style="height:36px;border:1px solid var(--border-strong);border-radius:8px;padding:0 30px 0 12px;font-size:12.5px;" aria-label="排序方式">
+              <option value="default">默认排序（权重→出版时间）</option>
+              <option value="date">最新出版优先</option>
+              <option value="priceAsc">定价从低到高</option>
+              <option value="priceDesc">定价从高到低</option>
+            </select>
           </div>
         </div>
-
-        <div class="section-card">
-          <div class="mall-toolbar">
-            <div class="pill-tabs" role="tablist">
-              <button type="button" class="pill-tab active" data-malltab="featured">精品图书</button>
-              <button type="button" class="pill-tab" data-malltab="new">新书速递</button>
-              <button type="button" class="pill-tab" data-malltab="all">全部图书</button>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;">
-              <span style="font-size:13px;color:var(--text-muted);" id="resultSummary">共找到 12 种图书</span>
-              <select id="mallSort" style="height:36px;border:1px solid var(--border-strong);border-radius:8px;padding:0 30px 0 12px;font-size:12.5px;">
-                <option value="default">默认排序（权重→出版时间）</option>
-                <option value="date">最新出版优先</option>
-                <option value="priceAsc">定价从低到高</option>
-                <option value="priceDesc">定价从高到低</option>
-              </select>
-            </div>
-          </div>
-          <div class="mall-book-grid" id="mallBookGrid"></div>
-        </div>
-      </div>
+        <div class="mall-book-grid" id="mallBookGrid"></div>
+      </section>
     </div>
 
     <!-- ========== 视图 2：书目下载 (3.1.4.2) ========== -->
@@ -286,27 +855,602 @@
   <script>
     tdInitChrome("books");
 
-    const params = new URLSearchParams(location.search);
+    /* =========================================================
+       同义词组与简繁归一化（模拟 3.2.6.1 & 3.2.6.2 后台检索配置）
+       ========================================================= */
+    const SYNONYM_GROUPS = [
+      ["高速铁路", "高铁", "客运专线"],
+      ["复兴号", "动车组", "动车"],
+      ["高职", "职业教育", "教材", "教程"],
+      ["标准", "规范", "规程", "导则"]
+    ];
+    const TRAD_MAP = { "鐵": "铁", "車": "车", "動": "动", "組": "组", "標": "标", "準": "准", "書": "书", "圖": "图", "臺": "台", "檯": "台", "橋": "桥", "軌": "轨", "電": "电", "號": "号" };
+    const HOT_WORDS = ["复兴号", "高速铁路", "铁路信号", "978-7-113-30121-4", "高职教材", "5G-R", "青藏铁路", "标准规范"];
+
+    function normalizeText(str) {
+      return (str || "")
+        .replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)) // 全角转半角
+        .replace(/\u3000/g, " ")
+        .replace(/[鐵車動組標準書圖臺檯橋軌電號]/g, ch => TRAD_MAP[ch] || ch)
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+    }
+
+    function expandSynonyms(term) {
+      const t = normalizeText(term);
+      for (const grp of SYNONYM_GROUPS) {
+        if (grp.some(w => normalizeText(w) === t)) {
+          return grp.map(normalizeText);
+        }
+      }
+      return [t];
+    }
+
+    function cleanIsbn(str) {
+      return (str || "").replace(/[-\s]/g, "").toUpperCase();
+    }
+
+    function isIsbnLike(str) {
+      const c = cleanIsbn(str);
+      return /^(\d{10}|\d{9}X|\d{13})$/.test(c);
+    }
+
+    function validateIsbnChecksum(str) {
+      const c = cleanIsbn(str);
+      if (!c) return { ok: true };
+      if (!/^[\dX]+$/.test(c)) return { ok: false, msg: "ISBN 仅支持数字、连字符或末位 X" };
+      if (c.length !== 10 && c.length !== 13) return { ok: false, msg: "请输入完整的 10 位或 13 位 ISBN" };
+      if (c.length === 13) {
+        let sum = 0;
+        for (let i = 0; i < 12; i++) sum += Number(c[i]) * (i % 2 === 0 ? 1 : 3);
+        const chk = (10 - (sum % 10)) % 10;
+        if (chk !== Number(c[12])) return { ok: false, msg: `13位 ISBN 校验位有误（应为 ${chk}）` };
+      }
+      return { ok: true };
+    }
+
+    /* =========================================================
+       单一查询状态（3.1.4.1-2：检索框、条件面板、分面、URL四向同步）
+       ========================================================= */
+    const urlParams = new URLSearchParams(location.search);
     const mallState = {
-      section: params.get("section") || "mall",
-      tab: params.get("tab") || "all",
-      cat: "",
-      price: "",
-      year: "",
-      ebook: "",
-      q: params.get("q") || "",
-      sort: "default"
+      section: urlParams.get("section") || "mall",
+      tab: urlParams.get("tab") || "all",
+      field: urlParams.get("field") || "all",
+      q: urlParams.get("q") || "",
+      title: urlParams.get("title") || "",
+      author: urlParams.get("author") || "",
+      isbn: urlParams.get("isbn") || "",
+      cat: urlParams.get("cat") || "",
+      series: urlParams.get("series") || "",
+      keywords: urlParams.get("keywords") || "",
+      intro: urlParams.get("intro") || "",
+      translator: urlParams.get("translator") || "",
+      yearFrom: urlParams.get("yearFrom") || "",
+      yearTo: urlParams.get("yearTo") || "",
+      lang: urlParams.get("lang") || "",
+      edition: urlParams.get("edition") || "",
+      priceMin: urlParams.get("priceMin") ?? "",
+      priceMax: urlParams.get("priceMax") ?? "",
+      binding: urlParams.get("binding") || "",
+      ebook: urlParams.get("ebook") || "",
+      batchIsbn: urlParams.get("batchIsbn") || "",
+      sort: urlParams.get("sort") || "default",
+      advOpen: urlParams.get("adv") === "1",
+      moreOpen: localStorage.getItem("tdpress_mall_more_open") === "1",
+      history: JSON.parse(localStorage.getItem("tdpress_mall_history") || '["复兴号","高速铁路","978-7-113-30121-4"]'),
+      kbIndex: -1
     };
+
+    const FIELD_IDS = {
+      field: "qField", q: "mallKeyword", title: "fTitle", author: "fAuthor", isbn: "fIsbn",
+      cat: "fCat", series: "fSeries", keywords: "fKeywords", intro: "fIntro", translator: "fTranslator",
+      yearFrom: "fYearFrom", yearTo: "fYearTo", lang: "fLang", edition: "fEdition",
+      priceMin: "fPriceMin", priceMax: "fPriceMax", binding: "fBinding", ebook: "fEbook",
+      batchIsbn: "fBatchIsbn", sort: "mallSort"
+    };
+
+    function syncInputsFromState() {
+      Object.entries(FIELD_IDS).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = mallState[key] ?? "";
+      });
+      document.querySelectorAll("[data-malltab]").forEach(b => b.classList.toggle("active", b.dataset.malltab === mallState.tab));
+      document.getElementById("btnClearQ").classList.toggle("visible", mallState.q.trim().length > 0);
+      syncQuickTagHighlight();
+    }
+
+    function readInputsToState() {
+      Object.entries(FIELD_IDS).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (el) mallState[key] = el.value;
+      });
+      document.getElementById("btnClearQ").classList.toggle("visible", mallState.q.trim().length > 0);
+      syncQuickTagHighlight();
+    }
+
+    function hasSearchCondition() {
+      return Boolean(
+        mallState.q.trim() || mallState.title.trim() || mallState.author.trim() || mallState.isbn.trim() ||
+        mallState.cat || mallState.series.trim() || mallState.keywords.trim() || mallState.intro.trim() ||
+        mallState.translator.trim() || mallState.yearFrom || mallState.yearTo || mallState.lang ||
+        mallState.edition || mallState.priceMin !== "" || mallState.priceMax !== "" ||
+        mallState.binding || mallState.ebook || mallState.batchIsbn.trim()
+      );
+    }
+
+    function validateFields() {
+      // 1. ISBN check
+      const isbnEl = document.getElementById("fIsbn");
+      const errIsbn = document.getElementById("errIsbn");
+      const isbnRes = validateIsbnChecksum(mallState.isbn.trim());
+      isbnEl.classList.toggle("invalid", !isbnRes.ok);
+      errIsbn.textContent = isbnRes.ok ? "" : isbnRes.msg;
+
+      // 2. Year range check
+      const errYear = document.getElementById("errYear");
+      const yFrom = mallState.yearFrom ? Number(mallState.yearFrom) : null;
+      const yTo = mallState.yearTo ? Number(mallState.yearTo) : null;
+      let yearErr = "";
+      if ((yFrom && (yFrom < 1951 || yFrom > 2030)) || (yTo && (yTo < 1951 || yTo > 2030))) {
+        yearErr = "出版年份需在 1951 至 2030 之间";
+      } else if (yFrom && yTo && yFrom > yTo) {
+        yearErr = "起始年份不能晚于截止年份";
+      }
+      errYear.textContent = yearErr;
+      document.getElementById("fYearFrom").classList.toggle("invalid", Boolean(yearErr));
+      document.getElementById("fYearTo").classList.toggle("invalid", Boolean(yearErr));
+
+      // 3. Price check (0 means 0 yuan, not unlimited)
+      const errPrice = document.getElementById("errPrice");
+      const pMin = mallState.priceMin !== "" ? Number(mallState.priceMin) : null;
+      const pMax = mallState.priceMax !== "" ? Number(mallState.priceMax) : null;
+      let priceErr = "";
+      if ((pMin !== null && pMin < 0) || (pMax !== null && pMax < 0)) {
+        priceErr = "定价不能为负数（0表示0元）";
+      } else if (pMin !== null && pMax !== null && pMin > pMax) {
+        priceErr = "最低价不能高于最高价";
+      }
+      errPrice.textContent = priceErr;
+      document.getElementById("fPriceMin").classList.toggle("invalid", Boolean(priceErr));
+      document.getElementById("fPriceMax").classList.toggle("invalid", Boolean(priceErr));
+
+      // 4. Batch ISBN count check (<= 20 items)
+      const batchEl = document.getElementById("fBatchIsbn");
+      const errBatch = document.getElementById("errBatch");
+      const batchItems = mallState.batchIsbn.split(/[\n,;，；]+/).map(s => s.trim()).filter(Boolean);
+      let batchErr = "";
+      if (batchItems.length > 20) {
+        batchErr = `当前已输入 ${batchItems.length} 条，单次批量检索上限为 20 条`;
+      }
+      errBatch.textContent = batchErr;
+      batchEl.classList.toggle("invalid", Boolean(batchErr));
+    }
+
+    function matchBook(b, ignoreFacetKey) {
+      // Tab intersection scope (3.1.4.1-12)
+      if (mallState.tab === "featured" && !b.featured) return false;
+      if (mallState.tab === "new" && !b.isNew) return false;
+
+      // Top search box keyword
+      const qRaw = mallState.q.trim();
+      if (qRaw) {
+        if (isIsbnLike(qRaw)) {
+          if (cleanIsbn(b.isbn) !== cleanIsbn(qRaw)) return false;
+        } else {
+          const isExact = qRaw.startsWith('"') && qRaw.endsWith('"') && qRaw.length > 2;
+          const cleanTerm = normalizeText(isExact ? qRaw.slice(1, -1) : qRaw);
+          const terms = isExact ? [cleanTerm] : expandSynonyms(cleanTerm);
+          const hay = mallState.field === "title" ? b.title :
+                      mallState.field === "author" ? b.author :
+                      mallState.field === "isbn" ? b.isbn :
+                      mallState.field === "series" ? b.series :
+                      mallState.field === "keywords" ? `${b.title} ${b.cat} ${b.subCat} ${b.series} ${b.intro}` :
+                      `${b.title} ${b.author} ${b.isbn} ${b.cat} ${b.subCat} ${b.series} ${b.intro}`;
+          const hayNorm = normalizeText(hay);
+          if (isExact) {
+            if (!hayNorm.includes(cleanTerm)) return false;
+          } else if (!terms.some(t => hayNorm.includes(t))) {
+            return false;
+          }
+        }
+      }
+
+      // Field 1: Title (double-quoted exact match)
+      const tRaw = mallState.title.trim();
+      if (tRaw) {
+        const isExact = tRaw.startsWith('"') && tRaw.endsWith('"') && tRaw.length > 2;
+        const cleanT = normalizeText(isExact ? tRaw.slice(1, -1) : tRaw);
+        if (isExact) {
+          if (normalizeText(b.title) !== cleanT) return false;
+        } else {
+          const terms = expandSynonyms(cleanT);
+          if (!terms.some(t => normalizeText(b.title).includes(t))) return false;
+        }
+      }
+
+      // Field 2: Author (space-separated AND)
+      if (mallState.author.trim()) {
+        const parts = normalizeText(mallState.author).split(" ");
+        if (!parts.every(p => normalizeText(b.author).includes(p))) return false;
+      }
+
+      // Field 3: ISBN
+      if (mallState.isbn.trim()) {
+        if (!cleanIsbn(b.isbn).includes(cleanIsbn(mallState.isbn))) return false;
+      }
+
+      // Field 4: Category
+      if (ignoreFacetKey !== "cat" && mallState.cat && b.cat !== mallState.cat) return false;
+
+      // Field 5: Series
+      if (mallState.series.trim() && !normalizeText(b.series).includes(normalizeText(mallState.series))) return false;
+
+      // Field 6: Keywords (OR for comma/space, with synonyms)
+      if (mallState.keywords.trim()) {
+        const kws = mallState.keywords.split(/[,，\s]+/).map(s => s.trim()).filter(Boolean);
+        const hay = normalizeText(`${b.title} ${b.cat} ${b.subCat} ${b.series} ${b.intro}`);
+        if (!kws.some(kw => expandSynonyms(kw).some(t => hay.includes(t)))) return false;
+      }
+
+      // Field 7: Intro
+      if (mallState.intro.trim() && !normalizeText(b.intro).includes(normalizeText(mallState.intro))) return false;
+
+      // Field 8: Translator / Committee
+      if (mallState.translator.trim() && !normalizeText(b.author).includes(normalizeText(mallState.translator))) return false;
+
+      // Field 9: Year range
+      const pubYear = Number(b.pubDate.slice(0, 4));
+      if (ignoreFacetKey !== "year") {
+        if (mallState.yearFrom && pubYear < Number(mallState.yearFrom)) return false;
+        if (mallState.yearTo && pubYear > Number(mallState.yearTo)) return false;
+      }
+
+      // Field 10: Language
+      if (ignoreFacetKey !== "lang" && mallState.lang && b.lang !== mallState.lang) return false;
+
+      // Field 11: Edition / Award
+      if (mallState.edition === "award" && !b.award) return false;
+      if (mallState.edition === "v2" && !b.title.includes("第2版") && !b.title.includes("2026版")) return false;
+
+      // Field 12: Price range (0 means 0 yuan!)
+      if (ignoreFacetKey !== "price") {
+        if (mallState.priceMin !== "" && b.price < Number(mallState.priceMin)) return false;
+        if (mallState.priceMax !== "" && b.price > Number(mallState.priceMax)) return false;
+      }
+
+      // Field 13: Binding
+      if (ignoreFacetKey !== "binding" && mallState.binding && b.binding !== mallState.binding) return false;
+
+      // Field 14: Ebook
+      if (ignoreFacetKey !== "ebook") {
+        if (mallState.ebook === "yes" && !b.ebook) return false;
+        if (mallState.ebook === "no" && b.ebook) return false;
+      }
+
+      // Field 15: Batch ISBN (OR across up to 20 ISBNs)
+      if (mallState.batchIsbn.trim()) {
+        const items = mallState.batchIsbn.split(/[\n,;，；]+/).map(cleanIsbn).filter(Boolean).slice(0, 20);
+        if (items.length && !items.some(code => cleanIsbn(b.isbn).includes(code))) return false;
+      }
+
+      return true;
+    }
+
+    function getSortedBooks() {
+      const list = TD_BOOKS.filter(b => matchBook(b, null));
+      if (mallState.sort === "date") list.sort((a, b) => b.pubDate.localeCompare(a.pubDate));
+      else if (mallState.sort === "priceAsc") list.sort((a, b) => a.price - b.price);
+      else if (mallState.sort === "priceDesc") list.sort((a, b) => b.price - a.price);
+      else list.sort((a, b) => (b.weight - a.weight) || b.pubDate.localeCompare(a.pubDate) || a.isbn.localeCompare(b.isbn));
+      return list;
+    }
+
+    function updateUrlFromState() {
+      const p = new URLSearchParams();
+      if (mallState.section !== "mall") p.set("section", mallState.section);
+      if (mallState.tab !== "all") p.set("tab", mallState.tab);
+      if (mallState.field !== "all") p.set("field", mallState.field);
+      ["q", "title", "author", "isbn", "cat", "series", "keywords", "intro", "translator", "yearFrom", "yearTo", "lang", "edition", "priceMin", "priceMax", "binding", "ebook", "batchIsbn"].forEach(k => {
+        if (mallState[k] !== "" && mallState[k] !== null && mallState[k] !== undefined) p.set(k, mallState[k]);
+      });
+      if (mallState.sort !== "default") p.set("sort", mallState.sort);
+      if (mallState.advOpen) p.set("adv", "1");
+      const qs = p.toString();
+      const newUrl = qs ? `${location.pathname}?${qs}` : location.pathname;
+      try { history.replaceState(null, "", newUrl); } catch (e) {}
+      document.title = (mallState.advOpen || hasSearchCondition()) ? "图书高级检索 — 中国铁道出版社有限公司" : "图书商城 — 中国铁道出版社有限公司";
+    }
+
+    function renderActiveChips() {
+      const chips = [];
+      if (mallState.q.trim()) chips.push(["关键词：" + mallState.q.trim(), () => { mallState.q = ""; }]);
+      if (mallState.title.trim()) chips.push(["书名：" + mallState.title.trim(), () => { mallState.title = ""; }]);
+      if (mallState.author.trim()) chips.push(["作者：" + mallState.author.trim(), () => { mallState.author = ""; }]);
+      if (mallState.isbn.trim()) chips.push(["ISBN：" + mallState.isbn.trim(), () => { mallState.isbn = ""; }]);
+      if (mallState.cat) chips.push(["分类：" + mallState.cat, () => { mallState.cat = ""; }]);
+      if (mallState.series.trim()) chips.push(["丛书：" + mallState.series.trim(), () => { mallState.series = ""; }]);
+      if (mallState.keywords.trim()) chips.push(["关键字：" + mallState.keywords.trim(), () => { mallState.keywords = ""; }]);
+      if (mallState.intro.trim()) chips.push(["简介：" + mallState.intro.trim(), () => { mallState.intro = ""; }]);
+      if (mallState.translator.trim()) chips.push(["编/译者：" + mallState.translator.trim(), () => { mallState.translator = ""; }]);
+      if (mallState.yearFrom || mallState.yearTo) chips.push([`年份：${mallState.yearFrom || "不限"}–${mallState.yearTo || "不限"}`, () => { mallState.yearFrom = ""; mallState.yearTo = ""; }]);
+      if (mallState.priceMin !== "" || mallState.priceMax !== "") chips.push([`定价：${mallState.priceMin !== "" ? mallState.priceMin + "元" : "不限"}–${mallState.priceMax !== "" ? mallState.priceMax + "元" : "不限"}`, () => { mallState.priceMin = ""; mallState.priceMax = ""; }]);
+      if (mallState.binding) chips.push(["装帧：" + mallState.binding, () => { mallState.binding = ""; }]);
+      if (mallState.ebook) chips.push([mallState.ebook === "yes" ? "有电子书" : "仅纸质书", () => { mallState.ebook = ""; }]);
+      if (mallState.lang) chips.push(["语种：" + mallState.lang, () => { mallState.lang = ""; }]);
+      if (mallState.edition) chips.push([mallState.edition === "award" ? "获奖图书" : "第2版及修订版", () => { mallState.edition = ""; }]);
+      if (mallState.batchIsbn.trim()) chips.push(["批量ISBN", () => { mallState.batchIsbn = ""; }]);
+
+      const bar = document.getElementById("activeChipsBar");
+      bar.classList.toggle("has-items", chips.length > 0);
+      if (!chips.length) { bar.innerHTML = ""; return; }
+
+      bar.innerHTML = `<span class="quick-label">已选条件：</span>` + chips.map((c, idx) => `
+        <span class="cond-chip">${c[0]} <button type="button" data-rmchip="${idx}" aria-label="移除 ${c[0]}">×</button></span>
+      `).join("") + `<button type="button" class="btn-text-link" style="font-size:12px;" onclick="resetAllConditions()">清空全部</button>`;
+
+      bar.querySelectorAll("[data-rmchip]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          chips[Number(btn.dataset.rmchip)][1]();
+          syncInputsFromState();
+          triggerStateUpdate(true);
+        });
+      });
+    }
+
+    function renderFacets() {
+      const tabLabel = { featured: "精品图书", new: "新书速递", all: "全部图书" }[mallState.tab];
+      document.getElementById("scopeIndicator").textContent = `检索范围：${tabLabel} ∩ ${mallState.cat || "全部分类"}`;
+
+      // 1. Category
+      const cats = ["铁路专业", "教材", "标准规范", "大众"];
+      document.getElementById("facetCat").innerHTML = cats.map(c => {
+        const cnt = TD_BOOKS.filter(b => matchBook(b, "cat") && b.cat === c).length;
+        return `<div class="facet-option ${mallState.cat === c ? 'active' : ''} ${cnt === 0 ? 'zero' : ''}" onclick="${cnt === 0 ? '' : `toggleFacet('cat','${c}')`}"><span>${c}</span><span class="facet-count">${cnt}</span></div>`;
+      }).join("");
+
+      // 2. Year
+      const years = ["2026", "2025"];
+      document.getElementById("facetYear").innerHTML = years.map(y => {
+        const cnt = TD_BOOKS.filter(b => matchBook(b, "year") && b.pubDate.slice(0, 4) === y).length;
+        const active = mallState.yearFrom === y && mallState.yearTo === y;
+        return `<div class="facet-option ${active ? 'active' : ''} ${cnt === 0 ? 'zero' : ''}" onclick="${cnt === 0 ? '' : `toggleFacet('year','${y}')`}"><span>${y}年</span><span class="facet-count">${cnt}</span></div>`;
+      }).join("");
+
+      // 3. Price
+      const prices = [["0", "50", "0–50元"], ["50", "100", "50–100元"], ["100", "", "100元以上"]];
+      document.getElementById("facetPrice").innerHTML = prices.map(([min, max, lbl]) => {
+        const cnt = TD_BOOKS.filter(b => matchBook(b, "price") && (min === "" || b.price >= Number(min)) && (max === "" || b.price <= Number(max))).length;
+        const active = mallState.priceMin === min && mallState.priceMax === max;
+        return `<div class="facet-option ${active ? 'active' : ''} ${cnt === 0 ? 'zero' : ''}" onclick="${cnt === 0 ? '' : `toggleFacet('price','${min}|${max}')`}"><span>${lbl}</span><span class="facet-count">${cnt}</span></div>`;
+      }).join("");
+
+      // 4. Ebook
+      const ebooks = [["yes", "有电子书"], ["no", "仅纸质书"]];
+      document.getElementById("facetEbook").innerHTML = ebooks.map(([v, lbl]) => {
+        const cnt = TD_BOOKS.filter(b => matchBook(b, "ebook") && (v === "yes" ? b.ebook : !b.ebook)).length;
+        return `<div class="facet-option ${mallState.ebook === v ? 'active' : ''} ${cnt === 0 ? 'zero' : ''}" onclick="${cnt === 0 ? '' : `toggleFacet('ebook','${v}')`}"><span>${lbl}</span><span class="facet-count">${cnt}</span></div>`;
+      }).join("");
+
+      // 5. Binding
+      const bindings = ["精装", "平装"];
+      document.getElementById("facetBinding").innerHTML = bindings.map(v => {
+        const cnt = TD_BOOKS.filter(b => matchBook(b, "binding") && b.binding === v).length;
+        return `<div class="facet-option ${mallState.binding === v ? 'active' : ''} ${cnt === 0 ? 'zero' : ''}" onclick="${cnt === 0 ? '' : `toggleFacet('binding','${v}')`}"><span>${v}</span><span class="facet-count">${cnt}</span></div>`;
+      }).join("");
+
+      // 6. Language
+      const langs = ["中文", "英文", "中英双语"];
+      document.getElementById("facetLang").innerHTML = langs.map(v => {
+        const cnt = TD_BOOKS.filter(b => matchBook(b, "lang") && b.lang === v).length;
+        return `<div class="facet-option ${mallState.lang === v ? 'active' : ''} ${cnt === 0 ? 'zero' : ''}" onclick="${cnt === 0 ? '' : `toggleFacet('lang','${v}')`}"><span>${v}</span><span class="facet-count">${cnt}</span></div>`;
+      }).join("");
+    }
+
+    function renderResults() {
+      const list = getSortedBooks();
+      const hasCond = hasSearchCondition();
+      document.getElementById("mallSearchBtn").disabled = !hasCond;
+      document.getElementById("advApplyBtn").disabled = !hasCond;
+
+      const notice = document.getElementById("guardNotice");
+      if (!hasCond) {
+        notice.className = "empty-guard-msg";
+        notice.textContent = "请至少填写一个条件（空条件已禁用检索按钮）";
+      } else if (isIsbnLike(mallState.q.trim())) {
+        notice.className = "isbn-detect-msg";
+        notice.textContent = "已自动识别为 ISBN，无需切换字段即按精确书号检索";
+      } else {
+        notice.className = "isbn-detect-msg";
+        notice.textContent = `当前实时命中 ${list.length} 种图书（支持同义词与简繁扩展）`;
+      }
+
+      document.getElementById("liveHitPill").textContent = `命中 ${list.length} 种`;
+      document.getElementById("advApplyBtn").textContent = `查看 ${list.length} 条结果`;
+      document.getElementById("resultSummary").textContent = `共找到 ${list.length} 种图书`;
+
+      const grid = document.getElementById("mallBookGrid");
+      if (!list.length) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--bg-subtle);border-radius:8px;">
+            <div style="font-weight:700;color:var(--brand-primary);font-size:15px;margin-bottom:6px;">当前条件未命中图书</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">可尝试放宽筛选条件，或前往融合出版知识服务平台检索全社元数据资源。</div>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn-outline" onclick="resetAllConditions()">清空全部条件</button>
+              <a href="digital.html#ai" class="btn-primary">前往知识服务平台 ↗</a>
+            </div>
+          </div>`;
+      } else {
+        grid.innerHTML = list.map(tdRenderBookCard).join("");
+      }
+
+      renderFacets();
+      renderActiveChips();
+      updateUrlFromState();
+    }
+
+    let debounceTimer = null;
+    function triggerStateUpdate(immediate) {
+      validateFields();
+      clearTimeout(debounceTimer);
+      if (immediate) {
+        renderResults();
+      } else {
+        // 3.1.4.1(8): 400ms debounce for live hit count
+        debounceTimer = setTimeout(renderResults, 400);
+      }
+    }
+
+    /* =========================================================
+       分组联想（≤10条）+ 键盘上下键选择 + 本机历史（≤10条）+ 热搜
+       ========================================================= */
+    function renderDropdown() {
+      const dd = document.getElementById("mallDropdown");
+      const qNorm = normalizeText(mallState.q);
+      mallState.kbIndex = -1;
+      let html = "";
+
+      if (qNorm) {
+        const titleHits = TD_BOOKS.filter(b => normalizeText(b.title).includes(qNorm)).slice(0, 4);
+        const authorHits = [...new Set(TD_BOOKS.filter(b => normalizeText(b.author).includes(qNorm)).map(b => b.author))].slice(0, 3);
+        const seriesHits = [...new Set(TD_BOOKS.filter(b => normalizeText(b.series).includes(qNorm)).map(b => b.series))].slice(0, 3);
+
+        if (titleHits.length || authorHits.length || seriesHits.length) {
+          if (titleHits.length) {
+            html += `<div class="sd-head"><span>按书名联想</span><span>回车选中首项</span></div>`;
+            html += titleHits.map(b => `<div class="sd-group-item" data-pick="${b.title}" data-pickfield="title"><span>${b.title}</span><span class="sd-badge">书名</span></div>`).join("");
+          }
+          if (authorHits.length) {
+            html += `<div class="sd-head"><span>按作者联想</span></div>`;
+            html += authorHits.map(a => `<div class="sd-group-item" data-pick="${a}" data-pickfield="author"><span>${a}</span><span class="sd-badge">作者</span></div>`).join("");
+          }
+          if (seriesHits.length) {
+            html += `<div class="sd-head"><span>按丛书名联想</span></div>`;
+            html += seriesHits.map(s => `<div class="sd-group-item" data-pick="${s}" data-pickfield="series"><span>${s}</span><span class="sd-badge">丛书</span></div>`).join("");
+          }
+        } else {
+          html += `<div style="padding:8px 6px;font-size:12.5px;color:var(--text-muted);">暂无匹配联想词，可直接按原样回车检索</div>`;
+        }
+      }
+
+      if (mallState.history.length) {
+        html += `<div class="sd-head"><span>最近检索历史（仅存本机，不上传）</span><button type="button" class="btn-text-link" style="font-size:11.5px;" id="clearHistBtn">清空</button></div>`;
+        html += `<div class="sd-chips">` + mallState.history.slice(0, 10).map((h, i) => `
+          <span class="sd-chip">
+            <span data-pick="${h}">${h}</span>
+            <button type="button" class="sd-chip-del" data-delhist="${i}" aria-label="删除 ${h}">×</button>
+          </span>
+        `).join("") + `</div>`;
+      }
+
+      html += `<div class="sd-head"><span>热门检索词</span></div>`;
+      html += `<div class="sd-chips">` + HOT_WORDS.map(w => `<span class="sd-chip" data-pick="${w}">${w}</span>`).join("") + `</div>`;
+
+      dd.innerHTML = html;
+      dd.classList.add("open");
+
+      dd.querySelectorAll("[data-pick]").forEach(el => {
+        el.addEventListener("click", () => {
+          mallState.q = el.dataset.pick;
+          if (el.dataset.pickfield) mallState.field = el.dataset.pickfield;
+          saveHistory(mallState.q);
+          syncInputsFromState();
+          dd.classList.remove("open");
+          triggerStateUpdate(true);
+        });
+      });
+      dd.querySelectorAll("[data-delhist]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          mallState.history.splice(Number(btn.dataset.delhist), 1);
+          localStorage.setItem("tdpress_mall_history", JSON.stringify(mallState.history));
+          renderDropdown();
+        });
+      });
+      const clr = document.getElementById("clearHistBtn");
+      if (clr) {
+        clr.addEventListener("click", e => {
+          e.stopPropagation();
+          mallState.history = [];
+          localStorage.setItem("tdpress_mall_history", "[]");
+          renderDropdown();
+        });
+      }
+    }
+
+    function saveHistory(term) {
+      const t = (term || "").trim();
+      if (!t) return;
+      mallState.history = [t, ...mallState.history.filter(x => x !== t)].slice(0, 10);
+      localStorage.setItem("tdpress_mall_history", JSON.stringify(mallState.history));
+    }
+
+    function syncQuickTagHighlight() {
+      document.querySelector('[data-quick="new1y"]').classList.toggle("active", mallState.yearFrom === "2026");
+      document.querySelector('[data-quick="ebook"]').classList.toggle("active", mallState.ebook === "yes");
+      document.querySelector('[data-quick="under50"]').classList.toggle("active", mallState.priceMax === "50");
+      document.querySelector('[data-quick="award"]').classList.toggle("active", mallState.edition === "award");
+      document.querySelector('[data-quick="railway"]').classList.toggle("active", mallState.cat === "铁路专业");
+      document.querySelector('[data-quick="textbook"]').classList.toggle("active", mallState.cat === "教材");
+    }
+
+    window.toggleFacet = function(key, val) {
+      if (key === "year") {
+        if (mallState.yearFrom === val && mallState.yearTo === val) { mallState.yearFrom = ""; mallState.yearTo = ""; }
+        else { mallState.yearFrom = val; mallState.yearTo = val; }
+      } else if (key === "price") {
+        const [min, max] = val.split("|");
+        if (mallState.priceMin === min && mallState.priceMax === max) { mallState.priceMin = ""; mallState.priceMax = ""; }
+        else { mallState.priceMin = min; mallState.priceMax = max; }
+      } else {
+        mallState[key] = mallState[key] === val ? "" : val;
+      }
+      syncInputsFromState();
+      triggerStateUpdate(true);
+    };
+
+    window.resetAllConditions = function() {
+      ["q", "title", "author", "isbn", "cat", "series", "keywords", "intro", "translator", "yearFrom", "yearTo", "lang", "edition", "priceMin", "priceMax", "binding", "ebook", "batchIsbn"].forEach(k => mallState[k] = "");
+      mallState.field = "all";
+      syncInputsFromState();
+      triggerStateUpdate(true);
+      tdShowToast("已清空全部检索与分面条件");
+    };
+
+    window.toggleMobileGroup = function(btn) {
+      if (window.innerWidth > 640) return;
+      const grid = btn.nextElementSibling;
+      if (grid) grid.style.display = grid.style.display === "none" ? "" : "none";
+    };
+
+    function setAdvOpen(open) {
+      mallState.advOpen = open;
+      const panel = document.getElementById("mallAdvPanel");
+      const toggle = document.getElementById("mallAdvToggle");
+      panel.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "收起高级检索 ▴" : "高级检索 ▾";
+      updateUrlFromState();
+    }
+
+    function setMoreOpen(open) {
+      mallState.moreOpen = open;
+      localStorage.setItem("tdpress_mall_more_open", open ? "1" : "0");
+      document.getElementById("advMoreWrap").classList.toggle("open", open);
+      document.getElementById("toggleMoreBtn").textContent = open ? "收起更多条件 ▴" : "展开更多条件（其余11项）▾";
+    }
 
     function switchSection(sec) {
       mallState.section = sec;
       const names = { mall: "图书商城", catalog: "书目下载", reviews: "书评书荐", monthly: "月度好书", awards: "国奖图书" };
       document.getElementById("crumbCurrent").textContent = names[sec] || "图书商城";
       document.querySelectorAll("[data-sec]").forEach(b => b.classList.toggle("active", b.dataset.sec === sec));
-      document.getElementById("view-mall").style.display = sec === "mall" ? "grid" : "none";
+      const isMall = sec === "mall";
+      document.getElementById("mallSearchShell").style.display = isMall ? "block" : "none";
+      document.getElementById("view-mall").style.display = isMall ? "grid" : "none";
       document.getElementById("view-catalog").style.display = sec === "catalog" ? "block" : "none";
       document.getElementById("view-special").style.display = ["reviews", "monthly", "awards"].includes(sec) ? "block" : "none";
-
       if (["reviews", "monthly", "awards"].includes(sec)) {
         document.getElementById("specialTitle").textContent = names[sec];
         const list = sec === "awards" ? TD_BOOKS.filter(b => b.award) :
@@ -315,109 +1459,106 @@
       }
     }
 
-    function getFilteredBooks() {
-      const kw = (document.getElementById("mallKeyword").value || "").trim().toLowerCase();
-      const fTitle = (document.getElementById("fTitle").value || "").trim().toLowerCase();
-      const fAuthor = (document.getElementById("fAuthor").value || "").trim().toLowerCase();
-      const fIsbn = (document.getElementById("fIsbn").value || "").replace(/[-\s]/g, "").toLowerCase();
-      const fBinding = document.getElementById("fBinding").value;
-
-      let list = TD_BOOKS.filter(b => {
-        if (mallState.tab === "featured" && !b.featured) return false;
-        if (mallState.tab === "new" && !b.isNew) return false;
-        if (mallState.cat && b.cat !== mallState.cat) return false;
-        if (mallState.price === "0-50" && b.price > 50) return false;
-        if (mallState.price === "50-100" && (b.price <= 50 || b.price > 100)) return false;
-        if (mallState.price === "100+" && b.price <= 100) return false;
-        if (mallState.year && b.pubDate.slice(0, 4) !== mallState.year) return false;
-        if (mallState.ebook === "yes" && !b.ebook) return false;
-        if (fBinding && b.binding !== fBinding) return false;
-        if (fTitle && !b.title.toLowerCase().includes(fTitle)) return false;
-        if (fAuthor && !fAuthor.split(/\s+/).every(p => b.author.toLowerCase().includes(p))) return false;
-        if (fIsbn && !b.isbn.replace(/[-\s]/g, "").toLowerCase().includes(fIsbn)) return false;
-        if (kw) {
-          const hay = `${b.title} ${b.author} ${b.isbn} ${b.cat} ${b.series}`.toLowerCase();
-          if (!hay.includes(kw) && !b.isbn.replace(/[-\s]/g, "").includes(kw.replace(/[-\s]/g, ""))) return false;
-        }
-        return true;
-      });
-
-      if (mallState.sort === "date") list.sort((a, b) => b.pubDate.localeCompare(a.pubDate));
-      else if (mallState.sort === "priceAsc") list.sort((a, b) => a.price - b.price);
-      else if (mallState.sort === "priceDesc") list.sort((a, b) => b.price - a.price);
-      else list.sort((a, b) => (b.weight - a.weight) || b.pubDate.localeCompare(a.pubDate));
-      return list;
-    }
-
-    function renderFacets() {
-      const cats = ["铁路专业", "教材", "标准规范", "大众"];
-      document.getElementById("facetCat").innerHTML = cats.map(c => {
-        const cnt = TD_BOOKS.filter(b => b.cat === c).length;
-        return `<div class="facet-option ${mallState.cat === c ? 'active' : ''}" onclick="toggleFacet('cat','${c}')"><span>${c}</span><span class="facet-count">${cnt}</span></div>`;
-      }).join("");
-
-      const prices = [["0-50", "0–50元"], ["50-100", "50–100元"], ["100+", "100元以上"]];
-      document.getElementById("facetPrice").innerHTML = prices.map(([v, lbl]) => `
-        <div class="facet-option ${mallState.price === v ? 'active' : ''}" onclick="toggleFacet('price','${v}')"><span>${lbl}</span></div>
-      `).join("");
-
-      const years = ["2026", "2025"];
-      document.getElementById("facetYear").innerHTML = years.map(y => `
-        <div class="facet-option ${mallState.year === y ? 'active' : ''}" onclick="toggleFacet('year','${y}')"><span>${y}年出版</span></div>
-      `).join("");
-
-      document.getElementById("facetEbook").innerHTML = `
-        <div class="facet-option ${mallState.ebook === 'yes' ? 'active' : ''}" onclick="toggleFacet('ebook','yes')"><span>仅看含电子书</span></div>
-      `;
-    }
-
-    function renderMall() {
-      const list = getFilteredBooks();
-      document.getElementById("resultSummary").textContent = `共找到 ${list.length} 种图书`;
-      document.getElementById("mallLiveCount").textContent = `实时命中：${list.length} 种图书`;
-      const grid = document.getElementById("mallBookGrid");
-      if (!list.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--text-muted);">未找到符合条件的图书，可放宽条件或前往 <a href="digital.html#ai" style="color:var(--brand-secondary);font-weight:600;text-decoration:underline;">知识服务平台</a> 检索更多书目。</div>`;
-      } else {
-        grid.innerHTML = list.map(tdRenderBookCard).join("");
-      }
-      renderFacets();
-    }
-
-    window.toggleFacet = function(key, val) {
-      mallState[key] = mallState[key] === val ? "" : val;
-      renderMall();
-    };
-    window.resetFacets = function() {
-      mallState.cat = mallState.price = mallState.year = mallState.ebook = "";
-      ["mallKeyword", "fTitle", "fAuthor", "fIsbn", "fBinding"].forEach(id => document.getElementById(id).value = "");
-      renderMall();
-      tdShowToast("已重置全部检索与分面条件");
-    };
-    window.copyShareUrl = function() {
-      tdShowToast("已生成并复制当前图书高级检索独立链接");
-    };
-
+    /* Event Listeners */
     document.querySelectorAll("[data-sec]").forEach(b => b.addEventListener("click", () => switchSection(b.dataset.sec)));
     document.querySelectorAll("[data-malltab]").forEach(b => b.addEventListener("click", () => {
       mallState.tab = b.dataset.malltab;
-      document.querySelectorAll("[data-malltab]").forEach(x => x.classList.toggle("active", x === b));
-      renderMall();
+      syncInputsFromState();
+      triggerStateUpdate(true);
     }));
-    document.getElementById("mallAdvToggle").addEventListener("click", () => {
-      document.getElementById("mallAdvPanel").classList.toggle("open");
-    });
-    document.getElementById("mallSearchBtn").addEventListener("click", renderMall);
-    document.getElementById("mallSort").addEventListener("change", e => { mallState.sort = e.target.value; renderMall(); });
-    ["mallKeyword", "fTitle", "fAuthor", "fIsbn", "fBinding"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderMall);
-      document.getElementById(id).addEventListener("change", renderMall);
+
+    Object.values(FIELD_IDS).forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", () => { readInputsToState(); triggerStateUpdate(false); });
+      el.addEventListener("change", () => { readInputsToState(); triggerStateUpdate(true); });
     });
 
-    if (mallState.q) document.getElementById("mallKeyword").value = mallState.q;
-    document.querySelectorAll("[data-malltab]").forEach(x => x.classList.toggle("active", x.dataset.malltab === mallState.tab));
+    const kwInput = document.getElementById("mallKeyword");
+    kwInput.addEventListener("focus", renderDropdown);
+    kwInput.addEventListener("input", renderDropdown);
+    kwInput.addEventListener("keydown", e => {
+      const dd = document.getElementById("mallDropdown");
+      const items = dd.querySelectorAll(".sd-group-item");
+      if (e.key === "ArrowDown" && items.length) {
+        e.preventDefault();
+        mallState.kbIndex = (mallState.kbIndex + 1) % items.length;
+        items.forEach((el, i) => el.classList.toggle("kb-active", i === mallState.kbIndex));
+      } else if (e.key === "ArrowUp" && items.length) {
+        e.preventDefault();
+        mallState.kbIndex = (mallState.kbIndex - 1 + items.length) % items.length;
+        items.forEach((el, i) => el.classList.toggle("kb-active", i === mallState.kbIndex));
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (items.length && dd.classList.contains("open")) {
+          const target = items[mallState.kbIndex >= 0 ? mallState.kbIndex : 0];
+          target.click();
+        } else if (hasSearchCondition()) {
+          saveHistory(mallState.q);
+          dd.classList.remove("open");
+          triggerStateUpdate(true);
+        }
+      } else if (e.key === "Escape") {
+        dd.classList.remove("open");
+      }
+    });
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".search-input-wrap")) document.getElementById("mallDropdown").classList.remove("open");
+    });
+
+    document.getElementById("btnClearQ").addEventListener("click", () => {
+      mallState.q = "";
+      syncInputsFromState();
+      triggerStateUpdate(true);
+      kwInput.focus();
+    });
+    document.getElementById("mallSearchBtn").addEventListener("click", () => {
+      saveHistory(mallState.q);
+      document.getElementById("mallDropdown").classList.remove("open");
+      triggerStateUpdate(true);
+    });
+    document.getElementById("mallAdvToggle").addEventListener("click", () => setAdvOpen(!mallState.advOpen));
+    document.getElementById("closeAdvDrawerBtn").addEventListener("click", () => setAdvOpen(false));
+    document.getElementById("toggleMoreBtn").addEventListener("click", () => setMoreOpen(!mallState.moreOpen));
+    document.getElementById("resetAllBtn").addEventListener("click", resetAllConditions);
+    document.getElementById("advApplyBtn").addEventListener("click", () => {
+      saveHistory(mallState.q || mallState.title);
+      setAdvOpen(false);
+      triggerStateUpdate(true);
+      document.getElementById("view-mall").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("copyUrlBtn").addEventListener("click", () => {
+      updateUrlFromState();
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).catch(() => {});
+      tdShowToast("已复制当前高级检索独立链接，发给同事打开即可还原完全一致的条件与结果");
+    });
+    document.getElementById("btnSiteSearch").addEventListener("click", () => {
+      const term = (mallState.q || mallState.title || mallState.keywords || "").trim();
+      const target = term ? `index.html?q=${encodeURIComponent(term)}#searchHub` : "index.html#searchHub";
+      location.href = target;
+    });
+
+    // Quick condition buttons (pre-fill without locking)
+    document.querySelectorAll(".quick-tag[data-quick]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.quick;
+        if (k === "new1y") mallState.yearFrom = mallState.yearFrom === "2026" ? "" : "2026";
+        if (k === "ebook") mallState.ebook = mallState.ebook === "yes" ? "" : "yes";
+        if (k === "under50") mallState.priceMax = mallState.priceMax === "50" ? "" : "50";
+        if (k === "award") mallState.edition = mallState.edition === "award" ? "" : "award";
+        if (k === "railway") mallState.cat = mallState.cat === "铁路专业" ? "" : "铁路专业";
+        if (k === "textbook") mallState.cat = mallState.cat === "教材" ? "" : "教材";
+        syncInputsFromState();
+        triggerStateUpdate(true);
+      });
+    });
+
+    /* Initial Boot */
+    syncInputsFromState();
+    setAdvOpen(mallState.advOpen);
+    setMoreOpen(mallState.moreOpen);
     switchSection(mallState.section);
-    renderMall();
+    triggerStateUpdate(true);
   </script>
 </body>
 </html>
