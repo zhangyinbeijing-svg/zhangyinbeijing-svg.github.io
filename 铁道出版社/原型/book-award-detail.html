@@ -3,144 +3,246 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>国奖图书档案 — 中国铁道出版社有限公司</title>
+  <title>国奖图书详情 — 国奖图书 — 中国铁道出版社有限公司</title>
   <link rel="stylesheet" href="assets/common.css" />
   <style>
-    .ad-banner {
-      background-image:
-        linear-gradient(100deg, rgba(88, 12, 16, 0.94) 0%, rgba(128, 20, 26, 0.82) 52%, rgba(20, 32, 54, 0.65) 100%),
-        url("assets/hero-75th.jpg");
-      padding: 24px 0;
-    }
-    .ad-layout {
-      display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 26px;
+    .detail-wrap {
       margin-top: 24px;
-      align-items: start;
-    }
-    .cert-hero-card {
-      background: linear-gradient(145deg, #16263d 0%, #0d1a2d 100%);
-      color: #ffffff;
-      border: 1.5px solid rgba(212, 166, 80, 0.6);
-      border-radius: var(--radius-lg);
-      padding: 28px 30px;
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 28px;
-      align-items: center;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow-lg);
-    }
-    .cert-badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #b81d24, #c8963e);
-      color: #fff8e7;
-      font-size: 12.5px;
-      font-weight: 700;
       margin-bottom: 12px;
     }
-    .cert-hero-card h1 {
-      margin: 0 0 10px;
-      font-size: 24px;
-      line-height: 1.38;
-      color: #ffffff;
-    }
-    .cert-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px 18px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 8px;
-      padding: 12px 16px;
+    .detail-crumb {
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.88);
-      margin: 14px 0 18px;
-    }
-    .jury-quote-card {
-      background: #fdf9f1;
-      border: 1px solid #e5d7be;
-      border-left: 4px solid #c8963e;
-      border-radius: 0 8px 8px 0;
-      padding: 18px 22px;
-      margin-bottom: 22px;
-      font-size: 15px;
-      line-height: 1.85;
-      color: #3d2c12;
-    }
-    .highlight-list {
+      color: var(--text-muted);
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 14px 0 22px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
     }
-    .highlight-item {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      padding: 12px 14px;
-      background: var(--bg-page);
-      border-radius: 6px;
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.7;
+    .detail-crumb a:hover { color: var(--brand-primary); }
+
+    .article-sheet {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 40px 52px 44px;
+      box-shadow: var(--shadow-sm);
     }
-    .highlight-dot {
-      width: 22px; height: 22px;
-      border-radius: 50%;
-      background: var(--brand-primary);
-      color: #f6d38b;
-      font-size: 12px;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .side-award-link {
-      display: block;
-      padding: 12px 0;
+
+    /* 居中文章抬头（严格对照原站国奖图书详情页） */
+    .article-header {
+      text-align: center;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--border-light);
     }
-    .side-award-link:last-child { border-bottom: none; }
-    .side-award-link strong { display: block; font-size: 13.5px; color: var(--brand-primary); line-height: 1.45; margin-bottom: 4px; }
-    .side-award-link:hover strong { color: var(--brand-accent); }
-    .side-award-link span { font-size: 12px; color: #9a6b24; font-weight: 600; }
-
-    @media (min-width: 2100px) {
-      .ad-layout { grid-template-columns: 1fr 400px; gap: 36px; }
-      .cert-hero-card { grid-template-columns: 230px 1fr; padding: 36px; }
-      .cert-hero-card h1 { font-size: 30px; }
+    .article-header h1 {
+      margin: 0 0 14px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.4;
     }
-    @media (max-width: 960px) { .ad-layout { grid-template-columns: 1fr; } }
-    @media (max-width: 640px) {
-      .cert-hero-card { grid-template-columns: 1fr; }
-      .cert-meta-grid { grid-template-columns: 1fr; }
+    .article-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: inline-flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* 导语引号框（严格对照原站：左上蓝色双引号 + 浅灰底框 + 底部蓝色装饰线） */
+    .lead-quote-wrap {
+      max-width: 920px;
+      margin: 34px auto 30px;
+      position: relative;
+      padding-top: 14px;
+    }
+    .lead-quote-mark {
+      position: absolute;
+      top: -6px;
+      left: 6px;
+      font-size: 46px;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      line-height: 1;
+      color: #4f86c6;
+      user-select: none;
+    }
+    .lead-quote-box {
+      background: #f8fafd;
+      border: 1px solid #eef2f7;
+      border-radius: 6px;
+      padding: 24px 28px 20px;
+    }
+    .lead-quote-box p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.95;
+      color: var(--text-primary);
+      text-indent: 2em;
+      text-align: justify;
+    }
+    .lead-quote-line {
+      height: 2px;
+      background: linear-gradient(90deg, #3b74b8 0%, #6ba0d8 70%, rgba(107, 160, 216, 0.25) 100%);
+      margin-top: 18px;
+    }
+
+    /* 荣誉证书展陈卡（仅在喜报详情页展示，严格还原第六届中国出版政府奖证书文字） */
+    .cert-showcase {
+      max-width: 720px;
+      margin: 28px auto 32px;
+      background: linear-gradient(135deg, #fffdf6 0%, #faf2dc 100%);
+      border: 4px double #c9953c;
+      border-radius: 8px;
+      padding: 34px 40px;
+      box-shadow: 0 10px 26px rgba(154, 108, 28, 0.14);
+      position: relative;
+    }
+    .cert-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 900;
+      color: #9e2226;
+      letter-spacing: 8px;
+      margin: 0 0 22px;
+    }
+    .cert-recipient {
+      font-size: 16px;
+      font-weight: 700;
+      color: #2b241b;
+      margin-bottom: 12px;
+    }
+    .cert-body {
+      font-size: 16.5px;
+      line-height: 2;
+      color: #2b241b;
+      text-indent: 2em;
+      margin: 0 0 12px;
+    }
+    .cert-closing {
+      font-size: 16px;
+      color: #2b241b;
+      text-indent: 2em;
+      margin: 0 0 24px;
+    }
+    .cert-sign {
+      text-align: right;
+      font-size: 15px;
+      font-weight: 700;
+      color: #3a2f22;
+      line-height: 1.8;
+    }
+
+    /* 高清大图 */
+    .article-figure {
+      max-width: 920px;
+      margin: 0 auto 30px;
+      text-align: center;
+    }
+    .article-figure img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      display: block;
+    }
+    .article-figure figcaption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* 正文段落 */
+    .article-prose {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .article-prose h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand-primary);
+      margin: 26px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .article-prose h2::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 2px;
+      background: var(--brand-primary);
+    }
+    .article-prose p {
+      margin: 0 0 18px;
+      font-size: 15.5px;
+      line-height: 2;
+      color: var(--text-primary);
+      text-indent: 2em;
+      text-align: justify;
+    }
+
+    .book-link-strip {
+      max-width: 920px;
+      margin: 28px auto 0;
+      padding: 16px 22px;
+      background: var(--brand-tint);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .book-link-strip strong {
+      font-size: 15px;
+      color: var(--brand-primary);
+    }
+
+    .detail-nav-bar {
+      max-width: 920px;
+      margin: 34px auto 0;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+    }
+    .detail-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .detail-nav-links a { color: var(--text-secondary); }
+    .detail-nav-links a:hover { color: var(--brand-primary); }
+
+    @media (max-width: 820px) {
+      .article-sheet { padding: 24px 18px 28px; }
+      .article-header h1 { font-size: 20px; }
+      .cert-showcase { padding: 22px 20px; }
+      .cert-title { font-size: 22px; letter-spacing: 5px; }
     }
   </style>
 </head>
 <body id="top">
   <div id="siteHeaderMount"></div>
 
-  <section class="subpage-banner ad-banner">
-    <div class="container">
-      <nav class="breadcrumb" aria-label="面包屑">
-        <a href="index.html">首页</a><span>/</span>
-        <a href="books.html">图书</a><span>/</span>
-        <a href="book-awards.html">国奖图书</a><span>/</span>
-        <span>获奖档案详情</span>
-      </nav>
-    </div>
-  </section>
+  <main class="container detail-wrap">
+    <nav class="detail-crumb" aria-label="面包屑">
+      <a href="index.html">首页</a><span>/</span>
+      <a href="books.html">图书</a><span>/</span>
+      <a href="book-awards.html">国奖图书</a><span>/</span>
+      <span id="crumbTitle">国奖图书详情</span>
+    </nav>
 
-  <main class="container ad-layout">
-    <div id="awardMainMount"></div>
-    <aside id="awardSideMount"></aside>
+    <article class="article-sheet" id="awardDetailSheet"></article>
   </main>
 
   <div id="siteFooterMount"></div>
@@ -148,79 +250,81 @@
   <script src="assets/common.js"></script>
   <script src="assets/editorial-data.js"></script>
   <script>
-    tdInitChrome("books");
+    renderSiteChrome('books');
 
-    const id = Number(new URLSearchParams(location.search).get("id")) || 1;
-    const item = TD_AWARD_BOOKS.find(a => a.id === id) || TD_AWARD_BOOKS[0];
-    const book = TD_BOOKS.find(b => b.id === item.bookId) || TD_BOOKS[0];
+    (function () {
+      var items = window.TD_AWARD_ARTICLES || [];
+      var params = new URLSearchParams(window.location.search);
+      var reqId = params.get('id');
+      var idx = items.findIndex(function (x) { return x.id === reqId; });
+      if (idx < 0) idx = 0;
+      var item = items[idx];
+      if (!item) return;
 
-    document.title = `${item.title} — 国奖图书 — 中国铁道出版社有限公司`;
+      document.title = item.title + ' — 国奖图书 — 中国铁道出版社有限公司';
+      document.getElementById('crumbTitle').textContent = item.title;
 
-    document.getElementById("awardMainMount").innerHTML = `
-      <section class="cert-hero-card">
-        <div style="aspect-ratio:3/4;position:relative;">
-          <div class="book-cover-art">
-            <div class="book-cover-top">
-              <div class="cover-cat">国家级获奖典藏</div>
-              <div class="cover-title">${item.title}</div>
-            </div>
-            <img src="${tdGetBookCoverImg(book)}" alt="${item.title}" class="book-cover-photo" />
-            <div class="book-cover-foot"><span>中国铁道出版社</span><img src="assets/logo-emblem.png" alt="" /></div>
-          </div>
-        </div>
-        <div>
-          <span class="cert-badge-pill">★ ${item.awardBadge}</span>
-          <h1>${item.title}</h1>
-          <div style="font-size:13.5px;color:rgba(255,255,255,0.82);">${item.authors}</div>
-          <div class="cert-meta-grid">
-            <div><span style="opacity:0.7;">获奖年度：</span>${item.awardYear}</div>
-            <div><span style="opacity:0.7;">颁发机构：</span>${item.awardOrg}</div>
-            <div><span style="opacity:0.7;">书号 ISBN：</span>${item.isbn}</div>
-            <div><span style="opacity:0.7;">官方定价：</span>¥${book.price.toFixed(2)}</div>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="book-detail.html?id=${book.id}" class="btn-primary" style="background:#f6d38b;color:#16263d;">查看图书商城详情 →</a>
-            <button type="button" class="btn-outline" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.45);" onclick="tdShowToast('跳转官方旗舰店购买典藏版：${item.title}')">官方旗舰店购买 ↗</button>
-          </div>
-        </div>
-      </section>
+      var prev = idx > 0 ? items[idx - 1] : null;
+      var next = idx < items.length - 1 ? items[idx + 1] : null;
 
-      <section class="section-card">
-        <h2 class="section-title" style="margin-bottom:14px;">权威获奖评语与推荐理由</h2>
-        <div class="jury-quote-card">
-          “${item.citation}”
-        </div>
+      var certHtml = '';
+      if (item.showCertificate && item.certificate) {
+        certHtml =
+          '<section class="cert-showcase" aria-label="荣誉证书">' +
+            '<h2 class="cert-title">荣誉证书</h2>' +
+            '<div class="cert-recipient">' + item.certificate.recipient + '</div>' +
+            '<p class="cert-body">' + item.certificate.body + '</p>' +
+            '<p class="cert-closing">' + item.certificate.closing + '</p>' +
+            '<div class="cert-sign">' +
+              '<div>' + item.certificate.issuer + '</div>' +
+              '<div>' + item.certificate.year + '</div>' +
+            '</div>' +
+          '</section>';
+      }
 
-        <h3 style="margin:0 0 10px;font-size:17px;color:var(--brand-primary);">核心学术与出版亮点</h3>
-        <div class="highlight-list">
-          ${item.highlights.map((h, i) => `
-            <div class="highlight-item">
-              <span class="highlight-dot">${i + 1}</span>
-              <div>${h}</div>
-            </div>
-          `).join("")}
-        </div>
+      var sectionsHtml = (item.sections || []).map(function (sec) {
+        return '<h2>' + sec.heading + '</h2><p>' + sec.body + '</p>';
+      }).join('');
 
-        <h3 style="margin:0 0 10px;font-size:17px;color:var(--brand-primary);">行业影响力与社会效益</h3>
-        <p style="margin:0 0 22px;font-size:14.5px;color:var(--text-secondary);line-height:1.85;">${item.impact}</p>
+      document.getElementById('awardDetailSheet').innerHTML =
+        '<header class="article-header">' +
+          '<h1>' + item.title + '</h1>' +
+          '<div class="article-meta">' +
+            '<span>更新时间：' + item.date + '</span>' +
+            '<span>来源：' + item.source + '</span>' +
+          '</div>' +
+        '</header>' +
 
-        <div style="text-align:center;padding-top:12px;border-top:1px solid var(--border-light);">
-          <a href="book-awards.html" class="btn-outline">返回国奖图书荣誉殿堂</a>
-        </div>
-      </section>
-    `;
+        '<div class="lead-quote-wrap">' +
+          '<div class="lead-quote-mark">“</div>' +
+          '<div class="lead-quote-box">' +
+            '<p>' + item.leadQuote + '</p>' +
+            '<div class="lead-quote-line"></div>' +
+          '</div>' +
+        '</div>' +
 
-    document.getElementById("awardSideMount").innerHTML = `
-      <div class="section-card" style="padding:20px;">
-        <h3 class="section-title" style="font-size:16px;margin-bottom:10px;">其他国奖典藏图书</h3>
-        ${TD_AWARD_BOOKS.filter(a => a.id !== item.id).map(a => `
-          <a href="book-award-detail.html?id=${a.id}" class="side-award-link">
-            <strong>${a.title}</strong>
-            <span>★ ${a.awardBadge}（${a.awardYear}）</span>
-          </a>
-        `).join("")}
-      </div>
-    `;
+        certHtml +
+
+        '<figure class="article-figure">' +
+          '<img src="' + item.heroImg + '" alt="' + item.heroCaption + '" />' +
+          '<figcaption>' + item.heroCaption + '</figcaption>' +
+        '</figure>' +
+
+        '<div class="article-prose">' + sectionsHtml + '</div>' +
+
+        '<div class="book-link-strip">' +
+          '<div><strong>关联国奖图书：《中国高铁技术自主创新实践》</strong></div>' +
+          '<a class="btn-primary" href="book-detail.html?id=' + encodeURIComponent(item.bookId || 'bk-02') + '">查看图书详情 →</a>' +
+        '</div>' +
+
+        '<div class="detail-nav-bar">' +
+          '<div class="detail-nav-links">' +
+            (prev ? '<a href="book-award-detail.html?id=' + encodeURIComponent(prev.id) + '">上一篇：' + prev.title + '</a>' : '<span style="color:var(--text-muted);">上一篇：已是第一篇</span>') +
+            (next ? '<a href="book-award-detail.html?id=' + encodeURIComponent(next.id) + '">下一篇：' + next.title + '</a>' : '<span style="color:var(--text-muted);">下一篇：已是最后一篇</span>') +
+          '</div>' +
+          '<a class="btn-outline" href="book-awards.html">返回国奖图书</a>' +
+        '</div>';
+    })();
   </script>
 </body>
 </html>

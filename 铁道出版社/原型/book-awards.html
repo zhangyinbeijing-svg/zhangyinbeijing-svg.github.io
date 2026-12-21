@@ -6,216 +6,360 @@
   <title>国奖图书 — 图书 — 中国铁道出版社有限公司</title>
   <link rel="stylesheet" href="assets/common.css" />
   <style>
-    .award-banner {
+    .awards-banner {
       background-image:
-        linear-gradient(100deg, rgba(88, 12, 16, 0.94) 0%, rgba(128, 20, 26, 0.82) 52%, rgba(20, 32, 54, 0.65) 100%),
+        linear-gradient(95deg, rgba(112, 16, 22, 0.92) 0%, rgba(146, 24, 30, 0.78) 55%, rgba(15, 43, 76, 0.42) 100%),
         url("assets/hero-75th.jpg");
     }
-    .sub-nav-strip {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border-light);
-      padding: 12px 0;
-    }
-    .sub-nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
 
-    /* Hall of Honor Stats Strip */
-    .honor-ribbon {
+    .books-shell {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: 230px 1fr;
+      gap: 24px;
       margin-top: 24px;
-    }
-    .honor-tile {
-      background: linear-gradient(145deg, #16263d 0%, #0d1a2d 100%);
-      border: 1px solid rgba(212, 166, 80, 0.45);
-      border-top: 3px solid #d4a650;
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      color: #ffffff;
-    }
-    .honor-tile-num {
-      font-size: 24px;
-      font-weight: 800;
-      color: #f6d38b;
-      margin-bottom: 4px;
-    }
-    .honor-tile-lbl { font-size: 13.5px; font-weight: 600; }
-    .honor-tile-sub { font-size: 11.5px; color: rgba(255, 255, 255, 0.72); margin-top: 2px; }
-
-    /* Award Filter Bar */
-    .award-filter-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 26px 0 18px;
+      align-items: start;
     }
 
-    /* Prestigious Gilded Award Showcase Cards */
-    .award-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-    }
-    .award-showcase-card {
+    /* 左侧 图书 / BOOKS 子栏目导航 */
+    .books-sidebar {
       background: #ffffff;
-      border: 1px solid #e5d7be;
+      border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
       overflow: hidden;
       box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      position: sticky;
+      top: 84px;
     }
-    .award-showcase-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-lg);
-      border-color: #c8963e;
-    }
-    .award-ribbon-bar {
-      background: linear-gradient(90deg, #8c1515 0%, #b32424 65%, #c8963e 100%);
-      color: #fff8e7;
-      padding: 9px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
+    .books-side-head {
+      background: var(--brand-primary);
+      color: #ffffff;
+      padding: 16px 18px;
+      font-size: 16px;
       font-weight: 700;
       letter-spacing: 0.4px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
     }
-    .award-card-body {
-      padding: 22px;
-      display: grid;
-      grid-template-columns: 144px 1fr;
-      gap: 20px;
-      flex: 1;
+    .books-side-head small {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.78;
+      letter-spacing: 1px;
     }
-    .award-cover {
-      aspect-ratio: 3 / 4;
-      position: relative;
+    .books-side-nav {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-    .award-card-body h3 {
-      margin: 0 0 8px;
-      font-size: 17.5px;
-      color: var(--brand-primary);
-      line-height: 1.4;
-    }
-    .award-authors {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-    .award-citation {
-      background: #fdf9f1;
-      border-left: 3px solid #c8963e;
-      padding: 10px 12px;
-      border-radius: 0 6px 6px 0;
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.65;
-      margin-bottom: 14px;
-    }
-    .award-card-foot {
+    .books-side-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-light);
-      font-size: 12px;
-      color: var(--text-muted);
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.18s ease;
+    }
+    .books-side-link:hover {
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+    }
+    .books-side-link.active {
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+      font-weight: 700;
+      border-left: 3px solid var(--brand-primary);
+      padding-left: 11px;
     }
 
-    @media (min-width: 2100px) {
-      .award-cards-grid { gap: 28px; }
-      .award-card-body { grid-template-columns: 172px 1fr; padding: 28px; gap: 26px; }
-      .award-card-body h3 { font-size: 20px; }
-      .award-citation { font-size: 14.5px; }
+    /* 右侧主内容区 */
+    .col-main-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px 28px;
+      box-shadow: var(--shadow-sm);
     }
-    @media (max-width: 960px) {
-      .honor-ribbon { grid-template-columns: repeat(2, 1fr); }
-      .award-cards-grid { grid-template-columns: 1fr; }
+    .col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border-light);
+      margin-bottom: 6px;
+      flex-wrap: wrap;
     }
-    @media (max-width: 560px) {
-      .honor-ribbon { grid-template-columns: 1fr; }
-      .award-card-body { grid-template-columns: 1fr; }
-      .award-cover { max-width: 160px; }
+    .col-header-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .col-header-title::before {
+      content: "";
+      width: 4px;
+      height: 20px;
+      border-radius: 2px;
+      background: var(--brand-primary);
+    }
+    .col-crumb {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .col-crumb a:hover { color: var(--brand-primary); }
+
+    /* 国奖图书列表项（严格对照原站：左缩略图 + 中标题/摘要/来源 + 右日历日期块） */
+    .award-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .award-row {
+      display: grid;
+      grid-template-columns: 156px 1fr 84px;
+      gap: 20px;
+      padding: 22px 6px;
+      border-bottom: 1px solid #edf1f6;
+      align-items: center;
+      transition: background 0.18s ease;
+    }
+    .award-row:last-child { border-bottom: none; }
+    .award-row:hover { background: #f8fafd; }
+
+    /* 缩略图 1：两卷本图书展陈图 */
+    .award-thumb-book {
+      height: 104px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #e8eef6 0%, #cfdceb 100%);
+      border: 1px solid #d5e0ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+    }
+    .mini-vol {
+      width: 50px;
+      height: 74px;
+      border-radius: 2px 4px 4px 2px;
+      background: linear-gradient(180deg, #ffffff 0%, #e9f1fb 60%, #bdd4ef 100%);
+      border: 1px solid #c4d5e8;
+      box-shadow: -3px 4px 8px rgba(15, 35, 60, 0.16);
+      padding: 7px 5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .mini-vol-t {
+      font-size: 7.5px;
+      font-weight: 800;
+      color: #0f3a6d;
+      line-height: 1.25;
+    }
+    .mini-vol-tag {
+      font-size: 7px;
+      color: #5c7594;
+    }
+
+    /* 缩略图 2：喜报红金海报 */
+    .award-thumb-xibao {
+      height: 104px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #b8191e 0%, #8c1015 100%);
+      border: 1px solid #d6a553;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px;
+      color: #fde49c;
+      position: relative;
+      overflow: hidden;
+    }
+    .award-thumb-xibao::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(253, 228, 156, 0.45);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    .xibao-main {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #fde49c;
+      line-height: 1.1;
+    }
+    .xibao-sub {
+      font-size: 9.5px;
+      color: #ffffff;
+      opacity: 0.92;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .award-row-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 96px;
+    }
+    .award-row-title {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+    .award-row-title a:hover { color: var(--brand-primary); }
+    .award-row-excerpt {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .award-row-source {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+
+    /* 右侧日历日期块 */
+    .date-calendar-box {
+      width: 78px;
+      border: 1px solid #dbe3ee;
+      border-radius: 6px;
+      overflow: hidden;
+      text-align: center;
+      background: #ffffff;
+      justify-self: end;
+      flex-shrink: 0;
+    }
+    .date-cal-ym {
+      background: #9aa5b4;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 0;
+      letter-spacing: 0.4px;
+    }
+    .award-row:hover .date-cal-ym {
+      background: var(--brand-primary);
+    }
+    .date-cal-day {
+      font-size: 26px;
+      font-weight: 700;
+      color: #6b7788;
+      line-height: 1;
+      padding: 12px 0 13px;
+    }
+    .award-row:hover .date-cal-day {
+      color: var(--brand-primary);
+    }
+
+    /* 分页栏 */
+    .list-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .page-chip {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--text-secondary);
+    }
+    .page-chip.active {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .books-shell { grid-template-columns: 1fr; }
+      .books-sidebar { position: static; }
+      .books-side-nav { flex-direction: row; flex-wrap: wrap; }
+      .books-side-link { padding: 8px 12px; font-size: 13.5px; }
+      .col-main-card { padding: 18px 16px 22px; }
+    }
+    @media (max-width: 640px) {
+      .award-row { grid-template-columns: 116px 1fr; gap: 14px; }
+      .award-thumb-book, .award-thumb-xibao { height: 88px; }
+      .date-calendar-box { display: none; }
     }
   </style>
 </head>
 <body id="top">
   <div id="siteHeaderMount"></div>
 
-  <section class="subpage-banner award-banner">
+  <section class="subpage-banner awards-banner">
     <div class="container">
       <nav class="breadcrumb" aria-label="面包屑">
         <a href="index.html">首页</a><span>/</span><a href="books.html">图书</a><span>/</span><span>国奖图书</span>
       </nav>
-      <h1>国奖图书荣誉殿堂</h1>
-      <p>集中展示荣获中国出版政府奖、中华优秀出版物奖、“五个一”工程奖及国家出版基金资助的代表性典藏巨著与获奖资讯。</p>
+      <h1>国奖图书</h1>
+      <p>《中国高铁技术自主创新实践》荣获第六届中国出版政府奖·图书奖，展现新时代中国高铁科技出版最高水准。</p>
     </div>
   </section>
 
-  <div class="sub-nav-strip">
-    <div class="container sub-nav-inner">
-      <div class="pill-tabs" role="navigation" aria-label="图书子栏目">
-        <a href="books.html" class="pill-tab">图书商城</a>
-        <a href="books.html?section=catalog" class="pill-tab">书目下载</a>
-        <a href="book-reviews.html" class="pill-tab">书评书荐</a>
-        <a href="book-monthly.html" class="pill-tab">月度好书</a>
-        <a href="book-awards.html" class="pill-tab active">国奖图书</a>
+  <main class="container books-shell">
+    <aside class="books-sidebar" aria-label="图书子栏目">
+      <div class="books-side-head">
+        <span>图书</span>
+        <small>BOOKS</small>
       </div>
-      <span style="font-size:12.5px;color:var(--text-muted);">精品奉献社会 · 500余种国家级及省部级获奖出版物</span>
-    </div>
-  </div>
+      <nav class="books-side-nav">
+        <a href="books.html" class="books-side-link"><span>图书商城</span><span>›</span></a>
+        <a href="books.html#catalog" class="books-side-link"><span>书目下载</span><span>›</span></a>
+        <a href="book-reviews.html" class="books-side-link"><span>书评书荐</span><span>›</span></a>
+        <a href="book-monthly.html" class="books-side-link"><span>月度好书</span><span>›</span></a>
+        <a href="book-awards.html" class="books-side-link active"><span>国奖图书</span><span>›</span></a>
+      </nav>
+    </aside>
 
-  <main class="container">
-    <!-- 荣誉统计带 -->
-    <section class="honor-ribbon" aria-label="国家级出版荣誉概览">
-      <div class="honor-tile">
-        <div class="honor-tile-num">500+ 种</div>
-        <div class="honor-tile-lbl">国家级及省部级获奖出版物</div>
-        <div class="honor-tile-sub">建社七十五载精品出版沉淀</div>
+    <section class="col-main-card" aria-label="国奖图书列表">
+      <div class="col-header">
+        <h2 class="col-header-title">国奖图书</h2>
+        <div class="col-crumb">
+          <a href="index.html">首页</a><span>&gt;</span><a href="books.html">图书</a><span>&gt;</span><span>国奖图书</span>
+        </div>
       </div>
-      <div class="honor-tile">
-        <div class="honor-tile-num">中国出版政府奖</div>
-        <div class="honor-tile-lbl">国家新闻出版领域最高荣誉</div>
-        <div class="honor-tile-sub">屡获正奖与提名奖表彰</div>
-      </div>
-      <div class="honor-tile">
-        <div class="honor-tile-num">中华优秀出版物奖</div>
-        <div class="honor-tile-lbl">轨道交通科技出版典范</div>
-        <div class="honor-tile-sub">覆盖高铁、重载、高原工程巨著</div>
-      </div>
-      <div class="honor-tile">
-        <div class="honor-tile-num">国家出版基金</div>
-        <div class="honor-tile-lbl">国家重点图书出版规划项目</div>
-        <div class="honor-tile-sub">坚持社会效益与学术价值统一</div>
+
+      <div id="awardList" class="award-list"></div>
+
+      <div class="list-pagination" aria-label="分页">
+        <span class="page-chip">共1页</span>
+        <span class="page-chip">上一页</span>
+        <span class="page-chip active">1</span>
+        <span class="page-chip">下一页</span>
       </div>
     </section>
-
-    <!-- 奖项类别筛选 -->
-    <div class="award-filter-bar">
-      <h2 class="section-title">国家级获奖图书典藏档案</h2>
-      <div class="pill-tabs" role="tablist" aria-label="按奖项筛选">
-        <button type="button" class="pill-tab active" data-acat="all">全部国奖</button>
-        <button type="button" class="pill-tab" data-acat="gov">中国出版政府奖</button>
-        <button type="button" class="pill-tab" data-acat="excellent">中华优秀出版物奖</button>
-        <button type="button" class="pill-tab" data-acat="fund">国家出版基金</button>
-        <button type="button" class="pill-tab" data-acat="fiveone">“五个一”工程推荐</button>
-      </div>
-    </div>
-
-    <!-- 鎏金荣誉展陈大卡网格 -->
-    <section class="award-cards-grid" id="awardCardsMount"></section>
   </main>
 
   <div id="siteFooterMount"></div>
@@ -223,61 +367,41 @@
   <script src="assets/common.js"></script>
   <script src="assets/editorial-data.js"></script>
   <script>
-    tdInitChrome("books");
+    renderSiteChrome('books');
 
-    let activeAwardCat = "all";
+    (function () {
+      var listEl = document.getElementById('awardList');
+      var items = window.TD_AWARD_ARTICLES || [];
 
-    function renderAwardCards() {
-      const list = activeAwardCat === "all" ? TD_AWARD_BOOKS : TD_AWARD_BOOKS.filter(a => a.awardCategory === activeAwardCat);
-      document.getElementById("awardCardsMount").innerHTML = list.map(a => {
-        const b = TD_BOOKS.find(x => x.id === a.bookId) || TD_BOOKS[0];
-        return `
-          <article class="award-showcase-card">
-            <div class="award-ribbon-bar">
-              <span>★ ${a.awardBadge}</span>
-              <span>${a.awardYear}</span>
-            </div>
-            <div class="award-card-body">
-              <a href="book-award-detail.html?id=${a.id}" class="award-cover">
-                <div class="book-cover-art">
-                  <div class="book-cover-top">
-                    <div class="cover-cat">${b.cat} · 典藏</div>
-                    <div class="cover-title">${a.title}</div>
-                  </div>
-                  <img src="${tdGetBookCoverImg(b)}" alt="${a.title}" class="book-cover-photo" loading="lazy" />
-                  <div class="book-cover-foot">
-                    <span>中国铁道出版社</span>
-                    <img src="assets/logo-emblem.png" alt="" />
-                  </div>
-                </div>
-              </a>
-              <div style="display:flex;flex-direction:column;">
-                <h3><a href="book-award-detail.html?id=${a.id}">${a.title}</a></h3>
-                <div class="award-authors">${a.authors} · ISBN ${a.isbn}</div>
-                <div class="award-citation"><strong>获奖评语：</strong>${a.citation}</div>
-                <div class="award-card-foot" style="margin-top:auto;">
-                  <span>颁发机构：${a.awardOrg}</span>
-                  <div style="display:flex;gap:8px;">
-                    <a href="book-detail.html?id=${a.bookId}" class="btn-outline" style="padding:4px 10px;font-size:12px;">图书详情</a>
-                    <a href="book-award-detail.html?id=${a.id}" class="btn-primary" style="padding:5px 12px;font-size:12px;">获奖档案 →</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
+      listEl.innerHTML = items.map(function (item) {
+        var thumbHtml = item.thumbType === 'xibao'
+          ? '<a class="award-thumb-xibao" href="book-award-detail.html?id=' + encodeURIComponent(item.id) + '" aria-label="' + item.title + '">' +
+              '<div class="xibao-main">喜报</div>' +
+              '<div class="xibao-sub">第六届中国出版政府奖</div>' +
+            '</a>'
+          : '<a class="award-thumb-book" href="book-award-detail.html?id=' + encodeURIComponent(item.id) + '" aria-label="' + item.title + '">' +
+              '<div class="mini-vol"><div class="mini-vol-t">中国高铁技术自主创新实践</div><div class="mini-vol-tag">第一卷</div></div>' +
+              '<div class="mini-vol"><div class="mini-vol-t">中国高铁技术自主创新实践</div><div class="mini-vol-tag">第二卷</div></div>' +
+            '</a>';
 
-    document.querySelectorAll("[data-acat]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        activeAwardCat = btn.dataset.acat;
-        document.querySelectorAll("[data-acat]").forEach(b => b.classList.toggle("active", b === btn));
-        renderAwardCards();
-      });
-    });
-
-    renderAwardCards();
+        return (
+          '<article class="award-row">' +
+            thumbHtml +
+            '<div class="award-row-body">' +
+              '<div>' +
+                '<h3 class="award-row-title"><a href="book-award-detail.html?id=' + encodeURIComponent(item.id) + '">' + item.title + '</a></h3>' +
+                '<p class="award-row-excerpt">' + item.excerpt + '</p>' +
+              '</div>' +
+              '<div class="award-row-source">来源：' + item.source + '</div>' +
+            '</div>' +
+            '<a class="date-calendar-box" href="book-award-detail.html?id=' + encodeURIComponent(item.id) + '" aria-label="发布日期 ' + item.date + '">' +
+              '<div class="date-cal-ym">' + item.ym + '</div>' +
+              '<div class="date-cal-day">' + item.day + '</div>' +
+            '</a>' +
+          '</article>'
+        );
+      }).join('');
+    })();
   </script>
 </body>
 </html>

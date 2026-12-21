@@ -3,238 +3,334 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>月度好书榜 — 图书 — 中国铁道出版社有限公司</title>
+  <title>月度好书 — 图书 — 中国铁道出版社有限公司</title>
   <link rel="stylesheet" href="assets/common.css" />
   <style>
-    .monthly-banner {
+    .books-banner {
       background-image:
-        linear-gradient(95deg, rgba(15, 43, 76, 0.92) 0%, rgba(30, 77, 130, 0.78) 55%, rgba(15, 43, 76, 0.30) 100%),
-        url("assets/news-exhibition.jpg");
-    }
-    .sub-nav-strip {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border-light);
-      padding: 12px 0;
-    }
-    .sub-nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+        linear-gradient(95deg, rgba(8, 26, 48, 0.92) 0%, rgba(15, 43, 76, 0.78) 56%, rgba(15, 43, 76, 0.34) 100%),
+        url("assets/news-railway.jpg");
     }
 
-    /* Current Latest Issue Masthead Card */
-    .latest-issue-card {
+    .books-shell {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 24px;
       margin-top: 24px;
-      background: linear-gradient(135deg, var(--footer-bg-start) 0%, var(--brand-secondary) 100%);
-      color: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 30px 32px;
-      box-shadow: var(--shadow-lg);
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 30px;
-      align-items: center;
-    }
-    .issue-cal-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      font-size: 12px;
-      font-weight: 700;
-      color: #f6d38b;
-      margin-bottom: 12px;
-    }
-    .latest-issue-card h2 {
-      margin: 0 0 12px;
-      font-size: 24px;
-      line-height: 1.38;
-      color: #ffffff;
-    }
-    .latest-issue-card p {
-      margin: 0 0 20px;
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.86);
-      line-height: 1.75;
-    }
-    .latest-covers-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-    .mini-ranked-cover {
-      position: relative;
-      aspect-ratio: 3 / 4;
-      border-radius: 6px;
-      overflow: hidden;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
-      transition: transform var(--transition);
-    }
-    .mini-ranked-cover:hover { transform: translateY(-4px); }
-    .rank-corner {
-      position: absolute;
-      top: 6px; left: 6px;
-      z-index: 12;
-      background: var(--brand-accent);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 4px;
+      align-items: start;
     }
 
-    /* Archive Issue Grid */
-    .archive-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 28px 0 18px;
-    }
-    .issue-archive-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-    .issue-card {
+    /* 左侧 图书 / BOOKS 子栏目导航 */
+    .books-sidebar {
       background: #ffffff;
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-    }
-    .issue-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--brand-secondary);
-    }
-    .issue-card-top {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-    .cal-badge {
-      width: 68px;
-      flex-shrink: 0;
-      border-radius: 8px;
       overflow: hidden;
-      border: 1px solid var(--border-strong);
-      text-align: center;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 84px;
     }
-    .cal-badge-yr {
+    .books-side-head {
       background: var(--brand-primary);
       color: #ffffff;
-      font-size: 11px;
+      padding: 16px 18px;
+      font-size: 16px;
       font-weight: 700;
-      padding: 3px 0;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
     }
-    .cal-badge-mo {
+    .books-side-head small {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.78;
+      letter-spacing: 1px;
+    }
+    .books-side-nav {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .books-side-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.18s ease;
+    }
+    .books-side-link:hover {
       background: var(--brand-tint);
       color: var(--brand-primary);
-      font-size: 19px;
-      font-weight: 800;
-      padding: 8px 0;
     }
-    .issue-card h3 {
-      margin: 0 0 6px;
-      font-size: 17px;
+    .books-side-link.active {
+      background: var(--brand-tint);
       color: var(--brand-primary);
-      line-height: 1.4;
-    }
-    .issue-card p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-    .issue-book-thumbs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-light);
-    }
-    .issue-book-mini {
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      background: var(--bg-subtle);
-      border-radius: 6px;
-      padding: 8px 10px;
-      line-height: 1.45;
-    }
-    .issue-book-mini strong {
-      display: block;
-      color: var(--brand-primary);
-      margin-bottom: 2px;
+      font-weight: 700;
+      border-left: 3px solid var(--brand-primary);
+      padding-left: 11px;
     }
 
-    @media (min-width: 2100px) {
-      .latest-issue-card { padding: 40px 44px; gap: 40px; }
-      .latest-issue-card h2 { font-size: 30px; }
-      .latest-issue-card p { font-size: 16px; }
-      .issue-archive-grid { gap: 26px; }
-      .issue-card { padding: 28px 30px; }
-      .issue-card h3 { font-size: 20px; }
+    /* 右侧主内容区 */
+    .col-main-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px 28px;
+      box-shadow: var(--shadow-sm);
     }
-    @media (max-width: 960px) {
-      .latest-issue-card { grid-template-columns: 1fr; }
-      .issue-archive-grid { grid-template-columns: 1fr; }
+    .col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border-light);
+      margin-bottom: 6px;
+      flex-wrap: wrap;
     }
-    @media (max-width: 600px) {
-      .latest-covers-strip, .issue-book-thumbs { grid-template-columns: repeat(2, 1fr); }
+    .col-header-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .col-header-title::before {
+      content: "";
+      width: 4px;
+      height: 20px;
+      border-radius: 2px;
+      background: var(--brand-primary);
+    }
+    .col-crumb {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .col-crumb a:hover { color: var(--brand-primary); }
+
+    /* 月度好书列表项：左「月度好书榜」徽标封面 + 中标题/摘要/来源 + 右日历日期块 */
+    .monthly-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .monthly-row {
+      display: grid;
+      grid-template-columns: 156px 1fr 84px;
+      gap: 20px;
+      padding: 20px 6px;
+      border-bottom: 1px solid #edf1f6;
+      align-items: center;
+      transition: background 0.18s ease;
+    }
+    .monthly-row:last-child { border-bottom: none; }
+    .monthly-row:hover { background: #f8fafd; }
+
+    /* 月度好书榜专属视觉缩略图（呼应原站暖黄榜单视觉） */
+    .monthly-badge-thumb {
+      height: 100px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #f9e38c 0%, #f3cb64 55%, #ebb949 100%);
+      border: 1px solid #e7c05b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+    .monthly-badge-thumb::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px dashed rgba(154, 96, 18, 0.28);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+    .monthly-badge-text {
+      font-size: 20px;
+      font-weight: 900;
+      color: #243447;
+      letter-spacing: 1px;
+      line-height: 1.1;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .monthly-badge-btn {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(90deg, #e56a38, #d94c26);
+      padding: 2px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 5px rgba(217, 76, 38, 0.25);
+    }
+
+    .monthly-row-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 92px;
+    }
+    .monthly-row-title {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+    .monthly-row-title a:hover { color: var(--brand-primary); }
+    .monthly-row-excerpt {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .monthly-row-source {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+
+    /* 右侧日历日期块（严格对照原站 YYYY-MM + 大号 DD） */
+    .date-calendar-box {
+      width: 78px;
+      border: 1px solid #dbe3ee;
+      border-radius: 6px;
+      overflow: hidden;
+      text-align: center;
+      background: #ffffff;
+      justify-self: end;
+      flex-shrink: 0;
+    }
+    .date-cal-ym {
+      background: #9aa5b4;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 0;
+      letter-spacing: 0.4px;
+    }
+    .monthly-row:hover .date-cal-ym {
+      background: var(--brand-primary);
+    }
+    .date-cal-day {
+      font-size: 26px;
+      font-weight: 700;
+      color: #6b7788;
+      line-height: 1;
+      padding: 12px 0 13px;
+    }
+    .monthly-row:hover .date-cal-day {
+      color: var(--brand-primary);
+    }
+
+    /* 分页栏 */
+    .list-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .page-chip {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--text-secondary);
+    }
+    .page-chip.active {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .books-shell { grid-template-columns: 1fr; }
+      .books-sidebar { position: static; }
+      .books-side-nav { flex-direction: row; flex-wrap: wrap; }
+      .books-side-link { padding: 8px 12px; font-size: 13.5px; }
+      .col-main-card { padding: 18px 16px 22px; }
+    }
+    @media (max-width: 640px) {
+      .monthly-row {
+        grid-template-columns: 118px 1fr;
+        gap: 14px;
+      }
+      .monthly-badge-thumb { height: 84px; }
+      .monthly-badge-text { font-size: 16px; }
+      .date-calendar-box { display: none; }
     }
   </style>
 </head>
 <body id="top">
   <div id="siteHeaderMount"></div>
 
-  <section class="subpage-banner monthly-banner">
+  <section class="subpage-banner books-banner">
     <div class="container">
       <nav class="breadcrumb" aria-label="面包屑">
         <a href="index.html">首页</a><span>/</span><a href="books.html">图书</a><span>/</span><span>月度好书</span>
       </nav>
-      <h1>月度好书榜</h1>
-      <p>编辑部每月定期甄选当月最具学术价值、工程实用性与阅读口碑的精品新书，按期归档发布权威好书推荐榜单。</p>
+      <h1>月度好书</h1>
+      <p>中国铁道出版社有限公司逐月精选新书好书榜，汇集编辑倾情推荐的铁路专业与科技精品。</p>
     </div>
   </section>
 
-  <div class="sub-nav-strip">
-    <div class="container sub-nav-inner">
-      <div class="pill-tabs" role="navigation" aria-label="图书子栏目">
-        <a href="books.html" class="pill-tab">图书商城</a>
-        <a href="books.html?section=catalog" class="pill-tab">书目下载</a>
-        <a href="book-reviews.html" class="pill-tab">书评书荐</a>
-        <a href="book-monthly.html" class="pill-tab active">月度好书</a>
-        <a href="book-awards.html" class="pill-tab">国奖图书</a>
+  <main class="container books-shell">
+    <aside class="books-sidebar" aria-label="图书子栏目">
+      <div class="books-side-head">
+        <span>图书</span>
+        <small>BOOKS</small>
       </div>
-      <span style="font-size:12.5px;color:var(--text-muted);">按月成榜 · 精选推荐理由 · 往期榜单完整归档</span>
-    </div>
-  </div>
+      <nav class="books-side-nav">
+        <a href="books.html" class="books-side-link"><span>图书商城</span><span>›</span></a>
+        <a href="books.html#catalog" class="books-side-link"><span>书目下载</span><span>›</span></a>
+        <a href="book-reviews.html" class="books-side-link"><span>书评书荐</span><span>›</span></a>
+        <a href="book-monthly.html" class="books-side-link active"><span>月度好书</span><span>›</span></a>
+        <a href="book-awards.html" class="books-side-link"><span>国奖图书</span><span>›</span></a>
+      </nav>
+    </aside>
 
-  <main class="container">
-    <!-- 当月最新一期好书榜头卡 -->
-    <section id="latestIssueMount"></section>
-
-    <!-- 往期月度好书榜档案 -->
-    <div class="archive-head">
-      <h2 class="section-title">各期月度好书榜档案</h2>
-      <div class="pill-tabs" role="tablist" aria-label="按年份筛选">
-        <button type="button" class="pill-tab active" data-myear="all">全部年份</button>
-        <button type="button" class="pill-tab" data-myear="2026">2026年</button>
-        <button type="button" class="pill-tab" data-myear="2025">2025年</button>
+    <section class="col-main-card" aria-label="月度好书列表">
+      <div class="col-header">
+        <h2 class="col-header-title">月度好书</h2>
+        <div class="col-crumb">
+          <a href="index.html">首页</a><span>&gt;</span><a href="books.html">图书</a><span>&gt;</span><span>月度好书</span>
+        </div>
       </div>
-    </div>
 
-    <section class="issue-archive-grid" id="issueArchiveMount"></section>
+      <div id="monthlyList" class="monthly-list"></div>
+
+      <div class="list-pagination" aria-label="分页">
+        <span class="page-chip">共1页</span>
+        <span class="page-chip">上一页</span>
+        <span class="page-chip active">1</span>
+        <span class="page-chip">下一页</span>
+      </div>
+    </section>
   </main>
 
   <div id="siteFooterMount"></div>
@@ -242,80 +338,37 @@
   <script src="assets/common.js"></script>
   <script src="assets/editorial-data.js"></script>
   <script>
-    tdInitChrome("books");
+    renderSiteChrome('books');
 
-    let activeYear = "all";
+    (function () {
+      var listEl = document.getElementById('monthlyList');
+      var items = window.TD_MONTHLY_LISTS || [];
 
-    function renderLatestIssue() {
-      const latest = TD_MONTHLY_LISTS[0];
-      document.getElementById("latestIssueMount").innerHTML = `
-        <article class="latest-issue-card">
-          <div>
-            <div class="issue-cal-pill">★ 最新一期 · ${latest.issue} · ${latest.pubDate} 发布</div>
-            <h2>${latest.title}</h2>
-            <p>${latest.editorial}</p>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;">
-              <a href="book-monthly-detail.html?id=${latest.id}" class="btn-primary" style="background:#ffffff;color:var(--brand-primary);">查看本期完整榜单（${latest.books.length}本） →</a>
-            </div>
-          </div>
-          <div class="latest-covers-strip">
-            ${latest.books.map(item => {
-              const b = TD_BOOKS.find(x => x.id === item.bookId) || TD_BOOKS[0];
-              return `
-                <a href="book-monthly-detail.html?id=${latest.id}#rank-${item.rank}" class="mini-ranked-cover" title="${b.title}">
-                  <span class="rank-corner">TOP ${item.rank}</span>
-                  <div class="book-cover-art">
-                    <div class="book-cover-top" style="padding-top:30px;">
-                      <div class="cover-title" style="font-size:11.5px;">${b.title}</div>
-                    </div>
-                    <img src="${tdGetBookCoverImg(b)}" alt="${b.title}" class="book-cover-photo" />
-                  </div>
-                </a>
-              `;
-            }).join("")}
-          </div>
-        </article>
-      `;
-    }
-
-    function renderArchive() {
-      const list = activeYear === "all" ? TD_MONTHLY_LISTS : TD_MONTHLY_LISTS.filter(m => m.year === activeYear);
-      document.getElementById("issueArchiveMount").innerHTML = list.map(m => `
-        <a href="book-monthly-detail.html?id=${m.id}" class="issue-card">
-          <div class="issue-card-top">
-            <div class="cal-badge">
-              <div class="cal-badge-yr">${m.year}年</div>
-              <div class="cal-badge-mo">${m.month}</div>
-            </div>
-            <div>
-              <h3>${m.title}</h3>
-              <p>${m.editorial}</p>
-            </div>
-          </div>
-          <div class="issue-book-thumbs">
-            ${m.books.map(item => {
-              const b = TD_BOOKS.find(x => x.id === item.bookId) || TD_BOOKS[0];
-              return `<div class="issue-book-mini"><strong>NO.${item.rank}</strong>${b.title.slice(0, 14)}${b.title.length > 14 ? '…' : ''}</div>`;
-            }).join("")}
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--brand-secondary);font-weight:600;">
-            <span>共上榜 ${m.books.length} 本精品好书 · ${m.pubDate}</span>
-            <span>进入本期榜单详情 →</span>
-          </div>
-        </a>
-      `).join("");
-    }
-
-    document.querySelectorAll("[data-myear]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        activeYear = btn.dataset.myear;
-        document.querySelectorAll("[data-myear]").forEach(b => b.classList.toggle("active", b === btn));
-        renderArchive();
-      });
-    });
-
-    renderLatestIssue();
-    renderArchive();
+      listEl.innerHTML = items.map(function (item) {
+        var excerptHtml = item.excerpt
+          ? '<p class="monthly-row-excerpt">' + item.excerpt + '</p>'
+          : '';
+        return (
+          '<article class="monthly-row">' +
+            '<a class="monthly-badge-thumb" href="book-monthly-detail.html?issue=' + encodeURIComponent(item.issue) + '" aria-label="' + item.title + '">' +
+              '<div class="monthly-badge-text">月度好书榜</div>' +
+              '<span class="monthly-badge-btn">点击查看</span>' +
+            '</a>' +
+            '<div class="monthly-row-body">' +
+              '<div>' +
+                '<h3 class="monthly-row-title"><a href="book-monthly-detail.html?issue=' + encodeURIComponent(item.issue) + '">' + item.title + '</a></h3>' +
+                excerptHtml +
+              '</div>' +
+              '<div class="monthly-row-source">来源：' + item.source + '</div>' +
+            '</div>' +
+            '<a class="date-calendar-box" href="book-monthly-detail.html?issue=' + encodeURIComponent(item.issue) + '" aria-label="发布日期 ' + item.date + '">' +
+              '<div class="date-cal-ym">' + item.ym + '</div>' +
+              '<div class="date-cal-day">' + item.day + '</div>' +
+            '</a>' +
+          '</article>'
+        );
+      }).join('');
+    })();
   </script>
 </body>
 </html>
