@@ -3550,15 +3550,12 @@
     });
 
     /* =========================================================
-       Hero Carousel (10s Auto-Switch with Shrinking Countdown Bar)
+       Hero Carousel (Strict 10s Auto-Switch with Shrinking Countdown Bar)
        ========================================================= */
     const slides = document.querySelectorAll(".hero-slide");
     const dots = document.querySelectorAll(".hero-dot");
-    const heroSectionEl = document.getElementById("top");
-    const HERO_DURATION = 10000; // 10 seconds per banner
-    let heroElapsed = 0;
-    let heroLastTs = 0;
-    let heroPaused = false;
+    const HERO_DURATION = 10000; // Strict 10 seconds per banner
+    let heroStartTs = performance.now();
     let heroRafId = null;
 
     function setActiveDotProgress(ratio) {
@@ -3575,29 +3572,23 @@
       state.heroIndex = (idx + slides.length) % slides.length;
       slides.forEach((s, i) => s.classList.toggle("active", i === state.heroIndex));
       dots.forEach((d, i) => d.classList.toggle("active", i === state.heroIndex));
-      heroElapsed = 0;
-      heroLastTs = performance.now();
+      heroStartTs = performance.now();
       setActiveDotProgress(1);
     }
 
     function tickHeroCountdown(now) {
-      if (!heroLastTs) heroLastTs = now;
-      if (!heroPaused) {
-        heroElapsed += (now - heroLastTs);
-        const remainingRatio = 1 - (heroElapsed / HERO_DURATION);
-        if (remainingRatio <= 0) {
-          goHero(state.heroIndex + 1);
-        } else {
-          setActiveDotProgress(remainingRatio);
-        }
+      const elapsed = now - heroStartTs;
+      const remainingRatio = 1 - (elapsed / HERO_DURATION);
+      if (remainingRatio <= 0) {
+        goHero(state.heroIndex + 1);
+      } else {
+        setActiveDotProgress(remainingRatio);
       }
-      heroLastTs = now;
       heroRafId = requestAnimationFrame(tickHeroCountdown);
     }
 
     function startHeroAuto() {
-      heroElapsed = 0;
-      heroLastTs = performance.now();
+      heroStartTs = performance.now();
       setActiveDotProgress(1);
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       if (heroRafId) cancelAnimationFrame(heroRafId);
@@ -3607,13 +3598,6 @@
     dots.forEach(d => d.addEventListener("click", () => {
       goHero(Number(d.dataset.go));
     }));
-    if (heroSectionEl) {
-      heroSectionEl.addEventListener("mouseenter", () => { heroPaused = true; });
-      heroSectionEl.addEventListener("mouseleave", () => {
-        heroPaused = false;
-        heroLastTs = performance.now();
-      });
-    }
     startHeroAuto();
 
     /* =========================================================
