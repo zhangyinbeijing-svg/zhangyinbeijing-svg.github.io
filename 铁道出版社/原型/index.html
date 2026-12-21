@@ -444,7 +444,14 @@
       background-position: center right;
       background-repeat: no-repeat;
     }
-    .hero-slide.active { display: block; }
+    .hero-slide.active {
+      display: block;
+      animation: heroFadeIn 0.45s ease;
+    }
+    @keyframes heroFadeIn {
+      from { opacity: 0.35; }
+      to { opacity: 1; }
+    }
     .hero-slide-1 {
       background-image:
         linear-gradient(95deg, rgba(8, 26, 48, 0.92) 0%, rgba(15, 43, 76, 0.78) 44%, rgba(15, 43, 76, 0.18) 100%),
@@ -552,20 +559,36 @@
     }
     .hero-dots {
       display: flex;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
     }
     .hero-dot {
-      width: 28px;
+      position: relative;
+      width: 32px;
       height: 5px;
       border-radius: 3px;
-      background: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.30);
       border: none;
       padding: 0;
-      transition: all var(--transition);
+      overflow: hidden;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .hero-dot:hover {
+      background: rgba(255, 255, 255, 0.50);
     }
     .hero-dot.active {
-      width: 44px;
+      width: 58px;
+      background: rgba(255, 255, 255, 0.28);
+    }
+    .hero-dot.active::after {
+      content: "";
+      position: absolute;
+      inset: 0;
       background: #ffffff;
+      border-radius: 3px;
+      transform-origin: left center;
+      transform: scaleX(var(--hero-progress, 1));
+      will-change: transform;
     }
     .hero-arrows {
       display: flex;
@@ -3527,25 +3550,70 @@
     });
 
     /* =========================================================
-       Hero Carousel
+       Hero Carousel (10s Auto-Switch with Shrinking Countdown Bar)
        ========================================================= */
     const slides = document.querySelectorAll(".hero-slide");
     const dots = document.querySelectorAll(".hero-dot");
-    let heroTimer = null;
+    const heroSectionEl = document.getElementById("top");
+    const HERO_DURATION = 10000; // 10 seconds per banner
+    let heroElapsed = 0;
+    let heroLastTs = 0;
+    let heroPaused = false;
+    let heroRafId = null;
+
+    function setActiveDotProgress(ratio) {
+      dots.forEach((d, i) => {
+        if (i === state.heroIndex) {
+          d.style.setProperty("--hero-progress", Math.max(0, Math.min(1, ratio)).toFixed(4));
+        } else {
+          d.style.removeProperty("--hero-progress");
+        }
+      });
+    }
 
     function goHero(idx) {
       state.heroIndex = (idx + slides.length) % slides.length;
       slides.forEach((s, i) => s.classList.toggle("active", i === state.heroIndex));
       dots.forEach((d, i) => d.classList.toggle("active", i === state.heroIndex));
+      heroElapsed = 0;
+      heroLastTs = performance.now();
+      setActiveDotProgress(1);
     }
+
+    function tickHeroCountdown(now) {
+      if (!heroLastTs) heroLastTs = now;
+      if (!heroPaused) {
+        heroElapsed += (now - heroLastTs);
+        const remainingRatio = 1 - (heroElapsed / HERO_DURATION);
+        if (remainingRatio <= 0) {
+          goHero(state.heroIndex + 1);
+        } else {
+          setActiveDotProgress(remainingRatio);
+        }
+      }
+      heroLastTs = now;
+      heroRafId = requestAnimationFrame(tickHeroCountdown);
+    }
+
     function startHeroAuto() {
+      heroElapsed = 0;
+      heroLastTs = performance.now();
+      setActiveDotProgress(1);
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      clearInterval(heroTimer);
-      heroTimer = setInterval(() => goHero(state.heroIndex + 1), 6000);
+      if (heroRafId) cancelAnimationFrame(heroRafId);
+      heroRafId = requestAnimationFrame(tickHeroCountdown);
     }
-    dots.forEach(d => d.addEventListener("click", () => { goHero(Number(d.dataset.go)); startHeroAuto(); }));
-    document.getElementById("heroSlides").addEventListener("mouseenter", () => clearInterval(heroTimer));
-    document.getElementById("heroSlides").addEventListener("mouseleave", startHeroAuto);
+
+    dots.forEach(d => d.addEventListener("click", () => {
+      goHero(Number(d.dataset.go));
+    }));
+    if (heroSectionEl) {
+      heroSectionEl.addEventListener("mouseenter", () => { heroPaused = true; });
+      heroSectionEl.addEventListener("mouseleave", () => {
+        heroPaused = false;
+        heroLastTs = performance.now();
+      });
+    }
     startHeroAuto();
 
     /* =========================================================
