@@ -135,9 +135,9 @@ window.tdInitChrome = function(activeKey) {
               <div class="nav-dropdown">
                 <a href="books.html?tab=featured">图书商城</a>
                 <a href="books.html?section=catalog">书目下载</a>
-                <a href="books.html?section=reviews">书评书荐</a>
-                <a href="books.html?section=monthly">月度好书</a>
-                <a href="books.html?section=awards">国奖图书</a>
+                <a href="book-reviews.html">书评书荐</a>
+                <a href="book-monthly.html">月度好书</a>
+                <a href="book-awards.html">国奖图书</a>
               </div>
             </div>
             <div class="nav-item">
@@ -203,9 +203,9 @@ window.tdInitChrome = function(activeKey) {
             <div class="m-sub-list">
               <a href="books.html?tab=featured">图书商城</a>
               <a href="books.html?section=catalog">书目下载</a>
-              <a href="books.html?section=reviews">书评书荐</a>
-              <a href="books.html?section=monthly">月度好书</a>
-              <a href="books.html?section=awards">国奖图书</a>
+              <a href="book-reviews.html">书评书荐</a>
+              <a href="book-monthly.html">月度好书</a>
+              <a href="book-awards.html">国奖图书</a>
             </div>
           </div>
           <div class="m-nav-group ${activeKey === 'digital' ? 'expanded' : ''}">

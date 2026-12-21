@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>书评详情 — 书评书荐 — 中国铁道出版社有限公司</title>
+  <link rel="stylesheet" href="assets/common.css" />
+  <style>
+    .rd-banner {
+      background-image:
+        linear-gradient(95deg, rgba(15, 43, 76, 0.92) 0%, rgba(30, 77, 130, 0.80) 60%, rgba(15, 43, 76, 0.35) 100%),
+        url("assets/news-publish.jpg");
+      padding: 24px 0;
+    }
+    .rd-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 26px;
+      margin-top: 24px;
+      align-items: start;
+    }
+    .rd-header {
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .rd-title {
+      margin: 10px 0 14px;
+      font-size: 26px;
+      line-height: 1.4;
+      color: var(--brand-primary);
+    }
+    .rd-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .font-btn {
+      padding: 3px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+    .font-btn.active { background: var(--brand-primary); border-color: var(--brand-primary); color: #ffffff; }
+    .rd-quote-box {
+      background: linear-gradient(135deg, #fdf9f1, var(--brand-tint));
+      border-left: 4px solid var(--brand-gold);
+      padding: 18px 22px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 24px;
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: var(--brand-primary);
+      font-weight: 500;
+    }
+    .rd-body {
+      font-size: 15.5px;
+      line-height: 2;
+      color: var(--text-primary);
+    }
+    .rd-body p { margin: 0 0 18px; text-indent: 2em; }
+    .rd-prev-next {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .pn-card {
+      display: block;
+      padding: 12px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      background: var(--bg-page);
+    }
+    .pn-card:hover { border-color: var(--brand-secondary); background: var(--brand-tint); }
+
+    /* Sticky Companion Book Card */
+    .companion-book-card {
+      background: #ffffff;
+      border: 1.5px solid var(--brand-secondary);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+    }
+    .companion-cover {
+      max-width: 170px;
+      aspect-ratio: 3 / 4;
+      margin: 12px auto 14px;
+      position: relative;
+    }
+    .other-review-item {
+      display: block;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .other-review-item:last-child { border-bottom: none; }
+    .other-review-item strong { display: block; font-size: 13.5px; color: var(--text-primary); line-height: 1.45; margin-bottom: 4px; }
+    .other-review-item:hover strong { color: var(--brand-accent); }
+    .other-review-item span { font-size: 12px; color: var(--text-muted); }
+
+    @media (min-width: 2100px) {
+      .rd-layout { grid-template-columns: 1fr 400px; gap: 36px; }
+      .rd-title { font-size: 32px; }
+      .rd-body { font-size: 17px; }
+    }
+    @media (max-width: 960px) { .rd-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .rd-prev-next { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body id="top">
+  <div id="siteHeaderMount"></div>
+
+  <section class="subpage-banner rd-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a><span>/</span>
+        <a href="books.html">图书</a><span>/</span>
+        <a href="book-reviews.html">书评书荐</a><span>/</span>
+        <span>书评详情</span>
+      </nav>
+    </div>
+  </section>
+
+  <main class="container rd-layout">
+    <article class="section-card" id="reviewArticle"></article>
+    <aside id="reviewSidebar"></aside>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/editorial-data.js"></script>
+  <script>
+    tdInitChrome("books");
+
+    const id = Number(new URLSearchParams(location.search).get("id")) || 1;
+    const idx = TD_REVIEWS.findIndex(r => r.id === id);
+    const rev = idx >= 0 ? TD_REVIEWS[idx] : TD_REVIEWS[0];
+    const book = TD_BOOKS.find(b => b.id === rev.bookId) || TD_BOOKS[0];
+    const prevR = idx > 0 ? TD_REVIEWS[idx - 1] : null;
+    const nextR = idx >= 0 && idx < TD_REVIEWS.length - 1 ? TD_REVIEWS[idx + 1] : null;
+
+    document.title = `${rev.title} — 书评书荐 — 中国铁道出版社有限公司`;
+
+    document.getElementById("reviewArticle").innerHTML = `
+      <header class="rd-header">
+        <span class="badge-pill badge-top" style="background:var(--brand-primary);">${rev.typeName}</span>
+        <h1 class="rd-title">${rev.title}</h1>
+        <div class="rd-meta">
+          <div>评荐人：<strong>${rev.reviewer}</strong> &nbsp;|&nbsp; 来源：${rev.source} &nbsp;|&nbsp; ${rev.date}</div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span>字号：</span>
+            <button type="button" class="font-btn" data-fs="14px">小</button>
+            <button type="button" class="font-btn active" data-fs="15.5px">中</button>
+            <button type="button" class="font-btn" data-fs="17.5px">大</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="rd-quote-box">
+        <div style="font-size:12px;color:var(--brand-gold);font-weight:700;margin-bottom:6px;">核心荐语</div>
+        “${rev.quote}”
+      </div>
+
+      <div class="rd-body" id="rdBody">
+        ${rev.body.map(p => `<p>${p}</p>`).join("")}
+      </div>
+
+      <div class="rd-prev-next">
+        ${prevR ? `<a class="pn-card" href="book-review-detail.html?id=${prevR.id}"><div style="font-size:11.5px;color:var(--text-muted);">← 上一篇书评</div><div style="font-weight:600;color:var(--brand-primary);margin-top:4px;">${prevR.title}</div></a>` : `<div class="pn-card" style="opacity:0.5;">已是最新一篇</div>`}
+        ${nextR ? `<a class="pn-card" href="book-review-detail.html?id=${nextR.id}" style="text-align:right;"><div style="font-size:11.5px;color:var(--text-muted);">下一篇书评 →</div><div style="font-weight:600;color:var(--brand-primary);margin-top:4px;">${nextR.title}</div></a>` : `<div class="pn-card" style="opacity:0.5;text-align:right;">已是最后一篇</div>`}
+      </div>
+      <div style="margin-top:18px;text-align:center;">
+        <a href="book-reviews.html" class="btn-outline">返回书评书荐列表</a>
+      </div>
+    `;
+
+    document.getElementById("reviewSidebar").innerHTML = `
+      <div class="companion-book-card">
+        <div style="font-size:12px;font-weight:700;color:var(--brand-accent);letter-spacing:0.5px;">本文评荐图书</div>
+        <a href="book-detail.html?id=${book.id}" class="companion-cover" style="display:block;">
+          <div class="book-cover-art">
+            <div class="book-cover-top">
+              <div class="cover-cat">${book.cat}</div>
+              <div class="cover-title">${book.title}</div>
+            </div>
+            <img src="${tdGetBookCoverImg(book)}" alt="${book.title}" class="book-cover-photo" />
+            <div class="book-cover-foot"><span>中国铁道出版社</span><img src="assets/logo-emblem.png" alt="" /></div>
+          </div>
+        </a>
+        <h3 style="margin:0 0 6px;font-size:16px;color:var(--brand-primary);text-align:center;">${book.title}</h3>
+        <div style="font-size:12.5px;color:var(--text-muted);text-align:center;margin-bottom:10px;">${book.author} · ISBN ${book.isbn}</div>
+        <div style="text-align:center;font-size:20px;font-weight:800;color:var(--brand-accent);margin-bottom:14px;">¥${book.price.toFixed(2)}</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="book-detail.html?id=${book.id}" class="btn-primary">查看图书详情与试读 →</a>
+          <button type="button" class="btn-outline" onclick="tdShowToast('跳转京东官方旗舰店购买：${book.title}')">京东旗舰店直购 ↗</button>
+        </div>
+      </div>
+
+      <div class="section-card" style="padding:18px;">
+        <h3 class="section-title" style="font-size:16px;margin-bottom:10px;">更多精选书评</h3>
+        ${TD_REVIEWS.filter(r => r.id !== rev.id).map(r => `
+          <a href="book-review-detail.html?id=${r.id}" class="other-review-item">
+            <strong>${r.title}</strong>
+            <span>${r.typeName} · ${r.date}</span>
+          </a>
+        `).join("")}
+      </div>
+    `;
+
+    document.querySelectorAll("[data-fs]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("rdBody").style.fontSize = btn.dataset.fs;
+        document.querySelectorAll("[data-fs]").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+  </script>
+</body>
+</html>

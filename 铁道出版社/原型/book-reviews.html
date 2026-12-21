@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>书评书荐 — 图书 — 中国铁道出版社有限公司</title>
+  <link rel="stylesheet" href="assets/common.css" />
+  <style>
+    .review-banner {
+      background-image:
+        linear-gradient(95deg, rgba(15, 43, 76, 0.92) 0%, rgba(30, 77, 130, 0.78) 55%, rgba(15, 43, 76, 0.32) 100%),
+        url("assets/news-publish.jpg");
+    }
+    .sub-nav-strip {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 0;
+    }
+    .sub-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Featured Editorial Review Hero Card */
+    .featured-review {
+      margin-top: 24px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--brand-tint) 100%);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--brand-accent);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+    .feat-book-cover {
+      aspect-ratio: 3 / 4;
+      position: relative;
+    }
+    .review-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .review-type-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--brand-accent);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .review-type-pill.subtle {
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+      border: 1px solid var(--brand-secondary);
+    }
+    .featured-review h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      line-height: 1.4;
+      color: var(--brand-primary);
+    }
+    .quote-block {
+      background: rgba(255, 255, 255, 0.85);
+      border-left: 3px solid var(--brand-gold);
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      font-size: 14px;
+      color: var(--text-primary);
+      line-height: 1.75;
+      margin: 0 0 14px;
+      font-style: italic;
+    }
+    .review-meta-line {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Filter Toolbar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 26px 0 18px;
+    }
+    .search-mini {
+      display: flex;
+      gap: 8px;
+    }
+    .search-mini input {
+      width: 240px;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+
+    /* Magazine-Style Horizontal Review List */
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .review-row-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 148px 1fr;
+      gap: 24px;
+      align-items: start;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .review-row-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand-secondary);
+    }
+    .row-cover {
+      aspect-ratio: 3 / 4;
+      position: relative;
+    }
+    .row-title {
+      margin: 6px 0 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand-primary);
+      line-height: 1.42;
+      display: block;
+    }
+    .row-title:hover { color: var(--brand-accent); }
+    .row-book-ref {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      margin-bottom: 10px;
+    }
+    .row-quote {
+      margin: 0 0 12px;
+      padding-left: 12px;
+      border-left: 2.5px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+    .row-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    @media (min-width: 2100px) {
+      .featured-review { grid-template-columns: 240px 1fr; padding: 36px 40px; gap: 40px; }
+      .featured-review h2 { font-size: 27px; }
+      .review-row-card { grid-template-columns: 176px 1fr; padding: 28px 32px; gap: 32px; }
+      .row-title { font-size: 21px; }
+      .quote-block, .row-quote { font-size: 15.5px; }
+    }
+    @media (max-width: 720px) {
+      .featured-review, .review-row-card { grid-template-columns: 1fr; }
+      .feat-book-cover, .row-cover { max-width: 170px; }
+      .search-mini input { width: 100%; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div id="siteHeaderMount"></div>
+
+  <section class="subpage-banner review-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a><span>/</span><a href="books.html">图书</a><span>/</span><span>书评书荐</span>
+      </nav>
+      <h1>书评书荐</h1>
+      <p>汇聚院士专家深度书评、编辑部独家荐书手记、权威媒体书摘与一线铁路读者口碑热评，带您读懂每本好书背后的硬核价值。</p>
+    </div>
+  </section>
+
+  <div class="sub-nav-strip">
+    <div class="container sub-nav-inner">
+      <div class="pill-tabs" role="navigation" aria-label="图书子栏目">
+        <a href="books.html" class="pill-tab">图书商城</a>
+        <a href="books.html?section=catalog" class="pill-tab">书目下载</a>
+        <a href="book-reviews.html" class="pill-tab active">书评书荐</a>
+        <a href="book-monthly.html" class="pill-tab">月度好书</a>
+        <a href="book-awards.html" class="pill-tab">国奖图书</a>
+      </div>
+      <span style="font-size:12.5px;color:var(--text-muted);">专家导读 · 编辑荐语 · 一键直达所评图书</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 本期重磅书评主推卡 -->
+    <section id="featuredReviewMount"></section>
+
+    <!-- 类型筛选与搜索 -->
+    <div class="filter-bar">
+      <div class="pill-tabs" role="tablist" aria-label="书评类型">
+        <button type="button" class="pill-tab active" data-rtype="all">全部书评</button>
+        <button type="button" class="pill-tab" data-rtype="expert">专家书评</button>
+        <button type="button" class="pill-tab" data-rtype="editor">编辑荐书</button>
+        <button type="button" class="pill-tab" data-rtype="media">媒体书摘</button>
+        <button type="button" class="pill-tab" data-rtype="reader">读者热评</button>
+      </div>
+      <div class="search-mini">
+        <input type="text" id="reviewKw" placeholder="搜索书评标题、书名或书评人..." />
+        <button type="button" class="btn-primary" onclick="renderReviews()">筛选</button>
+      </div>
+    </div>
+
+    <!-- 杂志型图文书评列表 -->
+    <section class="review-list" id="reviewListMount"></section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/editorial-data.js"></script>
+  <script>
+    tdInitChrome("books");
+
+    let activeType = "all";
+
+    function miniBookCoverHtml(bookId) {
+      const b = TD_BOOKS.find(x => x.id === bookId) || TD_BOOKS[0];
+      return `
+        <div class="book-cover-art">
+          <div class="book-cover-top">
+            <div class="cover-cat">${b.cat}</div>
+            <div class="cover-title">${b.title}</div>
+          </div>
+          <img src="${tdGetBookCoverImg(b)}" alt="${b.title}" class="book-cover-photo" loading="lazy" />
+          <div class="book-cover-foot">
+            <span>中国铁道出版社</span>
+            <img src="assets/logo-emblem.png" alt="" />
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFeatured() {
+      const f = TD_REVIEWS.find(r => r.featured) || TD_REVIEWS[0];
+      document.getElementById("featuredReviewMount").innerHTML = `
+        <article class="featured-review">
+          <a href="book-review-detail.html?id=${f.id}" class="feat-book-cover">${miniBookCoverHtml(f.bookId)}</a>
+          <div>
+            <div class="review-eyebrow">
+              <span class="review-type-pill">本期重磅书评</span>
+              <span class="review-type-pill subtle">${f.typeName}</span>
+            </div>
+            <h2><a href="book-review-detail.html?id=${f.id}">${f.title}</a></h2>
+            <blockquote class="quote-block">“${f.quote}”</blockquote>
+            <p style="margin:0 0 14px;font-size:13.5px;color:var(--text-secondary);">${f.summary}</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <div class="review-meta-line">
+                <span>评荐人：<strong>${f.reviewer}</strong></span>
+                <span>来源：${f.source}</span>
+                <span>${f.date}</span>
+              </div>
+              <div style="display:flex;gap:10px;">
+                <a href="book-review-detail.html?id=${f.id}" class="btn-primary">阅读书评全文 →</a>
+                <a href="book-detail.html?id=${f.bookId}" class="btn-outline">查看所评图书</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderReviews() {
+      const kw = (document.getElementById("reviewKw").value || "").trim().toLowerCase();
+      const list = TD_REVIEWS.filter(r => {
+        if (activeType !== "all" && r.type !== activeType) return false;
+        if (kw && !(r.title + r.bookTitle + r.reviewer + r.quote).toLowerCase().includes(kw)) return false;
+        return true;
+      });
+      const mount = document.getElementById("reviewListMount");
+      if (!list.length) {
+        mount.innerHTML = `<div class="section-card" style="text-align:center;color:var(--text-muted);padding:48px;">未找到匹配的书评书荐内容</div>`;
+        return;
+      }
+      mount.innerHTML = list.map(r => `
+        <article class="review-row-card">
+          <a href="book-review-detail.html?id=${r.id}" class="row-cover">${miniBookCoverHtml(r.bookId)}</a>
+          <div>
+            <div>
+              <span class="review-type-pill subtle">${r.typeName}</span>
+            </div>
+            <a href="book-review-detail.html?id=${r.id}" class="row-title">${r.title}</a>
+            <div class="row-book-ref">评荐图书：《${r.bookTitle}》</div>
+            <p class="row-quote">“${r.quote}”</p>
+            <div class="row-footer">
+              <div class="review-meta-line">
+                <span><strong>${r.reviewer}</strong></span>
+                <span>${r.source}</span>
+                <span>${r.date}</span>
+              </div>
+              <div style="display:flex;gap:10px;">
+                <a href="book-detail.html?id=${r.bookId}" class="btn-outline" style="padding:5px 12px;font-size:12.5px;">关联图书</a>
+                <a href="book-review-detail.html?id=${r.id}" class="btn-primary" style="padding:6px 14px;font-size:12.5px;">阅读全文 →</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll("[data-rtype]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeType = btn.dataset.rtype;
+        document.querySelectorAll("[data-rtype]").forEach(b => b.classList.toggle("active", b === btn));
+        renderReviews();
+      });
+    });
+    document.getElementById("reviewKw").addEventListener("input", renderReviews);
+
+    renderFeatured();
+    renderReviews();
+  </script>
+</body>
+</html>
