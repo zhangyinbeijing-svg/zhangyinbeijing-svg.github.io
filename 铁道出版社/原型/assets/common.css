@@ -712,6 +712,84 @@ select:focus {
 .m-sub-list a { display: block; padding: 8px 12px; border-radius: 6px; font-size: 13.5px; color: var(--text-secondary); }
 .m-sub-list a:hover { background: var(--brand-tint); color: var(--brand-primary); font-weight: 500; }
 
+/* Large Desktop & 2K / 4K Wide Screen Adaptation */
+@media (min-width: 1680px) {
+  :root {
+    --container-max: 1500px;
+  }
+  body { font-size: 15px; }
+  .container { padding: 0 32px; }
+  .header-inner { height: 80px; }
+  .logo-emblem { width: 50px; height: 50px; }
+  .logo-text-cn { font-size: 20.5px; }
+  .nav-trigger { font-size: 15.5px; padding: 10px 16px; }
+  .subpage-banner { padding: 44px 0 48px; }
+  .subpage-banner h1 { font-size: 32px; }
+  .subpage-banner p { font-size: 15.5px; max-width: 780px; }
+  .section-card { padding: 28px; }
+  .section-title { font-size: 22px; }
+  .book-name { font-size: 14.5px; min-height: 42px; }
+  .book-price { font-size: 15.5px; }
+  .footer-train-bg { width: 740px; }
+}
+
+@media (min-width: 2100px) {
+  :root {
+    --container-max: 1860px;
+  }
+  body { font-size: 16px; }
+  .container { padding: 0 40px; }
+  .top-bar { font-size: 13.5px; }
+  .top-bar-inner { min-height: 42px; }
+  .badge-75 { font-size: 12px; padding: 3px 10px; }
+  .top-link { font-size: 13.5px; }
+  .header-inner { height: 90px; }
+  .logo-emblem { width: 56px; height: 56px; }
+  .logo-text-cn { font-size: 23px; }
+  .logo-text-en { font-size: 11px; }
+  .nav-trigger { font-size: 17px; padding: 12px 20px; }
+  .nav-dropdown { min-width: 196px; }
+  .nav-dropdown a { font-size: 14.5px; padding: 10px 14px; }
+  .btn-ai-entry { font-size: 14.5px; padding: 10px 18px; }
+  .subpage-banner { padding: 52px 0 56px; }
+  .breadcrumb { font-size: 14px; }
+  .subpage-banner h1 { font-size: 38px; }
+  .subpage-banner p { font-size: 17px; max-width: 900px; }
+  .section-card { padding: 34px; }
+  .section-title { font-size: 25px; }
+  .section-title::before { height: 24px; width: 5px; }
+  .pill-tab { font-size: 15px; padding: 8px 20px; }
+  .btn-primary, .btn-outline { font-size: 15px; padding: 10px 20px; }
+  .cover-cat { font-size: 11.5px; }
+  .cover-title { font-size: 15px; }
+  .book-cover-foot { font-size: 11px; padding: 7px 12px 7px 16px; }
+  .badge-pill { font-size: 12px; padding: 3px 8px; }
+  .book-info { padding: 15px; gap: 6px; }
+  .book-name { font-size: 15.5px; min-height: 44px; }
+  .book-meta { font-size: 13.5px; }
+  .book-price { font-size: 17px; }
+  .book-isbn-mini { font-size: 12px; }
+  .news-body { padding: 18px; gap: 10px; }
+  .news-title { font-size: 16.5px; }
+  .news-summary { font-size: 14px; }
+  .news-date { font-size: 13px; }
+  .site-footer { font-size: 14.5px; }
+  .footer-grid { gap: 48px; padding: 52px 0 46px; }
+  .footer-brand-emblem { width: 50px; height: 50px; }
+  .footer-brand-name { font-size: 20px; }
+  .footer-brand-sub { font-size: 13px; }
+  .footer-col h4 { font-size: 16px; }
+  .footer-contact-item { font-size: 14px; }
+  .footer-bottom { font-size: 13.5px; }
+  .footer-train-bg { width: 840px; right: 0; }
+}
+
+@media (min-width: 3000px) {
+  :root {
+    --container-max: 2160px;
+  }
+}
+
 @media (max-width: 960px) {
   .main-nav, .header-inner > .btn-ai-entry { display: none; }
   .btn-mobile-menu { display: inline-flex; align-items: center; gap: 6px; }

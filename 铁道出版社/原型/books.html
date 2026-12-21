@@ -134,6 +134,14 @@
     }
     .catalog-table th { background: var(--bg-subtle); color: var(--brand-primary); font-weight: 700; }
 
+    @media (min-width: 2100px) {
+      .mall-layout { grid-template-columns: 310px 1fr; gap: 32px; margin-top: 32px; }
+      .mall-book-grid { grid-template-columns: repeat(5, 1fr); gap: 22px; }
+      .mall-search-input { height: 48px; font-size: 15.5px; }
+      .facet-sidebar { padding: 24px; }
+      .facet-title { font-size: 15.5px; }
+      .facet-option { font-size: 14.5px; padding: 7px 10px; }
+    }
     @media (max-width: 1080px) {
       .mall-layout { grid-template-columns: 1fr; }
       .mall-book-grid { grid-template-columns: repeat(3, 1fr); }

@@ -56,6 +56,13 @@
     }
     .special-card h3 { margin: 0; font-size: 20px; }
     .special-card p { margin: 0; font-size: 13.5px; color: rgba(255, 255, 255, 0.88); }
+    @media (min-width: 2100px) {
+      .news-list-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+      .special-card { padding: 36px 34px; }
+      .special-card h3 { font-size: 24px; }
+      .special-card p { font-size: 15px; }
+      .news-search-box input { width: 320px; height: 44px; font-size: 15px; }
+    }
     @media (max-width: 960px) {
       .news-list-grid { grid-template-columns: repeat(2, 1fr); }
       .special-strip { grid-template-columns: 1fr; }

@@ -163,6 +163,15 @@
     .side-news-item:hover .side-news-title { color: var(--brand-secondary); }
     .side-news-date { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
 
+    @media (min-width: 2100px) {
+      .art-layout { grid-template-columns: 1fr 400px; gap: 36px; margin-top: 32px; }
+      .art-title { font-size: 32px; }
+      .art-body { font-size: 17px; }
+      .art-lead { font-size: 16.5px; padding: 18px 22px; }
+      .side-box { padding: 24px; }
+      .side-news-item img { width: 104px; }
+      .side-news-title { font-size: 14.5px; }
+    }
     @media (max-width: 960px) {
       .art-layout { grid-template-columns: 1fr; }
     }
