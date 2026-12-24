@@ -132,7 +132,6 @@
   <main class="container">
     <article class="section-card article-shell">
       <header class="article-head">
-        <span class="award-tag-pill" id="awardTag">国奖图书</span>
         <h1 id="awardTitle">国奖图书</h1>
         <div class="article-meta" id="awardMeta"></div>
       </header>
@@ -159,11 +158,10 @@
 
     document.title = `${item.title} — 国奖图书 — 中国铁道出版社有限公司`;
     document.getElementById("crumbAward").textContent = item.title;
-    document.getElementById("awardTag").textContent = item.awardBadge;
     document.getElementById("awardTitle").textContent = item.title;
     document.getElementById("awardMeta").innerHTML = `
+      <span>来源：中国铁道出版社有限公司</span>
       <span>获奖年份：${item.awardYear}</span>
-      <span>颁授单位：${item.awardOrg}</span>
       <span>ISBN：${item.isbn}</span>
     `;
 
@@ -176,7 +174,6 @@
         <a href="book-detail.html?id=${b.id}" class="book-inline-cover">
           <div class="book-cover-art">
             <div class="book-cover-top">
-              <div class="cover-cat">${b.cat}</div>
               <div class="cover-title">${b.title}</div>
             </div>
             <img src="${tdGetBookCoverImg(b)}" alt="${b.title}" class="book-cover-photo" />
@@ -186,7 +183,7 @@
         <div>
           <div style="font-size:16px;font-weight:700;color:var(--brand-primary);margin-bottom:8px;">《${b.title}》</div>
           <div style="font-size:13px;color:var(--text-muted);line-height:1.8;margin-bottom:10px;">
-            <div>作者 / 编著：${item.authors}</div>
+            <div>来源：中国铁道出版社有限公司</div>
             <div>书号（ISBN）：${item.isbn} &nbsp;|&nbsp; 出版日期：${b.pubDate} &nbsp;|&nbsp; 定价：¥${b.price.toFixed(2)}</div>
           </div>
           <p style="margin:0 0 12px;font-size:13.8px;">${b.intro}</p>
