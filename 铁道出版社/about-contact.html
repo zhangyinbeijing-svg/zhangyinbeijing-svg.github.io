@@ -206,14 +206,7 @@
       <section class="section-card">
         <h2 class="section-title">各业务部门联络方式</h2>
 
-        <div class="dept-toolbar">
-          <div class="pill-tabs" role="tablist" aria-label="部门类别">
-            <button type="button" class="pill-tab active" data-dcat="all">全部部门</button>
-            <button type="button" class="pill-tab" data-dcat="publish">出版与版权</button>
-            <button type="button" class="pill-tab" data-dcat="sales">发行与营销</button>
-            <button type="button" class="pill-tab" data-dcat="digital">数字与标准</button>
-            <button type="button" class="pill-tab" data-dcat="admin">综合服务</button>
-          </div>
+        <div class="dept-toolbar" style="justify-content:flex-end;">
           <input type="text" id="deptKw" class="dept-search-input" placeholder="搜索部门名称、业务范围或电话..." />
         </div>
 
@@ -295,12 +288,9 @@
       }
     ];
 
-    let activeCat = "all";
-
     function renderDepts() {
       const kw = (document.getElementById("deptKw").value || "").trim().toLowerCase();
       const list = CONTACT_DEPTS.filter(d => {
-        if (activeCat !== "all" && d.cat !== activeCat) return false;
         if (kw && !(d.name + d.phone + d.email + d.scope).toLowerCase().includes(kw)) return false;
         return true;
       });
@@ -313,7 +303,6 @@
         <div class="contact-item-card">
           <div class="contact-dept-head">
             <span class="contact-dept-name">${d.name}</span>
-            <span class="contact-dept-tag">${d.tag}</span>
           </div>
           <div class="contact-dept-meta">
             <div><strong>联系电话：</strong>${d.phone}</div>
@@ -324,13 +313,6 @@
       `).join("");
     }
 
-    document.querySelectorAll("[data-dcat]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        activeCat = btn.dataset.dcat;
-        document.querySelectorAll("[data-dcat]").forEach(b => b.classList.toggle("active", b === btn));
-        renderDepts();
-      });
-    });
     document.getElementById("deptKw").addEventListener("input", renderDepts);
 
     renderDepts();
