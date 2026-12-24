@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>联系方式 — 关于我们 — 中国铁道出版社有限公司</title>
+  <link rel="stylesheet" href="assets/common.css" />
+  <style>
+    .about-banner {
+      background-image:
+        linear-gradient(95deg, rgba(8, 26, 48, 0.92) 0%, rgba(15, 43, 76, 0.78) 55%, rgba(15, 43, 76, 0.3) 100%),
+        url("assets/news-exhibition.jpg");
+    }
+    .about-layout {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 24px;
+      margin-top: 24px;
+      align-items: start;
+    }
+    .about-sidebar {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      position: sticky;
+      top: 96px;
+      box-shadow: var(--shadow-sm);
+    }
+    .about-side-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 12px 10px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 8px;
+    }
+    .about-side-link {
+      display: block;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    .about-side-link:hover { background: var(--brand-tint); color: var(--brand-primary); }
+    .about-side-link.active { background: var(--brand-primary); color: #ffffff; font-weight: 600; }
+
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Core Hotline Highlight Row */
+    .hotline-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .hotline-card {
+      background: linear-gradient(145deg, var(--brand-tint), #ffffff);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--brand-primary);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .hotline-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .hotline-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--brand-primary);
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+    .hotline-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Department Directory Search & Grid */
+    .dept-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      margin-bottom: 16px;
+    }
+    .dept-search-input {
+      width: 260px;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .contact-item-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-left: 3px solid var(--brand-secondary);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .contact-item-card:hover {
+      background: #ffffff;
+      border-color: var(--brand-secondary);
+    }
+    .contact-dept-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .contact-dept-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brand-primary);
+    }
+    .contact-dept-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--brand-tint);
+      color: var(--brand-secondary);
+      font-weight: 600;
+    }
+    .contact-dept-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    @media (max-width: 960px) {
+      .about-layout { grid-template-columns: 1fr; }
+      .about-sidebar { position: static; }
+      .hotline-strip, .contact-grid { grid-template-columns: 1fr; }
+      .dept-search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div id="siteHeaderMount"></div>
+
+  <section class="subpage-banner about-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a><span>/</span><a href="about.html#location">关于我们</a><span>/</span><span>联系方式</span>
+      </nav>
+      <h1>联系方式</h1>
+      <p>中国铁道出版社有限公司读者服务、发行征订、数字出版合作及各专业出版中心官方联络方式。</p>
+    </div>
+  </section>
+
+  <main class="container about-layout">
+    <aside class="about-sidebar" aria-label="关于我们子栏目">
+      <div class="about-side-title">关于我们</div>
+      <a href="about.html#location" class="about-side-link">公司位置</a>
+      <a href="about-contact.html" class="about-side-link active">联系方式</a>
+      <a href="about.html#feedback" class="about-side-link">意见反馈</a>
+      <a href="about-jobs.html" class="about-side-link">招贤纳士</a>
+      <a href="about.html#submit" class="about-side-link">图书投稿</a>
+    </aside>
+
+    <div class="about-content">
+      <!-- 核心总机与官方服务窗口 -->
+      <section class="section-card">
+        <h2 class="section-title">官方服务热线与总机</h2>
+        <div class="hotline-strip">
+          <div class="hotline-card">
+            <div class="hotline-label">读者服务与咨询热线</div>
+            <div class="hotline-val">010-51873124</div>
+            <div class="hotline-sub">工作日 08:30–17:00（图书查询 / 售后服务）</div>
+          </div>
+          <div class="hotline-card">
+            <div class="hotline-label">发行营销与团购征订</div>
+            <div class="hotline-val">010-51873188</div>
+            <div class="hotline-sub">站段配书 / 高校教材征订 / 图书馆馆配</div>
+          </div>
+          <div class="hotline-card">
+            <div class="hotline-label">官方通讯地址</div>
+            <div class="hotline-val" style="font-size:15.5px;line-height:1.45;">北京市西城区右安门西街 8 号</div>
+            <div class="hotline-sub">邮政编码：100054 · 网址：www.tdpress.com</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 各业务部门联络名录（支持搜索与分类筛选，便于持续扩充维护） -->
+      <section class="section-card">
+        <h2 class="section-title">各业务部门联络方式</h2>
+
+        <div class="dept-toolbar">
+          <div class="pill-tabs" role="tablist" aria-label="部门类别">
+            <button type="button" class="pill-tab active" data-dcat="all">全部部门</button>
+            <button type="button" class="pill-tab" data-dcat="publish">出版与版权</button>
+            <button type="button" class="pill-tab" data-dcat="sales">发行与营销</button>
+            <button type="button" class="pill-tab" data-dcat="digital">数字与标准</button>
+            <button type="button" class="pill-tab" data-dcat="admin">综合服务</button>
+          </div>
+          <input type="text" id="deptKw" class="dept-search-input" placeholder="搜索部门名称、业务范围或电话..." />
+        </div>
+
+        <div class="contact-grid" id="deptGridMount"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/common.js"></script>
+  <script>
+    tdInitChrome("about");
+
+    const CONTACT_DEPTS = [
+      {
+        name: "总编室与版权合作",
+        cat: "publish",
+        tag: "出版与版权",
+        phone: "010-51873110",
+        email: "tougao@tdpress.com",
+        scope: "图书选题申报、作者投稿咨询、国内外版权贸易与合作出版。"
+      },
+      {
+        name: "铁路专业出版中心",
+        cat: "publish",
+        tag: "出版与版权",
+        phone: "010-51873132",
+        email: "railway@tdpress.com",
+        scope: "铁路工程建设、机车车辆、通信信号、运输组织等科技专著与规章出版。"
+      },
+      {
+        name: "教育出版中心（院校教材）",
+        cat: "publish",
+        tag: "出版与版权",
+        phone: "010-51873145",
+        email: "edu@tdpress.com",
+        scope: "高等院校及职业教育轨道交通教材策划、样书申领与教学资源服务。"
+      },
+      {
+        name: "发行营销中心（团购与馆配）",
+        cat: "sales",
+        tag: "发行与营销",
+        phone: "010-51873188",
+        email: "faxing@tdpress.com",
+        scope: "全路站段集中配书、全国高校教材征订、图书馆馆配与电商旗舰店合作。"
+      },
+      {
+        name: "数字出版与知识服务部",
+        cat: "digital",
+        tag: "数字与标准",
+        phone: "010-51873166",
+        email: "digital@tdpress.com",
+        scope: "融合出版综合服务平台、电子书、音像教学片、知识图谱数据库机构授权。"
+      },
+      {
+        name: "铁路标准信息服务部",
+        cat: "digital",
+        tag: "数字与标准",
+        phone: "010-51873172",
+        email: "standard@tdpress.com",
+        scope: "铁路工程建设标准、铁路技术标准（TB）正版发行与标准信息服务平台咨询。"
+      },
+      {
+        name: "读者服务与售后中心",
+        cat: "sales",
+        tag: "发行与营销",
+        phone: "010-51873124",
+        email: "service@tdpress.com",
+        scope: "正版图书防伪查询、印装质量退换货、书目查询与读者意见受理。"
+      },
+      {
+        name: "人力资源部（人才招聘）",
+        cat: "admin",
+        tag: "综合服务",
+        phone: "010-51873108",
+        email: "hr@tdpress.com",
+        scope: "社会招聘、校园招聘、实习生招募及人事业务咨询。"
+      }
+    ];
+
+    let activeCat = "all";
+
+    function renderDepts() {
+      const kw = (document.getElementById("deptKw").value || "").trim().toLowerCase();
+      const list = CONTACT_DEPTS.filter(d => {
+        if (activeCat !== "all" && d.cat !== activeCat) return false;
+        if (kw && !(d.name + d.phone + d.email + d.scope).toLowerCase().includes(kw)) return false;
+        return true;
+      });
+      const mount = document.getElementById("deptGridMount");
+      if (!list.length) {
+        mount.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--text-muted);">未找到匹配的部门联系方式</div>`;
+        return;
+      }
+      mount.innerHTML = list.map(d => `
+        <div class="contact-item-card">
+          <div class="contact-dept-head">
+            <span class="contact-dept-name">${d.name}</span>
+            <span class="contact-dept-tag">${d.tag}</span>
+          </div>
+          <div class="contact-dept-meta">
+            <div><strong>联系电话：</strong>${d.phone}</div>
+            <div><strong>电子邮箱：</strong>${d.email}</div>
+            <div><strong>业务范围：</strong>${d.scope}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll("[data-dcat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.dataset.dcat;
+        document.querySelectorAll("[data-dcat]").forEach(b => b.classList.toggle("active", b === btn));
+        renderDepts();
+      });
+    });
+    document.getElementById("deptKw").addEventListener("input", renderDepts);
+
+    renderDepts();
+  </script>
+</body>
+</html>

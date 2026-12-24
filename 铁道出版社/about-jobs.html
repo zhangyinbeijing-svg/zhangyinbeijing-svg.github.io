@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>招贤纳士 — 关于我们 — 中国铁道出版社有限公司</title>
+  <link rel="stylesheet" href="assets/common.css" />
+  <style>
+    .about-banner {
+      background-image:
+        linear-gradient(95deg, rgba(8, 26, 48, 0.92) 0%, rgba(15, 43, 76, 0.78) 55%, rgba(15, 43, 76, 0.3) 100%),
+        url("assets/news-exhibition.jpg");
+    }
+    .about-layout {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 24px;
+      margin-top: 24px;
+      align-items: start;
+    }
+    .about-sidebar {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      position: sticky;
+      top: 96px;
+      box-shadow: var(--shadow-sm);
+    }
+    .about-side-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 12px 10px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 8px;
+    }
+    .about-side-link {
+      display: block;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    .about-side-link:hover { background: var(--brand-tint); color: var(--brand-primary); }
+    .about-side-link.active { background: var(--brand-primary); color: #ffffff; font-weight: 600; }
+
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Recruitment Process Strip */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .process-step {
+      background: var(--brand-tint);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .process-num {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--brand-accent);
+      margin-bottom: 4px;
+    }
+    .process-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brand-primary);
+      margin-bottom: 2px;
+    }
+    .process-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Job Filter & Expandable Job Cards */
+    .jobs-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+    .jobs-search-input {
+      width: 240px;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+    .jobs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .job-card {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .job-card:hover {
+      border-color: var(--brand-secondary);
+      box-shadow: var(--shadow-sm);
+    }
+    .job-card-head {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .job-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .job-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--brand-primary);
+    }
+    .job-pill {
+      font-size: 11.5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--brand-tint);
+      color: var(--brand-secondary);
+      font-weight: 600;
+    }
+    .job-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .job-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .job-detail {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px dashed var(--border-strong);
+      background: var(--bg-page);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .job-card.expanded .job-detail { display: block; }
+    .job-detail h4 {
+      margin: 14px 0 6px;
+      font-size: 13.5px;
+      color: var(--brand-primary);
+    }
+    .job-detail ul {
+      margin: 0;
+      padding-left: 18px;
+      list-style: disc;
+    }
+
+    .apply-notice {
+      background: var(--brand-tint);
+      border-left: 4px solid var(--brand-primary);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    @media (max-width: 960px) {
+      .about-layout { grid-template-columns: 1fr; }
+      .about-sidebar { position: static; }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .jobs-search-input { width: 100%; }
+    }
+    @media (max-width: 560px) {
+      .process-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div id="siteHeaderMount"></div>
+
+  <section class="subpage-banner about-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a><span>/</span><a href="about.html#location">关于我们</a><span>/</span><span>招贤纳士</span>
+      </nav>
+      <h1>招贤纳士</h1>
+      <p>诚邀热爱铁路科技出版、职业教育与融合数字出版事业的优秀人才加入中国铁道出版社有限公司。</p>
+    </div>
+  </section>
+
+  <main class="container about-layout">
+    <aside class="about-sidebar" aria-label="关于我们子栏目">
+      <div class="about-side-title">关于我们</div>
+      <a href="about.html#location" class="about-side-link">公司位置</a>
+      <a href="about-contact.html" class="about-side-link">联系方式</a>
+      <a href="about.html#feedback" class="about-side-link">意见反馈</a>
+      <a href="about-jobs.html" class="about-side-link active">招贤纳士</a>
+      <a href="about.html#submit" class="about-side-link">图书投稿</a>
+    </aside>
+
+    <div class="about-content">
+      <!-- 招聘职位列表 -->
+      <section class="section-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <h2 class="section-title" style="margin:0;">在招岗位</h2>
+          <span id="jobsCountText" style="font-size:13px;color:var(--text-muted);">共 5 个在招岗位</span>
+        </div>
+
+        <div class="jobs-toolbar">
+          <div class="pill-tabs" role="tablist" aria-label="岗位类别">
+            <button type="button" class="pill-tab active" data-jcat="all">全部岗位</button>
+            <button type="button" class="pill-tab" data-jcat="editorial">编辑出版类</button>
+            <button type="button" class="pill-tab" data-jcat="tech">数字与技术类</button>
+            <button type="button" class="pill-tab" data-jcat="market">发行与职能类</button>
+          </div>
+          <input type="text" id="jobKw" class="jobs-search-input" placeholder="搜索岗位名称或专业方向..." />
+        </div>
+
+        <div class="jobs-list" id="jobsListMount"></div>
+      </section>
+
+      <!-- 应聘流程与投递须知 -->
+      <section class="section-card">
+        <h2 class="section-title">应聘流程与投递须知</h2>
+        <div class="process-grid">
+          <div class="process-step">
+            <div class="process-num">STEP 01</div>
+            <div class="process-title">在线投递简历</div>
+            <div class="process-desc">发送简历至官方招聘邮箱并注明应聘岗位</div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">STEP 02</div>
+            <div class="process-title">简历初筛</div>
+            <div class="process-desc">人力资源部与用人部门联合评估专业匹配度</div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">STEP 03</div>
+            <div class="process-title">笔试 / 面试</div>
+            <div class="process-desc">安排专业能力笔试与结构化综合面试</div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">STEP 04</div>
+            <div class="process-title">录用与入职</div>
+            <div class="process-desc">体检考察合格后发放录用通知并办理入职</div>
+          </div>
+        </div>
+
+        <div class="apply-notice" style="margin-top:16px;">
+          <div><strong>简历投递邮箱：</strong>hr@tdpress.com（邮件标题请注明：应聘岗位 + 姓名 + 毕业院校/专业）</div>
+          <div><strong>咨询电话：</strong>010-51873108（工作日 08:30–17:00）</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/common.js"></script>
+  <script>
+    tdInitChrome("about");
+
+    const JOBS_LIST = [
+      {
+        id: 1,
+        title: "铁路工程与装备策划编辑",
+        cat: "editorial",
+        catLabel: "编辑出版类",
+        count: "3名",
+        city: "北京 · 西城区",
+        edu: "硕士及以上",
+        date: "2026-11-20",
+        duties: [
+          "负责高速铁路、桥梁隧道、机车车辆、通信信号等领域重点科技图书及标准规范的选题策划与组稿；",
+          "对接国铁集团、科研设计院所及高校专家作者团队，推进重点出版项目高质量落地；",
+          "承担书稿审读加工、质量把控及全媒体配套资源策划工作。"
+        ],
+        reqs: [
+          "土木工程、铁道工程、交通运输、车辆工程、通信信号等相关专业硕士及以上学历；",
+          "具备良好的文字表达与沟通协调能力，有科技图书编辑经验或出版专业职业资格者优先。"
+        ]
+      },
+      {
+        id: 2,
+        title: "数字出版产品经理",
+        cat: "tech",
+        catLabel: "数字与技术类",
+        count: "2名",
+        city: "北京 · 西城区",
+        edu: "本科及以上",
+        date: "2026-11-18",
+        duties: [
+          "负责融合出版综合服务平台、行业知识图谱数据库及数字教材产品的需求规划与版本迭代；",
+          "梳理出版元数据治理、AI 智能检索及机构客户知识服务场景，输出完整产品方案；",
+          "协调编辑部、研发团队与渠道部门，推动数字产品商业化落地与用户增长。"
+        ],
+        reqs: [
+          "计算机、信息管理、数字出版等相关专业本科及以上学历，3年以上知识服务或内容平台产品经验；",
+          "熟悉专业出版数字化流程，具备良好的跨部门协作与项目推进能力。"
+        ]
+      },
+      {
+        id: 3,
+        title: "Java 后端研发工程师",
+        cat: "tech",
+        catLabel: "数字与技术类",
+        count: "2名",
+        city: "北京 · 西城区",
+        edu: "本科及以上",
+        date: "2026-11-15",
+        duties: [
+          "负责官网、数字出版平台及标准信息服务系统的核心后端架构设计与接口研发；",
+          "参与国产化环境适配、数据库性能调优及系统安全等保合规建设；",
+          "保障核心线上业务平台的高可用稳定运行。"
+        ],
+        reqs: [
+          "计算机相关专业本科及以上学历，精通 Java / Spring Boot / MyBatis 及主流关系型数据库；",
+          "熟悉全文检索引擎（Elasticsearch 等）及国产数据库（达梦等）适配经验者优先。"
+        ]
+      },
+      {
+        id: 4,
+        title: "职业教育教材编辑与院校推广专员",
+        cat: "editorial",
+        catLabel: "编辑出版类",
+        count: "2名",
+        city: "北京 · 西城区",
+        edu: "本科及以上",
+        date: "2026-11-10",
+        duties: [
+          "面向全国铁路高职、中职院校开展轨道交通规划教材的选题调研、作者维护与市场推广；",
+          "组织院校教材研讨会、教师样书申领服务及数字微课配套资源建设。"
+        ],
+        reqs: [
+          "本科及以上学历，具备轨道交通院校教材策划或教育出版发行经验者优先；",
+          "具备较强的市场开拓能力与服务意识，能适应定期出差。"
+        ]
+      },
+      {
+        id: 5,
+        title: "图书发行营销与电商运营专员",
+        cat: "market",
+        catLabel: "发行与职能类",
+        count: "2名",
+        city: "北京 · 西城区",
+        edu: "本科及以上",
+        date: "2026-11-05",
+        duties: [
+          "负责京东、天猫、官方微店等自营渠道的日常运营、主题促销活动策划与数据分析；",
+          "配合重点新书上市制定全渠道整合营销方案，提升品牌影响力与图书动销转化。"
+        ],
+        reqs: [
+          "市场营销、电子商务、编辑出版等相关专业本科及以上学历；",
+          "熟悉主流图书电商平台运营规则，具备良好的文案策划与数据复盘能力。"
+        ]
+      }
+    ];
+
+    let activeCat = "all";
+
+    function renderJobs() {
+      const kw = (document.getElementById("jobKw").value || "").trim().toLowerCase();
+      const list = JOBS_LIST.filter(j => {
+        if (activeCat !== "all" && j.cat !== activeCat) return false;
+        if (kw && !(j.title + j.catLabel + j.duties.join("") + j.reqs.join("")).toLowerCase().includes(kw)) return false;
+        return true;
+      });
+      document.getElementById("jobsCountText").textContent = `共 ${list.length} 个在招岗位`;
+      const mount = document.getElementById("jobsListMount");
+      if (!list.length) {
+        mount.innerHTML = `<div style="text-align:center;padding:40px;color:var(--text-muted);">未找到匹配的在招岗位</div>`;
+        return;
+      }
+      mount.innerHTML = list.map((j, i) => `
+        <article class="job-card ${i === 0 ? 'expanded' : ''}" id="job-${j.id}">
+          <div class="job-card-head">
+            <div>
+              <div class="job-title-row">
+                <h3 class="job-title">${j.title}</h3>
+                <span class="job-pill">${j.catLabel}</span>
+                <span class="job-pill" style="background:#fdf2f2;color:var(--brand-accent);">招聘 ${j.count}</span>
+              </div>
+              <div class="job-meta">
+                <span>工作地点：${j.city}</span>
+                <span>学历要求：${j.edu}</span>
+                <span>发布日期：${j.date}</span>
+              </div>
+            </div>
+            <div class="job-actions">
+              <button type="button" class="btn-outline" onclick="toggleJob(${j.id})">查看详情 ▾</button>
+              <button type="button" class="btn-primary" onclick="tdShowToast('请发送简历至 hr@tdpress.com（邮件标题注明：${j.title}）')">投递简历</button>
+            </div>
+          </div>
+          <div class="job-detail">
+            <h4>岗位职责</h4>
+            <ul>${j.duties.map(d => `<li>${d}</li>`).join("")}</ul>
+            <h4>任职要求</h4>
+            <ul>${j.reqs.map(r => `<li>${r}</li>`).join("")}</ul>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    window.toggleJob = function(id) {
+      const card = document.getElementById("job-" + id);
+      if (card) card.classList.toggle("expanded");
+    };
+
+    document.querySelectorAll("[data-jcat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.dataset.jcat;
+        document.querySelectorAll("[data-jcat]").forEach(b => b.classList.toggle("active", b === btn));
+        renderJobs();
+      });
+    });
+    document.getElementById("jobKw").addEventListener("input", renderJobs);
+
+    renderJobs();
+  </script>
+</body>
+</html>

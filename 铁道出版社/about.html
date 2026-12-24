@@ -268,9 +268,9 @@
     <aside class="about-sidebar" aria-label="关于我们子栏目">
       <div class="about-side-title">关于我们</div>
       <a href="#location" class="about-side-link active" data-side="location">公司位置</a>
-      <a href="#contact" class="about-side-link" data-side="contact">联系方式</a>
+      <a href="about-contact.html" class="about-side-link">联系方式</a>
       <a href="#feedback" class="about-side-link" data-side="feedback">意见反馈</a>
-      <a href="#jobs" class="about-side-link" data-side="jobs">招贤纳士</a>
+      <a href="about-jobs.html" class="about-side-link">招贤纳士</a>
       <a href="#submit" class="about-side-link" data-side="submit">图书投稿</a>
     </aside>
 
@@ -323,30 +323,7 @@
         </div>
       </section>
 
-      <!-- 3.1.6.2 联系方式 -->
-      <section id="contact" class="section-card">
-        <h2 class="section-title">联系方式</h2>
-        <div class="contact-grid">
-          <div class="contact-item-card">
-            <strong>读者服务与咨询热线</strong>
-            <div>电话：010-51873124<br/>时间：工作日 08:30–17:00</div>
-          </div>
-          <div class="contact-item-card">
-            <strong>发行营销与团购征订</strong>
-            <div>电话：010-51873188<br/>业务：全路站段配书、高校教材征订、馆配合作</div>
-          </div>
-          <div class="contact-item-card">
-            <strong>数字出版与标准平台合作</strong>
-            <div>平台：铁道教育 / 建设标准 / 技术标准 / 知识服务平台<br/>邮箱：digital@tdpress.com</div>
-          </div>
-          <div class="contact-item-card">
-            <strong>总编室与版权合作</strong>
-            <div>邮箱：tougao@tdpress.com<br/>官方网站：www.tdpress.com</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3.1.6.3 意见反馈（客户服务） -->
+      <!-- 意见反馈 -->
       <section id="feedback" class="section-card">
         <h2 class="section-title">意见反馈</h2>
         <p style="margin:8px 0 0;font-size:13px;color:var(--text-muted);">
@@ -381,33 +358,7 @@
         </form>
       </section>
 
-      <!-- 3.1.6.4 招贤纳士 -->
-      <section id="jobs" class="section-card">
-        <h2 class="section-title">招贤纳士</h2>
-        <div class="job-item">
-          <div>
-            <strong style="font-size:15px;color:var(--brand-primary);">铁路工程与装备策划编辑（2名）</strong>
-            <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">工作地点：北京西城区 · 硕士及以上 · 铁道工程/机车车辆/通信信号相关专业</div>
-          </div>
-          <button class="btn-outline" onclick="tdShowToast('请发送简历至 hr@tdpress.com（邮件标题注明应聘岗位）')">投递简历</button>
-        </div>
-        <div class="job-item">
-          <div>
-            <strong style="font-size:15px;color:var(--brand-primary);">数字出版产品经理 / 信创Java研发工程师（2名）</strong>
-            <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">工作地点：北京西城区 · 熟悉 Spring Boot / 达梦数据库 / 知识服务平台建设</div>
-          </div>
-          <button class="btn-outline" onclick="tdShowToast('请发送简历至 hr@tdpress.com（邮件标题注明应聘岗位）')">投递简历</button>
-        </div>
-        <div class="job-item">
-          <div>
-            <strong style="font-size:15px;color:var(--brand-primary);">职业教育教材编辑与院校推广专员（2名）</strong>
-            <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">工作地点：北京西城区 · 本科及以上 · 具备轨道交通院校教材策划或发行经验优先</div>
-          </div>
-          <button class="btn-outline" onclick="tdShowToast('请发送简历至 hr@tdpress.com（邮件标题注明应聘岗位）')">投递简历</button>
-        </div>
-      </section>
-
-      <!-- 3.1.6.5 图书投稿 -->
+      <!-- 图书投稿 -->
       <section id="submit" class="section-card">
         <h2 class="section-title">图书投稿</h2>
         <div class="submit-box">
@@ -428,6 +379,8 @@
 
     function syncActiveSide() {
       const hash = (location.hash || "#location").replace("#", "");
+      if (hash === "contact") { location.replace("about-contact.html"); return; }
+      if (hash === "jobs") { location.replace("about-jobs.html"); return; }
       document.querySelectorAll("[data-side]").forEach(a => {
         a.classList.toggle("active", a.dataset.side === hash);
       });

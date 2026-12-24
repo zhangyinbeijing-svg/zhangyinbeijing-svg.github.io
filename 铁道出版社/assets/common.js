@@ -76,7 +76,7 @@ window.tdInitChrome = function(activeKey) {
           <div class="top-bar-right">
             <a class="top-link" href="about.html#submit">图书投稿</a>
             <a class="top-link" href="about.html#feedback">意见反馈</a>
-            <a class="top-link" href="about.html#jobs">招贤纳士</a>
+            <a class="top-link" href="about-jobs.html">招贤纳士</a>
           </div>
         </div>
       </div>
@@ -154,9 +154,9 @@ window.tdInitChrome = function(activeKey) {
               <a href="about.html#location" class="nav-trigger ${activeKey === 'about' ? 'active' : ''}">关于我们 ▾</a>
               <div class="nav-dropdown">
                 <a href="about.html#location">公司位置</a>
-                <a href="about.html#contact">联系方式</a>
+                <a href="about-contact.html">联系方式</a>
                 <a href="about.html#feedback">意见反馈</a>
-                <a href="about.html#jobs">招贤纳士</a>
+                <a href="about-jobs.html">招贤纳士</a>
                 <a href="about.html#submit">图书投稿</a>
               </div>
             </div>
@@ -222,9 +222,9 @@ window.tdInitChrome = function(activeKey) {
             <button type="button" class="m-nav-link ${activeKey === 'about' ? 'active' : ''}" onclick="this.parentElement.classList.toggle('expanded')"><span>关于我们</span><span class="m-nav-arrow">▾</span></button>
             <div class="m-sub-list">
               <a href="about.html#location">公司位置</a>
-              <a href="about.html#contact">联系方式</a>
+              <a href="about-contact.html">联系方式</a>
               <a href="about.html#feedback">意见反馈</a>
-              <a href="about.html#jobs">招贤纳士</a>
+              <a href="about-jobs.html">招贤纳士</a>
               <a href="about.html#submit">图书投稿</a>
             </div>
           </div>
@@ -293,7 +293,7 @@ window.tdInitChrome = function(activeKey) {
                 <li><a href="about.html#submit">› 在线图书投稿</a></li>
                 <li><a href="about.html#feedback">› 读者意见反馈</a></li>
                 <li><a href="books.html?section=catalog">› 季度书目下载</a></li>
-                <li><a href="about.html#jobs">› 招贤纳士</a></li>
+                <li><a href="about-jobs.html">› 招贤纳士</a></li>
                 <li><a href="javascript:void(0)" onclick="tdLaunchAiChat()">› AI 智能知识检索</a></li>
               </ul>
             </div>

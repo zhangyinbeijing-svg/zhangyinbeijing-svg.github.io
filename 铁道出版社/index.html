@@ -2552,9 +2552,9 @@
         <span>中国国家铁路集团有限公司直属中央级科技出版社</span>
       </div>
       <div class="top-bar-right">
-        <button type="button" class="top-link" onclick="openInfoModal('投稿入口','中国铁道出版社图书投稿通道','请将选题申报表与样章发送至官方投稿邮箱：tougao@tdpress.com（示例），编辑部将在15个工作日内反馈审稿意见。')">图书投稿</button>
-        <button type="button" class="top-link" onclick="openFeedbackModal()">意见反馈</button>
-        <button type="button" class="top-link" onclick="openInfoModal('招贤纳士','2026年度人才招聘公告','现面向社会及高校招聘铁路工程策划编辑、数字出版产品经理、信创运维工程师等岗位，简历请投递至 hr@tdpress.com。')">招贤纳士</button>
+        <a class="top-link" href="about.html#submit">图书投稿</a>
+        <a class="top-link" href="about.html#feedback">意见反馈</a>
+        <a class="top-link" href="about-jobs.html">招贤纳士</a>
       </div>
     </div>
   </div>
@@ -2647,9 +2647,9 @@
           <a href="about.html#location" class="nav-trigger" aria-haspopup="true">关于我们 ▾</a>
           <div class="nav-dropdown" role="menu">
             <a href="about.html#location">公司位置</a>
-            <a href="about.html#contact">联系方式</a>
+            <a href="about-contact.html">联系方式</a>
             <a href="about.html#feedback">意见反馈</a>
-            <a href="about.html#jobs">招贤纳士</a>
+            <a href="about-jobs.html">招贤纳士</a>
             <a href="about.html#submit">图书投稿</a>
           </div>
         </div>
@@ -2981,37 +2981,37 @@
     <!-- ========== 4. 快速入口与客户服务 (3.1.1.5 & 3.1.6) ========== -->
     <section id="sec-services" aria-label="快捷服务入口">
       <div class="service-grid">
-        <button type="button" class="service-card" onclick="openInfoModal('图书投稿','中国铁道出版社图书投稿通道','欢迎铁路科技工作者、高校教师及行业专家踊跃投稿。请将选题申报表及样章发至 tougao@tdpress.com，或致电总编室咨询。')">
+        <a class="service-card" href="about.html#submit">
           <div class="service-icon" aria-hidden="true">✎</div>
           <div>
             <h3>图书投稿</h3>
             <p>选题申报与作者投稿指南，直达各专业编辑部</p>
           </div>
-        </button>
+        </a>
 
-        <button type="button" class="service-card" onclick="openFeedbackModal()">
+        <a class="service-card" href="about.html#feedback">
           <div class="service-icon" aria-hidden="true">✉</div>
           <div>
-            <h3>意见反馈（客户服务）</h3>
-            <p>图书/数字产品/网站/合作分类反馈，支持后台导出</p>
+            <h3>意见反馈</h3>
+            <p>图书、数字产品、网站与合作事项分类反馈</p>
           </div>
-        </button>
+        </a>
 
-        <button type="button" class="service-card" onclick="openInfoModal('招贤纳士','中国铁道出版社2026年人才招聘','热招岗位：铁路工程策划编辑、数字出版产品经理、Java信创研发工程师。简历投递：hr@tdpress.com。')">
+        <a class="service-card" href="about-jobs.html">
           <div class="service-icon" aria-hidden="true">★</div>
           <div>
             <h3>招贤纳士</h3>
-            <p>诚聘出版策划、数字内容与信创技术优秀人才</p>
+            <p>诚聘出版策划、数字内容与技术研发优秀人才</p>
           </div>
-        </button>
+        </a>
 
-        <button type="button" class="service-card" onclick="showToast('已触发下载：中国铁道出版社2026年度最新可供书目.xlsx')">
+        <a class="service-card" href="books.html?section=catalog">
           <div class="service-icon" aria-hidden="true">↓</div>
           <div>
             <h3>书目下载</h3>
-            <p>周期更新全品种/教材/精品书目表，支持附件下载</p>
+            <p>周期更新全品种、教材与精品书目表，支持检索下载</p>
           </div>
-        </button>
+        </a>
       </div>
     </section>
   </main>
@@ -3064,10 +3064,10 @@
         <div class="footer-col">
           <h4>读者与作者服务</h4>
           <ul>
-            <li><a href="javascript:void(0)" onclick="openInfoModal('图书投稿','投稿指引','投稿邮箱：tougao@tdpress.com')">› 在线图书投稿</a></li>
-            <li><a href="javascript:void(0)" onclick="openFeedbackModal()">› 读者意见反馈</a></li>
-            <li><a href="javascript:void(0)" onclick="showToast('进入：书目下载中心')">› 季度书目下载</a></li>
-            <li><a href="javascript:void(0)" onclick="openInfoModal('招贤纳士','人才招聘','简历邮箱：hr@tdpress.com')">› 招贤纳士</a></li>
+            <li><a href="about.html#submit">› 在线图书投稿</a></li>
+            <li><a href="about.html#feedback">› 读者意见反馈</a></li>
+            <li><a href="books.html?section=catalog">› 季度书目下载</a></li>
+            <li><a href="about-jobs.html">› 招贤纳士</a></li>
             <li><a href="javascript:void(0)" onclick="activateSearchMode('ai')">› AI 智能知识检索</a></li>
           </ul>
         </div>
@@ -3356,9 +3356,9 @@
         </button>
         <div class="m-sub-list">
           <a href="about.html#location">公司位置</a>
-          <a href="about.html#contact">联系方式</a>
+          <a href="about-contact.html">联系方式</a>
           <a href="about.html#feedback">意见反馈</a>
-          <a href="about.html#jobs">招贤纳士</a>
+          <a href="about-jobs.html">招贤纳士</a>
           <a href="about.html#submit">图书投稿</a>
         </div>
       </div>
