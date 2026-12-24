@@ -8,12 +8,17 @@
   <style>
     .comp-banner {
       background-image:
-        linear-gradient(96deg, rgba(8, 26, 48, 0.92) 0%, rgba(15, 43, 76, 0.68) 46%, rgba(15, 43, 76, 0.24) 100%),
+        linear-gradient(90deg, rgba(8, 26, 48, 0.96) 0%, rgba(12, 34, 62, 0.90) 35%, rgba(15, 43, 76, 0.28) 58%, rgba(15, 43, 76, 0.16) 100%),
         url("assets/company-gate.jpg");
       background-position: center 22%;
       min-height: 205px;
       display: flex;
       align-items: center;
+    }
+    .comp-banner .breadcrumb,
+    .comp-banner h1,
+    .comp-banner p {
+      max-width: 390px;
     }
     .comp-layout {
       display: grid;
