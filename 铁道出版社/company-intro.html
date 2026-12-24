@@ -8,9 +8,9 @@
   <style>
     .comp-banner {
       background-image:
-        linear-gradient(95deg, rgba(8, 26, 48, 0.90) 0%, rgba(15, 43, 76, 0.72) 55%, rgba(15, 43, 76, 0.28) 100%),
+        linear-gradient(96deg, rgba(8, 26, 48, 0.92) 0%, rgba(15, 43, 76, 0.72) 54%, rgba(15, 43, 76, 0.22) 100%),
         url("assets/company-gate.jpg");
-      background-position: center 45%;
+      background-position: center 38%;
     }
     .comp-layout {
       display: grid;
@@ -48,154 +48,233 @@
     .comp-side-link:hover { background: var(--brand-tint); color: var(--brand-primary); }
     .comp-side-link.active { background: var(--brand-primary); color: #ffffff; font-weight: 600; }
 
-    /* Editorial Photo + Intro Split Hero */
+    .intro-card {
+      padding: 32px 34px;
+    }
+
+    /* Editorial Photo + Copy Split */
     .intro-hero-split {
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 28px;
-      align-items: stretch;
-      margin-top: 18px;
+      grid-template-columns: 1.12fr 1fr;
+      gap: 32px;
+      align-items: center;
+      margin-top: 20px;
     }
     .intro-photo-frame {
       position: relative;
-      border-radius: var(--radius-lg);
+      border-radius: 12px;
       overflow: hidden;
-      min-height: 290px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border-light);
+      aspect-ratio: 4 / 3;
+      box-shadow: 0 12px 30px rgba(15, 43, 76, 0.14);
+      border: 1px solid rgba(15, 43, 76, 0.08);
       background: var(--brand-primary);
     }
     .intro-photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.5s ease;
+      object-position: center 42%;
+      transition: transform 0.55s ease;
     }
     .intro-photo-frame:hover img { transform: scale(1.03); }
-    .intro-photo-caption {
+    .intro-photo-pill {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 28px 18px 14px;
-      background: linear-gradient(180deg, rgba(8, 22, 42, 0) 0%, rgba(8, 22, 42, 0.84) 100%);
+      left: 14px;
+      bottom: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(10, 24, 46, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12.5px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
     }
-    .intro-photo-caption strong {
-      font-size: 13.5px;
-      letter-spacing: 0.4px;
-    }
+
     .intro-copy-col {
       display: flex;
       flex-direction: column;
-      justify-content: center;
       gap: 14px;
+    }
+    .intro-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--brand-accent);
+    }
+    .intro-eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--brand-accent);
     }
     .intro-lead-quote {
       margin: 0;
-      padding: 12px 16px;
-      border-left: 4px solid var(--brand-accent);
-      background: var(--brand-tint);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 17px;
+      font-weight: 800;
       color: var(--brand-primary);
-      line-height: 1.65;
+      line-height: 1.55;
     }
     .intro-para {
       margin: 0;
-      font-size: 14.2px;
+      font-size: 14px;
       line-height: 1.9;
       color: var(--text-secondary);
-      text-indent: 2em;
+      text-align: justify;
+    }
+    .intro-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+    .intro-pillar-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--brand-tint);
+      border: 1px solid rgba(30, 77, 130, 0.16);
+      color: var(--brand-primary);
+      font-size: 12px;
+      font-weight: 600;
     }
 
-    /* Key Stats Strip */
-    .stat-row {
+    /* Unified Architectural Metrics Bar */
+    .metrics-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin: 26px 0 28px;
+      margin: 30px 0 32px;
+      background: linear-gradient(125deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+      border-radius: 12px;
+      padding: 22px 12px;
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
     }
-    .stat-tile {
-      background: linear-gradient(155deg, var(--brand-tint) 0%, #ffffff 100%);
-      border: 1px solid var(--border-light);
-      border-top: 3px solid var(--brand-primary);
-      border-radius: var(--radius-md);
-      padding: 18px 14px;
+    .metric-cell {
       text-align: center;
-      box-shadow: var(--shadow-sm);
+      padding: 2px 12px;
+      position: relative;
     }
-    .stat-num { font-size: 24px; font-weight: 800; color: var(--brand-primary); }
-    .stat-lbl { font-size: 12.5px; color: var(--text-secondary); margin-top: 4px; }
+    .metric-cell:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 14%;
+      bottom: 14%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .metric-num {
+      font-size: 25px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      letter-spacing: 0.4px;
+    }
+    .metric-lbl {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 4px;
+    }
 
-    /* Timeline + Headquarters Building Side Card */
+    /* History Timeline + Building Showcase */
+    .section-subtitle {
+      margin: 0 0 16px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--brand-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-subtitle::before {
+      content: "";
+      width: 4px;
+      height: 16px;
+      border-radius: 2px;
+      background: var(--brand-secondary);
+    }
     .history-split {
       display: grid;
-      grid-template-columns: 1.2fr 0.85fr;
-      gap: 28px;
+      grid-template-columns: 1.18fr 0.86fr;
+      gap: 30px;
       align-items: start;
-      margin-top: 14px;
     }
     .timeline {
-      border-left: 3px solid var(--brand-secondary);
-      padding-left: 20px;
+      border-left: 2px solid var(--border-strong);
+      padding-left: 22px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      margin-top: 6px;
+      gap: 16px;
+      margin-left: 6px;
     }
-    .tl-item { position: relative; }
+    .tl-item {
+      position: relative;
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+    }
     .tl-item::before {
       content: "";
       position: absolute;
-      left: -27px; top: 5px;
-      width: 11px; height: 11px;
+      left: -29px;
+      top: 18px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: var(--brand-accent);
       border: 2px solid #ffffff;
       box-shadow: 0 0 0 2px var(--brand-secondary);
     }
-    .tl-year { font-size: 14px; font-weight: 700; color: var(--brand-accent); }
-    .tl-desc { margin: 4px 0 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.7; }
+    .tl-year { font-size: 13.5px; font-weight: 700; color: var(--brand-primary); }
+    .tl-desc { margin: 4px 0 0; font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
 
     .building-showcase {
-      border-radius: var(--radius-lg);
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border-light);
-      background: var(--bg-page);
+      background: #ffffff;
       box-shadow: var(--shadow-sm);
     }
-    .building-showcase img {
-      width: 100%;
+    .building-showcase-img {
+      position: relative;
+      overflow: hidden;
       aspect-ratio: 16 / 10;
+    }
+    .building-showcase-img img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
+      object-position: center 40%;
     }
     .building-showcase-body {
-      padding: 16px 18px;
+      padding: 18px 20px;
+      border-top: 3px solid var(--brand-gold);
     }
     .building-showcase-title {
-      font-size: 14.5px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
       color: var(--brand-primary);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .building-showcase-desc {
       margin: 0;
-      font-size: 12.8px;
-      line-height: 1.7;
+      font-size: 13px;
+      line-height: 1.8;
       color: var(--text-secondary);
     }
 
     @media (max-width: 960px) {
       .comp-layout, .intro-hero-split, .history-split { grid-template-columns: 1fr; }
       .comp-sidebar { position: static; }
-      .stat-row { grid-template-columns: repeat(2, 1fr); }
+      .intro-card { padding: 22px 18px; }
+      .metrics-strip { grid-template-columns: repeat(2, 1fr); gap: 16px 0; }
+      .metric-cell:nth-child(2)::after { display: none; }
     }
   </style>
 </head>
@@ -222,42 +301,58 @@
       <a href="company-events.html" class="comp-side-link">出版社活动</a>
     </aside>
 
-    <article class="section-card">
+    <article class="section-card intro-card">
       <h2 class="section-title">中国铁道出版社有限公司简介</h2>
 
-      <!-- 实景大门照片 + 简介图文并排 -->
+      <!-- 精修大门实景图 + 杂志式简介 -->
       <div class="intro-hero-split">
         <figure class="intro-photo-frame" style="margin:0;">
           <img src="assets/company-gate.jpg" alt="中国铁道出版社有限公司大门" />
-          <figcaption class="intro-photo-caption">
-            <strong>中国铁道出版社有限公司</strong>
-            <span>北京市西城区右安门西街 8 号</span>
-          </figcaption>
+          <figcaption class="intro-photo-pill">中国铁道出版社 · 北京市西城区右安门西街 8 号</figcaption>
         </figure>
 
         <div class="intro-copy-col">
+          <div class="intro-eyebrow">中央级科技出版社 · 始建于 1951 年</div>
           <p class="intro-lead-quote">
-            新中国成立最早的中央级科技出版社之一，中国铁路行业唯一的中央级专业出版机构。
+            中国铁路行业唯一的中央级专业出版机构
           </p>
           <p class="intro-para">
             中国铁道出版社有限公司（曾用名：人民铁道出版社、中国铁道出版社）始建于1951年8月，现隶属于中国国家铁路集团有限公司，由财政部代表国务院履行出资人职责，属于大型国有独资中央文化企业。
           </p>
           <p class="intro-para">
-            作为中国铁路规章、规范、标准及职业培训教材的权威出版机构，公司出版业务全面覆盖铁路运营与工程建设科技、城市轨道交通、大中专与职业教育学历教材、铁路历史文化、经济管理、计算机应用、音像电子及融合数字出版等领域。
+            作为中国铁路规章、规范、标准及职业培训教材的权威出版机构，公司出版业务全面覆盖铁路运营与工程建设科技、城市轨道交通、大中专与职业教育学历教材、铁路历史文化、经济管理、音像电子及融合数字出版等领域。
           </p>
+          <div class="intro-pillars">
+            <span class="intro-pillar-tag">铁路科技与标准</span>
+            <span class="intro-pillar-tag">轨道交通教材</span>
+            <span class="intro-pillar-tag">铁路历史文化</span>
+            <span class="intro-pillar-tag">融合数字出版</span>
+          </div>
         </div>
       </div>
 
-      <!-- 核心出版实力数据 -->
-      <div class="stat-row">
-        <div class="stat-tile"><div class="stat-num">1951年</div><div class="stat-lbl">始建于1951年8月</div></div>
-        <div class="stat-tile"><div class="stat-num">40,000+</div><div class="stat-lbl">累计出版各类出版物</div></div>
-        <div class="stat-tile"><div class="stat-num">3,000种</div><div class="stat-lbl">年均出版物规模</div></div>
-        <div class="stat-tile"><div class="stat-num">500+ 项</div><div class="stat-lbl">国家级及省部级奖项</div></div>
+      <!-- 统一深蓝数据实力条 -->
+      <div class="metrics-strip" aria-label="核心出版实力">
+        <div class="metric-cell">
+          <div class="metric-num">1951年</div>
+          <div class="metric-lbl">始建于1951年8月</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">40,000+</div>
+          <div class="metric-lbl">累计出版各类出版物</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">3,000种</div>
+          <div class="metric-lbl">年均出版物规模</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">500+ 项</div>
+          <div class="metric-lbl">国家级及省部级奖项</div>
+        </div>
       </div>
 
       <!-- 发展历程 + 总部大楼实景 -->
-      <h3 style="margin:6px 0 8px;font-size:17px;color:var(--brand-primary);">发展历程</h3>
+      <h3 class="section-subtitle">发展历程</h3>
       <div class="history-split">
         <div class="timeline">
           <div class="tl-item">
@@ -279,7 +374,9 @@
         </div>
 
         <aside class="building-showcase">
-          <img src="assets/company-building.jpg" alt="中国铁道出版社有限公司办公大楼" loading="lazy" />
+          <div class="building-showcase-img">
+            <img src="assets/company-building.jpg" alt="中国铁道出版社有限公司办公大楼" loading="lazy" />
+          </div>
           <div class="building-showcase-body">
             <div class="building-showcase-title">守正创新 · 服务交通强国建设</div>
             <p class="building-showcase-desc">
