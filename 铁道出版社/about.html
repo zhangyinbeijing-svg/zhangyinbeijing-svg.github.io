@@ -54,19 +54,145 @@
     }
     .about-content section { scroll-margin-top: 96px; }
 
-    .loc-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 20px;
+    .loc-address-banner {
       margin-top: 16px;
-      align-items: center;
+      background-image:
+        linear-gradient(96deg, rgba(8, 24, 46, 0.92) 0%, rgba(15, 43, 76, 0.78) 50%, rgba(15, 43, 76, 0.34) 100%),
+        url("assets/company-building.jpg");
+      background-size: cover;
+      background-position: center 42%;
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      min-height: 210px;
+      padding: 34px 30px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
     }
-    .loc-card {
-      background: var(--brand-tint);
-      border: 1px solid var(--border-strong);
+    .loc-address-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 22, 42, 0.1) 0%, rgba(8, 22, 42, 0.42) 100%);
+      pointer-events: none;
+    }
+    .loc-brand-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 2px 10px rgba(6, 16, 32, 0.45);
+    }
+    .loc-emblem {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+      opacity: 0.96;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .loc-org-label {
+      font-size: 12.5px;
+      letter-spacing: 0.6px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 4px;
+    }
+    .loc-addr-main {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: 0.4px;
+    }
+    .loc-addr-meta {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .loc-addr-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .btn-copy-addr {
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(12, 30, 56, 0.52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .btn-copy-addr:hover {
+      background: rgba(12, 30, 56, 0.78);
+      border-color: #ffffff;
+    }
+    .loc-hours-pill {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(8, 22, 42, 0.48);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .transit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .transit-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--brand-secondary);
       border-radius: var(--radius-md);
-      padding: 26px 20px;
-      text-align: center;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .transit-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--brand-primary);
+    }
+    .transit-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .transit-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
     }
     .contact-grid {
       display: grid;
@@ -119,7 +245,8 @@
     @media (max-width: 900px) {
       .about-layout { grid-template-columns: 1fr; }
       .about-sidebar { position: static; }
-      .loc-grid, .contact-grid, .fb-form-grid { grid-template-columns: 1fr; }
+      .transit-grid, .contact-grid, .fb-form-grid { grid-template-columns: 1fr; }
+      .loc-addr-actions { align-items: flex-start; }
     }
   </style>
 </head>
@@ -148,20 +275,50 @@
     </aside>
 
     <div class="about-content">
-      <!-- 3.1.6.1 公司位置 -->
+      <!-- 公司位置（非地图：社址名片 + 交通出行指引） -->
       <section id="location" class="section-card">
         <h2 class="section-title">公司位置</h2>
-        <div class="loc-grid">
-          <div style="line-height:2;color:var(--text-secondary);font-size:14px;">
-            <div><strong>总部地址：</strong>北京市西城区右安门西街8号</div>
-            <div><strong>邮政编码：</strong>100054</div>
-            <div><strong>周边地标：</strong>位于北京西城区菜户营桥东南侧、大观园附近</div>
-            <div><strong>公共交通：</strong>乘坐 56路、59路、49路、122路、423路、716路公交至“菜户营桥”站或“大观园”站下车即达；地铁14号线/19号线景风门站换乘公交可达。</div>
+
+        <div class="loc-address-banner">
+          <div class="loc-brand-row">
+            <img src="assets/logo-emblem.png" alt="" class="loc-emblem" />
+            <div>
+              <div class="loc-org-label">中国铁道出版社有限公司 · 总部社址</div>
+              <div class="loc-addr-main">北京市西城区右安门西街 8 号</div>
+              <div class="loc-addr-meta">
+                <span>邮政编码：100054</span>
+                <span>·</span>
+                <span>周边地标：菜户营桥东南侧 / 大观园附近</span>
+              </div>
+            </div>
           </div>
-          <div class="loc-card">
-            <div style="font-size:32px;margin-bottom:6px;">📍</div>
-            <div style="font-weight:700;font-size:15px;color:var(--brand-primary);">中国铁道出版社有限公司大楼</div>
-            <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">北京市西城区右安门西街8号（100054）</div>
+          <div class="loc-addr-actions">
+            <button type="button" class="btn-copy-addr" onclick="copyCompanyAddress()">复制总部地址</button>
+            <span class="loc-hours-pill">办公接待：工作日 08:30–17:00</span>
+          </div>
+        </div>
+
+        <div class="transit-grid">
+          <div class="transit-card">
+            <div class="transit-head">
+              <span class="transit-badge" aria-hidden="true">🚇</span>
+              <span>地铁出行</span>
+            </div>
+            <p class="transit-desc">乘坐地铁 14 号线或 19 号线至<strong>景风门站</strong>出站，换乘公交 2 站至菜户营桥站即达。</p>
+          </div>
+          <div class="transit-card">
+            <div class="transit-head">
+              <span class="transit-badge" aria-hidden="true">🚌</span>
+              <span>公交路线</span>
+            </div>
+            <p class="transit-desc">乘坐 56路、59路、49路、122路、423路、716路至<strong>菜户营桥站</strong>或<strong>大观园站</strong>下车步行可达。</p>
+          </div>
+          <div class="transit-card">
+            <div class="transit-head">
+              <span class="transit-badge" aria-hidden="true">🚆</span>
+              <span>铁路枢纽换乘</span>
+            </div>
+            <p class="transit-desc">距<strong>北京南站</strong>约 3.5 公里（车程约 10 分钟），距<strong>北京西站</strong>约 5.2 公里（车程约 15 分钟）。</p>
           </div>
         </div>
       </section>
@@ -191,9 +348,9 @@
 
       <!-- 3.1.6.3 意见反馈（客户服务） -->
       <section id="feedback" class="section-card">
-        <h2 class="section-title">意见反馈（客户服务）</h2>
+        <h2 class="section-title">意见反馈</h2>
         <p style="margin:8px 0 0;font-size:13px;color:var(--text-muted);">
-          请按问题类别提交反馈，用户可自主选择是否留下联系方式以便回复；后台支持管理员按分类查询与导出。
+          欢迎按问题类别提交意见与建议，您可自主选择是否留下联系方式以便我们及时回复。
         </p>
         <form id="pageFeedbackForm">
           <div class="fb-form-grid">
@@ -282,6 +439,15 @@
       });
     });
     syncActiveSide();
+
+    window.copyCompanyAddress = function() {
+      const addr = "北京市西城区右安门西街8号 中国铁道出版社有限公司（邮编：100054）";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(() => tdShowToast("已复制总部地址到剪贴板"));
+      } else {
+        tdShowToast("总部地址：" + addr);
+      }
+    };
 
     document.getElementById("pageFeedbackForm").addEventListener("submit", e => {
       e.preventDefault();

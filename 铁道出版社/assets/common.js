@@ -89,7 +89,7 @@ window.tdInitChrome = function(activeKey) {
           </div>
           <div class="proto-dock-note">原型评审辅助控件，非前台网站正文内容（实际由后台配置生效）。</div>
           <div class="proto-dock-group">
-            <label for="tdThemeSelect">界面皮肤（需求 3.3.3）</label>
+            <label for="tdThemeSelect">界面皮肤</label>
             <select id="tdThemeSelect">
               <option value="default">铁道蓝（默认）</option>
               <option value="anniversary">庆典红（节假日）</option>
@@ -141,13 +141,13 @@ window.tdInitChrome = function(activeKey) {
               </div>
             </div>
             <div class="nav-item">
-              <a href="digital.html" class="nav-trigger ${activeKey === 'digital' ? 'active' : ''}">数字出版 ▾</a>
+              <a href="digital-products.html" class="nav-trigger ${activeKey === 'digital' ? 'active' : ''}">数字出版 ▾</a>
               <div class="nav-dropdown">
-                <a href="digital.html#products">数字产品</a>
-                <a href="digital.html#platforms">服务平台</a>
-                <a href="digital.html#portals">铁道教育 ↗</a>
-                <a href="digital.html#portals">建设标准 ↗</a>
-                <a href="digital.html#portals">技术标准 ↗</a>
+                <a href="digital-products.html">数字产品</a>
+                <a href="digital-platforms.html">服务平台</a>
+                <a href="digital-platform-detail.html?id=edu-platform">铁道教育 ↗</a>
+                <a href="digital-platform-detail.html?id=construction-std">建设标准 ↗</a>
+                <a href="digital-platform-detail.html?id=tech-std">技术标准 ↗</a>
               </div>
             </div>
             <div class="nav-item">
@@ -161,7 +161,7 @@ window.tdInitChrome = function(activeKey) {
               </div>
             </div>
           </nav>
-          <a href="index.html#searchHub" class="btn-ai-entry">✦ AI智能检索</a>
+          <button type="button" class="btn-ai-entry" onclick="tdLaunchAiChat()">✦ AI智能检索</button>
           <button type="button" class="btn-mobile-menu" id="tdMobileMenuBtn" aria-label="打开菜单">☰ 菜单</button>
         </div>
       </header>
@@ -211,11 +211,11 @@ window.tdInitChrome = function(activeKey) {
           <div class="m-nav-group ${activeKey === 'digital' ? 'expanded' : ''}">
             <button type="button" class="m-nav-link ${activeKey === 'digital' ? 'active' : ''}" onclick="this.parentElement.classList.toggle('expanded')"><span>数字出版</span><span class="m-nav-arrow">▾</span></button>
             <div class="m-sub-list">
-              <a href="digital.html#products">数字产品</a>
-              <a href="digital.html#platforms">服务平台</a>
-              <a href="digital.html#portals">铁道教育 ↗</a>
-              <a href="digital.html#portals">建设标准 ↗</a>
-              <a href="digital.html#portals">技术标准 ↗</a>
+              <a href="digital-products.html">数字产品</a>
+              <a href="digital-platforms.html">服务平台</a>
+              <a href="digital-platform-detail.html?id=edu-platform">铁道教育 ↗</a>
+              <a href="digital-platform-detail.html?id=construction-std">建设标准 ↗</a>
+              <a href="digital-platform-detail.html?id=tech-std">技术标准 ↗</a>
             </div>
           </div>
           <div class="m-nav-group ${activeKey === 'about' ? 'expanded' : ''}">
@@ -229,7 +229,7 @@ window.tdInitChrome = function(activeKey) {
             </div>
           </div>
           <div style="padding-top:14px;">
-            <a href="index.html#searchHub" class="btn-ai-entry" style="width:100%;justify-content:center;">✦ AI智能检索</a>
+            <button type="button" class="btn-ai-entry" style="width:100%;justify-content:center;" onclick="document.getElementById('tdMobileDrawer').classList.remove('open');document.getElementById('tdMobileBackdrop').classList.remove('open');tdLaunchAiChat()">✦ AI智能检索</button>
           </div>
         </nav>
       </div>
@@ -280,7 +280,8 @@ window.tdInitChrome = function(activeKey) {
               <h4>核心栏目</h4>
               <ul>
                 <li><a href="books.html">› 图书商城与高级检索</a></li>
-                <li><a href="digital.html">› 数字出版与标准平台</a></li>
+                <li><a href="digital-products.html">› 数字产品与音像电子</a></li>
+                <li><a href="digital-platforms.html">› 专业数字服务平台</a></li>
                 <li><a href="news.html?cat=anniversary">› 建社75周年专题</a></li>
                 <li><a href="news.html?cat=scenery">› “我的铁路风景”作品展</a></li>
                 <li><a href="company-intro.html">› 公司概况与企业资质</a></li>
@@ -293,15 +294,15 @@ window.tdInitChrome = function(activeKey) {
                 <li><a href="about.html#feedback">› 读者意见反馈</a></li>
                 <li><a href="books.html?section=catalog">› 季度书目下载</a></li>
                 <li><a href="about.html#jobs">› 招贤纳士</a></li>
-                <li><a href="digital.html#ai">› AI 智能知识检索</a></li>
+                <li><a href="javascript:void(0)" onclick="tdLaunchAiChat()">› AI 智能知识检索</a></li>
               </ul>
             </div>
             <div class="footer-col">
               <h4>直达平台与旗舰店</h4>
               <ul>
-                <li><a href="digital.html#portals">铁道教育平台 ↗</a></li>
-                <li><a href="digital.html#portals">建设标准平台 ↗</a></li>
-                <li><a href="digital.html#portals">技术标准平台 ↗</a></li>
+                <li><a href="digital-platform-detail.html?id=edu-platform">铁道教育平台 ↗</a></li>
+                <li><a href="digital-platform-detail.html?id=construction-std">建设标准平台 ↗</a></li>
+                <li><a href="digital-platform-detail.html?id=tech-std">技术标准平台 ↗</a></li>
                 <li><a href="javascript:void(0)" onclick="tdShowToast('跳转：京东官方旗舰店')">京东官方旗舰店 ↗</a></li>
                 <li><a href="javascript:void(0)" onclick="tdShowToast('跳转：天猫官方旗舰店')">天猫官方旗舰店 ↗</a></li>
               </ul>
@@ -354,6 +355,28 @@ window.tdInitChrome = function(activeKey) {
         </div>
       </footer>
     `;
+  }
+};
+
+window.tdLaunchAiChat = function(initialQuery) {
+  function openNow() {
+    if (window.tdOpenAiChat) window.tdOpenAiChat(initialQuery || "");
+  }
+  function loadScript(src, cb) {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = cb;
+    document.body.appendChild(s);
+  }
+  if (window.tdOpenAiChat) {
+    openNow();
+    return;
+  }
+  const ensureAi = () => loadScript("assets/ai-chat.js", openNow);
+  if (!window.TD_DIGITAL_PRODUCTS) {
+    loadScript("assets/digital-data.js", ensureAi);
+  } else {
+    ensureAi();
   }
 };
 

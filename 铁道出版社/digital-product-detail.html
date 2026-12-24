@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数字产品详情 — 数字出版 — 中国铁道出版社有限公司</title>
+  <link rel="stylesheet" href="assets/common.css" />
+  <style>
+    .detail-banner {
+      background-image:
+        linear-gradient(95deg, rgba(10, 24, 46, 0.94) 0%, rgba(18, 42, 74, 0.78) 60%, rgba(18, 42, 74, 0.28) 100%),
+        url("assets/hero-digital.jpg");
+      padding: 24px 0;
+    }
+    .detail-hero-card {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      margin-top: 24px;
+      position: relative;
+    }
+    .detail-cover-box {
+      aspect-ratio: 3 / 4;
+      position: relative;
+    }
+    .cover-back-sheet {
+      width: 100%;
+      height: 100%;
+      border-radius: 3px 6px 6px 3px;
+      background: linear-gradient(155deg, #ffffff 0%, var(--brand-tint) 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 8px 18px rgba(15, 43, 76, 0.14);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .barcode-box {
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+      color: var(--brand-primary);
+    }
+    .barcode-lines {
+      width: 92px;
+      height: 26px;
+      background: repeating-linear-gradient(
+        90deg,
+        #0f2b4c 0px, #0f2b4c 2px,
+        transparent 2px, transparent 4px,
+        #0f2b4c 4px, #0f2b4c 5px,
+        transparent 5px, transparent 8px
+      );
+    }
+    .thumb-strip {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .thumb-switch {
+      flex: 1;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+    .thumb-switch:hover { border-color: var(--brand-secondary); color: var(--brand-primary); }
+    .thumb-switch.active {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    .detail-top-actions {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-book-feedback {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--brand-accent);
+      background: #fff5f5;
+      color: var(--brand-accent);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .btn-book-feedback:hover { background: var(--brand-accent); color: #ffffff; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 24px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 13.5px;
+    }
+    .meta-grid span { color: var(--text-muted); }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .price-big { font-size: 28px; font-weight: 800; color: var(--brand-accent); }
+
+    .ecom-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .btn-mall-emblem {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .btn-mall-emblem img { width: 18px; height: 18px; object-fit: contain; }
+
+    .detail-tabs-card { margin-top: 24px; }
+    .tab-pane { display: none; padding-top: 16px; color: var(--text-secondary); line-height: 1.85; font-size: 14px; }
+    .tab-pane.active { display: block; }
+
+    .rec-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 2100px) {
+      .detail-hero-card { grid-template-columns: 340px 1fr; gap: 44px; margin-top: 32px; }
+      .meta-grid { font-size: 15px; padding: 18px 22px; }
+      .price-big { font-size: 34px; }
+      .tab-pane { font-size: 15.5px; }
+      .rec-grid-6 { gap: 22px; }
+    }
+    @media (max-width: 1100px) { .rec-grid-6 { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 820px) {
+      .detail-hero-card { grid-template-columns: 1fr; }
+      .detail-cover-box { max-width: 240px; }
+      .thumb-strip { max-width: 240px; }
+      .detail-top-actions { position: static; margin-bottom: 12px; }
+      .meta-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) { .rec-grid-6 { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body id="top">
+  <div id="siteHeaderMount"></div>
+
+  <section class="subpage-banner detail-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a><span>/</span><a href="digital-products.html">数字出版</a><span>/</span><a href="digital-products.html">数字产品</a><span>/</span><span id="crumbProduct">产品详情</span>
+      </nav>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section-card detail-hero-card" id="productHero"></section>
+
+    <section class="section-card detail-tabs-card">
+      <div class="pill-tabs" role="tablist">
+        <button type="button" class="pill-tab active" data-dpane="intro">内容简介</button>
+        <button type="button" class="pill-tab" data-dpane="specs">产品规格与载体</button>
+        <button type="button" class="pill-tab" data-dpane="license">机构采购与授权说明</button>
+      </div>
+      <div class="tab-pane active" id="pane-intro"></div>
+      <div class="tab-pane" id="pane-specs"></div>
+      <div class="tab-pane" id="pane-license">
+        <p><strong>单位批量授权：</strong>支持铁路局集团公司、基层站段、工程局、设计院所及轨道交通高等/职业院校按单位或终端规模批量采购授权，支持局域网部署与多终端播放。</p>
+        <p><strong>咨询服务热线：</strong>010-51873124（工作日 08:30–17:00），或点击右上角“问题反馈”在线提交采购与试用需求。</p>
+      </div>
+    </section>
+
+    <section class="section-card" style="margin-top:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 class="section-title">相关产品推荐</h2>
+        </div>
+        <a href="digital-products.html" class="btn-outline">查看全部数字产品 →</a>
+      </div>
+      <div class="rec-grid-6" id="recGrid6"></div>
+    </section>
+  </main>
+
+  <!-- 问题反馈弹窗 -->
+  <div class="modal-backdrop" id="dpFbModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width:460px;">
+      <div class="modal-header">
+        <h3 style="margin:0;color:var(--brand-primary);">数字产品问题反馈与咨询</h3>
+        <button type="button" class="btn-close-modal" onclick="document.getElementById('dpFbModal').classList.remove('open')">×</button>
+      </div>
+      <form id="dpFbForm">
+        <div style="margin-bottom:12px;">
+          <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:4px;">反馈产品</label>
+          <input id="fbProductName" readonly style="width:100%;padding:8px 10px;border:1px solid var(--border-strong);border-radius:4px;background:var(--bg-subtle);" />
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:4px;">问题描述或采购咨询</label>
+          <textarea required rows="4" style="width:100%;padding:8px 10px;border:1px solid var(--border-strong);border-radius:4px;" placeholder="请填写授权需求、播放环境或内容勘误意见..."></textarea>
+        </div>
+        <div style="margin-bottom:16px;">
+          <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:4px;">联系方式（选填）</label>
+          <input style="width:100%;padding:8px 10px;border:1px solid var(--border-strong);border-radius:4px;" placeholder="手机或邮箱" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn-outline" onclick="document.getElementById('dpFbModal').classList.remove('open')">取消</button>
+          <button type="submit" class="btn-primary">提交反馈</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/digital-data.js"></script>
+  <script>
+    tdInitChrome("digital");
+
+    const id = Number(new URLSearchParams(location.search).get("id")) || 102;
+    const item = TD_DIGITAL_PRODUCTS.find(p => p.id === id) || TD_DIGITAL_PRODUCTS[1];
+    document.title = `${item.title} — 数字产品 — 中国铁道出版社有限公司`;
+    document.getElementById("crumbProduct").textContent = item.title;
+
+    function renderFrontArt() {
+      return `
+        <div class="book-cover-art">
+          <div class="book-cover-top">
+            <div class="cover-cat">${item.cat} · ${item.mediaType}</div>
+            <div class="cover-title" style="font-size:16px;">${item.title}</div>
+          </div>
+          <img src="${item.coverImg}" alt="${item.title}" class="book-cover-photo" />
+          <div class="book-cover-foot">
+            <span>${item.publisher}</span>
+            <img src="assets/logo-emblem.png" alt="" />
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBackArt() {
+      return `
+        <div class="cover-back-sheet">
+          <div>
+            <div style="font-weight:700;color:var(--brand-primary);font-size:13px;margin-bottom:8px;">版权与内容提要</div>
+            <p style="margin:0 0 10px;line-height:1.65;">${item.intro.slice(0, 100)}...</p>
+            <div style="font-size:11.5px;color:var(--text-muted);line-height:1.7;">
+              <div>书　号：${item.isbn}</div>
+              <div>类　别：${item.mediaType} / ${item.cat}</div>
+              <div>语　种：${item.lang}</div>
+              <div>出版日：${item.pubDate}</div>
+            </div>
+          </div>
+          <div class="barcode-box">
+            <div>
+              <div style="font-weight:700;">定价 ¥${item.price.toFixed(2)}</div>
+              <div>${item.isbn}</div>
+            </div>
+            <div class="barcode-lines" aria-hidden="true"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById("productHero").innerHTML = `
+      <div class="detail-top-actions">
+        <button type="button" class="btn-book-feedback" id="openDpFb">⚑ 问题反馈</button>
+      </div>
+      <div>
+        <div class="detail-cover-box" id="coverStage">${renderFrontArt()}</div>
+        <div class="thumb-strip" role="group" aria-label="封面封底切换">
+          <button type="button" class="thumb-switch active" data-side="front">封面预览</button>
+          <button type="button" class="thumb-switch" data-side="back">封底 / 版权页</button>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+          <span class="badge-pill ${item.mediaType === '电子' ? 'badge-top' : 'badge-jp'}">${item.mediaType}产品</span>
+          <span class="badge-pill badge-new">${item.badgeText}</span>
+        </div>
+        <h1 style="margin:0 0 8px;font-size:24px;color:var(--brand-primary);padding-right:110px;">${item.title}</h1>
+        <div style="color:var(--text-secondary);font-size:14px;">作者：<strong>${item.author}</strong> &nbsp;|&nbsp; 丛书：${item.series || "—"}</div>
+
+        <div class="meta-grid">
+          <div><span>书号（ISBN）：</span>${item.isbn}</div>
+          <div><span>丛书名：</span>${item.series || "—"}</div>
+          <div><span>作者：</span>${item.author}</div>
+          <div><span>译者：</span>${item.translator || "—"}</div>
+          <div><span>产品类别：</span>${item.mediaType}（${item.cat} / ${item.subCat}）</div>
+          <div><span>正文语种：</span>${item.lang}</div>
+          <div><span>出版日期：</span>${item.pubDate}</div>
+          <div><span>出版社：</span>${item.publisher}</div>
+        </div>
+
+        <div class="price-row">
+          <span style="color:var(--text-muted);font-size:13px;">官方定价</span>
+          <span class="price-big">¥${item.price.toFixed(2)}</span>
+        </div>
+
+        <div style="font-size:13px;font-weight:600;color:var(--text-secondary);">官方购买与商城入口：</div>
+        <div class="ecom-row">
+          <button type="button" class="btn-primary" onclick="tdShowToast('正在进入购买页：${item.title}（¥${item.price.toFixed(2)}）')">立即购买</button>
+          <button type="button" class="btn-outline btn-mall-emblem" onclick="tdShowToast('跳转至出版社官方商城：${item.title}')">
+            <img src="assets/logo-emblem.png" alt="" />
+            <span>出版社商城 ↗</span>
+          </button>
+          <a href="digital-products.html" class="btn-outline">← 返回数字产品</a>
+        </div>
+      </div>
+    `;
+
+    document.querySelectorAll(".thumb-switch").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".thumb-switch").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("coverStage").innerHTML = btn.dataset.side === "front" ? renderFrontArt() : renderBackArt();
+      });
+    });
+
+    document.getElementById("pane-intro").innerHTML = `
+      <p>${item.intro}</p>
+      <p>本产品由${item.publisher}权威出版发行，适用于铁路科研设计院所、铁路局集团公司、基层站段专业技术人员及轨道交通类院校师生学习与培训使用。</p>
+    `;
+    document.getElementById("pane-specs").innerHTML = `
+      <p><strong>产品规格：</strong>${item.specs}</p>
+      <p><strong>出版信息：</strong>${item.publisher} · 书号 ${item.isbn} · 出版日期 ${item.pubDate}</p>
+    `;
+
+    const sameMedia = TD_DIGITAL_PRODUCTS.filter(p => p.id !== item.id && p.mediaType === item.mediaType);
+    const others = TD_DIGITAL_PRODUCTS.filter(p => p.id !== item.id && p.mediaType !== item.mediaType);
+    const rec6 = [...sameMedia, ...others].slice(0, 6);
+    document.getElementById("recGrid6").innerHTML = rec6.map(p => `
+      <a class="book-card" href="digital-product-detail.html?id=${p.id}" aria-label="${p.title}">
+        <div class="book-cover-wrap">
+          <div class="book-cover-art">
+            <div class="book-cover-top">
+              <div class="cover-cat">${p.cat} · ${p.mediaType}</div>
+              <div class="cover-title">${p.title}</div>
+            </div>
+            <img src="${p.coverImg}" alt="" class="book-cover-photo" loading="lazy" />
+            <div class="book-cover-foot">
+              <span>中国铁道出版社</span>
+              <img src="assets/logo-emblem.png" alt="" />
+            </div>
+          </div>
+          <div class="book-badges">
+            <span class="badge-pill ${p.mediaType === '电子' ? 'badge-top' : 'badge-jp'}">${p.mediaType}</span>
+          </div>
+        </div>
+        <div class="book-info">
+          <div class="book-name" title="${p.title}">${p.title}</div>
+          <div class="book-meta">${p.author}</div>
+          <div class="book-bottom">
+            <span class="book-price">¥${p.price.toFixed(2)}</span>
+            <span class="book-isbn-mini">${p.cat}</span>
+          </div>
+        </div>
+      </a>
+    `).join("");
+
+    document.querySelectorAll("[data-dpane]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-dpane]").forEach(x => x.classList.toggle("active", x === btn));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === "pane-" + btn.dataset.dpane));
+      });
+    });
+
+    document.getElementById("openDpFb").addEventListener("click", () => {
+      document.getElementById("fbProductName").value = `${item.title}（${item.isbn}）`;
+      document.getElementById("dpFbModal").classList.add("open");
+    });
+    document.getElementById("dpFbForm").addEventListener("submit", e => {
+      e.preventDefault();
+      document.getElementById("dpFbModal").classList.remove("open");
+      tdShowToast("数字产品问题反馈已提交，数字出版中心将尽快处理！");
+    });
+  </script>
+</body>
+</html>

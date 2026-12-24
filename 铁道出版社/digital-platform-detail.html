@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>服务平台详情 — 服务平台 — 中国铁道出版社有限公司</title>
+  <link rel="stylesheet" href="assets/common.css" />
+  <style>
+    .digital-banner {
+      background-image:
+        linear-gradient(95deg, rgba(10, 24, 46, 0.94) 0%, rgba(18, 42, 74, 0.78) 60%, rgba(18, 42, 74, 0.28) 100%),
+        url("assets/hero-digital.jpg");
+      padding: 24px 0;
+    }
+    .sub-nav-strip {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 0;
+    }
+    .sub-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Platform Detail Layout */
+    .pfd-hero {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 112px 1fr auto;
+      gap: 24px;
+      align-items: center;
+      border-top: 4px solid var(--brand-primary);
+    }
+    .pf-emblem {
+      width: 96px;
+      height: 96px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+      flex-shrink: 0;
+    }
+    .pf-emblem svg { width: 48px; height: 48px; }
+    .pf-emblem-txt { font-size: 26px; font-weight: 800; letter-spacing: 2px; }
+    .pf-emblem.sm {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+    }
+    .pf-emblem.sm svg { width: 22px; height: 22px; }
+    .pf-emblem.sm .pf-emblem-txt { font-size: 13px; letter-spacing: 0.5px; }
+
+    .pfd-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--brand-tint);
+      color: var(--brand-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .pfd-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--brand-primary);
+    }
+    .pfd-lead {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+    .pfd-cta-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 190px;
+    }
+
+    .pfd-body-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 24px;
+      margin-top: 22px;
+      align-items: start;
+    }
+    .pfd-feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .pfd-feature-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-left: 3px solid var(--brand-secondary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+    .pfd-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .pfd-info-row {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .pfd-info-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .pfd-info-val {
+      font-size: 13.5px;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    /* Other Service Platforms Matrix Strip */
+    .pfd-other-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .pfd-other-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      transition: all var(--transition);
+    }
+    .pfd-other-card:hover {
+      background: #ffffff;
+      border-color: var(--brand-secondary);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
+    }
+    .pfd-other-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brand-primary);
+      line-height: 1.35;
+    }
+    .pfd-other-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    @media (max-width: 960px) {
+      .pfd-hero { grid-template-columns: 88px 1fr; }
+      .pfd-cta-col { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+      .pfd-body-grid { grid-template-columns: 1fr; }
+      .pfd-other-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .pfd-hero { grid-template-columns: 1fr; }
+      .pfd-feature-grid, .pfd-other-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div id="siteHeaderMount"></div>
+
+  <section class="subpage-banner digital-banner">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="index.html">首页</a><span>/</span><a href="digital-products.html">数字出版</a><span>/</span><a href="digital-platforms.html">服务平台</a><span>/</span><span id="crumbName">系统介绍</span>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 数字出版子栏目导航条 -->
+  <div class="sub-nav-strip">
+    <div class="container sub-nav-inner">
+      <div class="pill-tabs" role="navigation" aria-label="数字出版子栏目">
+        <a href="digital-products.html" class="pill-tab">数字产品</a>
+        <a href="digital-platforms.html" class="pill-tab active">服务平台</a>
+        <a href="digital-platform-detail.html?id=edu-platform" class="pill-tab">铁道教育</a>
+        <a href="digital-platform-detail.html?id=construction-std" class="pill-tab">建设标准</a>
+        <a href="digital-platform-detail.html?id=tech-std" class="pill-tab">技术标准</a>
+      </div>
+      <a href="digital-platforms.html" class="btn-outline" style="padding:6px 14px;font-size:12.5px;">← 返回服务平台列表</a>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 平台头部信息卡 -->
+    <section class="section-card pfd-hero" id="pfdHeroMount"></section>
+
+    <!-- 系统介绍与服务说明 -->
+    <div class="pfd-body-grid">
+      <section class="section-card" id="pfdDetailMount"></section>
+      <aside class="section-card" id="pfdSideMount"></aside>
+    </div>
+
+    <!-- 其余服务平台切换 -->
+    <section class="section-card" style="margin-top:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h2 class="section-title">更多数字出版服务平台</h2>
+        <a href="digital-platforms.html" class="btn-outline" style="padding:6px 14px;font-size:12.5px;">查看全部 7 个平台 →</a>
+      </div>
+      <div class="pfd-other-grid" id="pfdOtherMount"></div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/digital-data.js"></script>
+  <script>
+    tdInitChrome("digital");
+
+    const id = new URLSearchParams(location.search).get("id") || "photo-library";
+    const pf = TD_SERVICE_PLATFORMS.find(p => p.id === id) || TD_SERVICE_PLATFORMS[0];
+
+    document.title = `${pf.name} — 服务平台 — 中国铁道出版社有限公司`;
+    document.getElementById("crumbName").textContent = pf.name;
+
+    const heroEl = document.getElementById("pfdHeroMount");
+    heroEl.style.borderTopColor = pf.accent;
+    heroEl.innerHTML = `
+      ${tdRenderPlatformIcon(pf)}
+      <div>
+        <span class="pfd-tag">${pf.shortTag}</span>
+        <h1 class="pfd-title">${pf.name}</h1>
+        <p class="pfd-lead">${pf.summary}</p>
+      </div>
+      <div class="pfd-cta-col">
+        ${pf.hasDirectSystem
+          ? `<button type="button" class="btn-primary" style="height:44px;font-size:14.5px;" onclick="tdShowToast('${pf.urlToast}')">进入系统 ↗</button>`
+          : `<button type="button" class="btn-primary" style="height:44px;font-size:14.5px;" onclick="tdShowToast('${pf.urlToast}')">获取移动端 APP</button>`
+        }
+        ${pf.id === "digital-pub-platform"
+          ? `<button type="button" class="btn-outline" style="height:40px;" onclick="tdLaunchAiChat()">✦ 开启 AI 对话检索</button>`
+          : `<a href="digital-platforms.html" class="btn-outline" style="height:40px;">查看全部服务平台</a>`
+        }
+      </div>
+    `;
+
+    document.getElementById("pfdDetailMount").innerHTML = `
+      <h2 class="section-title">系统介绍</h2>
+      <p style="margin:14px 0 0;font-size:14.5px;line-height:1.9;color:var(--text-secondary);">${pf.detailIntro}</p>
+      <h3 style="margin:24px 0 0;font-size:16px;color:var(--brand-primary);">核心服务与功能亮点</h3>
+      <div class="pfd-feature-grid">
+        ${pf.features.map(f => `<div class="pfd-feature-item">✓ ${f}</div>`).join("")}
+      </div>
+    `;
+
+    document.getElementById("pfdSideMount").innerHTML = `
+      <h2 class="section-title">服务信息</h2>
+      <div class="pfd-info-list">
+        <div class="pfd-info-row">
+          <div class="pfd-info-label">所属分类</div>
+          <div class="pfd-info-val">${pf.categoryLabel}</div>
+        </div>
+        <div class="pfd-info-row">
+          <div class="pfd-info-label">主要服务对象</div>
+          <div class="pfd-info-val">${pf.audience}</div>
+        </div>
+        <div class="pfd-info-row">
+          <div class="pfd-info-label">访问方式</div>
+          <div class="pfd-info-val">${pf.hasDirectSystem ? "Web 浏览器直接访问，支持机构及个人账号登录" : "移动端 APP 安装使用（支持 iOS / Android）"}</div>
+        </div>
+        <div class="pfd-info-row">
+          <div class="pfd-info-label">咨询与技术支持</div>
+          <div class="pfd-info-val">${pf.contact}</div>
+        </div>
+      </div>
+    `;
+
+    const others = TD_SERVICE_PLATFORMS.filter(p => p.id !== pf.id);
+    document.getElementById("pfdOtherMount").innerHTML = others.map(p => `
+      <a class="pfd-other-card" href="digital-platform-detail.html?id=${p.id}">
+        ${tdRenderPlatformIcon(p, "sm")}
+        <div style="min-width:0;">
+          <div class="pfd-other-name">${p.name}</div>
+          <div class="pfd-other-sub">${p.shortTag}</div>
+        </div>
+      </a>
+    `).join("");
+  </script>
+</body>
+</html>

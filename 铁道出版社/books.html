@@ -489,6 +489,48 @@
       text-align: left;
     }
     .catalog-table th { background: var(--bg-subtle); color: var(--brand-primary); font-weight: 700; }
+    .catalog-search-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+    .catalog-search-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .catalog-search-input {
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+    .catalog-search-input:focus {
+      outline: none;
+      border-color: var(--brand-secondary);
+      box-shadow: 0 0 0 3px rgba(30, 77, 130, 0.14);
+    }
+    .catalog-filter-sel {
+      height: 38px;
+      padding: 0 28px 0 12px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
 
     /* 2K Wide Screen Adaptation */
     @media (min-width: 2100px) {
@@ -609,7 +651,7 @@
           <button type="button" class="quick-tag" data-quick="railway">铁路专业</button>
           <button type="button" class="quick-tag" data-quick="textbook">教材</button>
         </div>
-        <div id="guardNotice" class="empty-guard-msg" aria-live="polite">请至少填写一个条件</div>
+        <div id="guardNotice" class="empty-guard-msg" aria-live="polite"></div>
       </div>
 
       <!-- 当前已生效条件标签（单一状态同步呈现） -->
@@ -826,19 +868,45 @@
       </section>
     </div>
 
-    <!-- ========== 视图 2：书目下载 (3.1.4.2) ========== -->
+    <!-- ========== 视图 2：书目下载 ========== -->
     <section id="view-catalog" class="section-card" style="display:none;margin-top:24px;">
-      <h2 class="section-title" style="margin-bottom:18px;">周期可供书目下载</h2>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+        <h2 class="section-title" style="margin:0;">周期可供书目下载</h2>
+        <span id="catalogCountText" style="font-size:13px;color:var(--text-muted);">共 6 份可供书目</span>
+      </div>
+
+      <form class="catalog-search-bar" id="catalogSearchForm" aria-label="书目下载检索">
+        <div class="catalog-search-controls">
+          <input
+            type="text"
+            id="catalogKeyword"
+            class="catalog-search-input"
+            placeholder="搜索书目名称、年份或涵盖类别（如：2026、教材、标准）..."
+            autocomplete="off"
+          />
+          <select id="catalogCatSel" class="catalog-filter-sel" aria-label="按涵盖类别筛选">
+            <option value="">全部类别</option>
+            <option value="铁路专业">铁路专业</option>
+            <option value="教材">院校教材</option>
+            <option value="标准">标准规范</option>
+            <option value="精品">精品 / 大众</option>
+            <option value="数字">数字 / 音像</option>
+          </select>
+          <select id="catalogFmtSel" class="catalog-filter-sel" aria-label="按文件格式筛选">
+            <option value="">全部格式</option>
+            <option value="Excel">Excel (.xlsx)</option>
+            <option value="PDF">PDF (.pdf)</option>
+          </select>
+          <button type="submit" class="btn-primary" style="height:38px;padding:0 16px;">搜索</button>
+          <button type="button" class="btn-outline" id="catalogResetBtn" style="height:38px;padding:0 14px;">重置</button>
+        </div>
+      </form>
+
       <table class="catalog-table">
         <thead>
           <tr><th>书目周期与名称</th><th>涵盖类别</th><th>更新日期</th><th>文件格式</th><th>操作</th></tr>
         </thead>
-        <tbody>
-          <tr><td>2026年第四季度全品种可供书目总表</td><td>铁路专业 / 教材 / 标准 / 大众</td><td>2026-11-25</td><td>Excel (.xlsx) · 4.2 MB</td><td><button class="btn-outline" onclick="tdShowToast('正在下载：2026Q4全品种可供书目.xlsx')">↓ 下载附件</button></td></tr>
-          <tr><td>2026秋季全国高等职业教育轨道交通规划教材书目</td><td>高职 / 中职 / 本科教材</td><td>2026-10-18</td><td>Excel (.xlsx) · 1.8 MB</td><td><button class="btn-outline" onclick="tdShowToast('正在下载：2026秋季职教教材书目.xlsx')">↓ 下载附件</button></td></tr>
-          <tr><td>2026年度铁路工程建设标准与技术标准（TB）目录</td><td>建设标准 / 技术标准</td><td>2026-09-30</td><td>PDF (.pdf) · 3.1 MB</td><td><button class="btn-outline" onclick="tdShowToast('正在下载：2026铁路标准目录.pdf')">↓ 下载附件</button></td></tr>
-          <tr><td>建社75周年重点精品图书与获奖书目推荐清单</td><td>精品图书 / 国奖图书</td><td>2026-09-01</td><td>PDF (.pdf) · 5.6 MB</td><td><button class="btn-outline" onclick="tdShowToast('正在下载：75周年精品推荐书目.pdf')">↓ 下载附件</button></td></tr>
-        </tbody>
+        <tbody id="catalogTableBody"></tbody>
       </table>
     </section>
 
@@ -1257,13 +1325,13 @@
       const notice = document.getElementById("guardNotice");
       if (!hasCond) {
         notice.className = "empty-guard-msg";
-        notice.textContent = "请至少填写一个条件（空条件已禁用检索按钮）";
+        notice.textContent = "";
       } else if (isIsbnLike(mallState.q.trim())) {
         notice.className = "isbn-detect-msg";
-        notice.textContent = "已自动识别为 ISBN，无需切换字段即按精确书号检索";
+        notice.textContent = "已按 ISBN 精确匹配";
       } else {
         notice.className = "isbn-detect-msg";
-        notice.textContent = `当前实时命中 ${list.length} 种图书（支持同义词与简繁扩展）`;
+        notice.textContent = `共找到 ${list.length} 种相关图书`;
       }
 
       document.getElementById("liveHitPill").textContent = `命中 ${list.length} 种`;
@@ -1275,10 +1343,10 @@
         grid.innerHTML = `
           <div style="grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--bg-subtle);border-radius:8px;">
             <div style="font-weight:700;color:var(--brand-primary);font-size:15px;margin-bottom:6px;">当前条件未命中图书</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">可尝试放宽筛选条件，或前往融合出版知识服务平台检索全社元数据资源。</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">可尝试放宽筛选条件，或前往融合出版综合服务平台继续检索。</div>
             <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
               <button type="button" class="btn-outline" onclick="resetAllConditions()">清空全部条件</button>
-              <a href="digital.html#ai" class="btn-primary">前往知识服务平台 ↗</a>
+              <a href="digital-platform-detail.html?id=digital-pub-platform" class="btn-primary">前往融合出版综合服务平台 ↗</a>
             </div>
           </div>`;
       } else {
@@ -1553,7 +1621,63 @@
       });
     });
 
+    /* =========================================================
+       书目下载搜索与筛选
+       ========================================================= */
+    const CATALOG_LIST = [
+      { title: "2026年第四季度全品种可供书目总表", cats: "铁路专业 / 教材 / 标准 / 大众", date: "2026-11-25", format: "Excel (.xlsx) · 4.2 MB", fmtKey: "Excel", file: "2026Q4全品种可供书目.xlsx" },
+      { title: "2026秋季全国高等职业教育轨道交通规划教材书目", cats: "高职 / 中职 / 本科教材", date: "2026-10-18", format: "Excel (.xlsx) · 1.8 MB", fmtKey: "Excel", file: "2026秋季职教教材书目.xlsx" },
+      { title: "2026年度铁路工程建设标准与技术标准（TB）目录", cats: "建设标准 / 技术标准", date: "2026-09-30", format: "PDF (.pdf) · 3.1 MB", fmtKey: "PDF", file: "2026铁路标准目录.pdf" },
+      { title: "建社75周年重点精品图书与获奖书目推荐清单", cats: "精品图书 / 国奖图书", date: "2026-09-01", format: "PDF (.pdf) · 5.6 MB", fmtKey: "PDF", file: "75周年精品推荐书目.pdf" },
+      { title: "2026年度铁路数字产品与音像教学片征订目录", cats: "数字产品 / 音像教学片 / 铁路专业", date: "2026-08-20", format: "Excel (.xlsx) · 2.4 MB", fmtKey: "Excel", file: "2026数字产品与音像征订目录.xlsx" },
+      { title: "2026年第三季度全品种可供书目总表", cats: "铁路专业 / 教材 / 标准 / 大众", date: "2026-07-15", format: "Excel (.xlsx) · 4.0 MB", fmtKey: "Excel", file: "2026Q3全品种可供书目.xlsx" }
+    ];
+
+    function renderCatalogTable() {
+      const kw = (document.getElementById("catalogKeyword").value || "").trim().toLowerCase();
+      const cat = document.getElementById("catalogCatSel").value;
+      const fmt = document.getElementById("catalogFmtSel").value;
+
+      const filtered = CATALOG_LIST.filter(item => {
+        if (kw && !`${item.title} ${item.cats} ${item.date} ${item.format}`.toLowerCase().includes(kw)) return false;
+        if (cat && !`${item.title} ${item.cats}`.includes(cat)) return false;
+        if (fmt && item.fmtKey !== fmt) return false;
+        return true;
+      });
+
+      document.getElementById("catalogCountText").textContent = `共 ${filtered.length} 份可供书目`;
+      const tbody = document.getElementById("catalogTableBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:32px 14px;color:var(--text-muted);">未找到匹配的书目文件，请调整关键词或筛选条件后重试。</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map(item => `
+        <tr>
+          <td style="font-weight:600;color:var(--brand-primary);">${item.title}</td>
+          <td>${item.cats}</td>
+          <td>${item.date}</td>
+          <td>${item.format}</td>
+          <td><button type="button" class="btn-outline" onclick="tdShowToast('正在下载：${item.file}')">↓ 下载附件</button></td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("catalogSearchForm").addEventListener("submit", e => {
+      e.preventDefault();
+      renderCatalogTable();
+    });
+    document.getElementById("catalogKeyword").addEventListener("input", renderCatalogTable);
+    document.getElementById("catalogCatSel").addEventListener("change", renderCatalogTable);
+    document.getElementById("catalogFmtSel").addEventListener("change", renderCatalogTable);
+    document.getElementById("catalogResetBtn").addEventListener("click", () => {
+      document.getElementById("catalogKeyword").value = "";
+      document.getElementById("catalogCatSel").value = "";
+      document.getElementById("catalogFmtSel").value = "";
+      renderCatalogTable();
+    });
+
     /* Initial Boot */
+    renderCatalogTable();
     syncInputsFromState();
     setAdvOpen(mallState.advOpen);
     setMoreOpen(mallState.moreOpen);

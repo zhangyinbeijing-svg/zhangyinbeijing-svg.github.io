@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>中国铁道出版社有限公司 — 官网改版首页原型（信创升级版）</title>
+  <title>中国铁道出版社有限公司</title>
   <style>
     /* =========================================================
        1. Design Tokens & Theme / Template Variables
@@ -1114,22 +1114,9 @@
     [data-template="bookstore"] .book-price {
       font-size: 16px;
     }
-    [data-template="bookstore"] #sec-digital { order: 2; }
-    [data-template="bookstore"] .digital-layout {
-      grid-template-columns: 1fr;
-    }
-    [data-template="bookstore"] .platform-portal-box {
-      order: -1;
-    }
-    [data-template="bookstore"] .portal-links {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    [data-template="bookstore"] .digital-cards {
-      grid-template-columns: repeat(4, 1fr);
-    }
-    [data-template="bookstore"] #sec-news { order: 3; }
+    [data-template="bookstore"] #sec-news { order: 2; }
+    [data-template="bookstore"] #sec-platform-matrix { order: 3; }
+    [data-template="bookstore"] #sec-services { order: 4; }
     [data-template="bookstore"] .news-grid {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -1219,11 +1206,11 @@
       display: none;
     }
     [data-template="anniversary"] #sec-books {
-      order: 2;
+      order: 3;
       background: linear-gradient(180deg, var(--brand-tint) 0%, #ffffff 120px);
       border: 1px solid var(--border-strong);
     }
-    [data-template="anniversary"] #sec-digital { order: 3; }
+    [data-template="anniversary"] #sec-platform-matrix { order: 2; }
     [data-template="anniversary"] #sec-services { order: 4; }
     [data-template="anniversary"] .service-card {
       flex-direction: column;
@@ -1584,80 +1571,159 @@
     }
 
     /* =========================================================
-       8. Digital Publishing Independent Section (3.1.1.2-2(10) & 3.1.5)
+       8. Books / Digital Primary Switcher & Service Platform Matrix
        ========================================================= */
-    .digital-layout {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 20px;
-    }
-    .digital-cards {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-    .digital-card {
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      background: var(--bg-page);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      transition: border-color var(--transition), background var(--transition);
-    }
-    .digital-card:hover {
-      border-color: var(--brand-secondary);
-      background: #ffffff;
-    }
-    .digital-card-top {
-      display: flex;
-      justify-content: space-between;
+    .showcase-switcher {
+      display: inline-flex;
       align-items: center;
+      gap: 6px;
+      padding-right: 16px;
+      margin-right: 4px;
+      border-right: 1px solid var(--border-light);
     }
-    .digital-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 3px;
-      background: var(--brand-tint);
+    .showcase-tab {
+      position: relative;
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color var(--transition), background var(--transition);
+    }
+    .showcase-tab:hover {
+      color: var(--brand-primary);
+      background: var(--bg-subtle);
+    }
+    .showcase-tab.active {
       color: var(--brand-primary);
     }
-    .digital-card h3 {
-      margin: 0;
-      font-size: 15px;
-      color: var(--brand-primary);
-    }
-    .digital-card p {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      flex: 1;
-    }
-    .digital-card-actions {
-      display: flex;
-      gap: 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--brand-secondary);
+    .showcase-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: -2px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--brand-accent);
     }
 
-    .platform-portal-box {
-      background:
-        linear-gradient(155deg, var(--footer-bg-start), var(--brand-secondary));
-      color: #ffffff;
+    .digital-rule-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      margin-bottom: 16px;
       border-radius: var(--radius-md);
-      padding: 22px;
+      background: var(--brand-tint);
+      border: 1px solid var(--border-light);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .digital-rule-bar.visible { display: flex; }
+    .digital-rule-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .digital-cache-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--brand-primary);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+    .btn-cache-refresh {
+      border: 1px solid var(--brand-secondary);
+      background: #ffffff;
+      color: var(--brand-primary);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn-cache-refresh:hover {
+      background: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    /* Service Platform Matrix Ribbon (Icon + Name Horizontal Strip) */
+    .platform-matrix-card {
+      padding: 20px 24px;
+    }
+    .platform-matrix-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .matrix-item {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      position: relative;
-      overflow: hidden;
-      transition: background 0.3s ease;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      text-align: center;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background var(--transition);
     }
-    .platform-portal-box h3 {
-      margin: 0;
-      font-size: 16px;
+    .matrix-item:hover {
+      transform: translateY(-3px);
+      background: #ffffff;
+      border-color: var(--brand-secondary);
+      box-shadow: var(--shadow-md);
+    }
+    .matrix-item .pf-emblem {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+    .matrix-item .pf-emblem svg { width: 26px; height: 26px; }
+    .matrix-item .pf-emblem-txt { font-size: 16px; font-weight: 800; letter-spacing: 1px; }
+    .matrix-item-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brand-primary);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .matrix-item:hover .matrix-item-name {
+      color: var(--brand-secondary);
+    }
+    @media (max-width: 1120px) {
+      .platform-matrix-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .showcase-switcher { border-right: none; padding-right: 0; }
+      .showcase-tab { font-size: 16.5px; padding: 5px 10px; }
+      .platform-matrix-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
     }
     .platform-portal-box p {
       margin: 0;
@@ -2503,7 +2569,7 @@
       </div>
       <div class="proto-dock-note">原型评审辅助控件，非前台网站正文内容（实际由后台配置生效）。</div>
       <div class="proto-dock-group">
-        <label for="templateSelect">首页模板（需求 3.3.4）</label>
+        <label for="templateSelect">首页模板</label>
         <select id="templateSelect">
           <option value="classic">模板1：经典门户版</option>
           <option value="bookstore">模板2：书城聚焦版</option>
@@ -2511,7 +2577,7 @@
         </select>
       </div>
       <div class="proto-dock-group">
-        <label for="themeSelect">界面皮肤（需求 3.3.3）</label>
+        <label for="themeSelect">界面皮肤</label>
         <select id="themeSelect">
           <option value="default">铁道蓝（默认）</option>
           <option value="anniversary">庆典红（节假日）</option>
@@ -2568,13 +2634,13 @@
           </div>
         </div>
         <div class="nav-item">
-          <button type="button" class="nav-trigger" aria-haspopup="true">数字出版 ▾</button>
+          <a href="digital-products.html" class="nav-trigger" aria-haspopup="true">数字出版 ▾</a>
           <div class="nav-dropdown" role="menu">
-            <a href="digital.html#products">数字产品</a>
-            <a href="digital.html#platforms">服务平台</a>
-            <a href="digital.html#portals">铁道教育 ↗</a>
-            <a href="digital.html#portals">建设标准 ↗</a>
-            <a href="digital.html#portals">技术标准 ↗</a>
+            <a href="digital-products.html">数字产品</a>
+            <a href="digital-platforms.html">服务平台</a>
+            <a href="digital-platform-detail.html?id=edu-platform">铁道教育 ↗</a>
+            <a href="digital-platform-detail.html?id=construction-std">建设标准 ↗</a>
+            <a href="digital-platform-detail.html?id=tech-std">技术标准 ↗</a>
           </div>
         </div>
         <div class="nav-item">
@@ -2641,7 +2707,7 @@
             <h1 class="hero-title">全栈信创升级 · 一体化图书与AI知识检索</h1>
             <p class="hero-desc">全面对接资源管理系统与融合出版综合服务平台，一站式直达铁道教育、建设标准与技术标准数字服务平台。</p>
             <div class="hero-cta-group">
-              <a href="#sec-digital" class="btn-primary-light">探索数字出版平台 →</a>
+              <a href="#sec-platform-matrix" class="btn-primary-light">探索服务平台矩阵 →</a>
               <button type="button" class="btn-outline-light" onclick="toggleAdvancedPanel(true)">打开高级图书检索</button>
             </div>
           </div>
@@ -2667,13 +2733,10 @@
       <div class="search-mode-tabs">
         <div class="mode-tab-list" role="tablist" aria-label="检索类型切换">
           <button type="button" class="mode-tab active" data-mode="book" role="tab" aria-selected="true">图书检索</button>
-          <button type="button" class="mode-tab" data-mode="site" role="tab" aria-selected="false">全站检索（文章/图书）</button>
+          <button type="button" class="mode-tab" data-mode="site" role="tab" aria-selected="false">全站检索</button>
           <button type="button" class="mode-tab" data-mode="ai" role="tab" aria-selected="false">
             AI检索 <span class="ai-tag">知识服务</span>
           </button>
-        </div>
-        <div class="search-hint-meta" id="searchModeDesc">
-          支持直接输入10/13位ISBN自动精确检索、双引号精确匹配、同义词与简繁扩展
         </div>
       </div>
 
@@ -2716,9 +2779,7 @@
           <button type="button" class="hot-word-btn" data-hot="978-7-113-30121-4">978-7-113-30121-4</button>
           <button type="button" class="hot-word-btn" data-hot="高职教材">高职教材</button>
         </div>
-        <div class="search-validation-msg" id="searchValidationMsg" aria-live="polite">
-          请至少填写一个条件（空条件已禁用检索）
-        </div>
+        <div class="search-validation-msg" id="searchValidationMsg" aria-live="polite"></div>
       </div>
 
       <!-- In-place Advanced Search Panel (3.1.4.1-1~13) -->
@@ -2842,30 +2903,28 @@
 
   <!-- ================= 主内容区 ================= -->
   <main class="container main-sections">
-    <!-- ========== 1. 图书推荐区 (3.1.1.2-2: 5列x2行，共2页) ========== -->
+    <!-- ========== 1. 图书推荐 / 数字出版 板块切换区 ========== -->
     <section id="sec-books" class="section-card" aria-labelledby="booksHeading">
       <div class="section-head">
         <div class="section-title-group">
-          <h2 id="booksHeading" class="section-title">图书推荐</h2>
-          <div class="book-tabs" role="tablist" aria-label="图书推荐标签页">
+          <div class="showcase-switcher" role="tablist" aria-label="图书与数字出版切换">
+            <button type="button" id="booksHeading" class="showcase-tab active" data-showcase="books" role="tab" aria-selected="true">图书推荐</button>
+            <button type="button" id="digitalHeading" class="showcase-tab" data-showcase="digital" role="tab" aria-selected="false">数字出版</button>
+          </div>
+          <!-- 仅在“图书推荐”下显示的3个标签页（数字出版为独立内容，不套用） -->
+          <div class="book-tabs" id="bookSubTabs" role="tablist" aria-label="图书推荐标签页">
             <button type="button" class="book-tab active" data-tab="featured" role="tab" aria-selected="true">精品图书</button>
             <button type="button" class="book-tab" data-tab="new" role="tab" aria-selected="false">新书速递</button>
             <button type="button" class="book-tab" data-tab="all" role="tab" aria-selected="false">全部图书</button>
           </div>
         </div>
         <div class="section-tools">
-          <select id="bookStateSim" class="state-sim-select" aria-label="模拟推荐区状态（供需求评审验证）">
-            <option value="normal">状态演示：正常数据</option>
-            <option value="loading">状态演示：加载中</option>
-            <option value="error">状态演示：接口异常重试</option>
-            <option value="empty">状态演示：空池回落</option>
-          </select>
           <a href="javascript:void(0)" id="bookMoreLink" class="more-link">查看更多精品图书 →</a>
         </div>
       </div>
 
       <!-- 模板2专属：书城全品种快捷分类导购条 -->
-      <div class="tpl-bookstore-bar" aria-label="书城快速分类筛选">
+      <div class="tpl-bookstore-bar" id="bookstoreQuickBar" aria-label="书城快速分类筛选">
         <div class="bs-cat-pills">
           <span class="bs-cat-label">书城快速选书：</span>
           <button type="button" class="bs-cat-btn active" data-bscat="">全部品类</button>
@@ -2889,101 +2948,7 @@
       </div>
     </section>
 
-    <!-- ========== 2. 数字出版推荐区 (独立内容板块 3.1.1.2-2(10) & 3.1.5) ========== -->
-    <section id="sec-digital" class="section-card" aria-labelledby="digitalHeading">
-      <div class="section-head">
-        <div class="section-title-group">
-          <h2 id="digitalHeading" class="section-title">数字出版与专业平台</h2>
-        </div>
-        <a href="javascript:void(0)" class="more-link" href="digital.html">更多数字产品 →</a>
-      </div>
-
-      <div class="digital-layout">
-        <div class="digital-cards">
-          <article class="digital-card">
-            <div class="digital-card-top">
-              <span class="digital-tag">数字产品 · 置顶</span>
-              <span style="font-size:11.5px;color:var(--text-muted);">2026-11-28 更新</span>
-            </div>
-            <h3>中国高速铁路知识图谱数据库（信创版）</h3>
-            <p>整合铁路工务、电务、机务核心技术规范与案例知识，支持智能检索与多终端在线阅读。</p>
-            <div class="digital-card-actions">
-              <a href="javascript:void(0)" onclick="showToast('开始下载：中国高速铁路知识图谱产品手册.pdf')">↓ 下载手册</a>
-              <a href="javascript:void(0)" onclick="showToast('跳转外部系统：高铁知识图谱平台')">访问平台 ↗</a>
-            </div>
-          </article>
-
-          <article class="digital-card">
-            <div class="digital-card-top">
-              <span class="digital-tag">数字产品</span>
-              <span style="font-size:11.5px;color:var(--text-muted);">2026-11-19 更新</span>
-            </div>
-            <h3>铁路职业技能鉴定在线题库系统</h3>
-            <p>覆盖高铁司机、动车组机械师、铁路信号工等42个主要工种，配套权威教材同步更新。</p>
-            <div class="digital-card-actions">
-              <a href="javascript:void(0)" onclick="showToast('开始下载：职教题库接入指南.pdf')">↓ 接入指南</a>
-              <a href="javascript:void(0)" onclick="showToast('跳转外部系统：职业技能题库系统')">立即进入 ↗</a>
-            </div>
-          </article>
-
-          <article class="digital-card">
-            <div class="digital-card-top">
-              <span class="digital-tag">服务平台</span>
-              <span style="font-size:11.5px;color:var(--text-muted);">2026-11-10 更新</span>
-            </div>
-            <h3>融合出版综合服务平台（知识服务）</h3>
-            <p>提供全社图书元数据AI语义问答、章节级知识检索与机构数字资源订阅服务。</p>
-            <div class="digital-card-actions">
-              <a href="javascript:void(0)" onclick="activateSearchMode('ai')">✦ AI检索登录</a>
-              <a href="javascript:void(0)" onclick="showToast('跳转：融合出版综合服务平台')">进入平台 ↗</a>
-            </div>
-          </article>
-
-          <article class="digital-card">
-            <div class="digital-card-top">
-              <span class="digital-tag">服务平台</span>
-              <span style="font-size:11.5px;color:var(--text-muted);">2026-10-29 更新</span>
-            </div>
-            <h3>铁道出版可供书目与教材样书申领中心</h3>
-            <p>支持院校教师在线申领样书、下载最新季度Excel/PDF可供书目及教学PPT配套包。</p>
-            <div class="digital-card-actions">
-              <a href="javascript:void(0)" onclick="showToast('开始下载：2026年第四季度可供书目.xlsx')">↓ 书目下载</a>
-              <a href="javascript:void(0)" onclick="showToast('进入样书申领系统')">在线申领 ↗</a>
-            </div>
-          </article>
-        </div>
-
-        <aside class="platform-portal-box" aria-label="直达业务平台入口">
-          <h3>专业业务平台直通车</h3>
-          <p>点击直接跳转至中国铁道出版社下属核心专业数字化业务系统</p>
-          <div class="portal-links">
-            <a href="javascript:void(0)" class="portal-link-item" onclick="showToast('直接跳转至：铁道教育平台')">
-              <div>
-                铁道教育
-                <span class="portal-link-sub">铁路院校数字教材 · 在线课程 · 教学资源</span>
-              </div>
-              <span>↗</span>
-            </a>
-            <a href="javascript:void(0)" class="portal-link-item" onclick="showToast('直接跳转至：建设标准平台')">
-              <div>
-                建设标准
-                <span class="portal-link-sub">铁路工程建设规范 · 设计施工验收标准</span>
-              </div>
-              <span>↗</span>
-            </a>
-            <a href="javascript:void(0)" class="portal-link-item" onclick="showToast('直接跳转至：技术标准平台')">
-              <div>
-                技术标准
-                <span class="portal-link-sub">铁道行业技术标准（TB）权威发布与查询</span>
-              </div>
-              <span>↗</span>
-            </a>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ========== 3. 新闻资讯推荐区 (3.1.1.2-3 & 3.3.2 统一封面图尺寸，前4条) ========== -->
+    <!-- ========== 2. 新闻资讯推荐区 (3.1.1.2-3 & 3.3.2 统一封面图尺寸，前4条) ========== -->
     <section id="sec-news" class="section-card" aria-labelledby="newsHeading">
       <div class="section-head">
         <div class="section-title-group">
@@ -3000,6 +2965,17 @@
       </div>
 
       <div class="news-grid" id="newsGrid"></div>
+    </section>
+
+    <!-- ========== 3. 服务平台矩阵（独立长条矩阵模块，仅展示图标与平台名称，点击进入对应详情页） ========== -->
+    <section id="sec-platform-matrix" class="section-card platform-matrix-card" aria-labelledby="platformMatrixHeading">
+      <div class="section-head" style="margin-bottom:14px;">
+        <div class="section-title-group">
+          <h2 id="platformMatrixHeading" class="section-title">服务平台矩阵</h2>
+        </div>
+        <a href="digital-platforms.html" class="more-link">全部服务平台 →</a>
+      </div>
+      <div class="platform-matrix-strip" id="platformMatrixStrip" aria-label="中国铁道出版社专业服务平台矩阵"></div>
     </section>
 
     <!-- ========== 4. 快速入口与客户服务 (3.1.1.5 & 3.1.6) ========== -->
@@ -3077,7 +3053,8 @@
           <h4>核心栏目</h4>
           <ul>
             <li><a href="books.html">› 图书商城与高级检索</a></li>
-            <li><a href="digital.html">› 数字出版与标准平台</a></li>
+            <li><a href="digital-products.html">› 数字产品与音像电子</a></li>
+            <li><a href="digital-platforms.html">› 专业数字服务平台</a></li>
             <li><a href="news.html?cat=anniversary">› 建社75周年专题</a></li>
             <li><a href="news.html?cat=scenery">› “我的铁路风景”作品展</a></li>
             <li><a href="company-intro.html">› 公司概况与企业资质</a></li>
@@ -3280,7 +3257,7 @@
         </div>
         <div class="form-group">
           <label for="fbContent">反馈内容（必填）</label>
-          <textarea id="fbContent" rows="4" placeholder="请详细描述您的问题或建议，管理员可在后台批量导出处理..." required></textarea>
+          <textarea id="fbContent" rows="4" placeholder="请详细描述您的问题或建议..." required></textarea>
         </div>
         <div class="form-group">
           <label for="fbContact">联系方式（选填，便于我们回复）</label>
@@ -3365,11 +3342,11 @@
           <span>数字出版</span><span class="m-nav-arrow">▾</span>
         </button>
         <div class="m-sub-list">
-          <a href="digital.html#products">数字产品</a>
-          <a href="digital.html#platforms">服务平台</a>
-          <a href="digital.html#portals">铁道教育 ↗</a>
-          <a href="digital.html#portals">建设标准 ↗</a>
-          <a href="digital.html#portals">技术标准 ↗</a>
+          <a href="digital-products.html">数字产品</a>
+          <a href="digital-platforms.html">服务平台</a>
+          <a href="digital-platform-detail.html?id=edu-platform">铁道教育 ↗</a>
+          <a href="digital-platform-detail.html?id=construction-std">建设标准 ↗</a>
+          <a href="digital-platform-detail.html?id=tech-std">技术标准 ↗</a>
         </div>
       </div>
 
@@ -3394,6 +3371,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="assets/digital-data.js"></script>
+  <script src="assets/ai-chat.js"></script>
   <script>
     /* =========================================================
        Mock Data: 22 Realistic China Railway Publishing House Books
@@ -3461,6 +3440,9 @@
       advOpen: false,
       moreFieldsOpen: localStorage.getItem("tdpress_more_fields") === "1",
       searchHistory: JSON.parse(localStorage.getItem("tdpress_search_history") || '["复兴号","高速铁路","978-7-113-30121-4"]'),
+      showcaseMode: "books", // books | digital
+      digitalLimit: 10,
+      digitalCacheAt: Date.now(),
       bookTab: "featured", // featured | new | all
       bookPage: 1,
       bookSimState: "normal",
@@ -3671,24 +3653,21 @@
         container.innerHTML = `
           <div class="state-box">
             <div style="font-weight:700;color:var(--brand-accent);margin-bottom:4px;">加载失败，请重试</div>
-            <div style="font-size:12.5px;">（模拟接口异常态：保留区块标题与标签页结构）</div>
             <button type="button" class="btn-retry" id="retryBookBtn">重新加载</button>
           </div>`;
         pageBtns.innerHTML = "";
         document.getElementById("retryBookBtn").addEventListener("click", () => {
           state.bookSimState = "normal";
-          document.getElementById("bookStateSim").value = "normal";
           renderBooks();
-          showToast("已恢复正常加载");
+          showToast("已重新加载");
         });
         return;
       }
       if (state.bookSimState === "empty") {
         container.innerHTML = `
           <div class="state-box">
-            <div style="font-weight:700;margin-bottom:4px;">当前标签页池内暂无图书</div>
-            <div style="font-size:12.5px;margin-bottom:10px;">根据3.1.1.2(8)规则：可由后台配置自动隐藏本标签页或一键回落至“全部图书”</div>
-            <button type="button" class="btn-retry" onclick="fallbackToAllBooks()">回落至全部图书</button>
+            <div style="font-weight:700;margin-bottom:4px;">当前分类暂无图书</div>
+            <button type="button" class="btn-retry" onclick="fallbackToAllBooks()">查看全部图书</button>
           </div>`;
         pageBtns.innerHTML = "";
         return;
@@ -3780,17 +3759,11 @@
     }
     window.fallbackToAllBooks = function() {
       state.bookSimState = "normal";
-      document.getElementById("bookStateSim").value = "normal";
       switchBookTab("all");
-      showToast("已自动回落至“全部图书”标签页");
     };
 
     document.querySelectorAll("[data-tab]").forEach(btn => {
       btn.addEventListener("click", () => switchBookTab(btn.dataset.tab));
-    });
-    document.getElementById("bookStateSim").addEventListener("change", e => {
-      state.bookSimState = e.target.value;
-      renderBooks();
     });
 
     /* =========================================================
@@ -3941,8 +3914,8 @@
       advSubmitBtn.disabled = !valid;
 
       if (!valid) {
-        validationMsg.textContent = "请至少填写一个条件（空条件已禁用检索）";
-        liveHitBadge.textContent = "实时命中：请输入条件";
+        validationMsg.textContent = "";
+        liveHitBadge.textContent = "请输入条件";
         advSubmitBtn.textContent = "查看结果";
         return;
       }
@@ -4043,9 +4016,10 @@
         localStorage.setItem("tdpress_search_history", JSON.stringify(state.searchHistory));
       }
 
-      // AI Search requires login via Integrated Publishing Platform (3.1.1.6)
-      if (state.searchMode === "ai" && !state.aiLoggedIn) {
-        openModal("aiLoginModal");
+      // AI Search delegates to third-party authenticated chat dialog (3.1.1.6)
+      if (state.searchMode === "ai") {
+        window.TD_BOOKS = BOOKS_DATA;
+        window.tdOpenAiChat(c.q);
         return;
       }
 
@@ -4054,53 +4028,11 @@
       const newsHits = c.q ? allNews.filter(n => normalizeText(n.title + n.summary).includes(normalizeText(c.q))) : [];
 
       resultPanel.classList.add("open");
-      if (state.searchMode === "ai") {
-        if (bookHits.length === 0) {
-          resultPanel.innerHTML = `
-            <div class="sr-header">
-              <strong>✦ AI检索结果（已接入综合服务平台账号：tdpress_reader）</strong>
-              <button type="button" class="btn-link-subtle" onclick="closeSearchResults()">关闭结果</button>
-            </div>
-            <div class="knowledge-fallback-card">
-              <div>
-                <div style="font-weight:700;color:var(--brand-primary);font-size:15px;margin-bottom:4px;">
-                  官网书目库未命中“${c.q}”，已为您匹配融合出版知识服务平台
-                </div>
-                <div style="font-size:13px;color:var(--text-secondary);">
-                  根据 3.1.1.6 规则：官网搜不到书目时自动推荐知识服务平台链接，点击直达获取资源管理系统全量元数据与章节级AI问答。
-                </div>
-              </div>
-              <button type="button" class="btn-submit-primary" onclick="showToast('正在携带单点登录凭证跳转至知识服务平台...')">
-                直达知识服务平台 ↗
-              </button>
-            </div>
-          `;
-        } else {
-          resultPanel.innerHTML = `
-            <div class="sr-header">
-              <strong>✦ AI检索结果：共匹配 ${bookHits.length} 种相关书目元数据</strong>
-              <button type="button" class="btn-link-subtle" onclick="closeSearchResults()">关闭结果</button>
-            </div>
-            <div class="sr-list">
-              ${bookHits.slice(0, 6).map(b => `
-                <div class="sr-item">
-                  <div>
-                    <div style="font-weight:600;color:var(--brand-primary);">${b.title}</div>
-                    <div style="font-size:12px;color:var(--text-muted);">${b.author} · ISBN ${b.isbn}</div>
-                  </div>
-                  <button type="button" class="quick-tag-btn" onclick="openBookDetail(${b.id})">查看详情</button>
-                </div>
-              `).join("")}
-            </div>
-          `;
-        }
-        return;
-      }
 
       if (state.searchMode === "site") {
         resultPanel.innerHTML = `
           <div class="sr-header">
-            <strong>全站检索结果：图书 ${bookHits.length} 种（优先级1） · 资讯文章 ${newsHits.length} 篇（优先级2）</strong>
+            <strong>全站检索结果：图书 ${bookHits.length} 种 · 资讯文章 ${newsHits.length} 篇</strong>
             <button type="button" class="btn-link-subtle" onclick="closeSearchResults()">关闭结果</button>
           </div>
           ${bookHits.length + newsHits.length === 0 ? `
@@ -4130,7 +4062,7 @@
       // Book search mode
       resultPanel.innerHTML = `
         <div class="sr-header">
-          <strong>图书检索结果：共命中 ${bookHits.length} 种（已同步检索框与高级面板单一状态）</strong>
+          <strong>图书检索结果：共找到 ${bookHits.length} 种图书</strong>
           <button type="button" class="btn-link-subtle" onclick="closeSearchResults()">关闭结果</button>
         </div>
         ${bookHits.length === 0 ? `
@@ -4165,24 +4097,20 @@
         t.classList.toggle("active", active);
         t.setAttribute("aria-selected", String(active));
       });
-      const desc = document.getElementById("searchModeDesc");
       if (mode === "book") {
-        desc.textContent = "支持直接输入10/13位ISBN自动精确检索、双引号精确匹配、同义词与简繁扩展";
         fieldSelect.style.display = "";
         advToggleBtn.style.display = "";
       } else if (mode === "site") {
-        desc.textContent = "全站文章与图书联合检索，按栏目优先级分类型展示结果页";
         fieldSelect.style.display = "none";
         advToggleBtn.style.display = "none";
         toggleAdvancedPanel(false);
       } else {
-        desc.textContent = state.aiLoggedIn
-          ? "✦ AI检索已登录（综合服务平台账号：tdpress_reader），基于资源管理系统元数据问答"
-          : "✦ AI检索需使用融合出版综合服务平台账号登录；未命中书目将推荐知识服务平台";
         fieldSelect.style.display = "none";
         advToggleBtn.style.display = "none";
         toggleAdvancedPanel(false);
-        if (!state.aiLoggedIn) openModal("aiLoginModal");
+        window.TD_BOOKS = BOOKS_DATA;
+        if (window.tdOpenAiChat) window.tdOpenAiChat(mainInput.value.trim());
+        return;
       }
       mainInput.focus();
     }
@@ -4331,7 +4259,7 @@
             <p style="margin:0 0 8px;"><strong>出版日期：</strong>${b.pubDate} &nbsp;|&nbsp; <strong>装帧：</strong>${b.binding} &nbsp;|&nbsp; <strong>分类：</strong>${b.cat}</p>
             <p style="margin:0 0 8px;"><strong>丛书名：</strong>${b.series}</p>
             <p style="margin:0 0 12px;"><strong>定价：</strong><span style="color:var(--brand-accent);font-size:18px;font-weight:700;">¥${b.price.toFixed(2)}</span> ${b.ebook ? '<span class="digital-tag" style="margin-left:8px;">支持电子书</span>' : ''}</p>
-            <div style="font-size:12.5px;font-weight:600;color:var(--text-secondary);">选择电商平台购买（3.1.4.1）：</div>
+            <div style="font-size:12.5px;font-weight:600;color:var(--text-secondary);">选择电商平台购买：</div>
             <div class="ecom-btns">
               <button type="button" class="ecom-btn" onclick="showToast('跳转京东官方旗舰店购买页')">京东自营 ↗</button>
               <button type="button" class="ecom-btn" onclick="showToast('跳转天猫铁道社旗舰店购买页')">天猫旗舰店 ↗</button>
@@ -4342,7 +4270,7 @@
         </div>
         <div style="border-top:1px solid var(--border-light);padding-top:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="color:var(--brand-primary);">同栏目相关推荐（6本，3.1.4.1规则）</strong>
+            <strong style="color:var(--brand-primary);">相关图书推荐</strong>
             <a href="javascript:void(0)" class="more-link" style="font-size:12px;" onclick="showToast('查看全部推荐图书')">查看更多 →</a>
           </div>
           <div class="related-books-row">
@@ -4397,7 +4325,7 @@
       e.preventDefault();
       closeModal("feedbackModal");
       document.getElementById("feedbackForm").reset();
-      showToast("感谢您的反馈！信息已提交至后台，管理员可分类查看与批量导出。");
+      showToast("感谢您的反馈，我们已收到您的宝贵意见！");
     });
 
     // Mobile drawer
@@ -4414,10 +4342,124 @@
     }
 
     /* =========================================================
+       Books / Digital Primary Switcher & Digital Independent Pool
+       ========================================================= */
+    function formatCacheTime(ts) {
+      const d = new Date(ts);
+      const pad = n => String(n).padStart(2, "0");
+      return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function renderDigitalShowcase() {
+      const container = document.getElementById("bookContainer");
+      const moreLink = document.getElementById("bookMoreLink");
+      moreLink.textContent = "查看更多数字产品 →";
+      moreLink.href = "digital-products.html";
+      moreLink.onclick = null;
+
+      // 独立数字出版池：仅取上架项，严格按「排序权重 DESC → 更新时间 DESC」排列
+      const sorted = (window.TD_DIGITAL_PRODUCTS || [])
+        .filter(p => p.onShelf !== false)
+        .slice()
+        .sort((a, b) => {
+          if ((b.weight || 0) !== (a.weight || 0)) return (b.weight || 0) - (a.weight || 0);
+          return String(b.updatedAt || b.pubDate).localeCompare(String(a.updatedAt || a.pubDate));
+        });
+
+      // 条数由后台配置，不足按实际数量展示
+      const limit = Number(state.digitalLimit) || 10;
+      const items = sorted.slice(0, Math.min(limit, sorted.length));
+
+      const infoEl = document.getElementById("digitalRuleInfo");
+      if (infoEl) {
+        infoEl.textContent = `排序规则：排序权重 → 更新时间 · 后台配置 ${limit} 条，当前展示 ${items.length} 条（池内共 ${sorted.length} 条）`;
+      }
+      const cacheEl = document.getElementById("digitalCacheTime");
+      if (cacheEl) {
+        cacheEl.textContent = `缓存时间：${formatCacheTime(state.digitalCacheAt)}（5分钟有效）`;
+      }
+
+      container.innerHTML = `
+        <div class="book-grid">
+          ${items.map(p => `
+            <a class="book-card" href="digital-product-detail.html?id=${p.id}" aria-label="${p.title}">
+              <div class="book-cover-wrap">
+                <div class="book-cover-art">
+                  <div class="book-cover-top">
+                    <div class="cover-cat">${p.cat} · ${p.subCat}</div>
+                    <div class="cover-title">${p.title}</div>
+                  </div>
+                  <img src="${p.coverImg}" alt="${p.title}" class="book-cover-photo" loading="lazy" />
+                  <div class="book-cover-foot">
+                    <span>${p.mediaType === "音像" ? "先行音像 / 铁道社" : "中国铁道出版社"}</span>
+                    <img src="assets/logo-emblem.png" alt="" />
+                  </div>
+                </div>
+                <div class="book-badges">
+                  ${p.weight >= 300 ? `<span class="badge-pill badge-top">置顶</span>` : ""}
+                  <span class="badge-pill ${p.mediaType === '电子' ? 'badge-new' : 'badge-jp'}">${p.mediaType}</span>
+                </div>
+              </div>
+              <div class="book-info">
+                <div class="book-name" title="${p.title}">${p.title}</div>
+                <div class="book-meta">${p.author}</div>
+                <div class="book-bottom">
+                  <span class="book-price">¥${p.price.toFixed(2)}</span>
+                  <span class="book-isbn-mini">${String(p.updatedAt || p.pubDate).slice(0, 10)} 更新</span>
+                </div>
+              </div>
+            </a>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function switchShowcaseMode(mode) {
+      state.showcaseMode = mode;
+      const isDigital = mode === "digital";
+
+      document.querySelectorAll("[data-showcase]").forEach(btn => {
+        const active = btn.dataset.showcase === mode;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+
+      document.getElementById("bookSubTabs").style.display = isDigital ? "none" : "";
+      document.getElementById("bookPaginationBar").style.display = isDigital ? "none" : "";
+      const bsBar = document.getElementById("bookstoreQuickBar");
+      if (bsBar) bsBar.style.display = isDigital ? "none" : "";
+
+      if (isDigital) {
+        renderDigitalShowcase();
+      } else {
+        renderBooks();
+      }
+    }
+
+    document.querySelectorAll("[data-showcase]").forEach(btn => {
+      btn.addEventListener("click", () => switchShowcaseMode(btn.dataset.showcase));
+    });
+
+    /* =========================================================
+       Service Platform Matrix (Horizontal Icon + Name Strip)
+       ========================================================= */
+    function renderPlatformMatrix() {
+      const strip = document.getElementById("platformMatrixStrip");
+      if (!strip || !window.TD_SERVICE_PLATFORMS) return;
+      strip.innerHTML = window.TD_SERVICE_PLATFORMS.map(p => `
+        <a class="matrix-item" href="digital-platform-detail.html?id=${p.id}" title="${p.name}">
+          ${window.tdRenderPlatformIcon(p)}
+          <span class="matrix-item-name">${p.name}</span>
+        </a>
+      `).join("");
+    }
+
+    /* =========================================================
        Initial Render
        ========================================================= */
     renderBooks();
     renderNews();
+    renderPlatformMatrix();
     updateSearchState();
   </script>
 </body>

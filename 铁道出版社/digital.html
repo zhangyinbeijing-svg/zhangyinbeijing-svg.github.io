@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数字出版 — 中国铁道出版社有限公司</title>
+  <script>
+    (function () {
+      var h = (location.hash || "").toLowerCase();
+      if (h === "#platforms" || h === "#portals" || h === "#ai" || h === "#edu" || h === "#construction" || h === "#tech") {
+        location.replace("digital-platforms.html" + (h === "#ai" || h === "#edu" || h === "#construction" || h === "#tech" ? h : ""));
+      } else {
+        location.replace("digital-products.html");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <p>正在跳转至 <a href="digital-products.html">数字产品</a> / <a href="digital-platforms.html">服务平台</a>...</p>
+</body>
+</html>
