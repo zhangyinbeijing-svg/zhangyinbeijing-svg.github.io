@@ -8,8 +8,9 @@
   <style>
     .comp-banner {
       background-image:
-        linear-gradient(95deg, rgba(8, 26, 48, 0.92) 0%, rgba(15, 43, 76, 0.78) 55%, rgba(15, 43, 76, 0.3) 100%),
-        url("assets/news-exhibition.jpg");
+        linear-gradient(95deg, rgba(8, 26, 48, 0.90) 0%, rgba(15, 43, 76, 0.72) 55%, rgba(15, 43, 76, 0.28) 100%),
+        url("assets/company-gate.jpg");
+      background-position: center 45%;
     }
     .comp-layout {
       display: grid;
@@ -23,6 +24,8 @@
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
       padding: 12px;
+      position: sticky;
+      top: 96px;
       box-shadow: var(--shadow-sm);
     }
     .comp-side-title {
@@ -45,30 +48,107 @@
     .comp-side-link:hover { background: var(--brand-tint); color: var(--brand-primary); }
     .comp-side-link.active { background: var(--brand-primary); color: #ffffff; font-weight: 600; }
 
+    /* Editorial Photo + Intro Split Hero */
+    .intro-hero-split {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-top: 18px;
+    }
+    .intro-photo-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 290px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+      background: var(--brand-primary);
+    }
+    .intro-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .intro-photo-frame:hover img { transform: scale(1.03); }
+    .intro-photo-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 28px 18px 14px;
+      background: linear-gradient(180deg, rgba(8, 22, 42, 0) 0%, rgba(8, 22, 42, 0.84) 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .intro-photo-caption strong {
+      font-size: 13.5px;
+      letter-spacing: 0.4px;
+    }
+    .intro-copy-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .intro-lead-quote {
+      margin: 0;
+      padding: 12px 16px;
+      border-left: 4px solid var(--brand-accent);
+      background: var(--brand-tint);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brand-primary);
+      line-height: 1.65;
+    }
+    .intro-para {
+      margin: 0;
+      font-size: 14.2px;
+      line-height: 1.9;
+      color: var(--text-secondary);
+      text-indent: 2em;
+    }
+
+    /* Key Stats Strip */
     .stat-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
-      margin: 20px 0 24px;
+      margin: 26px 0 28px;
     }
     .stat-tile {
-      background: var(--brand-tint);
+      background: linear-gradient(155deg, var(--brand-tint) 0%, #ffffff 100%);
       border: 1px solid var(--border-light);
       border-top: 3px solid var(--brand-primary);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 18px 14px;
       text-align: center;
+      box-shadow: var(--shadow-sm);
     }
     .stat-num { font-size: 24px; font-weight: 800; color: var(--brand-primary); }
     .stat-lbl { font-size: 12.5px; color: var(--text-secondary); margin-top: 4px; }
 
+    /* Timeline + Headquarters Building Side Card */
+    .history-split {
+      display: grid;
+      grid-template-columns: 1.2fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+      margin-top: 14px;
+    }
     .timeline {
-      margin-top: 22px;
       border-left: 3px solid var(--brand-secondary);
       padding-left: 20px;
       display: flex;
       flex-direction: column;
       gap: 18px;
+      margin-top: 6px;
     }
     .tl-item { position: relative; }
     .tl-item::before {
@@ -84,8 +164,37 @@
     .tl-year { font-size: 14px; font-weight: 700; color: var(--brand-accent); }
     .tl-desc { margin: 4px 0 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.7; }
 
-    @media (max-width: 900px) {
-      .comp-layout { grid-template-columns: 1fr; }
+    .building-showcase {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      box-shadow: var(--shadow-sm);
+    }
+    .building-showcase img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+    .building-showcase-body {
+      padding: 16px 18px;
+    }
+    .building-showcase-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--brand-primary);
+      margin-bottom: 6px;
+    }
+    .building-showcase-desc {
+      margin: 0;
+      font-size: 12.8px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 960px) {
+      .comp-layout, .intro-hero-split, .history-split { grid-template-columns: 1fr; }
+      .comp-sidebar { position: static; }
       .stat-row { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -116,6 +225,30 @@
     <article class="section-card">
       <h2 class="section-title">中国铁道出版社有限公司简介</h2>
 
+      <!-- 实景大门照片 + 简介图文并排 -->
+      <div class="intro-hero-split">
+        <figure class="intro-photo-frame" style="margin:0;">
+          <img src="assets/company-gate.jpg" alt="中国铁道出版社有限公司大门" />
+          <figcaption class="intro-photo-caption">
+            <strong>中国铁道出版社有限公司</strong>
+            <span>北京市西城区右安门西街 8 号</span>
+          </figcaption>
+        </figure>
+
+        <div class="intro-copy-col">
+          <p class="intro-lead-quote">
+            新中国成立最早的中央级科技出版社之一，中国铁路行业唯一的中央级专业出版机构。
+          </p>
+          <p class="intro-para">
+            中国铁道出版社有限公司（曾用名：人民铁道出版社、中国铁道出版社）始建于1951年8月，现隶属于中国国家铁路集团有限公司，由财政部代表国务院履行出资人职责，属于大型国有独资中央文化企业。
+          </p>
+          <p class="intro-para">
+            作为中国铁路规章、规范、标准及职业培训教材的权威出版机构，公司出版业务全面覆盖铁路运营与工程建设科技、城市轨道交通、大中专与职业教育学历教材、铁路历史文化、经济管理、计算机应用、音像电子及融合数字出版等领域。
+          </p>
+        </div>
+      </div>
+
+      <!-- 核心出版实力数据 -->
       <div class="stat-row">
         <div class="stat-tile"><div class="stat-num">1951年</div><div class="stat-lbl">始建于1951年8月</div></div>
         <div class="stat-tile"><div class="stat-num">40,000+</div><div class="stat-lbl">累计出版各类出版物</div></div>
@@ -123,31 +256,37 @@
         <div class="stat-tile"><div class="stat-num">500+ 项</div><div class="stat-lbl">国家级及省部级奖项</div></div>
       </div>
 
-      <p style="font-size:14.5px;line-height:1.9;color:var(--text-secondary);text-indent:2em;">
-        中国铁道出版社有限公司（曾用名：人民铁道出版社、中国铁道出版社）始建于1951年8月，是新中国成立最早的中央级科技出版社之一，也是中国铁路行业唯一的中央级专业出版机构。公司现隶属于中国国家铁路集团有限公司，由财政部代表国务院履行出资人职责，属于大型国有独资中央文化企业。
-      </p>
-      <p style="font-size:14.5px;line-height:1.9;color:var(--text-secondary);text-indent:2em;">
-        作为中国铁路规章、规范、标准及职业培训教材的权威出版机构，公司出版业务全面覆盖铁路运营与工程建设科技、城市轨道交通、大中专与职业教育学历教材、铁路历史文化、经济管理、计算机应用、音像电子及融合数字出版等领域。近年来，公司紧扣国家信创战略与交通强国部署，建成铁道教育、建设标准、技术标准及融合出版综合服务平台，全面推进传统出版与数字知识服务的深度融合。
-      </p>
+      <!-- 发展历程 + 总部大楼实景 -->
+      <h3 style="margin:6px 0 8px;font-size:17px;color:var(--brand-primary);">发展历程</h3>
+      <div class="history-split">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">1951年8月 · 人民铁道出版社成立</div>
+            <p class="tl-desc">伴随新中国铁路建设大潮应运而生，成为我国最早设立的中央级科技专业出版机构之一。</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2010年7月 · 整体转制为中央文化企业</div>
+            <p class="tl-desc">由事业单位整体转制为企业，持续深化现代出版企业治理与专业化出版中心改革。</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2018年12月 · 更名为中国铁道出版社有限公司</div>
+            <p class="tl-desc">建立规范的现代公司治理体系，打造集出版、印刷、传媒与数字知识服务于一体的多元经营格局。</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">新时代 · 融合出版与数字化转型</div>
+            <p class="tl-desc">建成铁道教育、建设标准、技术标准及融合出版综合服务平台，全面推进传统出版与数字知识服务深度融合。</p>
+          </div>
+        </div>
 
-      <h3 style="margin:26px 0 8px;font-size:17px;color:var(--brand-primary);">发展历程</h3>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-year">1951年8月 · 人民铁道出版社成立</div>
-          <p class="tl-desc">伴随新中国铁路建设大潮应运而生，成为我国最早设立的中央级科技专业出版机构之一。</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-year">2010年7月 · 整体转制为中央文化企业</div>
-          <p class="tl-desc">由事业单位整体转制为企业，持续深化现代出版企业治理与专业化出版中心改革。</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-year">2018年12月 · 更名为中国铁道出版社有限公司</div>
-          <p class="tl-desc">建立规范的现代公司治理体系，打造集出版、印刷、传媒与数字知识服务于一体的多元经营格局。</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-year">2026年 · 建社75周年与全面信创化升级</div>
-          <p class="tl-desc">推出建社75周年系列精品成果，全面推进生产运营类系统信创替代与AI知识检索融合升级。</p>
-        </div>
+        <aside class="building-showcase">
+          <img src="assets/company-building.jpg" alt="中国铁道出版社有限公司办公大楼" loading="lazy" />
+          <div class="building-showcase-body">
+            <div class="building-showcase-title">守正创新 · 服务交通强国建设</div>
+            <p class="building-showcase-desc">
+              七十余载薪火相传，公司始终立足铁路、面向社会，以精品力作记录中国铁路从追赶到领跑的光辉跨越，助力铁路科技自立自强与行业文化繁荣。
+            </p>
+          </div>
+        </aside>
       </div>
     </article>
   </main>
