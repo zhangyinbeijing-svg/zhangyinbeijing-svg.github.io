@@ -3,83 +3,127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>月度好书榜详情 — 中国铁道出版社有限公司</title>
+  <title>月度好书详情 — 中国铁道出版社有限公司</title>
   <link rel="stylesheet" href="assets/common.css" />
   <style>
     .md-banner {
       background-image:
         linear-gradient(95deg, rgba(15, 43, 76, 0.94) 0%, rgba(30, 77, 130, 0.80) 60%, rgba(15, 43, 76, 0.35) 100%),
         url("assets/news-exhibition.jpg");
-      padding: 32px 0 36px;
+      padding: 24px 0;
     }
-    .issue-editorial-box {
-      margin-top: 24px;
+
+    .article-shell {
+      max-width: 920px;
+      margin: 26px auto 0;
+      padding: 36px 44px;
+    }
+    .article-head {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 26px;
+    }
+    .article-issue-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--brand-tint);
+      color: var(--brand-primary);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .article-head h1 {
+      margin: 0 0 12px;
+      font-size: 26px;
+      line-height: 1.4;
+      color: var(--brand-primary);
+    }
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Rich-text editor article body */
+    .article-prose {
+      font-size: 15px;
+      line-height: 1.95;
+      color: var(--text-primary);
+    }
+    .article-prose .lead-para {
       background: var(--brand-tint);
       border-left: 4px solid var(--brand-primary);
       border-radius: 0 8px 8px 0;
-      padding: 18px 22px;
+      padding: 16px 20px;
+      margin: 0 0 28px;
       color: var(--brand-primary);
       font-size: 14.5px;
-      line-height: 1.8;
     }
-    .ranked-list {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      margin-top: 22px;
+    .editor-book-block {
+      padding: 22px 0;
+      border-bottom: 1px dashed var(--border-strong);
     }
-    .ranked-book-card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 24px 26px;
-      box-shadow: var(--shadow-sm);
+    .editor-book-block:last-child { border-bottom: none; padding-bottom: 0; }
+    .editor-book-block h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      color: var(--brand-primary);
+    }
+    .editor-book-block h2 a:hover {
+      color: var(--brand-secondary);
+      text-decoration: underline;
+    }
+    .editor-book-figure {
       display: grid;
-      grid-template-columns: 74px 156px 1fr;
-      gap: 24px;
+      grid-template-columns: 140px 1fr;
+      gap: 20px;
       align-items: start;
-      scroll-margin-top: 96px;
+      margin: 12px 0 8px;
     }
-    .rank-badge-big {
-      text-align: center;
-      padding: 12px 6px;
-      border-radius: 10px;
-      background: linear-gradient(155deg, var(--brand-primary), var(--brand-secondary));
-      color: #ffffff;
-    }
-    .rank-badge-big span { display: block; font-size: 11px; opacity: 0.8; letter-spacing: 1px; }
-    .rank-badge-big strong { display: block; font-size: 30px; font-weight: 800; line-height: 1.1; color: #f6d38b; }
-    .ranked-cover {
+    .editor-book-cover {
       aspect-ratio: 3 / 4;
-      position: relative;
-    }
-    .reason-box {
-      background: #fdfaf3;
-      border: 1px solid #ece2cc;
-      border-left: 3px solid var(--brand-gold);
       border-radius: 6px;
-      padding: 12px 14px;
-      margin: 12px 0 16px;
-      font-size: 13.5px;
-      color: var(--text-primary);
-      line-height: 1.75;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
     }
-    .issue-nav-bar {
-      margin-top: 28px;
+    .editor-book-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.7;
+    }
+    .editor-book-desc {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.85;
+    }
+    .editor-book-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand-secondary);
+    }
+    .editor-book-link:hover { text-decoration: underline; }
+
+    .article-nav {
+      max-width: 920px;
+      margin: 24px auto 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
     }
-    @media (min-width: 2100px) {
-      .ranked-book-card { grid-template-columns: 88px 186px 1fr; padding: 30px 34px; gap: 32px; }
-      .reason-box { font-size: 15px; }
-    }
-    @media (max-width: 760px) {
-      .ranked-book-card { grid-template-columns: 1fr; }
-      .rank-badge-big { max-width: 110px; }
-      .ranked-cover { max-width: 160px; }
+
+    @media (max-width: 720px) {
+      .article-shell { padding: 24px 18px; }
+      .article-head h1 { font-size: 21px; }
+      .editor-book-figure { grid-template-columns: 1fr; }
+      .editor-book-cover { max-width: 150px; }
     }
   </style>
 </head>
@@ -92,17 +136,24 @@
         <a href="index.html">首页</a><span>/</span>
         <a href="books.html">图书</a><span>/</span>
         <a href="book-monthly.html">月度好书</a><span>/</span>
-        <span id="crumbIssue">本期榜单</span>
+        <span id="crumbIssue">正文详情</span>
       </nav>
-      <h1 id="issueHeading">月度好书榜</h1>
-      <p id="issueSub"></p>
     </div>
   </section>
 
   <main class="container">
-    <div class="issue-editorial-box" id="issueEditorial"></div>
-    <section class="ranked-list" id="rankedListMount"></section>
-    <div class="issue-nav-bar" id="issueNavBar"></div>
+    <article class="section-card article-shell">
+      <header class="article-head">
+        <span class="article-issue-tag" id="issueTag">月度好书</span>
+        <h1 id="articleTitle">月度好书</h1>
+        <div class="article-meta" id="articleMeta"></div>
+      </header>
+
+      <!-- 富文本文章正文区（由后台编辑器编排每月推荐书目图文内容） -->
+      <div class="article-prose" id="articleBody"></div>
+    </article>
+
+    <div class="article-nav" id="articleNav"></div>
   </main>
 
   <div id="siteFooterMount"></div>
@@ -118,55 +169,53 @@
     const newerIssue = idx > 0 ? TD_MONTHLY_LISTS[idx - 1] : null;
     const olderIssue = idx >= 0 && idx < TD_MONTHLY_LISTS.length - 1 ? TD_MONTHLY_LISTS[idx + 1] : null;
 
-    document.title = `${issue.title} — 中国铁道出版社有限公司`;
+    document.title = `${issue.title} — 月度好书 — 中国铁道出版社有限公司`;
     document.getElementById("crumbIssue").textContent = issue.issue;
-    document.getElementById("issueHeading").textContent = issue.title;
-    document.getElementById("issueSub").textContent = `期号：${issue.issue} · 发布日期：${issue.pubDate} · 本期共精选 ${issue.books.length} 种上榜好书`;
-    document.getElementById("issueEditorial").innerHTML = `<strong>编辑部月度导语：</strong>${issue.editorial}`;
+    document.getElementById("issueTag").textContent = `月度好书 · ${issue.issue}`;
+    document.getElementById("articleTitle").textContent = issue.title;
+    document.getElementById("articleMeta").innerHTML = `
+      <span>发布日期：${issue.pubDate}</span>
+      <span>来源：中国铁道出版社编辑部</span>
+    `;
 
-    document.getElementById("rankedListMount").innerHTML = issue.books.map(item => {
+    const bookSections = issue.books.map(item => {
       const b = TD_BOOKS.find(x => x.id === item.bookId) || TD_BOOKS[0];
       return `
-        <article class="ranked-book-card" id="rank-${item.rank}">
-          <div class="rank-badge-big">
-            <span>TOP</span>
-            <strong>${item.rank}</strong>
-          </div>
-          <a href="book-detail.html?id=${b.id}" class="ranked-cover">
-            <div class="book-cover-art">
-              <div class="book-cover-top">
-                <div class="cover-cat">${b.cat} · ${b.binding}</div>
-                <div class="cover-title">${b.title}</div>
+        <section class="editor-book-block">
+          <h2><a href="book-detail.html?id=${b.id}">《${b.title}》</a></h2>
+          <div class="editor-book-figure">
+            <a href="book-detail.html?id=${b.id}" class="editor-book-cover">
+              <div class="book-cover-art">
+                <div class="book-cover-top">
+                  <div class="cover-cat">${b.cat}</div>
+                  <div class="cover-title">${b.title}</div>
+                </div>
+                <img src="${tdGetBookCoverImg(b)}" alt="${b.title}" class="book-cover-photo" />
+                <div class="book-cover-foot"><span>中国铁道出版社</span><img src="assets/logo-emblem.png" alt="" /></div>
               </div>
-              <img src="${tdGetBookCoverImg(b)}" alt="${b.title}" class="book-cover-photo" />
-              <div class="book-cover-foot"><span>中国铁道出版社</span><img src="assets/logo-emblem.png" alt="" /></div>
-            </div>
-          </a>
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-              <h2 style="margin:0;font-size:20px;color:var(--brand-primary);"><a href="book-detail.html?id=${b.id}">${b.title}</a></h2>
-              <span style="font-size:20px;font-weight:800;color:var(--brand-accent);">¥${b.price.toFixed(2)}</span>
-            </div>
-            <div style="font-size:13px;color:var(--text-muted);margin-top:6px;">
-              作者：${b.author} &nbsp;|&nbsp; ISBN：${b.isbn} &nbsp;|&nbsp; 出版日期：${b.pubDate} &nbsp;|&nbsp; 分类：${b.cat}
-            </div>
-            <div class="reason-box">
-              <strong style="color:var(--brand-gold);">★ 上榜理由：</strong>${item.reason}
-            </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a href="book-detail.html?id=${b.id}" class="btn-primary">查看图书详情 →</a>
-              <button type="button" class="btn-outline" onclick="tdShowToast('跳转京东官方旗舰店购买：${b.title}')">京东购买 ↗</button>
-              <button type="button" class="btn-outline" onclick="tdShowToast('跳转天猫旗舰店购买：${b.title}')">天猫购买 ↗</button>
+            </a>
+            <div>
+              <div class="editor-book-meta">
+                作者：${b.author} &nbsp;|&nbsp; ISBN：${b.isbn} &nbsp;|&nbsp; 定价：¥${b.price.toFixed(2)}
+              </div>
+              <p class="editor-book-desc">${item.reason}</p>
+              <p class="editor-book-desc" style="color:var(--text-muted);font-size:13.5px;">${b.intro}</p>
+              <a href="book-detail.html?id=${b.id}" class="editor-book-link">查看图书详情 →</a>
             </div>
           </div>
-        </article>
+        </section>
       `;
     }).join("");
 
-    document.getElementById("issueNavBar").innerHTML = `
-      <div>${newerIssue ? `<a href="book-monthly-detail.html?id=${newerIssue.id}" class="btn-outline">← 较新榜单：${newerIssue.issue}</a>` : ''}</div>
-      <a href="book-monthly.html" class="btn-primary">返回月度好书总榜</a>
-      <div>${olderIssue ? `<a href="book-monthly-detail.html?id=${olderIssue.id}" class="btn-outline">往期榜单：${olderIssue.issue} →</a>` : ''}</div>
+    document.getElementById("articleBody").innerHTML = `
+      <p class="lead-para">${issue.editorial}</p>
+      ${bookSections}
+    `;
+
+    document.getElementById("articleNav").innerHTML = `
+      <div>${newerIssue ? `<a href="book-monthly-detail.html?id=${newerIssue.id}" class="btn-outline">← 较新一期：${newerIssue.issue}</a>` : ''}</div>
+      <a href="book-monthly.html" class="btn-primary">返回月度好书列表</a>
+      <div>${olderIssue ? `<a href="book-monthly-detail.html?id=${olderIssue.id}" class="btn-outline">往期文章：${olderIssue.issue} →</a>` : ''}</div>
     `;
   </script>
 </body>
