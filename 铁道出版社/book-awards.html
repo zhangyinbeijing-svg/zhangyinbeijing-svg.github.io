@@ -174,14 +174,7 @@
   </div>
 
   <main class="container">
-    <div class="award-toolbar">
-      <div class="pill-tabs" role="tablist" aria-label="奖项筛选">
-        <button type="button" class="pill-tab active" data-acat="all">全部奖项</button>
-        <button type="button" class="pill-tab" data-acat="gov">中国出版政府奖</button>
-        <button type="button" class="pill-tab" data-acat="excellent">中华优秀出版物奖</button>
-        <button type="button" class="pill-tab" data-acat="fund">国家出版基金</button>
-        <button type="button" class="pill-tab" data-acat="fiveone">五个一工程</button>
-      </div>
+    <div class="award-toolbar" style="justify-content:flex-end;">
       <div class="search-mini">
         <input type="text" id="awardKw" placeholder="搜索国奖图书标题或奖项..." />
         <button type="button" class="btn-primary" onclick="renderAwards()">搜索</button>
@@ -198,12 +191,9 @@
   <script>
     tdInitChrome("books");
 
-    let activeCat = "all";
-
     function renderAwards() {
       const kw = (document.getElementById("awardKw").value || "").trim().toLowerCase();
       const list = TD_AWARD_BOOKS.filter(a => {
-        if (activeCat !== "all" && a.awardCategory !== activeCat) return false;
         if (kw && !(a.title + a.awardBadge + a.citation + a.authors).toLowerCase().includes(kw)) return false;
         return true;
       });
@@ -238,13 +228,6 @@
       }).join("");
     }
 
-    document.querySelectorAll("[data-acat]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        activeCat = btn.dataset.acat;
-        document.querySelectorAll("[data-acat]").forEach(b => b.classList.toggle("active", b === btn));
-        renderAwards();
-      });
-    });
     document.getElementById("awardKw").addEventListener("input", renderAwards);
 
     renderAwards();
