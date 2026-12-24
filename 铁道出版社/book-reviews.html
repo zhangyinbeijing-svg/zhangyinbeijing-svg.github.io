@@ -217,17 +217,10 @@
     <!-- 本期重磅书评主推卡 -->
     <section id="featuredReviewMount"></section>
 
-    <!-- 类型筛选与搜索 -->
-    <div class="filter-bar">
-      <div class="pill-tabs" role="tablist" aria-label="书评类型">
-        <button type="button" class="pill-tab active" data-rtype="all">全部书评</button>
-        <button type="button" class="pill-tab" data-rtype="expert">专家书评</button>
-        <button type="button" class="pill-tab" data-rtype="editor">编辑荐书</button>
-        <button type="button" class="pill-tab" data-rtype="media">媒体书摘</button>
-        <button type="button" class="pill-tab" data-rtype="reader">读者热评</button>
-      </div>
+    <!-- 搜索 -->
+    <div class="filter-bar" style="justify-content:flex-end;">
       <div class="search-mini">
-        <input type="text" id="reviewKw" placeholder="搜索书评标题、书名或书评人..." />
+        <input type="text" id="reviewKw" placeholder="搜索书评标题或书名..." />
         <button type="button" class="btn-primary" onclick="renderReviews()">筛选</button>
       </div>
     </div>
@@ -275,12 +268,7 @@
             <h2><a href="book-review-detail.html?id=${f.id}">${f.title}</a></h2>
             <blockquote class="quote-block">“${f.quote}”</blockquote>
             <p style="margin:0 0 14px;font-size:13.5px;color:var(--text-secondary);">${f.summary}</p>
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-              <div class="review-meta-line">
-                <span>评荐人：<strong>${f.reviewer}</strong></span>
-                <span>来源：${f.source}</span>
-                <span>${f.date}</span>
-              </div>
+            <div style="display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px;">
               <div style="display:flex;gap:10px;">
                 <a href="book-review-detail.html?id=${f.id}" class="btn-primary">阅读书评全文 →</a>
                 <a href="book-detail.html?id=${f.bookId}" class="btn-outline">查看所评图书</a>
@@ -294,8 +282,7 @@
     function renderReviews() {
       const kw = (document.getElementById("reviewKw").value || "").trim().toLowerCase();
       const list = TD_REVIEWS.filter(r => {
-        if (activeType !== "all" && r.type !== activeType) return false;
-        if (kw && !(r.title + r.bookTitle + r.reviewer + r.quote).toLowerCase().includes(kw)) return false;
+        if (kw && !(r.title + r.bookTitle + r.quote).toLowerCase().includes(kw)) return false;
         return true;
       });
       const mount = document.getElementById("reviewListMount");
@@ -313,12 +300,7 @@
             <a href="book-review-detail.html?id=${r.id}" class="row-title">${r.title}</a>
             <div class="row-book-ref">评荐图书：《${r.bookTitle}》</div>
             <p class="row-quote">“${r.quote}”</p>
-            <div class="row-footer">
-              <div class="review-meta-line">
-                <span><strong>${r.reviewer}</strong></span>
-                <span>${r.source}</span>
-                <span>${r.date}</span>
-              </div>
+            <div class="row-footer" style="justify-content:flex-end;">
               <div style="display:flex;gap:10px;">
                 <a href="book-detail.html?id=${r.bookId}" class="btn-outline" style="padding:5px 12px;font-size:12.5px;">关联图书</a>
                 <a href="book-review-detail.html?id=${r.id}" class="btn-primary" style="padding:6px 14px;font-size:12.5px;">阅读全文 →</a>
