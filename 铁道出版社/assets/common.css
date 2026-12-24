@@ -97,7 +97,8 @@ img, svg { display: block; max-width: 100%; }
   min-height: 36px;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 4px 0;
+  padding-top: 4px;
+  padding-bottom: 4px;
 }
 .top-bar-left { display: flex; align-items: center; gap: 12px; }
 .badge-75 {
