@@ -2560,22 +2560,14 @@
   </div>
 
   <!-- ================= 原型演示侧边悬浮层（独立于标准网站内容） ================= -->
-  <aside class="proto-float-dock" id="protoFloatDock" aria-label="原型演示切换悬浮层">
-    <button type="button" class="proto-dock-tab" id="protoDockToggle" aria-expanded="false">⚙ 模板 / 皮肤</button>
+  <aside class="proto-float-dock" id="protoFloatDock" aria-label="原型皮肤演示悬浮层">
+    <button type="button" class="proto-dock-tab" id="protoDockToggle" aria-expanded="false">⚙ 皮肤演示</button>
     <div class="proto-dock-panel">
       <div class="proto-dock-head">
-        <span class="proto-dock-title">后台预制模板与皮肤演示</span>
+        <span class="proto-dock-title">全站主题皮肤演示</span>
         <button type="button" class="btn-close-modal" style="width:24px;height:24px;font-size:14px;" onclick="document.getElementById('protoFloatDock').classList.remove('open')" aria-label="收起悬浮层">×</button>
       </div>
       <div class="proto-dock-note">原型评审辅助控件，非前台网站正文内容（实际由后台配置生效）。</div>
-      <div class="proto-dock-group">
-        <label for="templateSelect">首页模板</label>
-        <select id="templateSelect">
-          <option value="classic">模板1：经典门户版</option>
-          <option value="bookstore">模板2：书城聚焦版</option>
-          <option value="anniversary">模板3：75周年庆典版</option>
-        </select>
-      </div>
       <div class="proto-dock-group">
         <label for="themeSelect">界面皮肤</label>
         <select id="themeSelect">
@@ -3471,38 +3463,12 @@
         protoDockToggle.setAttribute("aria-expanded", String(isOpen));
       });
     }
-    document.getElementById("templateSelect").addEventListener("change", e => {
-      const tpl = e.target.value;
-      document.documentElement.setAttribute("data-template", tpl);
-      if (tpl === "anniversary") {
-        goHero(1);
-        document.documentElement.setAttribute("data-theme", "anniversary");
-        document.getElementById("themeSelect").value = "anniversary";
-        showToast("已切换至：模板3 75周年庆典版（已联动庆典红皮肤与头条画报布局）");
-      } else if (tpl === "bookstore") {
-        goHero(0);
-        if (document.documentElement.getAttribute("data-theme") === "anniversary") {
-          document.documentElement.setAttribute("data-theme", "default");
-          document.getElementById("themeSelect").value = "default";
-        }
-        showToast("已切换至：模板2 书城聚焦版（紧凑首屏 + 快速选书分类条 + 横排资讯）");
-      } else {
-        goHero(0);
-        state.bookstoreCat = "";
-        document.querySelectorAll("[data-bscat]").forEach(b => b.classList.toggle("active", b.dataset.bscat === ""));
-        if (document.documentElement.getAttribute("data-theme") === "anniversary") {
-          document.documentElement.setAttribute("data-theme", "default");
-          document.getElementById("themeSelect").value = "default";
-        }
-        const savedTheme = localStorage.getItem("tdpress_theme");
-    if (savedTheme) {
-      document.documentElement.setAttribute("data-theme", savedTheme);
-      document.getElementById("themeSelect").value = savedTheme;
+    const savedThemeOnBoot = localStorage.getItem("tdpress_theme");
+    if (savedThemeOnBoot) {
+      document.documentElement.setAttribute("data-theme", savedThemeOnBoot);
+      const themeSelEl = document.getElementById("themeSelect");
+      if (themeSelEl) themeSelEl.value = savedThemeOnBoot;
     }
-    renderBooks();
-        showToast("已切换至：模板1 经典门户版（标准权威门户布局）");
-      }
-    });
 
     document.querySelectorAll("[data-bscat]").forEach(btn => {
       btn.addEventListener("click", () => {
