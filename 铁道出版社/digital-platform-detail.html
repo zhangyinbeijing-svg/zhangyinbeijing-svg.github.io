@@ -195,9 +195,9 @@
       <div class="pill-tabs" role="navigation" aria-label="数字出版子栏目">
         <a href="digital-products.html" class="pill-tab">数字产品</a>
         <a href="digital-platforms.html" class="pill-tab active">服务平台</a>
-        <a href="digital-platform-detail.html?id=edu-platform" class="pill-tab">铁道教育</a>
-        <a href="digital-platform-detail.html?id=construction-std" class="pill-tab">建设标准</a>
-        <a href="digital-platform-detail.html?id=tech-std" class="pill-tab">技术标准</a>
+        <a href="https://www.51eds.com/tdjy/shiro/index.action" target="_blank" rel="noopener noreferrer" class="pill-tab">铁道教育 ↗</a>
+        <a href="https://tljsbz.com/front/goNewIndex" target="_blank" rel="noopener noreferrer" class="pill-tab">建设标准 ↗</a>
+        <a href="https://biaozhun.tdpress.com/" target="_blank" rel="noopener noreferrer" class="pill-tab">技术标准 ↗</a>
       </div>
       <a href="digital-platforms.html" class="btn-outline" style="padding:6px 14px;font-size:12.5px;">← 返回服务平台列表</a>
     </div>
@@ -247,7 +247,9 @@
       </div>
       <div class="pfd-cta-col">
         ${pf.hasDirectSystem
-          ? `<button type="button" class="btn-primary" style="height:44px;font-size:14.5px;" onclick="tdShowToast('${pf.urlToast}')">进入系统 ↗</button>`
+          ? (pf.url
+              ? `<a href="${pf.url}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="height:44px;font-size:14.5px;">进入系统 ↗</a>`
+              : `<button type="button" class="btn-primary" style="height:44px;font-size:14.5px;" onclick="tdShowToast('${pf.urlToast}')">进入系统 ↗</button>`)
           : `<button type="button" class="btn-primary" style="height:44px;font-size:14.5px;" onclick="tdShowToast('${pf.urlToast}')">获取移动端 APP</button>`
         }
         ${pf.id === "digital-pub-platform"

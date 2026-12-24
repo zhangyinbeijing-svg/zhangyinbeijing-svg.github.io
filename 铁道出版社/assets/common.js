@@ -145,9 +145,9 @@ window.tdInitChrome = function(activeKey) {
               <div class="nav-dropdown">
                 <a href="digital-products.html">数字产品</a>
                 <a href="digital-platforms.html">服务平台</a>
-                <a href="digital-platform-detail.html?id=edu-platform">铁道教育 ↗</a>
-                <a href="digital-platform-detail.html?id=construction-std">建设标准 ↗</a>
-                <a href="digital-platform-detail.html?id=tech-std">技术标准 ↗</a>
+                <a href="https://www.51eds.com/tdjy/shiro/index.action" target="_blank" rel="noopener noreferrer">铁道教育 ↗</a>
+                <a href="https://tljsbz.com/front/goNewIndex" target="_blank" rel="noopener noreferrer">建设标准 ↗</a>
+                <a href="https://biaozhun.tdpress.com/" target="_blank" rel="noopener noreferrer">技术标准 ↗</a>
               </div>
             </div>
             <div class="nav-item">
@@ -213,9 +213,9 @@ window.tdInitChrome = function(activeKey) {
             <div class="m-sub-list">
               <a href="digital-products.html">数字产品</a>
               <a href="digital-platforms.html">服务平台</a>
-              <a href="digital-platform-detail.html?id=edu-platform">铁道教育 ↗</a>
-              <a href="digital-platform-detail.html?id=construction-std">建设标准 ↗</a>
-              <a href="digital-platform-detail.html?id=tech-std">技术标准 ↗</a>
+              <a href="https://www.51eds.com/tdjy/shiro/index.action" target="_blank" rel="noopener noreferrer">铁道教育 ↗</a>
+              <a href="https://tljsbz.com/front/goNewIndex" target="_blank" rel="noopener noreferrer">建设标准 ↗</a>
+              <a href="https://biaozhun.tdpress.com/" target="_blank" rel="noopener noreferrer">技术标准 ↗</a>
             </div>
           </div>
           <div class="m-nav-group ${activeKey === 'about' ? 'expanded' : ''}">
@@ -300,9 +300,9 @@ window.tdInitChrome = function(activeKey) {
             <div class="footer-col">
               <h4>直达平台与旗舰店</h4>
               <ul>
-                <li><a href="digital-platform-detail.html?id=edu-platform">铁道教育平台 ↗</a></li>
-                <li><a href="digital-platform-detail.html?id=construction-std">建设标准平台 ↗</a></li>
-                <li><a href="digital-platform-detail.html?id=tech-std">技术标准平台 ↗</a></li>
+                <li><a href="https://www.51eds.com/tdjy/shiro/index.action" target="_blank" rel="noopener noreferrer">铁道教育平台 ↗</a></li>
+                <li><a href="https://tljsbz.com/front/goNewIndex" target="_blank" rel="noopener noreferrer">建设标准平台 ↗</a></li>
+                <li><a href="https://biaozhun.tdpress.com/" target="_blank" rel="noopener noreferrer">技术标准平台 ↗</a></li>
                 <li><a href="javascript:void(0)" onclick="tdShowToast('跳转：京东官方旗舰店')">京东官方旗舰店 ↗</a></li>
                 <li><a href="javascript:void(0)" onclick="tdShowToast('跳转：天猫官方旗舰店')">天猫官方旗舰店 ↗</a></li>
               </ul>
