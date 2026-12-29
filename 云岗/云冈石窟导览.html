@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>云冈石窟 · 掌上导览</title>
+<meta name="description" content="云冈石窟景点导览：景点列表与详情、必看内容、正统介绍与坊间传说、真人语音讲解、基于定位的就近推荐。" />
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" />
+<style>
+  /* ===== 基础变量 ===== */
+  :root{
+    --sand:#f7f3ea;
+    --sand-2:#efe7d8;
+    --ink:#2c231a;
+    --ink-2:#5d5245;
+    --ink-3:#8b7f6f;
+    --line:#e3d8c5;
+    --clay:#a85c33;
+    --clay-2:#c8763f;
+    --gold:#c79a58;
+    --radius:16px;
+    --shadow:0 6px 22px rgba(80,60,35,.08);
+    --serif:"Noto Serif SC","Songti SC","STSong",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--sans);color:var(--ink);background:var(--sand);
+    background-image:radial-gradient(1200px 500px at 50% -10%,#fdf8ee 0%,rgba(253,248,238,0) 70%);
+    line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+  .shell{max-width:560px;margin:0 auto;background:var(--sand);min-height:100vh;position:relative;overflow-x:hidden}
+  @media(min-width:900px){ .shell{max-width:640px;box-shadow:0 0 60px rgba(90,70,45,.10);background:#fbf7ef} }
+
+  /* ===== 顶栏 ===== */
+  .topbar{
+    position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;
+    padding:12px 16px;background:rgba(247,243,234,.9);
+    backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid rgba(227,216,197,.7);
+  }
+  .topbar .brand{font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:.06em}
+  .topbar .brand span{color:var(--clay)}
+  .topbar .spacer{flex:1}
+  .topbar .tiny{font-size:11px;color:var(--ink-3);letter-spacing:.08em}
+  .icon-btn{
+    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    border:1px solid var(--line);background:#fff;color:var(--clay);box-shadow:0 2px 6px rgba(80,60,35,.06);
+  }
+
+  /* ===== 首图 ===== */
+  .hero{position:relative;margin:0;height:340px;overflow:hidden}
+  .hero img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(30,22,14,.45) 0%,rgba(30,22,14,.10) 38%,rgba(247,243,234,.15) 72%,var(--sand) 100%);
+  }
+  .hero-txt{position:absolute;left:0;right:0;bottom:14px;padding:0 20px;z-index:2;color:#fff}
+  .hero-txt .kicker{font-size:11px;letter-spacing:.32em;text-transform:uppercase;opacity:.85;margin-bottom:8px}
+  .hero-txt h1{
+    font-family:var(--serif);font-weight:900;font-size:38px;line-height:1.15;letter-spacing:.06em;
+    margin:0 0 8px;text-shadow:0 3px 18px rgba(0,0,0,.45);
+  }
+  .hero-txt p{margin:0;font-size:12.5px;color:rgba(255,255,255,.9);letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+
+  /* ===== 数据条 ===== */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0}
+  .stat{background:#fbf7ef;padding:14px 6px;text-align:center}
+  .stat b{display:block;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--clay);line-height:1.2}
+  .stat span{font-size:10.5px;color:var(--ink-3);letter-spacing:.06em}
+
+  /* ===== 通用区块 ===== */
+  .sec{padding:22px 18px 4px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+  .sec-head h2{font-family:var(--serif);font-size:18px;font-weight:700;margin:0;letter-spacing:.06em;position:relative;padding-left:12px}
+  .sec-head h2::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;border-radius:2px;
+    background:linear-gradient(180deg,var(--clay),var(--gold))}
+  .sec-head .note{font-size:11px;color:var(--ink-3);letter-spacing:.04em}
+  .sec-head .note.right{margin-left:auto}
+
+  /* ===== 定位推荐 ===== */
+  .loc-card{border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(180deg,#fffdf8,#fdf8ee);box-shadow:var(--shadow);padding:16px}
+  .loc-top{display:flex;gap:12px;align-items:flex-start}
+  .loc-ico{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,var(--clay),var(--gold));box-shadow:0 6px 16px rgba(168,92,51,.28)}
+  .loc-top h3{margin:0 0 4px;font-size:14.5px;font-weight:700;letter-spacing:.02em}
+  .loc-top p{margin:0;font-size:12px;color:var(--ink-3);line-height:1.6}
+  .btn-loc{
+    margin-top:14px;width:100%;height:44px;border-radius:12px;font-size:14px;font-weight:600;letter-spacing:.08em;color:#fff;
+    background:linear-gradient(135deg,#a85c33,#c8763f);box-shadow:0 8px 20px rgba(168,92,51,.26);
+    display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s ease;
+  }
+  .btn-loc:active{transform:translateY(1px) scale(.995)}
+  .btn-loc.ghost{background:#fff;color:var(--clay);border:1px solid var(--line);box-shadow:none;font-weight:500}
+  .loc-status{margin-top:10px;font-size:11.5px;color:var(--ink-3);text-align:center;letter-spacing:.02em}
+  .loc-status.err{color:#b4553f}
+  .rec-wrap{margin-top:14px;display:none}
+  .rec-wrap.on{display:block}
+  .rec-title{font-size:11.5px;color:var(--ink-3);letter-spacing:.1em;margin:0 0 10px}
+  .rec-item{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;
+    border:1px solid var(--line);background:#fff;margin-bottom:10px;transition:transform .15s ease}
+  .rec-item:active{transform:scale(.99)}
+  .rec-item .rank{flex:0 0 26px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+    font-family:var(--serif);font-weight:700;font-size:12px;background:var(--sand-2);color:var(--clay)}
+  .rec-item img{flex:0 0 62px;width:62px;height:62px;border-radius:10px;object-fit:cover}
+  .rec-item .ri-txt{flex:1;min-width:0}
+  .rec-item .ri-txt b{display:block;font-size:14px;font-family:var(--serif);font-weight:700;letter-spacing:.02em}
+  .rec-item .ri-txt span{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rec-item .dist{flex:0 0 auto;text-align:right;font-size:11px;color:var(--clay);font-weight:600}
+  .rec-item .dist em{display:block;font-style:normal;font-size:10px;color:var(--ink-3);font-weight:400}
+  .loc-note{font-size:10.5px;color:#a29483;line-height:1.6;margin:6px 0 0}
+
+  /* ===== 分期 ===== */
+  .periods{display:flex;flex-direction:column;gap:10px}
+  .period{display:grid;grid-template-columns:74px 1fr;gap:12px;padding:13px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+  .period .yr{font-family:var(--serif);color:var(--clay);font-size:12.5px;line-height:1.5;font-weight:600}
+  .period .yr small{display:block;color:var(--ink-3);font-weight:400;font-size:10.5px;letter-spacing:.04em}
+  .period .pd b{font-size:13.5px;display:block;margin-bottom:3px}
+  .period .pd p{margin:0;font-size:12px;color:var(--ink-2);line-height:1.65}
+
+  /* ===== 列表 ===== */
+  .list{display:flex;flex-direction:column;gap:12px}
+  .spot-card{display:grid;grid-template-columns:104px 1fr;gap:12px;background:#fff;border:1px solid var(--line);
+    border-radius:var(--radius);padding:10px;box-shadow:var(--shadow);transition:transform .16s ease;text-align:left;width:100%}
+  .spot-card:active{transform:scale(.985)}
+  .spot-card .thumb{position:relative;border-radius:11px;overflow:hidden;aspect-ratio:1/1}
+  .spot-card .thumb img{width:100%;height:100%;object-fit:cover}
+  .spot-card .thumb .no{position:absolute;left:6px;top:6px;padding:1px 7px;border-radius:6px;
+    background:rgba(20,15,10,.55);color:#fff;font-size:10.5px;letter-spacing:.06em;backdrop-filter:blur(4px)}
+  .spot-card .thumb .must{position:absolute;right:6px;bottom:6px;padding:1px 6px;border-radius:6px;
+    background:rgba(168,92,51,.9);color:#fff;font-size:10px;letter-spacing:.04em}
+  .spot-card .body{min-width:0;display:flex;flex-direction:column;justify-content:center}
+  .spot-card h3{margin:0 0 2px;font-family:var(--serif);font-size:15.5px;font-weight:700;letter-spacing:.03em;
+    display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .spot-card h3 em{font-style:normal;font-size:11px;color:var(--ink-3);font-weight:400;letter-spacing:0}
+  .spot-card p{margin:4px 0 0;font-size:11.8px;color:var(--ink-2);line-height:1.6;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .spot-card .tags{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+  .tag{font-size:10px;padding:2px 7px;border-radius:6px;letter-spacing:.04em;background:#f6efe2;color:#8a7554;border:1px solid #ecdfc9}
+  .tag.clay{background:#fbeee5;color:#a85c33;border-color:#f3d9c7}
+
+  /* ===== 信息卡 ===== */
+  .info-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;box-shadow:var(--shadow)}
+  .info-row{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed #ece2d2;font-size:12.5px}
+  .info-row:last-child{border-bottom:none}
+  .info-row .k{flex:0 0 66px;color:var(--ink-3);font-size:12px;letter-spacing:.06em}
+  .info-row .v{flex:1;color:var(--ink);line-height:1.6}
+  .info-row .v b{color:var(--clay)}
+  .foot{padding:26px 20px 34px;text-align:center;font-size:10.5px;color:#a89b88;line-height:1.8}
+
+  /* ===== 详情 ===== */
+  .detail{position:fixed;inset:0;z-index:60;background:var(--sand);transform:translateY(100%);
+    transition:transform .32s cubic-bezier(.22,.9,.24,1);overflow-y:auto;-webkit-overflow-scrolling:touch;
+    display:flex;flex-direction:column}
+  .detail.open{transform:translateY(0)}
+  .d-hero{position:relative;height:300px;flex:0 0 auto;overflow:hidden;background:#2c231a}
+  .d-hero img{width:100%;height:100%;object-fit:cover}
+  .d-hero::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(20,14,9,.5) 0%,rgba(20,14,9,0) 30%,rgba(20,14,9,.6) 100%)}
+  .d-back{position:absolute;left:14px;top:14px;z-index:3;width:36px;height:36px;border-radius:50%;
+    display:grid;place-items:center;color:#fff;background:rgba(30,22,14,.42);backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.25)}
+  .d-title{position:absolute;left:18px;right:18px;bottom:16px;z-index:3;color:#fff}
+  .d-title .kick{font-size:10.5px;letter-spacing:.26em;opacity:.85;margin-bottom:6px}
+  .d-title h2{font-family:var(--serif);font-size:28px;font-weight:900;margin:0;letter-spacing:.06em;
+    text-shadow:0 3px 16px rgba(0,0,0,.5);line-height:1.2}
+  .d-title .alias{font-size:12px;opacity:.9;margin-top:6px;letter-spacing:.05em}
+
+  .d-body{padding:16px 18px 128px;flex:1}
+  .d-facts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .fact{flex:1 1 30%;min-width:96px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+  .fact span{display:block;font-size:10px;color:var(--ink-3);letter-spacing:.08em}
+  .fact b{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin-top:2px;line-height:1.35}
+
+  .tabs{display:flex;gap:4px;background:#f1e9db;border-radius:12px;padding:4px;margin:4px 0 14px}
+  .tab{flex:1;height:36px;border-radius:9px;font-size:13px;color:var(--ink-2);font-weight:500;
+    letter-spacing:.02em;transition:all .18s ease}
+  .tab.on{background:#fff;color:var(--clay);font-weight:700;box-shadow:0 2px 8px rgba(80,60,35,.10)}
+  .tab .dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--clay);
+    vertical-align:middle;margin-right:4px;opacity:0}
+  .tab.on .dot{opacity:1}
+
+  .pane{display:none}
+  .pane.on{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .pane .label{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.16em;
+    color:var(--clay);margin-bottom:10px;font-weight:600}
+  .pane .label i{width:14px;height:1px;background:var(--clay);display:inline-block}
+  .pane p{font-size:14px;line-height:1.95;color:#3a3128;margin:0 0 14px;text-align:justify}
+  .pane p.first::first-letter{font-family:var(--serif);font-size:34px;color:var(--clay);
+    float:left;line-height:1;margin:6px 8px 0 0}
+  .pane.legend p{color:#4a3f33}
+  .pane .quote{border-left:3px solid var(--gold);background:#fdf7ec;border-radius:0 10px 10px 0;
+    padding:10px 14px;font-size:12.5px;color:#6b5a44;line-height:1.8;margin:0 0 14px}
+
+  /* 必看清单 */
+  .must-list{display:flex;flex-direction:column;gap:10px}
+  .must-item{display:grid;grid-template-columns:26px 1fr;gap:10px;background:#fff;
+    border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+  .must-item .n{
+    width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+    font-family:var(--serif);font-size:12px;font-weight:700;color:#fff;margin-top:2px;
+    background:linear-gradient(135deg,#a85c33,#c8763f);
+  }
+  .must-item b{display:block;font-size:13.5px;font-family:var(--serif);letter-spacing:.03em;margin-bottom:3px}
+  .must-item p{margin:0;font-size:12.5px;line-height:1.75;color:var(--ink-2);text-align:left}
+
+  .d-nav{display:flex;gap:10px;margin-top:20px}
+  .d-nav button{flex:1;height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);
+    font-size:12.5px;color:var(--ink-2);display:flex;align-items:center;justify-content:center;gap:6px}
+  .d-nav button:active{background:#f7f1e5}
+
+  /* 底部播放器 */
+  .d-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;max-width:560px;margin:0 auto;
+    padding:8px 16px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(251,247,239,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+    transform:translateY(110%);transition:transform .32s cubic-bezier(.22,.9,.24,1)}
+  @media(min-width:900px){ .d-bar{max-width:640px} }
+  .d-bar.show{transform:translateY(0)}
+  .bar-prog{height:16px;display:flex;align-items:center;cursor:pointer}
+  .bar-track{position:relative;flex:1;height:4px;border-radius:2px;background:#e6dbc9;overflow:visible}
+  .bar-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;
+    background:linear-gradient(90deg,var(--clay),var(--gold));transition:width .1s linear}
+  .bar-dot{position:absolute;top:50%;left:0;width:9px;height:9px;border-radius:50%;background:var(--clay);
+    transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(168,92,51,.15)}
+  .bar-row{display:flex;align-items:center;gap:10px;margin-top:4px}
+  .play-btn{flex:1;height:44px;border-radius:13px;color:#fff;font-size:13.5px;font-weight:600;letter-spacing:.05em;
+    background:linear-gradient(135deg,#a85c33,#c8763f);box-shadow:0 8px 18px rgba(168,92,51,.24);
+    display:flex;align-items:center;justify-content:center;gap:8px}
+  .play-btn.on{background:linear-gradient(135deg,#8a4a29,#a85c33)}
+  .play-btn svg{flex:0 0 auto}
+  .bar-time{flex:0 0 auto;font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:62px;text-align:center}
+  .rate-btn{flex:0 0 auto;width:44px;height:32px;border-radius:9px;border:1px solid var(--line);background:#fff;
+    font-size:11.5px;color:var(--ink-2);font-weight:600}
+  .bar-sub{margin-top:5px;font-size:9.5px;color:#a89b88;text-align:center;letter-spacing:.06em}
+
+  .toast{position:fixed;left:50%;bottom:120px;transform:translate(-50%,20px);background:rgba(35,27,19,.86);
+    color:#fff;font-size:12.5px;padding:9px 16px;border-radius:999px;z-index:90;opacity:0;pointer-events:none;
+    transition:all .26s ease;max-width:86%;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">云冈<span>石窟</span></div>
+    <div class="spacer"></div>
+    <div class="tiny">掌上导览 · 大同</div>
+    <button class="icon-btn" id="btnTop" title="回到顶部" aria-label="回到顶部">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+  </header>
+
+  <section class="hero">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TWU0bNZN5ofahoxNHoxcss5nnfh" alt="云冈石窟武州山崖壁全景" />
+    <div class="hero-txt">
+      <div class="kicker">World Heritage · 2001</div>
+      <h1>云冈石窟</h1>
+      <p>山西大同 · 武州山南麓 | 北魏皇家石窟 · 公元 460—524 年</p>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><b>45</b><span>主要洞窟</span></div>
+    <div class="stat"><b>254</b><span>大小窟龛</span></div>
+    <div class="stat"><b>5.9万</b><span>造像尊数</span></div>
+    <div class="stat"><b>1公里</b><span>崖面绵延</span></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>就近推荐</h2><div class="note right">依据你的实时定位</div></div>
+    <div class="loc-card">
+      <div class="loc-top">
+        <div class="loc-ico">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </div>
+        <div>
+          <h3>打开定位，看看你身边是哪一窟</h3>
+          <p>景区崖面东西绵延约一公里。开启定位后，页面会按距离排序，给出离你最近的洞窟与步行时间。</p>
+        </div>
+      </div>
+      <button class="btn-loc" id="btnLoc">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+        获取我的位置并推荐
+      </button>
+      <button class="btn-loc ghost" id="btnRoute" style="margin-top:8px">不定位，按游览路线看</button>
+      <div class="loc-status" id="locStatus">定位仅在本机计算，不会上传</div>
+      <div class="rec-wrap" id="recWrap">
+        <p class="rec-title">离你最近的三处</p>
+        <div id="recList"></div>
+        <p class="loc-note" id="recNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>三个时期，三种面容</h2></div>
+    <div class="periods">
+      <div class="period">
+        <div class="yr">460—465<small>早期</small></div>
+        <div class="pd"><b>昙曜五窟 · 西来像法</b><p>第16—20窟，高僧昙曜主持开凿的五座大像窟。穹窿顶、马蹄形平面，主尊象征北魏五帝，肩宽体壮、深目高鼻，犍陀罗与秣菟罗风格浓烈。</p></div>
+      </div>
+      <div class="period">
+        <div class="yr">465—494<small>中期</small></div>
+        <div class="pd"><b>双窟时代 · 民族交融</b><p>冯太后与孝文帝时期进入鼎盛。第1、2、3、5—13窟相继开凿，出现塔庙窟与佛殿窟，褒衣博带式佛衣登场，汉化色彩渐浓。</p></div>
+      </div>
+      <div class="period">
+        <div class="yr">494—524<small>晚期</small></div>
+        <div class="pd"><b>民间凿龛 · 秀骨清像</b><p>孝文帝迁都洛阳后，留居平城的中下层官吏与信众继续凿龛。造像面目清秀、身材修长，飞天伎乐构图典雅，是石窟艺术中国化的重要转折。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>景点一览</h2><div class="note right" id="listMode">东 → 西 游览顺序</div></div>
+    <div class="list" id="spotList"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>行前须知</h2></div>
+    <div class="info-card">
+      <div class="info-row"><div class="k">位置</div><div class="v">山西省大同市云冈区，武州山南麓，距市区约 16 公里</div></div>
+      <div class="info-row"><div class="k">门票</div><div class="v">淡季 <b>100 元</b>，旺季 <b>120 元</b>；60 岁以上凭有效证件免费；观光车往返 15 元</div></div>
+      <div class="info-row"><div class="k">路线</div><div class="v">昙曜广场检票 → 礼佛大道 → 灵岩寺 → 东部窟区（1—4 窟）→ 中部窟区（5—13 窟）→ 西部窟区（14—20 窟），自东向西单向游览</div></div>
+      <div class="info-row"><div class="k">看点</div><div class="v">第 20 窟露天大佛、第 5 窟 17 米大佛、第 6 窟中心塔柱、第 12 窟音乐窟、第 18 窟千佛袈裟</div></div>
+      <div class="info-row"><div class="k">提示</div><div class="v">窟内禁止触摸造像与使用闪光灯；部分洞窟会因保护修缮临时关闭，以景区当日公告为准</div></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    资料整理自山西省文物局、新华网、云冈研究院公开资料与《魏书·释老志》等文献。<br/>
+    坊间传说部分为民间流传与导游解说，与考古结论并存，仅供参考。<br/>
+    语音为专业合成讲解（真人质感），景点坐标为示意位置，实际以景区标识为准。
+  </div>
+</div>
+
+<!-- ===== 详情层 ===== -->
+<div class="detail" id="detail" aria-hidden="true">
+  <div class="d-hero">
+    <img id="dImg" src="" alt="" />
+    <button class="d-back" id="dBack" aria-label="返回列表">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <div class="d-title">
+      <div class="kick" id="dKick">第 20 窟</div>
+      <h2 id="dName">露天大佛</h2>
+      <div class="alias" id="dAlias"></div>
+    </div>
+  </div>
+
+  <div class="d-body">
+    <div class="d-facts" id="dFacts"></div>
+
+    <div class="tabs">
+      <button class="tab on" data-tab="must"><span class="dot"></span>必看</button>
+      <button class="tab" data-tab="intro"><span class="dot"></span>正统介绍</button>
+      <button class="tab" data-tab="legend"><span class="dot"></span>坊间传说</button>
+    </div>
+
+    <div class="pane on" id="paneMust">
+      <div class="label"><i></i>站着别错过 · 逐项打卡</div>
+      <div class="must-list" id="mustList"></div>
+    </div>
+
+    <div class="pane" id="paneIntro">
+      <div class="label"><i></i>史实与考据</div>
+      <div id="introBody"></div>
+    </div>
+
+    <div class="pane legend" id="paneLegend">
+      <div class="label"><i></i>民间流传 · 听个趣味</div>
+      <div id="legendBody"></div>
+    </div>
+
+    <div class="d-nav">
+      <button id="dPrev">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg>
+        <span id="dPrevTxt">上一处</span>
+      </button>
+      <button id="dNext">
+        <span id="dNextTxt">下一处</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 播放器 ===== -->
+<div class="d-bar" id="dBar">
+  <div class="bar-prog" id="barProg">
+    <div class="bar-track"><span class="bar-fill" id="barFill"></span><span class="bar-dot" id="barDot"></span></div>
+  </div>
+  <div class="bar-row">
+    <button class="play-btn" id="btnPlay">
+      <svg id="icPlay" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+      <svg id="icPause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      <span id="playTxt">播放讲解</span>
+    </button>
+    <div class="bar-time" id="barTime">--:--</div>
+    <button class="rate-btn" id="btnRate">1.0×</button>
+  </div>
+  <div class="bar-sub" id="barSub">真人质感语音 · 必看 / 介绍 / 传说整段朗读</div>
+</div>
+
+<audio id="au" preload="metadata"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== 数据 ===================== */
+const IMG = "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/";
+const AUD = "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/";
+
+const SPOTS = [
+  {
+    id:"entrance", no:"入口", name:"昙曜广场 · 礼佛大道", alias:"景区正门 / 千佛方柱",
+    kicker:"景区入口 · 东端起点", period:"现代", height:"—", scale:"—",
+    img: IMG+"VmTpb2ayrobmNPx4VpjclNl9nXf",
+    audio: AUD+"OfVzb94mDoRyuqxzCedcgTZSnRg",
+    lat:40.11005, lng:113.12867,
+    brief:"昙曜铜像立于检票口前，13 对千佛方柱夹道，是进入石窟群的第一段仪式。",
+    tags:["景区入口","昙曜铜像","千佛方柱"],
+    must:[
+      ["昙曜铜像","高 3.8 米，吴为山 2008 年作。绕到侧后方看，袈裟的褶皱被处理成垂直的山崖，与身后的武州山形成呼应。"],
+      ["十三对千佛方柱","高 8.73 米，柱基为六牙白象驮负，柱身密布小佛——原型取自五华洞（9—13 窟）外围的石柱。"],
+      ["山堂水殿与七孔桥","依郦道元《水经注》\"山堂水殿，烟寺相望\"营造的建筑群，站在七孔桥上看水面倒影，是入园后第一个经典机位。"],
+      ["动线","检票后自东向西：1—4 窟 → 5—13 窟 → 14—20 窟，全程约一公里，单向游览不必走回头路。"]
+    ],
+    intro:[
+      "昙曜广场位于景区入口，占地约 6000 平方米，中央矗立高 3.8 米的昙曜铜像，由雕塑家吴为山于 2008 年创作。广场以开凿云冈石窟的北魏高僧昙曜命名，四周亭廊取北魏皇家建筑气象。",
+      "穿过广场即进入礼佛大道：两侧 13 对四棱神柱高 8.73 米，柱基为六牙白象驮负，柱身密布小佛，形制还原自第 9 至 13 窟（五华洞）外围的石柱。大道尽头是依《水经注》\"山堂水殿\"意象营造的灵岩寺建筑群，再往前才是真正的石窟崖面。",
+      "从这里开始，游览顺序自东向西：东部第 1—4 窟，中部第 5—13 窟，西部第 14—45 窟，全程约一公里。"
+    ],
+    legend:[
+      "云冈的开端，起于一匹马。《魏书·释老志》记：昙曜自中山被命赴京，恰逢文成帝出行，御马突然上前衔住他的衣角，停下不肯走，时人以为\"马识善人\"，文成帝由此以师礼相待，任其为沙门统，才有了后来武州山凿窟之事。",
+      "坊间还有另一种\"心机派\"的演绎：说是昙曜提前把马最爱吃的草料盐汁抹在袈裟上，专候在皇帝出行的路旁，让御马配合演了这出神通。故事的真假已不可考，但那匹白马确实\"衔\"出了一座世界遗产。"
+    ],
+    quote:"\"凿山石壁，开窟五所，镌建佛像各一。高者七十尺，次六十尺，雕饰奇伟，冠于一世。\"——《魏书·释老志》"
+  },
+  {
+    id:"c03", no:"第 3 窟", name:"灵岩寺洞", alias:"云冈最大的洞窟 · 未完工的巨制",
+    kicker:"东部窟区 · 第 3 窟", period:"中期（未完工）", height:"主尊约 10 米", scale:"云冈最大洞窟",
+    img: IMG+"YvzobfYZLopTTxxtcLXcZiVvnPb",
+    audio: AUD+"FHBcbOrsbopxuuxenkSc7SQ0nxd",
+    lat:40.10994, lng:113.12630,
+    brief:"云冈体量最大的洞窟，北魏一代没能凿完，后室三尊像却是隋唐补雕的手笔。",
+    tags:["最大洞窟","西方三圣","隋唐补雕"],
+    must:[
+      ["西方三圣","后室北壁，阿弥陀佛约 10 米，观音与大势至各约 6.2 米；面貌圆润、衣纹流畅，是隋唐补雕的手笔。"],
+      ["12 个方形梁孔","抬头看窟外崖面中上部，这是当年木构大阁的梁孔——佛阁曾是面阔十一开间的巨制。"],
+      ["岩壁上的\"施工图\"","窟内留着分割、揭取岩石的痕迹，是了解古代开窟工序的珍贵实物，别只顾看佛。"],
+      ["满身小孔","造像上的密集孔洞，是清代包泥彩塑打孔插木留下的，泥皮剥落后只余\"针眼\"。"]
+    ],
+    intro:[
+      "第 3 窟是云冈规模最大的洞窟，原设计为大型塔庙窟，形制罕见，因工程浩大，终北魏一代未能完成。窟分前后两室，前室上部中间凿弥勒窟室，左右各凿一座三层方塔。",
+      "后室北壁西侧雕阿弥陀佛与观世音、大势至菩萨，即\"西方三圣\"：主尊阿弥陀佛高约 10 米，两尊菩萨立像各高约 6.2 米，面貌圆润、体态丰满、衣纹流畅，从雕造手法判断应为隋唐时期补雕的作品。",
+      "窟外断崖高约 25 米，中上部存 12 个方形石孔——那是当年崖前木构大阁的梁孔，说明佛阁曾是面阔十一开间的巨制。窟内还留有分割、揭取岩石的遗迹，是了解古代石窟开凿方法的珍贵实物。造像身上的密集小孔，则是清代包泥彩塑剥落后留下的痕迹。"
+    ],
+    legend:[
+      "老导游爱说，这窟原本是要凿\"塞上第一巨佛\"的：图纸改了三回，石头削掉半座山，眼看要成，却赶上孝文帝迁都洛阳，工匠被一批批抽走，只留下一窟半成品。",
+      "还有一说更传奇——北魏时的灵岩寺香火极盛，文献称寺中一场法会可容三千余人，山前钟磬声能传到十里外的武州川。如今抬头只见 12 个空空的梁孔，风一过，像还留着当年挂檐铃的位置。"
+    ],
+    quote:"原为大型塔庙窟设计，凿于迁洛之前，因工程浩大而未竟——云冈的\"断章\"，也是它最动人的部分。"
+  },
+  {
+    id:"c05", no:"第 5 窟", name:"大佛洞", alias:"云冈第一大佛 · 17 米",
+    kicker:"中部窟区 · 第 5 窟", period:"中期", height:"17 米", scale:"云冈最高佛像",
+    img: IMG+"KrF1bYnkLo4h6UxX0lscgTsUnsg",
+    audio: AUD+"SYpvbG8fVoBbGexYARhca18RnSg",
+    lat:40.10990, lng:113.12530,
+    brief:"北壁释迦坐像高 17 米，是云冈最大的佛像，窟前清代四层楼阁护持。",
+    tags:["17 米大佛","三世佛","清代楼阁"],
+    must:[
+      ["17 米大佛的头部","主尊通高 17 米；仅头部（肉髻顶至下颌）就有 5.16 米，面宽 4.25 米。仰拍时把窟门框一起入画，最能看出体量。"],
+      ["佛后的诵经道","绕到佛背后有一条窄道，是当年信徒绕佛礼敬的路线，走一圈能听见自己的脚步声。"],
+      ["清代四层楼阁","窟前五间四层绕廊楼阁为清顺治八年（1651）重建，木构包着石窟，是云冈少见的\"窟外建阁\"。"],
+      ["三世佛格局","北壁坐佛＋东西两壁立佛；门两侧还有菩提树下的二佛对坐，窟顶浮雕飞天线条柔美。"]
+    ],
+    intro:[
+      "第 5 窟是云冈造像体量之最。北壁主尊释迦牟尼坐像通高 17 米，仅头部（肉髻顶至下颌）就达 5.16 米，面部横向宽度（两耳外缘）4.25 米。窟内空间为平面椭圆形、穹隆顶，北壁和东西两壁各塑坐佛与立佛大像，形成洞窟的三佛主题。",
+      "窟前现存五间四层绕廊楼阁，为清顺治八年（1651 年）重建，是石窟少见的\"窟外建阁\"格局。北壁主佛身后设诵经道，供信徒绕行礼佛；四壁满雕佛龛造像，门两侧两佛对坐于菩提树下，窟顶浮雕飞天，线条柔美。",
+      "第 5 窟与相邻的第 6 窟成组开凿，一窟供大像、一窟供塔柱，是中期云冈最典型的\"双窟\"组合之一。"
+    ],
+    legend:[
+      "民间干脆把这尊像叫作\"云冈大佛\"，说他面上有帝相——佛即帝、帝即佛，是北魏\"皇帝即如来\"的实证。也有人说，站在佛前抬头那一刻的失语，才是这尊像真正的法力。",
+      "还有一则流传很广的\"针眼\"说法：清代工匠为护佛防风化，在石上打孔、插木缠麻、外敷泥彩，一层层\"穿衣\"。后来泥皮剥落、木棒朽烂，只剩满身小孔，像给大佛披了一件千疮百孔的旧衣。"
+    ],
+    quote:"第 5 窟主佛风化严重、后世补修甚多，但背光西侧残存的跪坐天人，已被学者视为纯正的中国式形象。"
+  },
+  {
+    id:"c06", no:"第 6 窟", name:"释迦佛洞", alias:"云冈第一伟观 · 塔庙窟",
+    kicker:"中部窟区 · 第 6 窟", period:"中期", height:"塔柱约 15 米", scale:"雕饰最华丽",
+    img: IMG+"OIqfbIfBEo39h7x0kbxcjm2wngc",
+    audio: AUD+"XbbVbkp5YoI7LQxzmlycrYhtnhV",
+    lat:40.10989, lng:113.12518,
+    brief:"15 米方形塔柱直抵窟顶，四壁环雕 30 余幅佛传故事，被誉为云冈第一伟观。",
+    tags:["中心塔柱","佛传故事","第一伟观"],
+    must:[
+      ["15 米中心塔柱","下层四面开龛成三世佛，上层四面一佛二菩萨，四角是大象驮负的九层楼阁式方塔；下层顶部还刻着仿木屋檐、瓦垄与椽头。"],
+      ["30 余幅佛传故事","绕塔柱顺时针走一圈，从佛陀诞生、出家看到成道、弘法——一窟看尽佛一生。"],
+      ["平棊窟顶","格内雕诸天仆乘，找骑孔雀、狮子、虎与长尾鸟的多臂多首天神。"],
+      ["12 身伎乐天","塔柱下层龛楣下缘，持阮咸、琵琶、排箫、细腰鼓等乐器。"]
+    ],
+    intro:[
+      "第 6 窟是云冈中期最富丽堂皇的洞窟，中心塔柱窟（塔庙窟）。窟平面方形、平顶，中央方形塔柱高约 15 米，直抵窟顶；塔柱分上下两层，下层四面开圆拱、盝形重叠大龛，南北为坐佛与二佛并坐，东西为交脚菩萨与倚坐佛，构成过去、现在、未来\"三世佛\"序列。",
+      "上层四面各雕一佛二菩萨，四角镂雕大象驮负的九层楼阁式方塔；下层顶部刻仿木构屋檐，瓦垄、莲花瓦当、椽头一应俱全。窟顶为平棊方格，格内雕诸天仆乘，可见骑孔雀、狮子、虎与长尾鸟的多臂多首天神。",
+      "绕塔柱四面与窟的东、南、西三壁，刻有三十余幅佛传故事，从佛陀诞生、出家到成道、弘法，内容完备、设计缜密，是云冈中期雕饰艺术之精华。因雕饰繁丽，向有\"云冈第一伟观\"之誉。"
+    ],
+    legend:[
+      "\"一窟看尽佛一生\"是导游最常说的开场白：从南壁进窟，顺时针绕塔一周，恰好把释迦牟尼从出生到涅槃的一生读完一遍。",
+      "石匠之间还传着一个说法：塔柱四角那四头大象原本是活的，夜里会驮着塔慢慢绕圈，直到匠人在象背上落下最后一刀，它们才定在石头上，一站一千五百年。"
+    ],
+    quote:"第 6 窟于 2023 年 11 月起封闭修缮三百余天，2024 年 12 月 16 日重新开放；遇临时闭窟以景区公告为准。"
+  },
+  {
+    id:"c0708", no:"第 7、8 窟", name:"双窟 · 六美人与露齿菩萨", alias:"西来第一佛洞 / 佛籁洞",
+    kicker:"中部窟区 · 第 7、8 窟", period:"中期（最早双窟）", height:"—", scale:"最早的一组双窟",
+    img: IMG+"TVxwbiBcFo8LfLx3xSQcZ7S4nxg",
+    audio: AUD+"Vzt4bHAxfoSHoHxwf13caRLenLe",
+    lat:40.10986, lng:113.12470,
+    brief:"前堂后室的殿堂式双窟，南壁六身供养天人被称为\"云冈六美人\"。",
+    tags:["最早双窟","六美人","露齿菩萨"],
+    must:[
+      ["云冈六美人","第 7 窟后室南壁、明窗与窟门之间的帷幕龛：六身供养天人三人一组相向胡跪、含嫣而笑，是云冈唯一专为供养天人开凿的龛像。"],
+      ["第 7 窟平棊藻井","窟顶 48 身飞天绕莲而舞，是云冈装饰艺术的典范，抬头多看两眼。"],
+      ["两尊护法","第 8 窟窟门西壁鸠摩罗天（五头六臂、上举日月），东壁摩醯首罗天（三头八臂、乘神牛）。"],
+      ["合掌露齿菩萨","第 8 窟后室明窗西侧，笑意盈盈，云冈极少见\"笑出声\"的造像，有人比作东方蒙娜丽莎。"],
+      ["前室甬道","两窟前室凿有甬道相通，是\"双窟一体\"最直接的证据。"]
+    ],
+    intro:[
+      "第 7、8 窟是云冈最早开凿的一组双窟，约始于北魏孝文帝初期。两窟形制与造像布局基本相同，皆为长方形前后室结构：前室原依崖面架木构屋顶、各雕塔柱并置碑，后部凿甬道相通，模拟北魏宫殿\"前堂后室\"的格局，是佛教石窟由印度\"窟院制\"转向中国殿堂制的重要一步。",
+      "第 7 窟后室南壁明窗与窟门之间，长方形帷幕龛内雕六身供养天人，三人一组相向胡跪、含嫣而笑，身姿挺拔、比例协调，是云冈唯一专为供养天人设计雕刻的龛像，世称\"云冈六美人\"。窟顶平棊藻井中，48 身飞天绕莲而舞，为云冈装饰艺术的典范。",
+      "第 8 窟以护法神像著称：窟门西壁鸠摩罗天五头六臂、上举日月，东壁摩醯首罗天三头八臂、乘神牛，造型源自印度教的\"大梵天\"与\"大自在天\"；后室明窗西侧另有一尊合掌露齿的菩萨，笑意盈盈，是云冈极少见的\"笑出声\"的造像。"
+    ],
+    legend:[
+      "\"六美人\"这个名字来得随意：相传上世纪有游客隔着栏杆看了许久，说这六位像刚出阁的姑娘，一传十十传百，雅号就留下来了。",
+      "第 8 窟那尊露齿菩萨更被反复提起——有人说她的笑可与蒙娜丽莎相比，也有人说她笑的是千年后来来往往、举着手机找角度的我们。"
+    ],
+    quote:"两窟于 2025 年完成数字化保护与修缮（激光扫描、多光谱成像，毫米级采集），同年 10 月重新开放。"
+  },
+  {
+    id:"c0910", no:"第 9、10 窟", name:"五华洞 · 双窟", alias:"阿閦佛洞 / 毗卢佛洞",
+    kicker:"中部窟区 · 第 9、10 窟", period:"中期", height:"—", scale:"汉式殿堂双窟",
+    img: IMG+"OTY6bIo6Uog2Fpx3OPoclEKGneh",
+    audio: AUD+"LzdrbqSTUoLWSZx0MKAc37Klnx6",
+    lat:40.10983, lng:113.12428,
+    brief:"四根八角石柱撑起连续柱廊，清代彩绘让第 9—13 窟合称\"五华洞\"。",
+    tags:["五华洞","八角石柱","须弥山"],
+    must:[
+      ["四根八角石柱","前室柱廊，柱身雕千佛、柱基承以狮象；六跨一字排开，气势像神庙，也像北魏宫殿。"],
+      ["第 10 窟须弥山","明窗与窟门之间整壁雕须弥山：山峦起伏、二龙交首盘绕，山间还有林木与奔跑的动物。"],
+      ["第 9 窟后室","北壁主尊为释迦，四壁分栏布龛、题材多出《法华经》，窟顶格内是团莲与飞天。"],
+      ["八夜叉托枋","体魄雄健、单手承托横枋，既是结构件也是造像，抬头找一找。"],
+      ["五华洞彩绘","9—13 窟在清代晚期施彩，斑斓华丽——站在窟外先看这一片颜色，再进窟。"]
+    ],
+    intro:[
+      "第 9、10 窟是一组前后室结构的双窟，由冯太后的阉官王遇负责设计监造，初建于公元 484 年前后。两窟前室各凿四根八角石柱，柱身雕千佛、柱基承以狮象，六跨连续柱廊构成恢宏的立面，颇有汉魏以来\"金楹齐列\"的殿堂遗风。",
+      "第 9 窟后室北壁主尊为释迦牟尼，面相方圆、着袒右式佛衣；四壁分层布龛，题材多出《法华经》，窟顶格内雕团莲与飞天，八夜叉体魄雄健、单手承托横枋。第 10 窟前室北壁明窗与窟门之间雕须弥山，山峦起伏、二龙交首盘绕，两侧为阿修罗天与鸠摩罗天护法。",
+      "第 9 至 13 窟在清代晚期被施以彩绘，斑斓华丽，合称\"五华洞\"；因第 9、10 窟与第 11、12、13 窟各成一组，五华洞又分两组双窟与三窟。"
+    ],
+    legend:[
+      "面对这一排粗壮的石柱，导游常说\"塞上小希腊\"：说当年西域商队沿着丝路东来，把神庙柱式的图样一并带到了平城，工匠照着画下来凿进崖壁。",
+      "也有另一种讲法更接地气：柱子本是仿北魏宫殿的木构廊柱，只是木头会朽、石头不会，于是把整座\"宫殿\"搬上了山。"
+    ],
+    quote:"第 9、10 窟的双窟形制、仿木构屋形龛与中西合璧的柱头，是佛教艺术中国化进程的直观标本。"
+  },
+  {
+    id:"c12", no:"第 12 窟", name:"音乐窟", alias:"佛籁洞 · 一座北魏乐队",
+    kicker:"中部窟区 · 第 12 窟", period:"中期", height:"—", scale:"乐舞造像最集中",
+    img: IMG+"KQSObIHvZo89ZlxX2gcc1hmGnJF",
+    audio: AUD+"JInwbkdyzoNu8txWl6Sc9UU6nZe",
+    lat:40.10980, lng:113.12385,
+    brief:"前室一排天宫伎乐 14 身，各执琵琶、箜篌、筚篥、法螺，是一支刻在石头上的宫廷乐队。",
+    tags:["音乐窟","天宫伎乐","乐器组合"],
+    must:[
+      ["14 身天宫伎乐","前室北壁最上层，从东往西数乐器：吹指、齐鼓、排箫、琵琶、横笛、筝、筚篥、竖箜篌、琴、细腰鼓、义觜笛、埙、鼓——一件件数过去才过瘾。"],
+      ["16 身飞天舞伎","在伎乐下方，彩带飞扬，与上层呼应，\"齐声竞演宫商，和韵皆吟法曲\"。"],
+      ["商人奉食","后室南壁东侧，北天竺商人牵马驮食来供佛；这是云冈同类题材中唯一雕马的一处（第 37 窟雕的是骆驼）。"],
+      ["逆发伎乐","窟顶与四壁交接处，体态壮硕、手持乐器的伎乐，抬头扫一圈。"]
+    ],
+    intro:[
+      "第 12 窟又称\"佛籁洞\"，因窟内雕刻大量乐舞场面而得名\"音乐窟\"。窟为佛殿窟，分前后室，前室北壁最上层雕一排天宫伎乐 14 身，自东向西依次演奏吹指、齐鼓、排箫、琵琶、横笛、筝、筚篥、竖箜篌、琴、细腰鼓、义觜笛、埙、鼓等乐器。",
+      "伎乐之下，16 身飞天舞伎彩带飞扬、姿态翩跹，上下呼应，\"齐声竞演宫商，和韵皆吟法曲\"；窟顶与四壁交接处另雕体态壮硕、手持乐器的逆发伎乐。这套乐器组合保存了北魏宫廷乐队的编制面貌，是研究中国古代音乐史极为珍贵的实物资料。",
+      "后室南壁东侧第三层龛右下隅，还藏着一幅\"商人奉食\"：北天竺商人胡瓜与金挺用马驮着食物前来供佛，是云冈同类题材中唯一雕马的一处（第 37 窟同题材雕的是骆驼）。"
+    ],
+    legend:[
+      "看窟的人常说，站在前室中央闭眼，耳边仿佛真有排箫先起、鼓点随后——一千五百年前的乐队，只是换了一种方式在演奏。",
+      "至于那匹驮食物的马，被讲得最多：它低首随商人行至佛前，不嘶不闹，像是也懂了供养的意思。有人笑说，云冈最有\"人情味\"的一匹马，就刻在这面墙上。"
+    ],
+    quote:"第 12 窟的 3D 打印复制窟曾在上海、杭州等地展出，让\"音乐窟\"可以整体\"出差\"。"
+  },
+  {
+    id:"c13", no:"第 13 窟", name:"文殊菩萨洞", alias:"交脚弥勒 · 托臂力士",
+    kicker:"中部窟区 · 第 13 窟", period:"中期", height:"主尊约 13 米", scale:"大像窟",
+    img: IMG+"Br2cbveTsolfztxcl45cKaZKnSd",
+    audio: AUD+"IPpQb0BiKobDNQxUcFHcKkiGngg",
+    lat:40.10978, lng:113.12370,
+    brief:"13 米交脚弥勒菩萨，右肘下有一尊四臂力士奋力托举，已托了一千五百年。",
+    tags:["交脚弥勒","托臂力士","七立佛"],
+    must:[
+      ["13 米交脚弥勒","头戴宝冠、颈佩悬铃项圈、胸前有蛇形饰物、斜披络腋——先看穿戴，再看坐姿。"],
+      ["托臂力士","主尊右肘下方，一尊四臂力士奋力托举：结构需要被工匠变成了造型。"],
+      ["七立佛","南壁明窗与窟门之间，气韵高雅、衣饰飘逸，与主尊遥相呼应成三世佛。"],
+      ["半跪供养天人","东壁下层，姿态飘逸，常被匆匆走过，值得绕过去看一眼。"]
+    ],
+    intro:[
+      "第 13 窟为平面马蹄形的大像窟，主尊是交脚弥勒菩萨，高约 13 米。菩萨头戴宝冠，颈佩悬铃项圈与璎珞，胸前有蛇形饰物，斜披络腋，姿态闲适而庄严。",
+      "最特别的是主尊右臂肘下那尊四臂力士：菩萨手臂悬空受力过大，工匠便在肘下凿一力士奋力托举，既解决结构问题，又成了极具装饰意味的造像，是云冈\"为结构找形象\"的经典手笔。",
+      "窟内南壁明窗与窟门之间的七立佛气韵高雅、衣饰飘逸，与主尊弥勒遥相呼应，构成三世佛的造像理念；东壁下层半跪的供养天人也以姿态飘逸著称。第 13 窟与第 11、12 窟为一组三窟，同属\"五华洞\"。"
+    ],
+    legend:[
+      "托臂力士的故事最常被讲起：工匠不忍菩萨的手臂空悬受力，便凿了个大力士在肘下\"代劳\"。民间说这力士一站就是一千五百年，从没松过手。",
+      "也有人说，看这尊菩萨要看两处——先看菩萨低垂的眼，再看力士绷紧的臂。一看慈悲，一看用力，云冈的动人之处就在这一柔一刚之间。"
+    ],
+    quote:"第 11、12、13 窟为同时设计开凿的一组三窟，外立壁对称布局，第 12 窟居中。"
+  },
+  {
+    id:"c18", no:"第 18 窟", name:"千佛袈裟", alias:"昙曜五窟之一 · 忏悔窟",
+    kicker:"西部窟区 · 第 18 窟", period:"早期 460—465", height:"15.5 米", scale:"昙曜五窟",
+    img: IMG+"RIIrbzwngoU1pIxTrA4c3at8n8c",
+    audio: AUD+"KAV0bm1AeorjgDxslcucoAIGnyh",
+    lat:40.10972, lng:113.12295,
+    brief:"主尊立佛高 15.5 米，袈裟上随着衣纹刻满小佛，被称\"千佛袈裟\"，世所罕见。",
+    tags:["千佛袈裟","十大弟子","昙曜五窟"],
+    must:[
+      ["千佛袈裟","主尊身上的袈裟顺着衣纹刻满成排小佛，横竖成列；佛手中花瓣状的衣端还雕着化生像，我国造像中极为罕见。"],
+      ["十大弟子","主佛两侧，面貌各异：提瓶静立、拈花微笑、闭目倾听；迦叶颧骨突出、皱纹深刻，被视为云冈人物雕刻的巅峰。"],
+      ["只雕出头部的迦叶","主佛左臂，一位弟子手握佛衣处，肘部只雕出一个头，微微转向佛——很容易错过。"],
+      ["三世佛","主尊立佛＋东西壁两尊胁侍立佛，对称布局、尊卑有序。"]
+    ],
+    intro:[
+      "第 18 窟是昙曜五窟之一，也是早期洞窟中雕刻内容最丰富的一座。北壁主尊立佛高 15.5 米，臂膀宽阔、身躯雄壮，高肉髻、面颊丰圆、鼻梁高挺，浑厚质朴；东西两壁宝盖龛下的两尊立佛与主尊共同构成三世佛格局。",
+      "主尊身披\"千佛袈裟\"：袈裟上依衣纹起伏雕刻出成排小佛，或婉转曲折、或横竖成列，佛手中花瓣状的衣端还纵向雕有坐长茎莲的化生像。这样身披千佛袈裟的佛像在我国佛教造像中堪称一绝。",
+      "主佛与胁侍佛之间雕胁侍菩萨与十大弟子像。弟子像面貌各异：或提瓶静立、或拈花微笑、或闭目倾听、或喜从心生，其中迦叶尊者面如苦行老僧、颧骨突出、皱纹深刻，被视为云冈人物雕刻的巅峰之作，也是云冈表现弟子题材最完整的洞窟。"
+    ],
+    legend:[
+      "导游最爱讲\"忏悔\"说：说这尊佛对应的是灭过佛的太武帝拓跋焘，满身千佛是请千佛作证、代帝王赎罪，所以第 18 窟又叫\"忏悔窟\"，站在佛前的人群里常能听见一片慨叹。",
+      "不过也有学者把这尊像对应到明元帝，故事就讲不圆了。\"一尊佛对应哪位皇帝\"至今仍有不同说法——云冈的乐趣，一半在看石头，一半在看这些争论。"
+    ],
+    quote:"北魏文成帝令\"令如帝身\"，昙曜五窟的主尊被普遍认为象征北魏早期五位皇帝，佛与帝在此合而为一。"
+  },
+  {
+    id:"c19", no:"第 19 窟", name:"宝生佛洞", alias:"云冈第二大佛",
+    kicker:"西部窟区 · 第 19 窟", period:"早期 460—465", height:"16.8 米", scale:"昙曜五窟主像最大",
+    img: IMG+"AeXLbZdbfolmPgx55gWc2KWsnNh",
+    audio: AUD+"EDRdbhwTPobdk1xCOBccuFF8npe",
+    lat:40.10970, lng:113.12280,
+    brief:"主尊坐佛高 16.8 米，是昙曜五窟中体量最大的一尊，两侧耳洞各藏一尊胁侍佛。",
+    tags:["16.8 米","一主二辅","三世佛"],
+    must:[
+      ["16.8 米坐佛","云冈第二大佛，施无畏印、结跏趺坐，面容方正雄浑、身披偏袒右肩袈裟。"],
+      ["一主二辅","主窟两侧各带一个耳洞，耳洞内各雕一尊胁侍佛——北魏石窟中较早的三世佛构图。"],
+      ["等眼睛适应","窟内光线比 20 窟暗，进来先站一会儿，佛面会慢慢从石头里\"浮\"出来，那一刻很值得等。"]
+    ],
+    intro:[
+      "第 19 窟的主尊释迦坐像高 16.8 米，为云冈第二大佛，也是昙曜五窟中主像体量最大的一窟。佛像结跏趺坐、右手上举胸前施无畏印，面容方正雄浑、神情沉静威严，身披偏袒右肩袈裟。",
+      "洞窟布局颇为特殊：主窟之外，左右各附带一个耳洞，耳洞之中各雕一尊胁侍佛，形成\"一主二辅\"的三世佛组合，是北魏石窟中较早的三世佛构图。",
+      "因窟内空间深邃、光线较第 20 窟幽暗，仰视巨佛时肃穆感更强。昙曜五窟整体为椭圆形大像窟、草庐式窟顶，兼采印度、中亚的雕造特征与鲜卑毡包的形式。"
+    ],
+    legend:[
+      "因为光线暗，老辈人叫它\"不见天日的大佛\"：晴天进窟也要站一会儿才看得清佛的脸，眼睛适应了黑暗，佛才慢慢从石头里浮出来。",
+      "也有说法把这尊像对应到明元帝拓跋嗣——他承道武帝基业、稳固政权，所以体量居五窟之首。至于是哪一位皇帝，学界仍在讨论。"
+    ],
+    quote:"昙曜五窟主尊高 13.5—16.8 米不等，\"高者七十尺，次六十尺\"，是北魏皇家意志的直接刻度。"
+  },
+  {
+    id:"c20", no:"第 20 窟", name:"露天大佛", alias:"云冈的象征 · 13.7 米",
+    kicker:"西部窟区 · 第 20 窟", period:"早期 460—465", height:"13.7 米", scale:"云冈标志",
+    img: IMG+"OQKjbg7bXo3ZL3xviYycCbKzn2g",
+    audio: AUD+"JUhIbaTnHobi6fx9QPjcpsN1n4c",
+    lat:40.10968, lng:113.12265,
+    brief:"前壁崩塌，佛遂露天而坐。宽肩丰面、深目高鼻，是云冈最具代表性的一尊造像。",
+    tags:["露天大佛","禅定印","云冈标志"],
+    must:[
+      ["佛首","面庞方圆、鼻梁挺直、大耳垂肩，嘴角微微上扬——将拓跋鲜卑的剽悍与宽宏刻进了石头。"],
+      ["袈裟的\"中国式改良\"","袒右肩的穿法在这里被改过：右肩没有全露，而是被斜搭的衣角遮住，专家认为这是中国式改法。"],
+      ["东立佛与西立佛","东侧立佛完整，西侧仅存双脚与莲台残迹——三世佛原本是对称的。"],
+      ["130 余块衣纹石","1992 年窟前出土，是当年抢修西立佛时从像身切割下来的构件，在地下埋了约 1500 年。"]
+    ],
+    intro:[
+      "第 20 窟是云冈的象征。主尊释迦坐像高 13.7 米，结跏趺坐、双手结禅定印，两肩宽厚、面庞方圆、鼻梁挺直、大耳垂肩，着袒右肩式袈裟，衣纹厚重有明显的垂感，犍陀罗艺术气息浓烈，又带着拓跋鲜卑的剽悍与宽宏。",
+      "此窟原本也是一座有窟顶、窟门与明窗的完整洞窟，因外立壁在雕凿完工后不久崩塌，佛像遂呈露天状态。原先的东西布局为三世佛，主尊居中，东西两侧各雕一立佛（西侧立佛与菩萨仅存残迹，东立佛尚完整）。",
+      "1992 年窟前考古发掘，在西侧探方出土 130 余块北魏衣纹石块，被认定为当年抢险修复西立佛时从像身切割下来的构件——它们在地下埋了约 1500 年。窟前还曾出土大量千佛残件，说明外壁崩毁前曾布满千佛雕刻。"
+    ],
+    legend:[
+      "为什么塌？坊间把这笔账算在\"因缘果报\"上：说凿窟的帝王灭过佛，所以这窟屡建屡塌、再建再塌，最后连前壁也没能留住，佛只好露天而坐，任烈日疾风。",
+      "考证的说法更冷静：横贯武州山中部的紫红色软松岩层结构疏松、遇水易解，支撑不了上方重量；北魏延昌元年（512 年）大同盆地那场约八级的大地震，则被认为是压垮龛像的最后一击。故事与考证，各有各的道理——站在佛前，两种说法可以同时听着。"
+    ],
+    quote:"\"影中金像，露天而坐\"——今天第 20 窟的外观，大体维持了震后与崩塌后的样貌。"
+  }
+];
+
+/* ===================== 工具 ===================== */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+function haversine(a,b){
+  const R=6371000, rad=x=>x*Math.PI/180;
+  const dLat=rad(b.lat-a.lat), dLng=rad(b.lng-a.lng);
+  const s=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLng/2)**2;
+  return 2*R*Math.asin(Math.sqrt(s));
+}
+function fmtDist(m){ return m<1000 ? Math.round(m/10)*10+" 米" : (m/1000).toFixed(2)+" 公里"; }
+function walkMin(m){ return Math.max(1, Math.round(m/75)); }
+function mmss(s){ if(!isFinite(s)||s<0) return "--:--"; s=Math.round(s); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+let toastTimer=null;
+function toast(msg){
+  const t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2200);
+}
+
+/* ===================== 列表 ===================== */
+const state={ order:"route", loc:null };
+
+function renderList(){
+  let arr = SPOTS.slice();
+  if(state.order==="near" && state.loc){
+    arr = arr.map(s=>({s,d:haversine(state.loc,s)})).sort((a,b)=>a.d-b.d).map(o=>o.s);
+  }
+  $("#spotList").innerHTML = arr.map(s=>{
+    const d = state.loc ? haversine(state.loc,s) : null;
+    return `
+    <button class="spot-card" data-id="${s.id}">
+      <div class="thumb">
+        <img src="${s.img}" alt="${s.name}" loading="lazy" />
+        <span class="no">${s.no}</span>
+        <span class="must">必看 ${s.must.length}</span>
+      </div>
+      <div class="body">
+        <h3>${s.name}<em>${s.alias}</em></h3>
+        <p>${s.brief}</p>
+        <div class="tags">
+          ${s.tags.map(t=>`<span class="tag">${t}</span>`).join("")}
+          ${d!==null?`<span class="tag clay">距你 ${fmtDist(d)}</span>`:""}
+        </div>
+      </div>
+    </button>`;
+  }).join("");
+  $$(".spot-card").forEach(el=>el.addEventListener("click",()=>openDetail(el.dataset.id)));
+}
+
+/* ===================== 定位 ===================== */
+const ENTRANCE={lat:40.11005,lng:113.12867};
+function setLocStatus(t,e){ const el=$("#locStatus"); el.textContent=t; el.classList.toggle("err",!!e); }
+
+function renderRec(){
+  const wrap=$("#recWrap");
+  if(!state.loc){ wrap.classList.remove("on"); return; }
+  const ranked = SPOTS.map(s=>({s,d:haversine(state.loc,s)})).sort((a,b)=>a.d-b.d);
+  const top = ranked.slice(0,3);
+  $("#recList").innerHTML = top.map((o,i)=>`
+    <button class="rec-item" data-id="${o.s.id}">
+      <span class="rank">${i+1}</span>
+      <img src="${o.s.img}" alt="${o.s.name}" loading="lazy" />
+      <span class="ri-txt"><b>${o.s.name}</b><span>${o.s.no} · ${o.s.brief}</span></span>
+      <span class="dist">${fmtDist(o.d)}<em>步行约 ${walkMin(o.d)} 分钟</em></span>
+    </button>`).join("");
+  $$(".rec-item").forEach(el=>el.addEventListener("click",()=>openDetail(el.dataset.id)));
+  const n=top[0];
+  $("#recNote").textContent = n.d<3000
+    ? `已按距离排序。你距离「${n.s.name}」约 ${fmtDist(n.d)}，从这里出发按东→西顺序继续，正好不走回头路。坐标为示意位置，实际以景区标识为准。`
+    : `你当前距景区入口约 ${fmtDist(haversine(state.loc,ENTRANCE))}，以下按到各窟的距离排序；入园后重新定位可获得更准的就近推荐。`;
+  wrap.classList.add("on");
+}
+
+function getLocation(){
+  setLocStatus("正在获取定位…");
+  if(!navigator.geolocation){ setLocStatus("当前浏览器不支持定位，可改用「按游览路线看」",true); return; }
+  navigator.geolocation.getCurrentPosition(
+    pos=>{
+      state.loc={lat:pos.coords.latitude,lng:pos.coords.longitude};
+      state.order="near";
+      $("#listMode").textContent="按离你由近到远";
+      setLocStatus(`定位成功（精度约 ${Math.round(pos.coords.accuracy)} 米）· 已按距离排序`);
+      renderRec(); renderList(); toast("已按你的位置重新排序景点");
+    },
+    err=>{
+      const msg = err.code===1 ? "定位权限被拒绝，可在浏览器设置中开启后重试"
+                : err.code===3 ? "定位超时，请到开阔处重试"
+                : "定位失败，可改用「按游览路线看」";
+      setLocStatus(msg,true);
+    },
+    {enableHighAccuracy:true,timeout:9000,maximumAge:30000}
+  );
+}
+
+/* ===================== 播放器 ===================== */
+const au = $("#au");
+let currentId = null, activeTab = "must", usingFallback = false, fallbackSpeaking = false, rateIdx = 1;
+const RATES=[0.9,1.0,1.25,1.5];
+const RATE_LABELS=["0.9×","1.0×","1.25×","1.5×"];
+
+function resetPlayer(){
+  try{ au.pause(); }catch(e){}
+  au.currentTime = 0;
+  $("#barFill").style.width = "0%";
+  $("#barDot").style.left = "0%";
+  $("#barTime").textContent = "--:--";
+  setPlaying(false);
+  stopFallback();
+}
+function setPlaying(on){
+  $("#icPlay").style.display = on ? "none" : "block";
+  $("#icPause").style.display = on ? "block" : "none";
+  $("#playTxt").textContent = on ? "暂停讲解" : "播放讲解";
+  $("#btnPlay").classList.toggle("on", on);
+}
+
+function playAudio(){
+  au.playbackRate = RATES[rateIdx];
+  if(!au.src){ return fallbackSpeak(); }
+  const p = au.play();
+  if(p && p.catch){
+    p.catch(()=>{ fallbackSpeak(true); });
+  }
+}
+au.addEventListener("playing", ()=>setPlaying(true));
+au.addEventListener("pause", ()=>{ if(!fallbackSpeaking) setPlaying(false); });
+au.addEventListener("timeupdate", ()=>{
+  if(!au.duration) return;
+  const pct = au.currentTime / au.duration * 100;
+  $("#barFill").style.width = pct+"%";
+  $("#barDot").style.left = pct+"%";
+  $("#barTime").textContent = mmss(au.currentTime)+" / "+mmss(au.duration);
+});
+au.addEventListener("loadedmetadata", ()=>{ $("#barTime").textContent = "0:00 / "+mmss(au.duration); });
+au.addEventListener("ended", ()=>{ setPlaying(false); });
+au.addEventListener("error", ()=>{ if(currentId) fallbackSpeak(true); });
+
+/* 兜底：浏览器语音合成 */
+const synth = window.speechSynthesis || null;
+function stopFallback(){ if(synth) synth.cancel(); fallbackSpeaking=false; }
+function fallbackSpeak(silent){
+  const s = SPOTS.find(x=>x.id===currentId);
+  if(!s || !synth){ toast("语音加载失败，请检查网络后重试"); return; }
+  stopFallback();
+  usingFallback = true;
+  const part = activeTab==="must" ? s.must.map(m=>m[0]+"。").join("") : (activeTab==="intro" ? s.intro.join(" ") : s.legend.join(" "));
+  const u = new SpeechSynthesisUtterance(s.name+"。"+part);
+  u.lang="zh-CN"; u.rate=0.95;
+  const vs = synth.getVoices().filter(v=>/zh/i.test(v.lang));
+  const best = vs.find(v=>/Natural|Neural|Online/i.test(v.name)) || vs.find(v=>/Xiaoxiao|Yunxi|晓晓|云希/i.test(v.name)) || vs[0];
+  if(best) u.voice = best;
+  u.onend = ()=>{ fallbackSpeaking=false; setPlaying(false); };
+  u.onerror = ()=>{ fallbackSpeaking=false; setPlaying(false); };
+  fallbackSpeaking = true; setPlaying(true); synth.speak(u);
+  if(!silent) toast("已切换为设备内置语音朗读");
+}
+
+/* ===================== 详情 ===================== */
+function openDetail(id){
+  const s = SPOTS.find(x=>x.id===id);
+  if(!s) return;
+  currentId = id;
+  resetPlayer();
+
+  $("#dImg").src = s.img; $("#dImg").alt = s.name;
+  $("#dKick").textContent = s.kicker;
+  $("#dName").textContent = s.name;
+  $("#dAlias").textContent = s.alias;
+
+  const dist = state.loc ? haversine(state.loc,s) : null;
+  $("#dFacts").innerHTML = [
+    ["分期", s.period], ["主像 / 体量", s.height], ["看点", s.scale],
+    dist!==null ? ["距你", fmtDist(dist)] : ["游线", s.no]
+  ].map(([k,v])=>`<div class="fact"><span>${k}</span><b>${v}</b></div>`).join("");
+
+  $("#mustList").innerHTML = s.must.map(([t,d],i)=>`
+    <div class="must-item"><span class="n">${i+1}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("");
+
+  $("#introBody").innerHTML = s.intro.map((p,i)=>`<p class="${i===0?"first":""}">${p}</p>`).join("")
+    + (s.quote ? `<div class="quote">${s.quote}</div>` : "");
+  $("#legendBody").innerHTML = s.legend.map((p,i)=>`<p class="${i===0?"first":""}">${p}</p>`).join("");
+
+  activeTab = "must";
+  $$(".tab").forEach(t=>t.classList.toggle("on", t.dataset.tab==="must"));
+  $("#paneMust").classList.add("on");
+  $("#paneIntro").classList.remove("on");
+  $("#paneLegend").classList.remove("on");
+
+  au.src = s.audio;
+  $("#barTime").textContent = "0:00 / --:--";
+  $("#barSub").textContent = "真人质感语音 · 必看 / 介绍 / 传说整段朗读";
+
+  const idx = SPOTS.findIndex(x=>x.id===id);
+  const prev = SPOTS[idx-1], next = SPOTS[idx+1];
+  $("#dPrev").style.visibility = prev ? "visible" : "hidden";
+  $("#dNext").style.visibility = next ? "visible" : "hidden";
+  $("#dPrevTxt").textContent = prev ? prev.no : "上一处";
+  $("#dNextTxt").textContent = next ? next.no : "下一处";
+
+  const d = $("#detail");
+  d.classList.add("open"); d.setAttribute("aria-hidden","false"); d.scrollTop = 0;
+  $("#dBar").classList.add("show");
+  document.body.style.overflow = "hidden";
+  history.replaceState(null,"","#/s/"+id);
+}
+
+function closeDetail(){
+  resetPlayer();
+  au.removeAttribute("src");
+  $("#detail").classList.remove("open");
+  $("#detail").setAttribute("aria-hidden","true");
+  $("#dBar").classList.remove("show");
+  document.body.style.overflow = "";
+  history.replaceState(null,"", location.pathname);
+  if(currentId){
+    const el = $(`.spot-card[data-id="${currentId}"]`);
+    if(el) el.scrollIntoView({block:"center",behavior:"smooth"});
+  }
+  currentId = null;
+}
+
+/* ===================== 事件 ===================== */
+$("#btnLoc").addEventListener("click", getLocation);
+$("#btnRoute").addEventListener("click", ()=>{
+  state.loc=null; state.order="route";
+  setLocStatus("已切换为按游览路线（东 → 西）排列");
+  $("#listMode").textContent="东 → 西 游览顺序";
+  $("#recWrap").classList.remove("on");
+  renderList(); toast("已按东→西游览顺序排列");
+});
+$("#btnTop").addEventListener("click", ()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+$$(".tab").forEach(t=>{
+  t.addEventListener("click", ()=>{
+    activeTab = t.dataset.tab;
+    $$(".tab").forEach(x=>x.classList.toggle("on", x===t));
+    $("#paneMust").classList.toggle("on", activeTab==="must");
+    $("#paneIntro").classList.toggle("on", activeTab==="intro");
+    $("#paneLegend").classList.toggle("on", activeTab==="legend");
+  });
+});
+
+$("#btnPlay").addEventListener("click", ()=>{
+  if(fallbackSpeaking){ stopFallback(); setPlaying(false); return; }
+  if(!au.paused){ au.pause(); return; }
+  playAudio();
+});
+
+$("#btnRate").addEventListener("click", ()=>{
+  rateIdx = (rateIdx+1) % RATES.length;
+  $("#btnRate").textContent = RATE_LABELS[rateIdx];
+  au.playbackRate = RATES[rateIdx];
+});
+
+$("#barProg").addEventListener("click", e=>{
+  if(!au.duration) return;
+  const r = e.currentTarget.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+  au.currentTime = p * au.duration;
+});
+
+$("#dBack").addEventListener("click", closeDetail);
+$("#dPrev").addEventListener("click", ()=>{ const i=SPOTS.findIndex(x=>x.id===currentId); if(i>0) openDetail(SPOTS[i-1].id); });
+$("#dNext").addEventListener("click", ()=>{ const i=SPOTS.findIndex(x=>x.id===currentId); if(i<SPOTS.length-1) openDetail(SPOTS[i+1].id); });
+
+document.addEventListener("keydown", e=>{
+  if(e.key==="Escape" && currentId) closeDetail();
+  if(!currentId) return;
+  if(e.key==="ArrowLeft") $("#dPrev").click();
+  if(e.key==="ArrowRight") $("#dNext").click();
+});
+window.addEventListener("pagehide", ()=>{ resetPlayer(); });
+document.addEventListener("visibilitychange", ()=>{ if(document.hidden && currentId) resetPlayer(); });
+
+/* ===================== 初始化 ===================== */
+renderList();
+(function(){
+  const m = location.hash.match(/^#\/s\/(.+)$/);
+  if(m && SPOTS.some(s=>s.id===m[1])) setTimeout(()=>openDetail(m[1]), 60);
+})();
+</script>
+</body>
+</html>
