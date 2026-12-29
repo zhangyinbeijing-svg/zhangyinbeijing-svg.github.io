@@ -102,17 +102,22 @@
   .rec-wrap{margin-top:14px;display:none}
   .rec-wrap.on{display:block}
   .rec-title{font-size:11.5px;color:var(--ink-3);letter-spacing:.1em;margin:0 0 10px}
-  .rec-item{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;
-    border:1px solid var(--line);background:#fff;margin-bottom:10px;transition:transform .15s ease}
+  .rec-item{display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;
+    border:1px solid var(--line);background:#fff;margin-bottom:10px;
+    width:100%;box-sizing:border-box;overflow:hidden;text-align:left;
+    transition:transform .15s ease}
   .rec-item:active{transform:scale(.99)}
-  .rec-item .rank{flex:0 0 26px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  .rec-item .rank{flex:0 0 24px;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;
     font-family:var(--serif);font-weight:700;font-size:12px;background:var(--sand-2);color:var(--clay)}
-  .rec-item img{flex:0 0 62px;width:62px;height:62px;border-radius:10px;object-fit:cover}
-  .rec-item .ri-txt{flex:1;min-width:0}
-  .rec-item .ri-txt b{display:block;font-size:14px;font-family:var(--serif);font-weight:700;letter-spacing:.02em}
-  .rec-item .ri-txt span{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rec-item .dist{flex:0 0 auto;text-align:right;font-size:11px;color:var(--clay);font-weight:600}
-  .rec-item .dist em{display:block;font-style:normal;font-size:10px;color:var(--ink-3);font-weight:400}
+  .rec-item img{flex:0 0 56px;width:56px;height:56px;border-radius:10px;object-fit:cover}
+  .rec-item .ri-txt{flex:1 1 0;min-width:0;overflow:hidden}
+  .rec-item .ri-txt b{display:block;font-size:13.5px;font-family:var(--serif);font-weight:700;letter-spacing:.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rec-item .ri-txt span{display:block;font-size:11px;color:var(--ink-3);margin-top:2px;line-height:1.45;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rec-item .dist{flex:0 0 56px;min-width:0;text-align:right;font-size:11px;color:var(--clay);font-weight:600;
+    line-height:1.4;white-space:nowrap}
+  .rec-item .dist em{display:block;font-style:normal;font-size:9.5px;color:var(--ink-3);font-weight:400}
   .loc-note{font-size:10.5px;color:#a29483;line-height:1.6;margin:6px 0 0}
 
   /* ===== 分期 ===== */
@@ -292,7 +297,7 @@
       <button class="btn-loc ghost" id="btnRoute" style="margin-top:8px">不定位，按游览路线看</button>
       <div class="loc-status" id="locStatus">定位仅在本机计算，不会上传</div>
       <div class="rec-wrap" id="recWrap">
-        <p class="rec-title">离你最近的三处</p>
+        <p class="rec-title" id="recTitle">离你最近的三处</p>
         <div id="recList"></div>
         <p class="loc-note" id="recNote"></p>
       </div>
@@ -343,7 +348,7 @@
 <!-- ===== 详情层 ===== -->
 <div class="detail" id="detail" aria-hidden="true">
   <div class="d-hero">
-    <img id="dImg" src="" alt="" />
+    <img id="dImg" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TWU0bNZN5ofahoxNHoxcss5nnfh" alt="云冈石窟" />
     <button class="d-back" id="dBack" aria-label="返回列表">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg>
     </button>
@@ -704,7 +709,11 @@ function haversine(a,b){
   const s=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLng/2)**2;
   return 2*R*Math.asin(Math.sqrt(s));
 }
-function fmtDist(m){ return m<1000 ? Math.round(m/10)*10+" 米" : (m/1000).toFixed(2)+" 公里"; }
+function fmtDist(m){
+  if(m < 1000) return Math.round(m/10)*10 + " 米";
+  if(m < 10000) return (m/1000).toFixed(1) + " 公里";
+  return Math.round(m/1000) + " 公里";
+}
 function walkMin(m){ return Math.max(1, Math.round(m/75)); }
 function mmss(s){ if(!isFinite(s)||s<0) return "--:--"; s=Math.round(s); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
 let toastTimer=null;
@@ -735,6 +744,7 @@ function renderList(){
         <p>${s.brief}</p>
         <div class="tags">
           ${s.tags.map(t=>`<span class="tag">${t}</span>`).join("")}
+          <span class="tag">语音 ${DUR[s.id]||""}</span>
           ${d!==null?`<span class="tag clay">距你 ${fmtDist(d)}</span>`:""}
         </div>
       </div>
@@ -744,6 +754,7 @@ function renderList(){
 }
 
 /* ===================== 定位 ===================== */
+const DUR = {entrance:"1:22",c03:"1:06",c05:"0:50",c06:"1:03",c0708:"1:01",c0910:"1:04",c12:"0:59",c13:"0:52",c18:"1:04",c19:"0:57",c20:"1:21"};
 const ENTRANCE={lat:40.11005,lng:113.12867};
 function setLocStatus(t,e){ const el=$("#locStatus"); el.textContent=t; el.classList.toggle("err",!!e); }
 
@@ -752,12 +763,14 @@ function renderRec(){
   if(!state.loc){ wrap.classList.remove("on"); return; }
   const ranked = SPOTS.map(s=>({s,d:haversine(state.loc,s)})).sort((a,b)=>a.d-b.d);
   const top = ranked.slice(0,3);
+  const near = ranked[0].d < 3000;
+  $("#recTitle").textContent = near ? "离你最近的三处" : "你不在景区内 · 先认认这三处";
   $("#recList").innerHTML = top.map((o,i)=>`
     <button class="rec-item" data-id="${o.s.id}">
       <span class="rank">${i+1}</span>
       <img src="${o.s.img}" alt="${o.s.name}" loading="lazy" />
       <span class="ri-txt"><b>${o.s.name}</b><span>${o.s.no} · ${o.s.brief}</span></span>
-      <span class="dist">${fmtDist(o.d)}<em>步行约 ${walkMin(o.d)} 分钟</em></span>
+      <span class="dist">${fmtDist(o.d)}<em>${o.d<3000 ? "步行约 "+walkMin(o.d)+" 分钟" : "不在景区内"}</em></span>
     </button>`).join("");
   $$(".rec-item").forEach(el=>el.addEventListener("click",()=>openDetail(el.dataset.id)));
   const n=top[0];
@@ -883,7 +896,7 @@ function openDetail(id){
   $("#paneLegend").classList.remove("on");
 
   au.src = s.audio;
-  $("#barTime").textContent = "0:00 / --:--";
+  $("#barTime").textContent = "0:00 / " + (DUR[s.id] || "--:--");
   $("#barSub").textContent = "真人质感语音 · 必看 / 介绍 / 传说整段朗读";
 
   const idx = SPOTS.findIndex(x=>x.id===id);
