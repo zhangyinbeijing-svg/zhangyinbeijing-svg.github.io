@@ -170,6 +170,9 @@
   .d-back{position:absolute;left:14px;top:14px;z-index:3;width:36px;height:36px;border-radius:50%;
     display:grid;place-items:center;color:#fff;background:rgba(30,22,14,.42);backdrop-filter:blur(8px);
     border:1px solid rgba(255,255,255,.25)}
+  .d-frommap{position:absolute;left:58px;top:18px;z-index:3;font-size:11.5px;color:#fff;
+    background:rgba(30,22,14,.42);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);
+    padding:6px 11px;border-radius:999px;line-height:1.4;letter-spacing:.02em}
   .d-title{position:absolute;left:18px;right:18px;bottom:16px;z-index:3;color:#fff}
   .d-title .kick{font-size:10.5px;letter-spacing:.26em;opacity:.85;margin-bottom:6px}
   .d-title h2{font-family:var(--serif);font-size:28px;font-weight:900;margin:0;letter-spacing:.06em;
@@ -244,6 +247,63 @@
     font-size:11.5px;color:var(--ink-2);font-weight:600}
   .bar-sub{margin-top:5px;font-size:9.5px;color:#a89b88;text-align:center;letter-spacing:.06em}
 
+  /* ===== 导览图 ===== */
+  .map-card{border:1px solid var(--line);border-radius:var(--radius);background:#fffdf8;box-shadow:var(--shadow);padding:12px}
+  .map-mini{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);
+    background:#fbf6ea;padding:0;line-height:0;cursor:zoom-in}
+  .map-mini img.mini-img{width:100%;height:auto;display:block}
+  .mini-layer{position:absolute;inset:0}
+  .mini-pin{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;
+    background:#b06a34;box-shadow:0 0 0 1px rgba(255,255,255,.75)}
+  .mini-pin.must{background:#9c2f20;width:6.5px;height:6.5px;margin:-3.25px 0 0 -3.25px}
+  .mini-pin.aux{background:#2f6f63}
+  .mini-me{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
+    background:#c0392b;border:1.5px solid #fff;box-shadow:0 0 0 3px rgba(192,57,43,.22)}
+  .map-badge{position:absolute;right:8px;top:8px;background:rgba(44,35,26,.80);color:#fff;
+    font-size:11px;padding:5px 10px;border-radius:999px;letter-spacing:.02em;line-height:1.4}
+  .map-tip{margin:8px 2px 0;font-size:11px;color:var(--ink-3);line-height:1.7}
+
+  .zoom{position:fixed;inset:0;z-index:130;background:#f0e9da;display:none;flex-direction:column}
+  .zoom.on{display:flex}
+  .z-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fffdf8;border-bottom:1px solid var(--line)}
+  .z-bar .z-title{flex:1;font-size:13px;color:var(--ink);letter-spacing:.04em}
+  .z-bar button{border:1px solid var(--line);background:#fdf8ee;color:var(--ink-2);border-radius:9px;
+    min-width:34px;height:32px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+  .z-bar .z-close{font-size:18px;min-width:36px}
+  .z-stage{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#f0e9da;position:relative}
+  .z-inner{position:relative;line-height:0}
+  .z-inner img.z-map{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+  .z-pin{position:absolute;width:0;height:0;cursor:pointer;line-height:1}
+  .z-pin .dot{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;background:#fffaf0;border:2px solid #a8642f;
+    box-shadow:0 1px 4px rgba(60,40,20,.28);display:flex;align-items:center;justify-content:center;
+    font-size:9px;font-weight:700;color:#7a4b25;font-family:var(--sans);letter-spacing:-.4px}
+  .z-pin.must .dot{background:#fdf1e3;border-color:#9c2f20;color:#8c2a1c}
+  .z-pin.aux .dot{border-color:#2f6f63;color:#245a50;background:#f4faf7}
+  .z-pin .pin-lbl{position:absolute;left:50%;transform:translateX(-50%);top:13px;
+    background:rgba(255,252,244,.95);border:1px solid rgba(176,112,58,.45);
+    color:#463829;font-size:11px;padding:2px 6px;border-radius:7px;white-space:nowrap;
+    box-shadow:0 1px 3px rgba(60,40,20,.16);opacity:0;transition:opacity .18s;pointer-events:none;line-height:1.5}
+  .z-pin.anch .pin-lbl{opacity:1}
+  .z-pin:active .dot{transform:scale(.92)}
+  .z-pin:focus{outline:none}
+  .z-pin:focus .dot{box-shadow:0 0 0 3px rgba(176,112,58,.35),0 1px 4px rgba(60,40,20,.28)}
+  .z-me{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+  .z-me .z-me-dot{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;
+    background:#c0392b;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.3)}
+  .z-me .z-me-wave{position:absolute;left:-19px;top:-19px;width:38px;height:38px;border-radius:50%;
+    background:rgba(192,57,43,.28);animation:mePulse 2.2s ease-out infinite}
+  .z-me .z-me-pill{position:absolute;left:14px;top:-13px;white-space:nowrap;background:#fff6f1;
+    border:1px solid #dda595;color:#9c2f20;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+  @keyframes mePulse{0%{transform:scale(.5);opacity:.55}70%{transform:scale(1.35);opacity:0}100%{opacity:0}}
+  .z-far{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(34px + env(safe-area-inset-bottom));background:rgba(255,250,240,.97);
+    border:1px solid #d8b783;color:#8a5a2c;font-size:11.5px;padding:6px 12px;border-radius:999px;
+    line-height:1.5;white-space:nowrap;box-shadow:0 2px 8px rgba(60,40,20,.14)}
+  .z-tip{font-size:11px;color:var(--ink-3);text-align:center;padding:7px 12px calc(7px + env(safe-area-inset-bottom));background:#fffdf8;border-top:1px solid var(--line)}
+
+  .list-note{margin:-4px 0 14px;font-size:11.5px;color:var(--ink-3);line-height:1.75;
+    background:#fbf6ea;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .list-note b{color:var(--clay)}
+
   .toast{position:fixed;left:50%;bottom:120px;transform:translate(-50%,20px);background:rgba(35,27,19,.86);
     color:#fff;font-size:12.5px;padding:9px 16px;border-radius:999px;z-index:90;opacity:0;pointer-events:none;
     transition:all .26s ease;max-width:86%;text-align:center}
@@ -276,6 +336,18 @@
     <div class="stat"><b>254</b><span>大小窟龛</span></div>
     <div class="stat"><b>5.9万</b><span>造像尊数</span></div>
     <div class="stat"><b>1公里</b><span>崖面绵延</span></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>导览图</h2><div class="note right">自东向西 · 崖面约 1 公里</div></div>
+    <div class="map-card">
+      <div class="map-mini" id="mapMini" role="button" tabindex="0" aria-label="放大查看景区导览图">
+        <img class="mini-img" id="miniImg" alt="云冈石窟景区导览图">
+        <div class="mini-layer" id="miniLayer"></div>
+        <span class="map-badge">点击放大 · 点窟号进详情</span>
+      </div>
+      <p class="map-tip">底图为景区导览图，点位按图面位置标定；现场以标识为准。</p>
+    </div>
   </section>
 
   <section class="sec">
@@ -324,6 +396,7 @@
 
   <section class="sec">
     <div class="sec-head"><h2>景点一览</h2><div class="note right" id="listMode">东 → 西 游览顺序</div></div>
+    <p class="list-note">云冈现存<b>主要洞窟 45 个</b>、大小窟龛 254 处、造像约 5.9 万尊。本页沿游线精选 <b>21 处</b>：东部 1—4 窟、中部 5—13 窟、西部 14—20 窟，另加第 21—45 窟西部窟群、云冈博物馆与文创书房。</p>
     <div class="list" id="spotList"></div>
   </section>
 
@@ -352,6 +425,7 @@
     <button class="d-back" id="dBack" aria-label="返回列表">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg>
     </button>
+    <button class="d-frommap" id="dFromMap" style="display:none">← 回到导览图</button>
     <div class="d-title">
       <div class="kick" id="dKick">第 20 窟</div>
       <h2 id="dName">露天大佛</h2>
@@ -416,6 +490,26 @@
 <audio id="au" preload="metadata"></audio>
 <div class="toast" id="toast"></div>
 
+<div class="zoom" id="zoom" aria-hidden="true">
+  <div class="z-bar">
+    <button class="z-close" id="zClose" aria-label="关闭">×</button>
+    <div class="z-title">云冈石窟导览图 · 可缩放</div>
+    <button id="zLoc" aria-label="标出我的位置">定位</button>
+    <button id="zOut" aria-label="缩小">−</button>
+    <button id="zIn" aria-label="放大">＋</button>
+    <button id="zFit" aria-label="适配屏幕">适配</button>
+  </div>
+  <div class="z-stage" id="zStage">
+    <div class="z-inner" id="zInner">
+      <img class="z-map" id="zMap" alt="云冈石窟景区导览图">
+      <div class="z-pins" id="zPins"></div>
+      <div class="z-me" id="zMe" style="display:none"></div>
+    </div>
+    <div class="z-far" id="zFar" style="display:none"></div>
+  </div>
+  <div class="z-tip">双指缩放 · 单指拖动 · 双击放大；点窟号圆点看详情，看完按返回回到这张图</div>
+</div>
+
 <script>
 /* ===================== 数据 ===================== */
 const IMG = "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/";
@@ -448,6 +542,32 @@ const SPOTS = [
     quote:"\"凿山石壁，开窟五所，镌建佛像各一。高者七十尺，次六十尺，雕饰奇伟，冠于一世。\"——《魏书·释老志》"
   },
   {
+    id:"c0102", no:"第 1、2 窟", name:"石鼓洞 · 寒泉洞", alias:"云冈最早的双窟 · 塔庙窟",
+    kicker:"东部窟区 · 第 1、2 窟", period:"中期 471—494", height:"塔柱 2—3 层", scale:"云冈最早双窟",
+    img: IMG+"XpkLb6Zw1oR33xxHMa8cWsDjnbd",
+    audio: AUD+"V7SgbETgwot4MpxqGjgcib4An4c",
+    lat:40.11018, lng:113.12755,
+    brief:"同形同制的塔庙双窟：一个叩地如鼓，一个常年渗泉，明清合称“石鼓寒泉”，列云中八景。",
+    tags:["最早双窟","仿木塔柱","石鼓寒泉"],
+    must:[
+      ["第 1 窟中心方塔","上下两层，塔檐、瓦垄、椽头、斗拱全是仿木雕刻——梁思成当年把它当作北魏木构的“石头标本”。"],
+      ["塔顶八龙与须弥山","第 1 窟塔顶蛟龙盘绕、须弥山逶迤起伏，得抬头才看得见。"],
+      ["第 2 窟三级方塔","层层出檐，上层四角镂出八角棱柱，形成周匝回廊，可绕塔一周。"],
+      ["门拱双龙","第 1 窟门拱顶部雌雄二龙缠绕，是云冈孤例；门两侧金刚力士怒目，气势也别错过。"],
+      ["石鼓与寒泉","轻叩第 1 窟地面有闷响；第 2 窟北壁西端旧有细泉，水映塔柱，称“倒栽塔”。"]
+    ],
+    intro:[
+      "第 1、2 窟位于石窟群最东端，约开凿于 471—494 年，是云冈最早的一组双窟：同形同制，方形平顶，中心塔柱直达窟顶，四壁开龛，僧人可绕塔参禅，是典型的塔庙窟。两窟外壁东西两侧各残存一座单层方形佛塔；据考证辽代以前窟前曾建护国寺，为云冈十寺之一。",
+      "第 1 窟俗称石鼓洞。中心方塔分上下两层，塔檐、瓦垄、椽头、斗拱皆仿木构；北壁明间主像为高 3.15 米的交脚弥勒，两侧为思惟菩萨；东壁下层存《睒子本生》浮雕，讲的是孝养双亲的故事。门拱顶部二龙缠绕，为云冈仅有的一例。",
+      "第 2 窟俗称寒泉洞。三级方塔居中，塔面刻出瓦筒、檐椽、斗拱，上层四角镂出八角棱柱，绕塔可走一圈回廊；四壁自上层天宫伎乐列龛往下，依次是垂幔、禅定坐佛、大型列龛与长卷式故事，东壁下层浮雕太子“箭射铁鼓”。北壁西端旧有细泉常年涌出，水面倒映塔柱，得名“倒栽塔”；明清把两窟合称“石鼓寒泉”，列入云中八景，窟外尚存“山水有清音”“云深处”两处题刻。"
+    ],
+    legend:[
+      "石鼓声：老辈人说轻叩地面咚咚作响，是底下空腔在应声；也有人说，那是北魏工匠的凿石声一直没停。",
+      "倒栽塔：泉水积在窟里，塔柱倒影映在水面上，像塔从水里长出来，于是有了“石鼓寒泉倒栽塔”这句老话。"
+    ],
+    quote:"第 1、2 窟是 1960 年代云冈保护试验的起点：锚杆牵拉、环氧灌浆、传统勾缝，这套办法后来用到了大足、龙门、麦积山。"
+  },
+  {
     id:"c03", no:"第 3 窟", name:"灵岩寺洞", alias:"云冈最大的洞窟 · 未完工的巨制",
     kicker:"东部窟区 · 第 3 窟", period:"中期（未完工）", height:"主尊约 10 米", scale:"云冈最大洞窟",
     img: IMG+"YvzobfYZLopTTxxtcLXcZiVvnPb",
@@ -471,6 +591,32 @@ const SPOTS = [
       "还有一说更传奇——北魏时的灵岩寺香火极盛，文献称寺中一场法会可容三千余人，山前钟磬声能传到十里外的武州川。如今抬头只见 12 个空空的梁孔，风一过，像还留着当年挂檐铃的位置。"
     ],
     quote:"原为大型塔庙窟设计，凿于迁洛之前，因工程浩大而未竟——云冈的\"断章\"，也是它最动人的部分。"
+  },
+  {
+    id:"c04", no:"第 4 窟", name:"塔庙窟 · 未完工", alias:"一门两窗 · 云冈最晚题记",
+    kicker:"东部窟区 · 第 4 窟", period:"晚期 494—525", height:"中心塔柱四面造像", scale:"一门两窗孤例",
+    img: IMG+"U07nbSyt6o72iZxf2OOcIU6pnjc",
+    audio: AUD+"DucmbquM4oYVTUxDC6tcYJUoncb",
+    lat:40.10997, lng:113.12615,
+    brief:"窟门与两个明窗呈倒品字，工程中途停下的塔庙窟，留着云冈最晚的一方北魏题记。",
+    tags:["一门两窗","未完工","正光题记"],
+    must:[
+      ["倒品字三门","窟门上方左右各开明窗，是云冈解决窟内采光的唯一做法，进门先回头看一眼光从哪来。"],
+      ["中心塔柱","四面各雕一佛二菩萨；南北两面另雕六尊立佛，东西两面各三尊。"],
+      ["正光题记","南壁窟门上方的《为亡夫侍中造像记》，约 520—525 年，云冈已知最晚的北魏铭记。"],
+      ["窟顶团莲与飞天","东端残存一团莲与一身飞天，站在窟中央抬头找。"],
+      ["地面","坑洼不平，是工程未完成最直接的证据——别只看墙，低头看地。"]
+    ],
+    intro:[
+      "第 4 窟紧邻第 3 窟西侧，是云冈晚期的塔庙窟：一门两窗，窟门与两个明窗呈倒“品”字，中心方形塔柱直抵窟顶。因工程未按计划完成，窟内外地面凹凸不平，整体显得零乱，却是看懂“窟是怎么凿出来的”最好的样本。",
+      "塔柱四面造像均为一佛二菩萨；南北两面各雕六尊立佛，东西两面各三尊。四壁为千佛龛与佛传浮雕，风化严重，东壁交脚弥勒的轮廓保存相对完整，窟顶东端尚可见团莲与一身飞天。",
+      "南壁窟门上方原有正光年间（520—525）《为亡夫侍中造像记》，约百余字，是云冈已知最晚的北魏造像铭记——云冈大规模营建的句号，就落在这行字上，如今字迹已极难辨认。"
+    ],
+    legend:[
+      "导游常说，看第 4 窟要看“半成品”：别处看到的是完成态，这里能看到石头怎么被一层层剥开，凿痕还留着。",
+      "也有人说，这窟是为一位亡夫祈福凿的，题记里“为亡夫”三个字，被念了一千五百年。"
+    ],
+    quote:"两窗一通，是晚期工匠给洞窟“开灯”的办法。"
   },
   {
     id:"c05", no:"第 5 窟", name:"大佛洞", alias:"云冈第一大佛 · 17 米",
@@ -575,6 +721,32 @@ const SPOTS = [
     quote:"第 9、10 窟的双窟形制、仿木构屋形龛与中西合璧的柱头，是佛教艺术中国化进程的直观标本。"
   },
   {
+    id:"c11", no:"第 11 窟", name:"接引佛洞", alias:"五华洞 · 最早的塔柱纪年",
+    kicker:"中部窟区 · 第 11 窟", period:"中期 471—494", height:"塔柱 13 米", scale:"纪年题记最多",
+    img: IMG+"N7etblp1coYhQ1xt9bgcHOMDn8d",
+    audio: AUD+"MyP6bwXmzoiuTrxOW4acizcWnNg",
+    lat:40.10982, lng:113.12405,
+    brief:"13 米塔柱四面立佛，东壁太和七年题记 337 字，是云冈最早也最长的一方魏碑。",
+    tags:["中心塔柱","太和七年题记","七立佛"],
+    must:[
+      ["13 米塔柱","下层四面各一立佛，高约 8 米；正面立佛两侧胁侍菩萨细颈瘦腰，是辽代补凿的。"],
+      ["太和七年题记","东壁上层，337 字，云冈现存最早、文字最多的造像题记，平城魏碑代表。"],
+      ["七立佛","西壁屋形大龛，波状发式、面型丰润、衣饰飘逸，七尊并排而立。"],
+      ["不对称的四壁","民间信众各自出资凿龛，龛制纷杂、无统一规制——这一窟的“乱”是有理由的。"],
+      ["低拱门与低地面","拱门仅高 3 米、窟内地面高低不平，都是地面降层工序未完成的痕迹。"]
+    ],
+    intro:[
+      "第 11 窟又名接引佛洞，与第 12、13 窟为一组三窟，同属“五华洞”。它是云冈最早采用中心塔柱的洞窟：塔柱高 13 米，上下两层，下层四面各雕一立佛（高约 8 米），上层南面为交脚菩萨、其余三面小立像，样式朴拙简约。",
+      "窟内是云冈纪年造像最多的洞窟：东壁太和七年（483）题记 337 字，为现存最早、文字最多的造像题记，书体端朴高古，是平城魏碑的精品；明窗东壁太和十九年题铭龛、窟外太和十三年题铭龛，分别成为云冈中期与晚期分期的标尺。",
+      "西壁屋形大龛内七立佛波状发式、面型丰润、华衣飘逸；四壁龛制纷杂、布局不对称，多系民间集资续凿而成。窟内地面高低不平、拱门仅高 3 米，也都是当年地面降层工序未完成的痕迹。"
+    ],
+    legend:[
+      "传说当年朝廷允准民间在武州山造像，消息一传开，香客排着队来认龛，各出各的钱、各凿各的像，才留下这一窟的参差。",
+      "也有人说，第 11 窟是“赶工”的窟：大像没来得及统一规划，反倒成了云冈龛像样式最全的一间库房。"
+    ],
+    quote:"第 11 窟的题记，是给云冈分期断代立标尺的三块石头之一。"
+  },
+  {
     id:"c12", no:"第 12 窟", name:"音乐窟", alias:"佛籁洞 · 一座北魏乐队",
     kicker:"中部窟区 · 第 12 窟", period:"中期", height:"—", scale:"乐舞造像最集中",
     img: IMG+"KQSObIHvZo89ZlxX2gcc1hmGnJF",
@@ -623,6 +795,107 @@ const SPOTS = [
       "也有人说，看这尊菩萨要看两处——先看菩萨低垂的眼，再看力士绷紧的臂。一看慈悲，一看用力，云冈的动人之处就在这一柔一刚之间。"
     ],
     quote:"第 11、12、13 窟为同时设计开凿的一组三窟，外立壁对称布局，第 12 窟居中。"
+  },
+  {
+    id:"c14", no:"第 14 窟", name:"千佛柱 · 四柱式", alias:"晚期 · 坍塌最重的窟",
+    kicker:"西部窟区 · 第 14 窟", period:"晚期 494—525", height:"现存造像 1431 尊", scale:"四柱式孤例",
+    img: IMG+"IDdhb3cBKopBFTxMBikcOl4Fnr1",
+    audio: AUD+"SvcebKZj8oIiOixHqX7cWUv8nwf",
+    lat:40.10976, lng:113.12362,
+    brief:"四柱分前后室的晚期窟，坍塌后于 1994 年复原立柱，柱身密布千佛。",
+    tags:["四柱式","千佛柱","维摩经变"],
+    must:[
+      ["千佛方柱","柱身满雕小佛，下半四面凿小龛，是看晚期工艺最清楚的样本。"],
+      ["维摩诘经变","西壁下层，仅 0.3 平方米，刻维摩、文殊与中间一尊托钵立菩萨。"],
+      ["佛足与莲台","1993 年清理地面时出土，说明这里原有一尊 7 米以上的立佛。"],
+      ["1994 年复原的立柱","看得出哪一根是后补的——保护的分寸，全在这一根柱子上。"]
+    ],
+    intro:[
+      "第 14 窟位于西部窟区东端，开凿于 494—525 年。平面方形、平顶，前檐两柱分三间，窟内两根千佛方柱把洞室分为前后两室——这种四柱式在云冈独一无二。",
+      "因开凿在自然山坡斜面之下，窟内渗水极重，南壁与部分窟顶早年坍塌，是云冈毁坏最重的主要洞窟之一，现存各类造像 1431 尊。1994 年依据旧有痕迹复原了前列柱与西柱，窟形才重新立起来。",
+      "西壁保存较好：坐佛、二佛并坐、交脚弥勒、供养天人、胡服供养人、博山炉、覆钵塔层层排列；下层有一幅仅 0.3 平方米的浅浮雕，刻的是《维摩诘经》里文殊问疾的场面。东壁千佛柱与五佛并坐尚可辨。造像褒衣博带、秀骨清像，汉化特征鲜明。"
+    ],
+    legend:[
+      "导游爱说这窟是“云冈的病历”：渗水、坍塌、补砌、复原，一千五百年的伤全写在石头上。",
+      "也有人说，1993 年那双从土里露出来的佛足，是佛像留给后人的一个脚印——主尊早没了，脚还站在原地。"
+    ],
+    quote:"1993 年窟内地面考古，一双佛足与高浮雕莲花台面重见天日，主尊原高应在 7.5 米以上。"
+  },
+  {
+    id:"c15", no:"第 15 窟", name:"万佛洞", alias:"8900 尊小佛 · 密度之最",
+    kicker:"西部窟区 · 第 15 窟", period:"晚期 494—525", height:"造像 8900 余尊", scale:"造像最多",
+    img: IMG+"QJ6ibsmq7ooXi0xuuDkcnWoGnQp",
+    audio: AUD+"NjvobcXRJo0T9vx1ir6c1BJvn9d",
+    lat:40.10974, lng:113.12350,
+    brief:"四壁横成行、竖成列排满小佛，现存 8900 余尊，占全山造像近六分之一。",
+    tags:["万佛洞","千佛列阵","鱼鸟水藻"],
+    must:[
+      ["千佛列阵","四壁密排坐佛小龛，横竖对齐，是“十方化佛”的直观图解——退两步看整体，比贴近看更震撼。"],
+      ["鱼鸟水藻","西壁中层两个圆拱龛上方：两方水池、水草、游鱼、飞鸟，是云冈唯一的自然小景。"],
+      ["龛额飞天乐伎","持柷、细腰鼓、箜篌、阮咸、横笛、筚篥，和水波同一个节奏。"],
+      ["北壁上下两龛","上为盝形帷幕龛内的交脚弥勒，下为圆拱龛内二佛并坐。"]
+    ],
+    intro:[
+      "第 15 窟俗称万佛洞，是云冈晚期典型的千佛洞：方形单室，窟门与明窗都窄小，四壁雕满横竖排列整齐的坐佛小龛，现存造像 8900 余尊，是全山保存佛像最多的洞窟。",
+      "这些象征释迦分身的十方化佛，排列有序、构图严谨。北壁除千佛外，上为盝形帷幕龛内的交脚弥勒，下为圆拱龛内的二佛并坐；东西两壁中层的外方内圆重龛，是晚期龛形的新设计。",
+      "最动人的一组在西壁中层两个圆拱龛：龛上雕飞天乐伎，龛下二狮护博山炉，两侧以曲线勾出两方水池，水草荡漾、游鱼穿梭、飞鸟嬉戏——“沙鸥翔集，鱼跃于渊”被刻在了石头上，是云冈石窟中的唯一。"
+    ],
+    legend:[
+      "民间说这窟是给没人供养的亡者点名的：一尊小佛一个名字，数不清，就都算上了。",
+      "也有人试过：站在窟中央原地转一圈，怎么数都对不上同一个数——风化的、补刻的、后来凿掉的，全混在一起了。"
+    ],
+    quote:"据 1958 年统计，第 15 窟大小造像共 8900 尊；云冈全山约 5.9 万尊，这里占了近六分之一。"
+  },
+  {
+    id:"c16", no:"第 16 窟", name:"立佛洞", alias:"昙曜五窟 · 唯一穿汉服的大佛",
+    kicker:"西部窟区 · 第 16 窟", period:"早期 460—470", height:"13.5 米", scale:"昙曜五窟东端",
+    img: IMG+"KVg5bgS1MoixlOxMwjocNkhUnNe",
+    audio: AUD+"FuIOb8GEgoJbbsxRz1YcdRwnngb",
+    lat:40.10974, lng:113.12325,
+    brief:"13.5 米释迦立佛，褒衣博带、胸前结带，是五窟里唯一换上汉式袈裟的大佛。",
+    tags:["13.5 米","褒衣博带","千佛壁"],
+    must:[
+      ["褒衣博带","双领下垂、胸前结带，和西边几窟的袒右袈裟形成鲜明对照，一眼看得出“改过衣服”。"],
+      ["一张清秀的脸","波纹发髻、面貌清秀，被誉为五窟中最“中国”的一张脸。"],
+      ["满壁千佛","早期洞窟也大面积安排千佛，抬头看窟顶与侧壁。"],
+      ["第 16-1 窟","窟门外东侧，三个龛被整块凿走，是上世纪文物流失的现场。"]
+    ],
+    intro:[
+      "第 16 窟位于昙曜五窟最东端，平面椭圆形、穹隆顶，主尊为释迦立佛，高 13.5 米：波纹状发髻、面貌清秀、身材挺拔，立于莲花座上。",
+      "佛穿褒衣博带式袈裟，胸前结带下垂，是太和年间推行汉化后的服制，也是五窟主尊中唯一着汉装的一尊；一般认为对应文成帝拓跋濬。壁面大面积雕千佛，是早期洞窟的共同特征。",
+      "窟门外东侧的第 16-1 窟，北壁三层龛像中有三个佛龛成了不规则的大窟窿——并非自然坍塌，而是 20 世纪上半叶被盗凿的痕迹；纽约大都会博物馆与巴黎色努斯基博物馆藏有出自此窟的交脚菩萨像。"
+    ],
+    legend:[
+      "民间说，这尊佛的脸是照着皇帝的样子刻的：佛即帝、帝即佛，所以眉眼间有帝王气。",
+      "也有人说，五窟里只有这一尊“换了衣服”，是皇帝想让人看见自己已经成了中原的天子。"
+    ],
+    quote:"第 16 窟是昙曜五窟中最晚完工的一窟，也是服饰汉化最彻底的一窟。"
+  },
+  {
+    id:"c17", no:"第 17 窟", name:"弥勒三尊洞", alias:"交脚弥勒 · 15.6 米",
+    kicker:"西部窟区 · 第 17 窟", period:"早期 460—470", height:"15.6 米", scale:"异域气息最浓",
+    img: IMG+"H31FbcXDPocaBdx8E90ciBwBnme",
+    audio: AUD+"RRXPb4FhWoxuhPx0wLWcSfTInad",
+    lat:40.10973, lng:113.12310,
+    brief:"菩萨装的交脚弥勒高 15.6 米，宝冠、蛇饰、狮子座，云冈最“西域”的一尊大像。",
+    tags:["交脚弥勒","狮子座","太和十三年龛"],
+    must:[
+      ["交脚弥勒","宝冠、项圈、蛇形胸饰、臂钏，斜披络腋、束腰收腹，下穿羊肠大裙。"],
+      ["狮子座","须弥座两侧的狮子，是判断“这是弥勒不是佛”的关键。"],
+      ["供养天","西壁立佛背光外缘，单腿半跪、双手捧莲，姿态极轻。"],
+      ["太和十三年龛","明窗东壁，487 年，是云冈分期断代的重要标尺。"],
+      ["低下去的地面","窟内地面比窟外低，是工匠发现窟不够高之后的应变。"]
+    ],
+    intro:[
+      "第 17 窟与第 16 窟为一组，主尊是菩萨装的交脚弥勒，高 15.6 米：头戴宝冠，胸佩蛇饰与短璎珞，臂着钏，斜披络腋、束腰收腹，下穿羊肠长裙，坐于狮子座上，异域情调浓郁。",
+      "这窟的地面低于窟外，是施工中的应变：雕到腿部时发现窟高不够，工匠索性把地面往下挖，才把交脚菩萨容纳进来。主尊面部、双臂与背光多已崩毁，腿部雕造尚未完工。",
+      "西壁立佛面庞浑圆，背光外缘的供养天单腿半跪、双手捧莲；东壁坐佛双肩齐挺、刀法娴熟；四壁以千佛为主，清简劲直。明窗东壁太和十三年（487）造像龛，是云冈分期断代的重要标尺。"
+    ],
+    legend:[
+      "老导游说这窟是“往下挖出来的”：菩萨太大、窟太矮，工匠没改菩萨，改的是地——把地面往下凿了几尺。",
+      "也有人说，交脚而坐的弥勒是“还没起身的未来佛”，所以他垂着腿，等着下生人间。"
+    ],
+    quote:"云冈的工匠遇到尺寸不合，先改空间，不改造像。"
   },
   {
     id:"c18", no:"第 18 窟", name:"千佛袈裟", alias:"昙曜五窟之一 · 忏悔窟",
@@ -697,6 +970,81 @@ const SPOTS = [
       "考证的说法更冷静：横贯武州山中部的紫红色软松岩层结构疏松、遇水易解，支撑不了上方重量；北魏延昌元年（512 年）大同盆地那场约八级的大地震，则被认为是压垮龛像的最后一击。故事与考证，各有各的道理——站在佛前，两种说法可以同时听着。"
     ],
     quote:"\"影中金像，露天而坐\"——今天第 20 窟的外观，大体维持了震后与崩塌后的样貌。"
+  },
+  {
+    id:"c38", no:"第 21—45 窟", name:"西部窟群", alias:"晚期民间凿窟 · 千佛崖",
+    kicker:"西部窟区 · 第 21—45 窟", period:"晚期 494—524", height:"中小型窟龛 200 余处", scale:"晚期窟群",
+    img: IMG+"R30Sb1u4Qo7nsTxWS9AcjT9nnAf",
+    audio: AUD+"QQoxbUnp3ogLX8xHkeXco9gVnkg",
+    lat:40.10952, lng:113.12190,
+    brief:"迁都洛阳后民间接力凿成的三十余年，秀骨清像与繁密龛楣都集中在这一片。",
+    tags:["晚期窟群","第 38 窟","第 39 窟塔柱"],
+    must:[
+      ["第 38 窟","窟口小、内里精，窟顶雕刻是全山最精彩的一批；窟门上存三百余字开窟题记。"],
+      ["第 39 窟","西区最大的窟，内有五层中心塔柱，中国营造学社当年重点考察过。"],
+      ["龛楣与飞天","长裙裹足、衣带当风，是“秀骨清像”的标本，凑近看线条。"],
+      ["看风化","晚期小窟多无窟檐保护，风化本身就是一层年轮——不必找完整，看变化。"]
+    ],
+    intro:[
+      "第 20 窟以西，是第 21 至 45 窟组成的西部窟群，连同第 4、14、15 窟与第 11 窟以西崖面上的小龛，约 200 余座中小型窟龛，开凿于 494—524 年，是孝文帝迁都洛阳之后，留居平城的中下层官吏与民间邑义接力凿成的。",
+      "形制以单窟为主，不再成组；四壁三龛、三壁重龛是流行样式，题材多见三世佛、释迦弥勒、释迦多宝并坐与文殊维摩。造像一律褒衣博带、面瘦颈长、肩窄下削，即“秀骨清像”，龛楣帐饰则日趋繁密。",
+      "两处别错过：第 38 窟虽小，窟顶雕刻构图紧凑、线条生动，窟门上方存三百余字开窟题记；第 39 窟是西区规模最大的洞窟，内有五层中心塔柱，中国营造学社曾重点考察。这一片也是龙门石窟北魏窟的直接样本。"
+    ],
+    legend:[
+      "民间把这一片叫“千佛崖”，说是一个村一个村凑钱凿的，谁家出得多，龛就大一点。",
+      "也有人说，皇家停工之后石匠没有走，他们把给皇帝的手艺，转手给了隔壁的县令和乡绅。"
+    ],
+    quote:"晚期窟龛把云冈的“中国化”走完了：从西来像法到秀骨清像，只用了六十四年。"
+  },
+  {
+    id:"museum", no:"博物馆", name:"云冈博物馆", alias:"半地下的忍冬纹波浪",
+    kicker:"景区西侧 · 石窟群之后", period:"现代", height:"建筑面积 6640 ㎡", scale:"馆藏 3000 余件",
+    img: IMG+"Nlaubml4IopiDmxmsG7cXzoUnQf",
+    audio: AUD+"TzHJbYzifo9R43xavQxcnZXqnph",
+    lat:40.10920, lng:113.12060,
+    brief:"屋顶是忍冬纹的波浪，馆里放着从窟前土里挖出来的佛足、衣纹石与辽金寺院旧物。",
+    tags:["专题馆","第 20 窟复制","考古出土"],
+    must:[
+      ["波浪屋顶","4 米宽、40 米跨的拱形单元交错排列，半地下、地上最高仅 5.8 米，几乎埋进山体。"],
+      ["第 20 窟大佛复制","等比例，可以平视看衣纹与手印——窟里仰拍看不到的角度，这里都有。"],
+      ["出土佛足与衣纹石","能和你刚在第 20 窟前看到的残件对上号。"],
+      ["时光隧道与 70 米长屏","重现北魏皇家礼佛的场面，走完再回看石窟，顺序会清楚很多。"]
+    ],
+    intro:[
+      "云冈博物馆位于石窟群西侧，由建筑师程大鹏设计：4 米宽、40 米跨的拱形单元交错排列，屋顶形成忍冬纹的波浪；半地下式，地下 6 米、地上最高 5.8 米，建筑面积 6640 平方米。",
+      "馆藏 3000 余件，以窟前与山顶考古发掘出土的文物为主：北魏洞窟坍塌脱落的石雕残件、辽金时期云冈寺院的生活用具，另有部分大同征集的北魏墓葬文物。",
+      "展陈用实物、图版、绘画与模型结合，前厅有第 20 窟大佛的等比例复制，主展厅设“时光隧道”与 70 米长多媒体屏，重现北魏皇家礼佛的场面。看完窟再来，很多在窟里看不清的细节都会对上。"
+    ],
+    legend:[
+      "讲解员常说，博物馆是“云冈的后台”：台上看的是佛，后台看的是佛掉下来的部分。",
+      "也有人说，屋顶那道波浪，是把崖壁的起伏搬到了建筑上——山在外，也在里。"
+    ],
+    quote:"博物馆通常包含在景区门票内，是理解石窟背景最省力的一站。"
+  },
+  {
+    id:"shop", no:"文创 · 书房", name:"云冈时光 · 云冈书房", alias:"玻璃房里的印章与书",
+    kicker:"第 20 窟前 · 莲花大道南", period:"现代", height:"—", scale:"盖章点 / 阅读区",
+    img: IMG+"Vz9hbI4hxopd57xDRnIcoPoVnic",
+    audio: AUD+"B0BYbA95loc94WxElPBcRE2Fnnf",
+    lat:40.10962, lng:113.12230,
+    brief:"玻璃房子里的文创店与书房：冰箱贴、丝巾、几十枚印章，还有一墙云冈的书。",
+    tags:["文创店","盖章","云冈书房"],
+    must:[
+      ["三大系列","云冈礼物、云冈锦绣、云冈永恒，元素取自莲花纹、龙纹、飞天、瓦当、魏碑。"],
+      ["菩提树香皂","造型取自双手禅定、双耳垂肩的佛面，氨基酸材质，是店里最常被拿起来的一款。"],
+      ["几十枚印章","菩提树、思惟菩萨、套色飞天伎乐、佛本生故事，盖满一本才过瘾。"],
+      ["云冈书房","四面玻璃采光，从《云冈石窟全集》到《云冈石窟十看》都在架上，可点一杯带“云冈”拉花的咖啡。"]
+    ],
+    intro:[
+      "从第 20 窟前的莲花大道往南，一座玻璃房子是“云冈时光”文创店；再往里，是四面玻璃采光的云冈书房，书架上从《云冈石窟全集》《云冈石窟之谜》到《云冈石窟十看》都有。",
+      "文创把石窟的符号系统重新拆解：莲花纹、龙纹、飞天、伎乐、瓦当、魏碑，做成胸针、冰箱贴、书签、包袋、丝巾、水杯；菩提树香皂的造型取自双手禅定、双耳垂肩的佛面。店里长桌摆着几十枚印章，集章是这里最受欢迎的项目。",
+      "除第 20 窟前这一处，游客服务中心的“云冈文化坊”、云冈博物馆的“云冈礼物”、食货街的官方文创店也都能盖章购物；书房里可以点一杯带“云冈”拉花的咖啡，抬头就是崖壁。"
+    ],
+    legend:[
+      "有人说，云冈最轻的纪念品是一枚冰箱贴，最重的是一整套《云冈石窟全集》——两者摆在同一个店里。",
+      "也有人说，盖满一本印章，等于把一公里的崖面压缩进了口袋。"
+    ],
+    quote:"把看过的窟盖进本子里，是云冈最便宜也最耐看的纪念方式。"
   }
 ];
 
@@ -754,7 +1102,7 @@ function renderList(){
 }
 
 /* ===================== 定位 ===================== */
-const DUR = {entrance:"1:22",c03:"1:06",c05:"0:50",c06:"1:03",c0708:"1:01",c0910:"1:04",c12:"0:59",c13:"0:52",c18:"1:04",c19:"0:57",c20:"1:21"};
+const DUR = {entrance:"1:22",c0102:"1:21",c03:"1:06",c04:"0:55",c05:"0:50",c06:"1:03",c0708:"1:01",c0910:"1:04",c11:"1:06",c12:"0:59",c13:"0:52",c14:"0:58",c15:"0:51",c16:"0:49",c17:"0:52",c18:"1:04",c19:"0:57",c20:"1:21",c38:"0:58",museum:"0:50",shop:"0:57"};
 const ENTRANCE={lat:40.11005,lng:113.12867};
 function setLocStatus(t,e){ const el=$("#locStatus"); el.textContent=t; el.classList.toggle("err",!!e); }
 
@@ -789,7 +1137,7 @@ function getLocation(){
       state.order="near";
       $("#listMode").textContent="按离你由近到远";
       setLocStatus(`定位成功（精度约 ${Math.round(pos.coords.accuracy)} 米）· 已按距离排序`);
-      renderRec(); renderList(); toast("已按你的位置重新排序景点");
+      renderRec(); renderList(); paintMapMe(); toast("已按你的位置重新排序景点");
     },
     err=>{
       const msg = err.code===1 ? "定位权限被拒绝，可在浏览器设置中开启后重试"
@@ -804,6 +1152,7 @@ function getLocation(){
 /* ===================== 播放器 ===================== */
 const au = $("#au");
 let currentId = null, activeTab = "must", usingFallback = false, fallbackSpeaking = false, rateIdx = 1;
+let lastId = null, mapReturn = null;   // lastId：关详情后回滚到的卡片；mapReturn：从导览图点进来时保存的图面状态
 const RATES=[0.9,1.0,1.25,1.5];
 const RATE_LABELS=["0.9×","1.0×","1.25×","1.5×"];
 
@@ -869,6 +1218,7 @@ function openDetail(id){
   const s = SPOTS.find(x=>x.id===id);
   if(!s) return;
   currentId = id;
+  lastId = id;
   resetPlayer();
 
   $("#dImg").src = s.img; $("#dImg").alt = s.name;
@@ -909,6 +1259,7 @@ function openDetail(id){
   const d = $("#detail");
   d.classList.add("open"); d.setAttribute("aria-hidden","false"); d.scrollTop = 0;
   $("#dBar").classList.add("show");
+  $("#dFromMap").style.display = mapReturn ? "block" : "none";
   document.body.style.overflow = "hidden";
   history.replaceState(null,"","#/s/"+id);
 }
@@ -921,11 +1272,12 @@ function closeDetail(){
   $("#dBar").classList.remove("show");
   document.body.style.overflow = "";
   history.replaceState(null,"", location.pathname);
-  if(currentId){
-    const el = $(`.spot-card[data-id="${currentId}"]`);
-    if(el) el.scrollIntoView({block:"center",behavior:"smooth"});
-  }
+  const back = mapReturn;
+  mapReturn = null;
   currentId = null;
+  if(back){ openZoom(back); return; }   // 从导览图点进来的，原路回到放大的导览图
+  const el = $(`.spot-card[data-id="${lastId}"]`);
+  if(el) el.scrollIntoView({block:"center",behavior:"smooth"});
 }
 
 /* ===================== 事件 ===================== */
@@ -935,7 +1287,7 @@ $("#btnRoute").addEventListener("click", ()=>{
   setLocStatus("已切换为按游览路线（东 → 西）排列");
   $("#listMode").textContent="东 → 西 游览顺序";
   $("#recWrap").classList.remove("on");
-  renderList(); toast("已按东→西游览顺序排列");
+  renderList(); paintMapMe(); toast("已按东→西游览顺序排列");
 });
 $("#btnTop").addEventListener("click", ()=>window.scrollTo({top:0,behavior:"smooth"}));
 
@@ -969,6 +1321,7 @@ $("#barProg").addEventListener("click", e=>{
 });
 
 $("#dBack").addEventListener("click", closeDetail);
+$("#dFromMap").addEventListener("click", closeDetail);
 $("#dPrev").addEventListener("click", ()=>{ const i=SPOTS.findIndex(x=>x.id===currentId); if(i>0) openDetail(SPOTS[i-1].id); });
 $("#dNext").addEventListener("click", ()=>{ const i=SPOTS.findIndex(x=>x.id===currentId); if(i<SPOTS.length-1) openDetail(SPOTS[i+1].id); });
 
@@ -981,6 +1334,242 @@ document.addEventListener("keydown", e=>{
 window.addEventListener("pagehide", ()=>{ resetPlayer(); });
 document.addEventListener("visibilitychange", ()=>{ if(document.hidden && currentId) resetPlayer(); });
 
+/* ===================== 导览图（景区导览图底图 + 热点 + 缩放 + 详情往返） ===================== */
+const MAP_IMG_URL = IMG + "SbFMbhDGYoctVGx8klPcoGMenIc";   // 景区导览图（2600px 宽）
+const MAP_W = 3000, MAP_H = 1895;                            // 底图像素坐标空间
+
+const MAP_LABEL = {
+  entrance:"入口 · 昙曜广场", c0102:"1·2 窟 石鼓寒泉", c03:"3 窟 灵岩寺洞", c04:"4 窟 塔庙窟",
+  c05:"5 窟 大佛洞", c06:"6 窟 释迦佛洞", c0708:"7·8 窟 双窟", c0910:"9·10 窟 五华洞",
+  c11:"11 窟 接引佛洞", c12:"12 窟 音乐窟", c13:"13 窟 文殊洞", c14:"14 窟",
+  c15:"15 窟 万佛洞", c16:"16 窟 立佛洞", c17:"17 窟 弥勒洞", c18:"18 窟 千佛袈裟",
+  c19:"19 窟 宝生佛", c20:"20 窟 露天大佛", c38:"21—45 窟 西部窟群",
+  museum:"云冈博物馆", shop:"云冈文创店"
+};
+const MAP_NUM = {
+  entrance:"门", c0102:"1·2", c03:"3", c04:"4", c05:"5", c06:"6", c0708:"7·8",
+  c0910:"9·10", c11:"11", c12:"12", c13:"13", c14:"14", c15:"15", c16:"16", c17:"17",
+  c18:"18", c19:"19", c20:"20", c38:"21+", museum:"馆", shop:"书"
+};
+const MAP_AUX = new Set(["museum","shop"]);
+const MAP_MUST = new Set(["c03","c05","c06","c0910","c12","c20"]);
+/* 点位取自景区导览图图面（像素坐标，3000×1895），即手绘图上逐个窟的标注位置 */
+const PINS = {
+  entrance:[2185,1598], c0102:[1305,1212], c03:[1120,1206], c04:[1066,1204],
+  c05:[985,1198], c06:[962,1192], c0708:[926,1198], c0910:[872,1200],
+  c11:[828,1200], c12:[803,1196], c13:[782,1196], c14:[760,1224], c15:[742,1200],
+  c16:[714,1190], c17:[676,1200], c18:[640,1200], c19:[590,1202], c20:[545,1204],
+  c38:[478,1202], museum:[300,1428], shop:[1998,1610]
+};
+const pctX = x => (x / MAP_W * 100).toFixed(3) + "%";
+const pctY = y => (y / MAP_H * 100).toFixed(3) + "%";
+const pinOf = id => PINS[id] || null;
+
+/* 缩略图：底图 + 热点小点 + 我的位置 */
+$("#miniImg").src = MAP_IMG_URL;
+$("#zMap").src = MAP_IMG_URL;
+$("#miniLayer").innerHTML = SPOTS.map(s=>{
+  const p = pinOf(s.id); if(!p) return "";
+  const cls = MAP_AUX.has(s.id) ? "aux" : (MAP_MUST.has(s.id) ? "must" : "");
+  return `<i class="mini-pin ${cls}" style="left:${pctX(p[0])};top:${pctY(p[1])}"></i>`;
+}).join("");
+
+/* 放大层热点 */
+$("#zPins").innerHTML = SPOTS.map(s=>{
+  const p = pinOf(s.id); if(!p) return "";
+  const cls = (MAP_AUX.has(s.id) ? "aux" : (MAP_MUST.has(s.id) ? "must" : ""))
+    + (MAP_AUX.has(s.id) || s.id === "entrance" || s.id === "c38" ? " anch" : "");
+  return `<div class="z-pin ${cls}" data-id="${s.id}" role="button" tabindex="0"
+    aria-label="${s.no} ${s.name}"
+    style="left:${pctX(p[0])};top:${pctY(p[1])}">
+    <span class="dot">${MAP_NUM[s.id]}</span>
+    <span class="pin-lbl">${MAP_LABEL[s.id]}</span>
+  </div>`;
+}).join("");
+
+/* 把经纬度折算到图面：按各窟的经纬度与图面点位做分段插值（手绘图不是等比投影）
+   只用崖面上的点位作锚点，博物馆/文创店等偏离崖线的点不参与 */
+const ME_ANCHORS = SPOTS.filter(s => pinOf(s.id) && !MAP_AUX.has(s.id))
+  .map(s => ({ lng: s.lng, x: PINS[s.id][0], y: PINS[s.id][1] }))
+  .sort((a, b) => b.lng - a.lng);
+function meOnMap(loc){
+  if(!ME_ANCHORS.length) return null;
+  const first = ME_ANCHORS[0], last = ME_ANCHORS[ME_ANCHORS.length - 1];
+  if(loc.lng >= first.lng) return { x: first.x, y: first.y, edge: true };
+  if(loc.lng <= last.lng) return { x: last.x, y: last.y, edge: true };
+  for(let i = 0; i < ME_ANCHORS.length - 1; i++){
+    const a = ME_ANCHORS[i], b = ME_ANCHORS[i + 1];
+    if(loc.lng <= a.lng && loc.lng >= b.lng){
+      const t = (a.lng - loc.lng) / ((a.lng - b.lng) || 1e-9);
+      return { x: a.x + (b.x - a.x) * t, y: (a.y + b.y) / 2, edge: false };
+    }
+  }
+  return { x: first.x, y: first.y, edge: true };
+}
+function paintMapMe(){
+  const me = $("#zMe"), far = $("#zFar");
+  $("#miniLayer").querySelectorAll(".mini-me").forEach(n => n.remove());
+  if(me) me.style.display = "none";
+  if(far) far.style.display = "none";
+  if(!state.loc) return;
+
+  const dEntrance = haversine(state.loc, ENTRANCE);
+  if(dEntrance > 3000){
+    if(far){
+      far.textContent = `你当前不在景区内（距入口约 ${fmtDist(dEntrance)}）`;
+      far.style.display = "block";
+    }
+    return;
+  }
+  const p = meOnMap(state.loc); if(!p) return;
+
+  const nearest = SPOTS.map(s => ({ s, d: haversine(state.loc, s) })).sort((a, b) => a.d - b.d)[0];
+  if(me){
+    me.style.left = pctX(p.x); me.style.top = pctY(p.y);
+    me.innerHTML = `<div class="z-me-wave"></div><div class="z-me-dot"></div>
+      <div class="z-me-pill">你在这里 · 距${nearest.s.no}${fmtDist(nearest.d)}</div>`;
+    me.style.display = "block";
+  }
+  const dm = document.createElement("i");
+  dm.className = "mini-me";
+  dm.style.left = pctX(p.x); dm.style.top = pctY(p.y);
+  $("#miniLayer").appendChild(dm);
+}
+
+const zEl = $("#zoom"), zStage = $("#zStage"), zInner = $("#zInner");
+let zS = 0.8;
+const fitScale = () => Math.max(0.04, zStage.clientWidth / MAP_W);
+const maxScale = () => 3400 / MAP_W;
+function applyScale(s){
+  zS = Math.min(maxScale(), Math.max(fitScale(), s));
+  zInner.style.width = (MAP_W * zS) + "px";
+  zInner.style.height = (MAP_H * zS) + "px";
+  $("#zOut").disabled = zS <= fitScale() + 1e-4;
+  $("#zIn").disabled = zS >= maxScale() - 1e-4;
+}
+function centerOn(px, py){
+  zStage.scrollLeft = Math.max(0, px * zS - zStage.clientWidth / 2);
+  zStage.scrollTop = Math.max(0, py * zS - zStage.clientHeight / 2);
+}
+function openZoom(restore){
+  zEl.classList.add("on");
+  zEl.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  paintMapMe();
+  requestAnimationFrame(()=>{
+    if(restore){
+      applyScale(restore.s);
+      zStage.scrollLeft = restore.sl; zStage.scrollTop = restore.st;
+      return;
+    }
+    applyScale(0.8);
+    if(state.loc && haversine(state.loc, ENTRANCE) < 3000){
+      const p = meOnMap(state.loc);
+      if(p) { centerOn(p.x, p.y); return; }
+    }
+    centerOn(790, 1180);   // 默认对准崖面窟群
+  });
+}
+function closeZoom(){
+  zEl.classList.remove("on");
+  zEl.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+/* 从导览图进入详情：记住当前的缩放与滚动位置，返回时原样恢复 */
+function enterFromMap(id){
+  mapReturn = { s: zS, sl: zStage.scrollLeft, st: zStage.scrollTop };
+  closeZoom();
+  openDetail(id);
+}
+
+/* 点热点进详情；手指没点准时，取最近的圆点（28px 内） */
+function pinAt(clientX, clientY){
+  const r = zStage.getBoundingClientRect();
+  const lx = clientX - r.left + zStage.scrollLeft;
+  const ly = clientY - r.top + zStage.scrollTop;
+  let best = null, bestD = 30;
+  SPOTS.forEach(s=>{
+    const p = pinOf(s.id); if(!p) return;
+    const d = Math.hypot(p[0] * zS - lx, p[1] * zS - ly);
+    if(d < bestD){ bestD = d; best = s.id; }
+  });
+  return best;
+}
+
+$("#mapMini").addEventListener("click", ()=>openZoom());
+$("#mapMini").addEventListener("keydown", e=>{ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openZoom(); } });
+$("#zClose").addEventListener("click", closeZoom);
+$("#zIn").addEventListener("click", ()=>applyScale(zS * 1.35));
+$("#zOut").addEventListener("click", ()=>applyScale(zS / 1.35));
+$("#zFit").addEventListener("click", ()=>applyScale(fitScale()));
+$("#zLoc").addEventListener("click", ()=>{
+  if(state.loc){ paintMapMe(); toast("已标出你的位置"); return; }
+  toast("正在获取定位…");
+  getLocation();
+  setTimeout(()=>{ paintMapMe(); if(!state.loc) toast("没拿到定位，请检查浏览器的定位权限"); }, 4000);
+});
+zStage.addEventListener("click", e=>{
+  const pin = e.target.closest(".z-pin");
+  if(pin){ enterFromMap(pin.dataset.id); return; }
+  const id = pinAt(e.clientX, e.clientY);
+  if(id){ e.preventDefault(); enterFromMap(id); }
+});
+zInner.addEventListener("keydown", e=>{
+  if(e.key !== "Enter" && e.key !== " ") return;
+  const pin = e.target.closest(".z-pin"); if(!pin) return;
+  e.preventDefault(); enterFromMap(pin.dataset.id);
+});
+
+/* 双指缩放：以两指中点为锚，滚动位置保持 */
+let pinch = null;
+const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+zStage.addEventListener("touchstart", e=>{
+  if(e.touches.length === 2){
+    const r = zStage.getBoundingClientRect();
+    pinch = { d: dist(e.touches), s: zS,
+      cx: (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left,
+      cy: (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top,
+      sl: zStage.scrollLeft, st: zStage.scrollTop };
+    e.preventDefault();
+  }
+}, {passive:false});
+zStage.addEventListener("touchmove", e=>{
+  if(pinch && e.touches.length === 2){
+    e.preventDefault();
+    const ratio = Math.max(0.2, dist(e.touches) / pinch.d);
+    const cxContent = (pinch.cx + pinch.sl) / pinch.s;
+    const cyContent = (pinch.cy + pinch.st) / pinch.s;
+    applyScale(pinch.s * ratio);
+    zStage.scrollLeft = cxContent * zS - pinch.cx;
+    zStage.scrollTop = cyContent * zS - pinch.cy;
+  }
+}, {passive:false});
+zStage.addEventListener("touchend", e=>{ if(e.touches.length < 2) pinch = null; });
+
+/* 双击放大 / 回退；点中热点不触发 */
+let lastTap = 0;
+zStage.addEventListener("touchend", e=>{
+  if(e.touches.length || pinch) return;
+  const t = e.changedTouches[0];
+  if(t.closest && t.closest(".z-pin")) return;
+  if(pinAt(t.clientX, t.clientY)) return;
+  const now = Date.now();
+  if(now - lastTap < 320){
+    const r = zStage.getBoundingClientRect();
+    const cx = t.clientX - r.left, cy = t.clientY - r.top;
+    if(zS > 1.06){ applyScale(0.8); centerOn(790, 1180); }
+    else {
+      const nx = (cx + zStage.scrollLeft) / zS, ny = (cy + zStage.scrollTop) / zS;
+      applyScale(Math.min(maxScale(), zS * 1.8));
+      zStage.scrollLeft = nx * zS - cx; zStage.scrollTop = ny * zS - cy;
+    }
+    lastTap = 0;
+  } else lastTap = now;
+});
+document.addEventListener("keydown", e=>{ if(e.key === "Escape" && zEl.classList.contains("on")) closeZoom(); });
+window.addEventListener("resize", ()=>{ if(zEl.classList.contains("on")) applyScale(zS); });
+
+
 /* ===================== 初始化 ===================== */
 renderList();
 (function(){
@@ -990,3 +1579,4 @@ renderList();
 </script>
 </body>
 </html>
+
