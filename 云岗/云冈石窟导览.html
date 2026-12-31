@@ -247,6 +247,38 @@
     font-size:11.5px;color:var(--ink-2);font-weight:600}
   .bar-sub{margin-top:5px;font-size:9.5px;color:#a89b88;text-align:center;letter-spacing:.06em}
 
+  /* 讲解员头像：播放时口型交替，像在开口说话 */
+  .narr{position:relative;flex:0 0 auto;width:50px;height:50px;border-radius:50%;background:#fff;
+    box-shadow:0 4px 12px rgba(120,80,40,.2),0 0 0 2px rgba(200,148,88,.42);overflow:visible}
+  .narr-face{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#fdfdfd}
+  .narr-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0}
+  .narr-face img.m0{opacity:1}
+  .narr .nr{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(200,148,88,.55);opacity:0;pointer-events:none}
+  .narr .nr:nth-of-type(2){border-color:rgba(168,92,51,.4)}
+  .d-bar.playing .narr .nr{animation:narrPulse 2.6s ease-out infinite}
+  .d-bar.playing .narr .nr:nth-of-type(2){animation-delay:1.3s}
+  .d-bar.playing .narr{box-shadow:0 4px 14px rgba(120,80,40,.26),0 0 0 2px rgba(200,148,88,.75)}
+  /* 三帧口型：闭 → 半开 → 张开，.68s 一轮 ≈ 每秒 4 个音节 */
+  .d-bar.playing .narr-face img.m0{animation:mouth0 .68s steps(1,end) infinite}
+  .d-bar.playing .narr-face img.m1{animation:mouth1 .68s steps(1,end) infinite}
+  .d-bar.playing .narr-face img.m2{animation:mouth2 .68s steps(1,end) infinite}
+  @keyframes mouth0{0%,33%{opacity:1}34%,100%{opacity:0}}
+  @keyframes mouth1{0%,33%{opacity:0}34%,66%{opacity:1}67%,100%{opacity:0}}
+  @keyframes mouth2{0%,66%{opacity:0}67%,100%{opacity:1}}
+  @keyframes narrPulse{0%{transform:scale(1);opacity:.6}70%{transform:scale(1.6);opacity:0}100%{transform:scale(1.6);opacity:0}}
+  /* 说话时右下角的迷你声波 */
+  .narr-eq{position:absolute;right:-2px;bottom:-2px;width:16px;height:16px;border-radius:50%;
+    background:#fff;border:1px solid rgba(200,148,88,.5);display:flex;align-items:flex-end;justify-content:center;
+    gap:1.5px;padding-bottom:3px;opacity:0;transform:scale(.8);transition:opacity .25s,transform .25s;z-index:2}
+  .narr-eq i{width:2px;height:4px;border-radius:1px;background:var(--clay)}
+  .d-bar.playing .narr-eq{opacity:1;transform:scale(1)}
+  .d-bar.playing .narr-eq i{animation:eqBar .9s ease-in-out infinite}
+  .d-bar.playing .narr-eq i:nth-child(2){animation-delay:.15s}
+  .d-bar.playing .narr-eq i:nth-child(3){animation-delay:.3s}
+  @keyframes eqBar{0%,100%{height:3px}50%{height:9px}}
+  @media(prefers-reduced-motion:reduce){.d-bar.playing .narr .nr,.d-bar.playing .narr-eq i{animation:none}
+    .d-bar.playing .narr-face img.m1,.d-bar.playing .narr-face img.m2{animation:none}}
+
   /* ===== 导览图 ===== */
   .map-card{border:1px solid var(--line);border-radius:var(--radius);background:#fffdf8;box-shadow:var(--shadow);padding:12px}
   .map-mini{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);
@@ -377,6 +409,12 @@
   </section>
 
   <section class="sec">
+    <div class="sec-head"><h2>景点一览</h2><div class="note right" id="listMode">东 → 西 游览顺序</div></div>
+    <p class="list-note">云冈现存<b>主要洞窟 45 个</b>、大小窟龛 254 处、造像约 5.9 万尊。本页沿游线精选 <b>21 处</b>：东部 1—4 窟、中部 5—13 窟、西部 14—20 窟，另加第 21—45 窟西部窟群、云冈博物馆与文创书房。</p>
+    <div class="list" id="spotList"></div>
+  </section>
+
+  <section class="sec">
     <div class="sec-head"><h2>三个时期，三种面容</h2></div>
     <div class="periods">
       <div class="period">
@@ -392,12 +430,6 @@
         <div class="pd"><b>民间凿龛 · 秀骨清像</b><p>孝文帝迁都洛阳后，留居平城的中下层官吏与信众继续凿龛。造像面目清秀、身材修长，飞天伎乐构图典雅，是石窟艺术中国化的重要转折。</p></div>
       </div>
     </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-head"><h2>景点一览</h2><div class="note right" id="listMode">东 → 西 游览顺序</div></div>
-    <p class="list-note">云冈现存<b>主要洞窟 45 个</b>、大小窟龛 254 处、造像约 5.9 万尊。本页沿游线精选 <b>21 处</b>：东部 1—4 窟、中部 5—13 窟、西部 14—20 窟，另加第 21—45 窟西部窟群、云冈博物馆与文创书房。</p>
-    <div class="list" id="spotList"></div>
   </section>
 
   <section class="sec">
@@ -476,6 +508,15 @@
     <div class="bar-track"><span class="bar-fill" id="barFill"></span><span class="bar-dot" id="barDot"></span></div>
   </div>
   <div class="bar-row">
+    <div class="narr" id="narr" aria-hidden="true">
+      <div class="narr-face">
+        <img class="m0" id="narrIdle" alt="">
+        <img class="m1" id="narrMid" alt="">
+        <img class="m2" id="narrTalk" alt="">
+      </div>
+      <span class="nr"></span><span class="nr"></span>
+      <span class="narr-eq"><i></i><i></i><i></i></span>
+    </div>
     <button class="play-btn" id="btnPlay">
       <svg id="icPlay" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
       <svg id="icPause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
@@ -514,6 +555,14 @@
 /* ===================== 数据 ===================== */
 const IMG = "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/";
 const AUD = "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/";
+const NARRATOR = IMG + "MOImbPI9NoUI8FxHqg5cQwWXnuh";           /* 闭口 */
+const NARRATOR_MID = IMG + "WtekbWGGKo67H2xLFe6cTJkNnwf";       /* 半张 */
+const NARRATOR_TALK = IMG + "OFqUbUMoJoTIg3xcw9ncLFPIntb";      /* 张口 */
+(function(){
+  [["narrIdle",NARRATOR],["narrMid",NARRATOR_MID],["narrTalk",NARRATOR_TALK]].forEach(function(p){
+    const el = document.getElementById(p[0]); if(el) el.src = p[1];
+  });
+})();
 
 const SPOTS = [
   {
@@ -1393,6 +1442,7 @@ function setPlaying(on){
   $("#icPause").style.display = on ? "block" : "none";
   $("#playTxt").textContent = on ? "暂停讲解" : "播放讲解";
   $("#btnPlay").classList.toggle("on", on);
+  $("#dBar").classList.toggle("playing", on);
 }
 
 function playAudio(){
@@ -1437,9 +1487,25 @@ function fallbackSpeak(silent){
 }
 
 /* ===================== 详情 ===================== */
-function openDetail(id){
+/* 浏览器返回手势（手机左滑 / 返回键）统一走 history：push 一层，返回就是“关掉这一层” */
+let navLock = 0;
+function pushView(st, hash){
+  try{ history.pushState(st, "", hash || location.pathname); }catch(e){}
+}
+function popView(fallback){
+  if(history.state && history.state.v){
+    if(Date.now() < navLock) return;
+    navLock = Date.now() + 500;
+    history.back();
+    return;
+  }
+  fallback();
+}
+
+function openDetail(id, fromHist, ret){
   const s = SPOTS.find(x=>x.id===id);
   if(!s) return;
+  if(ret !== undefined) mapReturn = ret || null;
   currentId = id;
   lastId = id;
   resetPlayer();
@@ -1482,21 +1548,32 @@ function openDetail(id){
   $("#dBar").classList.add("show");
   $("#dFromMap").style.display = mapReturn ? "block" : "none";
   document.body.style.overflow = "hidden";
-  history.replaceState(null,"","#/s/"+id);
+  if(fromHist){
+    history.replaceState({v:"detail", id:id, ret:mapReturn}, "", "#/s/"+id);
+  }else{
+    pushView({v:"detail", id:id, ret:mapReturn}, "#/s/"+id);
+  }
 }
 
-function closeDetail(){
+function hideDetail(){
   resetPlayer();
   au.removeAttribute("src");
   $("#detail").classList.remove("open");
   $("#detail").setAttribute("aria-hidden","true");
   $("#dBar").classList.remove("show");
   document.body.style.overflow = "";
+  currentId = null;
+}
+
+function closeDetail(){
+  popView(closeDetailNow);
+}
+function closeDetailNow(){
+  hideDetail();
   history.replaceState(null,"", location.pathname);
   const back = mapReturn;
   mapReturn = null;
-  currentId = null;
-  if(back){ openZoom(back); return; }   // 从导览图点进来的，原路回到放大的导览图
+  if(back){ openZoom(back, true); return; }   // 兜底：无历史层时直接回放大图
   const el = $(`.spot-card[data-id="${lastId}"]`);
   if(el) el.scrollIntoView({block:"center",behavior:"smooth"});
 }
@@ -1680,10 +1757,11 @@ function centerOn(px, py){
   zStage.scrollLeft = Math.max(0, px * zS - zStage.clientWidth / 2);
   zStage.scrollTop = Math.max(0, py * zS - zStage.clientHeight / 2);
 }
-function openZoom(restore){
+function openZoom(restore, noPush){
   zEl.classList.add("on");
   zEl.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  if(!noPush) pushView({v:"zoom"}, "#/map");
   paintMapMe();
   requestAnimationFrame(()=>{
     if(restore){
@@ -1699,15 +1777,17 @@ function openZoom(restore){
     centerOn(790, 1180);   // 默认对准崖面窟群
   });
 }
-function closeZoom(){
+function closeZoomNow(){
   zEl.classList.remove("on");
   zEl.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
 }
+function closeZoom(){ popView(closeZoomNow); }
 /* 从导览图进入详情：记住当前的缩放与滚动位置，返回时原样恢复 */
 function enterFromMap(id){
   mapReturn = { s: zS, sl: zStage.scrollLeft, st: zStage.scrollTop };
-  closeZoom();
+  history.replaceState({v:"zoom", ret:mapReturn}, "", "#/map");  // 让上一层的“导览图”也带着位置
+  closeZoomNow();
   openDetail(id);
 }
 
@@ -1798,6 +1878,27 @@ zStage.addEventListener("touchend", e=>{
 document.addEventListener("keydown", e=>{ if(e.key === "Escape" && zEl.classList.contains("on")) closeZoom(); });
 window.addEventListener("resize", ()=>{ if(zEl.classList.contains("on")) applyScale(zS); });
 
+
+/* ===================== 返回手势 / 浏览器返回键 ===================== */
+window.addEventListener("popstate", e=>{
+  const st = e.state || {};
+  if(st.v === "detail"){
+    if(zEl.classList.contains("on")) closeZoomNow();
+    openDetail(st.id, true, st.ret || null);
+    return;
+  }
+  if(st.v === "zoom"){
+    if(currentId) hideDetail();
+    const ret = st.ret || null;
+    mapReturn = null;
+    openZoom(ret, true);
+    return;
+  }
+  // 回到列表根：关闭所有浮层，停在列表
+  if(currentId) hideDetail();
+  closeZoomNow();
+  history.replaceState(null, "", location.pathname);
+});
 
 /* ===================== 初始化 ===================== */
 renderList();

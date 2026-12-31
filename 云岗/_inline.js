@@ -925,9 +925,25 @@ function fallbackSpeak(silent){
 }
 
 /* ===================== 详情 ===================== */
-function openDetail(id){
+/* 浏览器返回手势（手机左滑 / 返回键）统一走 history：push 一层，返回就是“关掉这一层” */
+let navLock = 0;
+function pushView(st, hash){
+  try{ history.pushState(st, "", hash || location.pathname); }catch(e){}
+}
+function popView(fallback){
+  if(history.state && history.state.v){
+    if(Date.now() < navLock) return;
+    navLock = Date.now() + 500;
+    history.back();
+    return;
+  }
+  fallback();
+}
+
+function openDetail(id, fromHist, ret){
   const s = SPOTS.find(x=>x.id===id);
   if(!s) return;
+  if(ret !== undefined) mapReturn = ret || null;
   currentId = id;
   lastId = id;
   resetPlayer();
@@ -970,21 +986,32 @@ function openDetail(id){
   $("#dBar").classList.add("show");
   $("#dFromMap").style.display = mapReturn ? "block" : "none";
   document.body.style.overflow = "hidden";
-  history.replaceState(null,"","#/s/"+id);
+  if(fromHist){
+    history.replaceState({v:"detail", id:id, ret:mapReturn}, "", "#/s/"+id);
+  }else{
+    pushView({v:"detail", id:id, ret:mapReturn}, "#/s/"+id);
+  }
 }
 
-function closeDetail(){
+function hideDetail(){
   resetPlayer();
   au.removeAttribute("src");
   $("#detail").classList.remove("open");
   $("#detail").setAttribute("aria-hidden","true");
   $("#dBar").classList.remove("show");
   document.body.style.overflow = "";
+  currentId = null;
+}
+
+function closeDetail(){
+  popView(closeDetailNow);
+}
+function closeDetailNow(){
+  hideDetail();
   history.replaceState(null,"", location.pathname);
   const back = mapReturn;
   mapReturn = null;
-  currentId = null;
-  if(back){ openZoom(back); return; }   // 从导览图点进来的，原路回到放大的导览图
+  if(back){ openZoom(back, true); return; }   // 兜底：无历史层时直接回放大图
   const el = $(`.spot-card[data-id="${lastId}"]`);
   if(el) el.scrollIntoView({block:"center",behavior:"smooth"});
 }
@@ -1168,10 +1195,11 @@ function centerOn(px, py){
   zStage.scrollLeft = Math.max(0, px * zS - zStage.clientWidth / 2);
   zStage.scrollTop = Math.max(0, py * zS - zStage.clientHeight / 2);
 }
-function openZoom(restore){
+function openZoom(restore, noPush){
   zEl.classList.add("on");
   zEl.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  if(!noPush) pushView({v:"zoom"}, "#/map");
   paintMapMe();
   requestAnimationFrame(()=>{
     if(restore){
@@ -1187,15 +1215,17 @@ function openZoom(restore){
     centerOn(790, 1180);   // 默认对准崖面窟群
   });
 }
-function closeZoom(){
+function closeZoomNow(){
   zEl.classList.remove("on");
   zEl.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
 }
+function closeZoom(){ popView(closeZoomNow); }
 /* 从导览图进入详情：记住当前的缩放与滚动位置，返回时原样恢复 */
 function enterFromMap(id){
   mapReturn = { s: zS, sl: zStage.scrollLeft, st: zStage.scrollTop };
-  closeZoom();
+  history.replaceState({v:"zoom", ret:mapReturn}, "", "#/map");  // 让上一层的“导览图”也带着位置
+  closeZoomNow();
   openDetail(id);
 }
 
@@ -1286,6 +1316,27 @@ zStage.addEventListener("touchend", e=>{
 document.addEventListener("keydown", e=>{ if(e.key === "Escape" && zEl.classList.contains("on")) closeZoom(); });
 window.addEventListener("resize", ()=>{ if(zEl.classList.contains("on")) applyScale(zS); });
 
+
+/* ===================== 返回手势 / 浏览器返回键 ===================== */
+window.addEventListener("popstate", e=>{
+  const st = e.state || {};
+  if(st.v === "detail"){
+    if(zEl.classList.contains("on")) closeZoomNow();
+    openDetail(st.id, true, st.ret || null);
+    return;
+  }
+  if(st.v === "zoom"){
+    if(currentId) hideDetail();
+    const ret = st.ret || null;
+    mapReturn = null;
+    openZoom(ret, true);
+    return;
+  }
+  // 回到列表根：关闭所有浮层，停在列表
+  if(currentId) hideDetail();
+  closeZoomNow();
+  history.replaceState(null, "", location.pathname);
+});
 
 /* ===================== 初始化 ===================== */
 renderList();
